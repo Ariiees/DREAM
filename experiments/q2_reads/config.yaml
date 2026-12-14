@@ -1,0 +1,21 @@
+{
+  "question": "q2",
+  "description": "Measure matched W1\u2013W4, first message, whole and per-topic replay on the selected device.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles"
+  ],
+  "profiles": [
+    "default",
+    "MCAP-Zstd3",
+    "Best"
+  ]
+}

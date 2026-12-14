@@ -1,0 +1,25 @@
+{
+  "question": "q1",
+  "description": "Build and verify both DREAM configurations, direct-only Max and four external controls.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles"
+  ],
+  "profiles": [
+    "default",
+    "max",
+    "Best",
+    "MCAP-Zstd3",
+    "MCAP-Zstd19",
+    "MCAP-LZ4",
+    "direct-max"
+  ]
+}

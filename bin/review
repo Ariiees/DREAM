@@ -1,0 +1,14 @@
+#!/bin/sh
+# Run a Make target in the image with data, measurements and plots owned by the reviewer.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+data=${DREAM_DATA:-"$root/local/data"}
+work=${DREAM_WORK:-"$root/local/work"}
+mkdir -p "$data" "$work" "$work/scratch" "$root/results/raw/rerun" "$root/results/paper"
+set -- "${DREAM_IMAGE:-dream-v17}" nice -n 19 make DATA=/data WORK=/work "$@"
+if [ -n "${DREAM_CPUS:-}" ]; then set -- --cpuset-cpus "$DREAM_CPUS" "$@"; fi
+exec docker run --rm --init --user "$(id -u):$(id -g)" \
+    -e HOME=/work -e TMPDIR=/work/scratch -e MPLCONFIGDIR=/work/matplotlib -e VEHICLE_DATA_URL \
+    -v "$data:/data" -v "$work:/work" \
+    -v "$root/results/raw/rerun:/opt/dream/results/raw/rerun" \
+    -v "$root/results/paper:/opt/dream/results/paper" "$@"

@@ -1,0 +1,21 @@
+{
+  "question": "correctness",
+  "description": "Rebuild both profiles and compare every reopened wire and ordered identity with the input.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles",
+    "vehicle"
+  ],
+  "profiles": [
+    "default",
+    "max"
+  ]
+}

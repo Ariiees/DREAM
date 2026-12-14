@@ -1,0 +1,20 @@
+#!/bin/bash
+# §6.1. Run one measured block independently of the terminal and log host activity.
+set -eu
+if [ "$#" -lt 3 ]; then
+    echo "usage: timed-block UNIT LOG-DIRECTORY COMMAND [ARG ...]" >&2
+    exit 2
+fi
+unit=$1
+directory=$(realpath -m "$2")
+shift 2
+mkdir -p "$directory"
+cpus=${DREAM_BLOCK_CPUS:-0,2,4,6}
+systemd-run --user --collect --unit="$unit" --working-directory="$PWD" \
+    --property="AllowedCPUs=$cpus" --property=Nice=19 \
+    --property="StandardOutput=append:$directory/output.log" \
+    --property="StandardError=append:$directory/output.log" \
+    --setenv="PYTHONPATH=${PYTHONPATH:-$PWD}" --setenv=PYTHONDONTWRITEBYTECODE=1 \
+    --setenv=OPENBLAS_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 \
+    --setenv="TMPDIR=${TMPDIR:-$directory}" \
+    /bin/bash "$(dirname "$(realpath "$0")")/record-block" "$directory" "$@"

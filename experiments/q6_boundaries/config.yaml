@@ -1,0 +1,16 @@
+{
+  "question": "q6",
+  "description": "Compute the storage mix and replay-rate boundaries from recorded or newly measured Q1 and Q2 outputs.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles"
+  ]
+}

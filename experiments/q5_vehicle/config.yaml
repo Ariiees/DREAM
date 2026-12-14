@@ -1,0 +1,11 @@
+{
+  "question": "q5",
+  "description": "Measure each LiDAR scan and the complete vehicle archive.",
+  "recordings": [
+    "vehicle"
+  ],
+  "profiles": [
+    "default",
+    "MCAP-Zstd3"
+  ]
+}

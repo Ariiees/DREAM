@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+directory=$1
+shift
+snapshot() {
+    date --utc --iso-8601=seconds
+    uptime
+    cat /proc/loadavg /proc/pressure/cpu /proc/pressure/io
+    cat /proc/stat /proc/diskstats
+    ps -eo pid,psr,ni,stat,pcpu,pmem,comm --sort=-pcpu | head -31
+    command -v pidstat >/dev/null && pidstat -u -d -p ALL 1 2 || true
+}
+snapshot > "$directory/before.log"
+trap 'status=$?; snapshot > "$directory/after.log"; echo "$status" > "$directory/exit-status"' EXIT
+"$@"

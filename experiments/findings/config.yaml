@@ -1,0 +1,10 @@
+{
+  "question": "findings",
+  "description": "Measure sector structure, chroma equality, clipping ambiguity and packet replay.",
+  "recordings": [
+    "narrowwide",
+    "pramuka",
+    "openloris-office",
+    "rellis"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "question": "q4",
+  "description": "Measure one-core build CPU on the ten-second intervals of the ten fitted topics.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far"
+  ]
+}

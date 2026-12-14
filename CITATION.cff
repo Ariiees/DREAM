@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the v17 DREAM manuscript when reporting artifact results."
+title: "DREAM: De-Rendering Exact Archives for Autonomous Mobility Sensor Recordings"
+version: "v17"
+type: software
+authors:
+  - name: "DREAM authors"
+license: Apache-2.0

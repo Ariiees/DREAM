@@ -1,0 +1,22 @@
+{
+  "question": "q3",
+  "description": "Compare the registered path tests and measure the fitted public streams.",
+  "recordings": [
+    "hesai",
+    "livox",
+    "ced",
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles"
+  ],
+  "profiles": [
+    "max"
+  ]
+}

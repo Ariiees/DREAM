@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DREAM release manifest row",
+  "description": "CSV row after data.fetch.manifest decodes the five JSON array columns. Each array uses file order. A null member identifies a standalone download.",
+  "type": "object",
+  "required": [
+    "id", "name", "role", "sensors", "duration_s", "source_url", "licence",
+    "licence_source", "files", "sha256", "file_bytes", "size_bytes", "members"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "role": { "type": "string" },
+    "sensors": { "type": "string" },
+    "duration_s": { "type": "string" },
+    "source_url": { "type": "array", "items": { "type": "string" } },
+    "licence": { "type": "string" },
+    "licence_source": { "type": "string" },
+    "files": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "sha256": { "type": "array", "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+    "file_bytes": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+    "size_bytes": { "type": "string", "pattern": "^[0-9]+$" },
+    "members": { "type": "array", "items": { "type": ["string", "null"] } }
+  }
+}
