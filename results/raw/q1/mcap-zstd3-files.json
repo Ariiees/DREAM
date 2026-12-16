@@ -1,0 +1,112 @@
+{
+  "RELLIS": {
+    "control.mcap": {
+      "bytes": 12415049173,
+      "sha256": "838c38b79b50bd5f23d6f4caf3f94064d064bead8f3f80df0067a1ee6917ddd2"
+    },
+    "catalog.zst": {
+      "bytes": 7108409,
+      "sha256": "26da0803347ca4f847f5f0371e1cba2bbe299dd2b9815eaf7b76c1c99ca537a3"
+    }
+  },
+  "UrbanNav-HK-Tunnel": {
+    "control.mcap": {
+      "bytes": 9132814005,
+      "sha256": "546c31d2460019ccdc8ce774face44995d24933161484f486fdb8834d7c29bea"
+    },
+    "catalog.zst": {
+      "bytes": 13950214,
+      "sha256": "eb5e9a46f71e5e6890fdc4c1b1ec7295a909318730c43e4b9922b675fa68f322"
+    }
+  },
+  "GEODE": {
+    "control.mcap": {
+      "bytes": 2354469733,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    "catalog.zst": {
+      "bytes": 3082157,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    }
+  },
+  "OpenLORIS-office1-1": {
+    "control.mcap": {
+      "bytes": 703258862,
+      "sha256": "332655b775b60c102a515e04152a8abec558fff05e3b71b65c93b53f90013dd4"
+    },
+    "catalog.zst": {
+      "bytes": 74595,
+      "sha256": "24bc1f82fa683537746859352935ab273bd8610291c67e9f65dc1a12d8418c58"
+    }
+  },
+  "CitrusFarm": {
+    "control.mcap": {
+      "bytes": 2549126017,
+      "sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd"
+    },
+    "catalog.zst": {
+      "bytes": 97224,
+      "sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35"
+    }
+  },
+  "EuRoC": {
+    "control.mcap": {
+      "bytes": 1650459036,
+      "sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba"
+    },
+    "catalog.zst": {
+      "bytes": 413203,
+      "sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479"
+    }
+  },
+  "NarrowWide": {
+    "control.mcap": {
+      "bytes": 1635231242,
+      "sha256": "fda98a02564c6d13e7ac1cd9a34a8b2532a832d7010851d05ef44f3ee8bd4e9b"
+    },
+    "catalog.zst": {
+      "bytes": 7667418,
+      "sha256": "907cd53aee0ef5acd84dadd8ce00773c8d56c041da457bfb8406875a8f350c75"
+    }
+  },
+  "Freiburg3-far": {
+    "control.mcap": {
+      "bytes": 323841261,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    "catalog.zst": {
+      "bytes": 277581,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    }
+  },
+  "Minimal-circles-02": {
+    "control.mcap": {
+      "bytes": 1621083814,
+      "sha256": "f3912a5ce8c3f5961534ebcd6b5322736a7d8a4a9064f376b1dafaa0fb9ee83f"
+    },
+    "catalog.zst": {
+      "bytes": 170400,
+      "sha256": "7bc75de2cf97f23e71b29d4a77b673e4bca58c5c4dad55b4144cf9bfca3bd0b2"
+    }
+  },
+  "CMHT": {
+    "control.mcap": {
+      "bytes": 1386441882,
+      "sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274"
+    },
+    "catalog.zst": {
+      "bytes": 354272,
+      "sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170"
+    }
+  },
+  "vehicle": {
+    "catalog.zst": {
+      "bytes": 10686546,
+      "sha256": "53ac06a4b6ee2c1bf804dcbebafbc0e2a6c8b7b2bb288e9036391a5985aefa86"
+    },
+    "control.mcap": {
+      "bytes": 45713964676,
+      "sha256": "598c4c1ee5f62239ebbdca996cebb6f962fb9f8a9730b28bb6f91385050d6af1"
+    }
+  }
+}

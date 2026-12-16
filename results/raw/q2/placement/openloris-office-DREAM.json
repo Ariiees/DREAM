@@ -1,0 +1,19 @@
+{
+  "recording": "openloris-office",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 569723097,
+      "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+    },
+    "catalog.sqlite": {
+      "bytes": 204800,
+      "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 569927897
+}

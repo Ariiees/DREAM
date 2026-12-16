@@ -1,0 +1,42 @@
+{
+  "RELLIS": {
+    "number": 6,
+    "begin": 1581791781322905149,
+    "pairs": 1116,
+    "sha256": "df36ca05c1da8977192bb930a9d45ca4f1861fc79e1184e0e28457f3ea30a994",
+    "source": "source headers",
+    "source_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585"
+  },
+  "UrbanNav-HK-Tunnel": {
+    "number": 6,
+    "begin": 1621322627832728273,
+    "pairs": 2985,
+    "sha256": "80122f4d2ff15bbddbee9af9678363f7cd3515461139578c3827f1a46d2753b1",
+    "source": "source headers",
+    "source_sha256": "2a21a17314272134d9f88c10d4e7c14b739fa251b7b93e254360dc31e0b4fb5d"
+  },
+  "GEODE": {
+    "number": 6,
+    "begin": 1709439796079055308,
+    "pairs": 918,
+    "sha256": "7f4efd46c2f15fee324e73245f7ee241d497ccd30d53d98d26ae3c5a71c20313",
+    "source": "source headers",
+    "source_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633"
+  },
+  "NarrowWide": {
+    "number": 6,
+    "begin": 1762393415649467112,
+    "pairs": 1998,
+    "sha256": "52cb6d3cee6585f37139eea7e16023a8b23ad8dd2b17e62a5c76ca5181329ca7",
+    "source": "source headers",
+    "source_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812"
+  },
+  "CMHT": {
+    "number": 6,
+    "begin": 1661215572987874128,
+    "pairs": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "source headers",
+    "source_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4"
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "recording": "rellis",
+    "sid": 0,
+    "topic": "/os1_cloud_node/points",
+    "begin": 1581791678379627206,
+    "end": 1581791688379627206,
+    "wire_B": 635458771,
+    "messages": 101,
+    "match": true,
+    "sha256": "eda7a6cd070a9c97a37af5cda7281574eb52c09f2197a047b530e03d5016a469"
+  },
+  {
+    "recording": "geode",
+    "sid": 0,
+    "topic": "/ouster/points",
+    "begin": 1709439704145208835,
+    "end": 1709439714145208835,
+    "wire_B": 317739637,
+    "messages": 101,
+    "match": true,
+    "sha256": "4154bf1c25aaac8b46b475ce081334a77c32071d6ac4d086c871054c8c18dc99"
+  },
+  {
+    "recording": "urbannav",
+    "sid": 3,
+    "topic": "/right/velodyne_points",
+    "begin": 1621322428548419722,
+    "end": 1621322438548419722,
+    "wire_B": 28540380,
+    "messages": 100,
+    "match": true,
+    "sha256": "ad078000f77d27b3fbce29aae83fa5064cab81ebcf9ba98b282b0c9401a760e4"
+  },
+  {
+    "recording": "urbannav",
+    "sid": 5,
+    "topic": "/velodyne_points",
+    "begin": 1621322428610313987,
+    "end": 1621322438610313987,
+    "wire_B": 124383704,
+    "messages": 100,
+    "match": true,
+    "sha256": "3afb82d608cba0a36f5286774f2ab8fa24a08d10e099728d47fccd0b3bf0f1bb"
+  },
+  {
+    "recording": "urbannav",
+    "sid": 7,
+    "topic": "/zed2/camera/left/image_raw",
+    "begin": 1621322428517594860,
+    "end": 1621322438517594860,
+    "wire_B": 113710050,
+    "messages": 150,
+    "match": true,
+    "sha256": "18eee227f44b2307bc5e47760d8b17632cdcddb0c6182df00d5fe54399e827df"
+  },
+  {
+    "recording": "urbannav",
+    "sid": 9,
+    "topic": "/zed2/camera/right/image_raw",
+    "begin": 1621322428517964391,
+    "end": 1621322438517964391,
+    "wire_B": 113710200,
+    "messages": 150,
+    "match": true,
+    "sha256": "02a877c68d1b95da1e6018b0677c929ea575ca30d0beff81180ef73809ab4734"
+  },
+  {
+    "recording": "citrusfarm",
+    "sid": 0,
+    "topic": "/zed2i/zed_node/confidence/confidence_map",
+    "begin": 1689715609069018616,
+    "end": 1689715619069018616,
+    "wire_B": 372333773,
+    "messages": 101,
+    "match": true,
+    "sha256": "cbaabdb0008a9b6604293cea9d37b58efc21978795bc5e61f616ffd0f672ea28"
+  },
+  {
+    "recording": "citrusfarm",
+    "sid": 1,
+    "topic": "/zed2i/zed_node/depth/depth_registered",
+    "begin": 1689715609131019192,
+    "end": 1689715619131019192,
+    "wire_B": 368647300,
+    "messages": 100,
+    "match": true,
+    "sha256": "af48d3cd95da608d4767fa9c5c208900c29bfb8406eb91b69095b81e45dca186"
+  },
+  {
+    "recording": "narrowwide",
+    "sid": 0,
+    "topic": "/velodyne_points",
+    "begin": 1762393214229575561,
+    "end": 1762393224229575561,
+    "wire_B": 59232112,
+    "messages": 100,
+    "match": true,
+    "sha256": "1ee28f198dfa3a15f150859523fd4a4598ab37b354df7dae9d0bc017c7f95415"
+  },
+  {
+    "recording": "tum-freiburg3-far",
+    "sid": 1,
+    "topic": "/camera/depth/image",
+    "begin": 1341840839193568453,
+    "end": 1341840849193568453,
+    "wire_B": 355142563,
+    "messages": 289,
+    "match": true,
+    "sha256": "5acfdd6005a8d8c9f609d9fc9d0759d7def84353d54194e23e6cf61ef2349641"
+  }
+]

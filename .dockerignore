@@ -1,0 +1,11 @@
+.git
+.build
+.venv
+.agents
+.aws
+.codex
+local
+__pycache__
+**/__pycache__
+**/*.so
+results/raw/rerun

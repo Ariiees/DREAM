@@ -1,0 +1,35 @@
+{
+  "recording": "tum-freiburg3-far",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 6884,
+      "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+    },
+    "1.bin": {
+      "bytes": 16878126,
+      "sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513"
+    },
+    "2.bin": {
+      "bytes": 6997,
+      "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+    },
+    "3.bin": {
+      "bytes": 255164271,
+      "sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66"
+    },
+    "4.bin": {
+      "bytes": 113244,
+      "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+    },
+    "catalog.sqlite": {
+      "bytes": 696320,
+      "sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 272865842
+}

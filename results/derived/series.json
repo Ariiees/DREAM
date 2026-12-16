@@ -1,0 +1,1744 @@
+{
+  "size_labels": {
+    "default_saved": 33.06294758831769,
+    "max_saved": 16.636433779543434,
+    "fit_default_ratio": 0.46074959946629246,
+    "smaller": 7
+  },
+  "pooled": [
+    [
+      "MCAP-Zstd3",
+      16.8,
+      17.0,
+      33.8
+    ],
+    [
+      "DREAM",
+      7.8,
+      14.9,
+      22.6
+    ],
+    [
+      null,
+      0,
+      0,
+      0
+    ],
+    [
+      "Best-per-topic",
+      10.3,
+      11.4,
+      21.8
+    ],
+    [
+      "DREAM-Max",
+      6.6,
+      11.6,
+      18.1
+    ]
+  ],
+  "recordings": [
+    [
+      "UrbanNav tunnel",
+      0.7136
+    ],
+    [
+      "NarrowWide",
+      0.768
+    ],
+    [
+      "RELLIS",
+      0.8403
+    ],
+    [
+      "GEODE",
+      0.8937
+    ],
+    [
+      "CitrusFarm",
+      0.9204
+    ],
+    [
+      "Freiburg3-far",
+      0.9374
+    ],
+    [
+      "Minimal-circles",
+      0.9699
+    ],
+    [
+      "OpenLORIS office",
+      1.0007
+    ],
+    [
+      "EuRoC",
+      1.001
+    ],
+    [
+      "McMaster CMHT",
+      1.0022
+    ]
+  ],
+  "topics": [
+    [
+      "RELLIS points",
+      991.6,
+      176.4,
+      1168.8,
+      992.7,
+      2516.1,
+      4161.0,
+      "LiDAR"
+    ],
+    [
+      "GEODE points",
+      489.1,
+      427.4,
+      917.1,
+      799.0,
+      978.4,
+      1681.3,
+      "LiDAR"
+    ],
+    [
+      "UrbanNav right",
+      191.8,
+      189.2,
+      382.3,
+      358.1,
+      521.3,
+      673.8,
+      "LiDAR"
+    ],
+    [
+      "UrbanNav main",
+      892.6,
+      855.4,
+      1749.1,
+      1612.0,
+      2502.8,
+      3637.1,
+      "LiDAR"
+    ],
+    [
+      "NarrowWide points",
+      251.6,
+      311.3,
+      564.2,
+      535.2,
+      852.4,
+      1224.2,
+      "LiDAR"
+    ],
+    [
+      "CitrusFarm confidence",
+      749.7,
+      0.0,
+      749.8,
+      670.8,
+      696.9,
+      938.2,
+      "Depth"
+    ],
+    [
+      "CitrusFarm depth",
+      313.0,
+      0.0,
+      313.0,
+      277.5,
+      377.4,
+      416.5,
+      "Depth"
+    ],
+    [
+      "Freiburg3 depth",
+      2.2,
+      0.0,
+      17.0,
+      7.2,
+      16.4,
+      31.7,
+      "Depth"
+    ],
+    [
+      "ZED left colour",
+      858.3,
+      94.8,
+      954.3,
+      664.8,
+      937.7,
+      2045.8,
+      "Colour"
+    ],
+    [
+      "ZED right colour",
+      859.2,
+      79.6,
+      940.1,
+      652.1,
+      936.5,
+      2023.4,
+      "Colour"
+    ]
+  ],
+  "requests": {
+    "HDD": {
+      "W1": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 388.56534600199666,
+            "PninetyfiveMS": 2454.690744999971,
+            "MaxMS": 3654.614428000059,
+            "PhysicalMB": 18.876416,
+            "OpenMS": 17.603156011318788,
+            "ResolveMS": 16.735697994590737,
+            "AfterResolveMS": 155.58039001189172,
+            "ToFirstMS": 181.4023865008494,
+            "TailMS": 81.58579000155441,
+            "MedianRSSMiB": 1120.544921875,
+            "MaxRSSMiB": 2961.6875,
+            "CpuSeconds": 0.14471949999999367
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 488.59260749304667,
+            "PninetyfiveMS": 4418.594457044674,
+            "MaxMS": 7884.859140991466,
+            "PhysicalMB": 35.805184,
+            "OpenMS": 18.350101992837153,
+            "ResolveMS": 0.0026674970285966992,
+            "AfterResolveMS": 94.58649500447791,
+            "ToFirstMS": 94.5899409998674,
+            "TailMS": 400.8100454957457,
+            "MedianRSSMiB": 1088.85546875,
+            "MaxRSSMiB": 1229.12109375,
+            "CpuSeconds": 0.16793799999994974
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 408.6951719946228,
+            "PninetyfiveMS": 3612.8419570435653,
+            "MaxMS": 7035.225862986408,
+            "PhysicalMB": 30.820352,
+            "OpenMS": 13.664973506820388,
+            "ResolveMS": 0.0032859970815479755,
+            "AfterResolveMS": 65.98333299916703,
+            "ToFirstMS": 65.9876864956459,
+            "TailMS": 331.6480820067227,
+            "MedianRSSMiB": 1079.658203125,
+            "MaxRSSMiB": 1233.07421875,
+            "CpuSeconds": 0.1637820000000687
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 652.2931125073228,
+            "PninetyfiveMS": 4938.744732142368,
+            "MaxMS": 7638.563202985097,
+            "PhysicalMB": 43.057152,
+            "OpenMS": 16.090195000288077,
+            "ResolveMS": 0.0028834911063313484,
+            "AfterResolveMS": 98.64486000151373,
+            "ToFirstMS": 98.6488670023391,
+            "TailMS": 532.9387105157366,
+            "MedianRSSMiB": 1066.310546875,
+            "MaxRSSMiB": 1611.15625,
+            "CpuSeconds": 0.19944950000000006
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 30,
+            "NoSlower": 28,
+            "PairedPfiftySpeedup": 1.8128903675349228,
+            "PairedPninetyfiveSpeedup": 3.5879970268149877,
+            "PairedMaxSpeedup": 4.47136778635054,
+            "PfiftySpeedup": 1.8128903675349228,
+            "PninetyfiveSpeedup": 3.5879970268149877,
+            "MinRecordingMedianSpeedup": 1.1659933365836581,
+            "MaxRecordingMedianSpeedup": 3.013339460372701,
+            "recordings": {
+              "geode": 1.8394361461655304,
+              "narrowwide": 3.013339460372701,
+              "urbannav": 1.2299251710605645,
+              "cmht": 1.1659933365836581,
+              "rellis": 2.2857231889365854
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 30,
+            "NoSlower": 23,
+            "PairedPfiftySpeedup": 1.3334751016757216,
+            "PairedPninetyfiveSpeedup": 3.1833438295274674,
+            "PairedMaxSpeedup": 3.8694979359440547,
+            "PfiftySpeedup": 1.3334751016757216,
+            "PninetyfiveSpeedup": 3.1833438295274674,
+            "MinRecordingMedianSpeedup": 1.018480839490358,
+            "MaxRecordingMedianSpeedup": 2.4391235203111026,
+            "recordings": {
+              "geode": 1.2504992652717517,
+              "narrowwide": 2.3411970009286946,
+              "urbannav": 1.0586936938528537,
+              "cmht": 1.018480839490358,
+              "rellis": 2.4391235203111026
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 30,
+            "NoSlower": 29,
+            "PairedPfiftySpeedup": 2.020372402563795,
+            "PairedPninetyfiveSpeedup": 3.573918258601392,
+            "PairedMaxSpeedup": 3.808309620187983,
+            "PfiftySpeedup": 2.020372402563795,
+            "PninetyfiveSpeedup": 3.573918258601392,
+            "MinRecordingMedianSpeedup": 1.373463728847406,
+            "MaxRecordingMedianSpeedup": 2.733134851876512,
+            "recordings": {
+              "geode": 1.373463728847406,
+              "narrowwide": 2.733134851876512,
+              "urbannav": 1.6026442612389624,
+              "cmht": 2.020372402563795,
+              "rellis": 2.499723993204793
+            }
+          }
+        }
+      },
+      "W2": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 12566.921254008776,
+            "PninetyfiveMS": 48868.24223698932,
+            "MaxMS": 54534.79411898297,
+            "PhysicalMB": 792.281088,
+            "OpenMS": 13.849009003024548,
+            "ResolveMS": 184.5680859987624,
+            "AfterResolveMS": 1015.8879899827298,
+            "ToFirstMS": 1200.4560759814922,
+            "TailMS": 11417.190136009594,
+            "MedianRSSMiB": 1152.2109375,
+            "MaxRSSMiB": 1304.17578125,
+            "CpuSeconds": 7.0694839999999886,
+            "PfiftySeconds": 12.566921254008776
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 19195.9468999994,
+            "PninetyfiveMS": 76720.63445458189,
+            "MaxMS": 81716.66874497896,
+            "PhysicalMB": 1189.86752,
+            "OpenMS": 28.568881010869518,
+            "ResolveMS": 184.35877800220624,
+            "AfterResolveMS": 152.968733018497,
+            "ToFirstMS": 355.84068502066657,
+            "TailMS": 18909.815307997633,
+            "MedianRSSMiB": 1090.03125,
+            "MaxRSSMiB": 1222.40234375,
+            "CpuSeconds": 7.742777999999973,
+            "PfiftySeconds": 19.1959468999994
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 13183.08073701337,
+            "PninetyfiveMS": 73871.16567218327,
+            "MaxMS": 79120.5940299842,
+            "PhysicalMB": 985.636864,
+            "OpenMS": 18.30416699522175,
+            "ResolveMS": 175.00169499544427,
+            "AfterResolveMS": 145.6439300091006,
+            "ToFirstMS": 320.64562500454485,
+            "TailMS": 12965.017439011717,
+            "MedianRSSMiB": 1119.4765625,
+            "MaxRSSMiB": 1140.26171875,
+            "CpuSeconds": 6.319211999999936,
+            "PfiftySeconds": 13.18308073701337
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 16073.886728001526,
+            "PninetyfiveMS": 97064.75630739005,
+            "MaxMS": 101760.82801498706,
+            "PhysicalMB": 1532.596224,
+            "OpenMS": 33.164753986056894,
+            "ResolveMS": 223.5532450140454,
+            "AfterResolveMS": 168.24063000967726,
+            "ToFirstMS": 363.2391979917884,
+            "TailMS": 15761.78885801346,
+            "MedianRSSMiB": 1087.65234375,
+            "MaxRSSMiB": 1165.20703125,
+            "CpuSeconds": 6.806674000000015,
+            "PfiftySeconds": 16.073886728001526
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 5,
+            "NoSlower": 4,
+            "PairedPfiftySpeedup": 1.5274979855448687,
+            "PairedPninetyfiveSpeedup": 2.1147324576160673,
+            "PairedMaxSpeedup": 2.165347001600362,
+            "PfiftySpeedup": 1.5274979855448687,
+            "PninetyfiveSpeedup": 2.1147324576160673,
+            "MinRecordingMedianSpeedup": 0.9671194024153293,
+            "MaxRecordingMedianSpeedup": 2.165347001600362,
+            "recordings": {
+              "narrowwide": 1.912274281678888,
+              "rellis": 1.4984317822249607,
+              "geode": 1.5274979855448687,
+              "urbannav": 2.165347001600362,
+              "cmht": 0.9671194024153293
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 5,
+            "NoSlower": 4,
+            "PairedPfiftySpeedup": 1.3364414449935769,
+            "PairedPninetyfiveSpeedup": 1.9044967420350776,
+            "PairedMaxSpeedup": 2.0179139837101525,
+            "PfiftySpeedup": 1.3364414449935769,
+            "PninetyfiveSpeedup": 1.9044967420350776,
+            "MinRecordingMedianSpeedup": 0.864269562092683,
+            "MaxRecordingMedianSpeedup": 2.0179139837101525,
+            "recordings": {
+              "narrowwide": 1.3364414449935769,
+              "rellis": 1.450827775334778,
+              "geode": 1.0490302652933425,
+              "urbannav": 2.0179139837101525,
+              "cmht": 0.864269562092683
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 5,
+            "NoSlower": 5,
+            "PairedPfiftySpeedup": 1.615529363533307,
+            "PairedPninetyfiveSpeedup": 3.436337044662961,
+            "PairedMaxSpeedup": 3.8836994586522198,
+            "PfiftySpeedup": 1.615529363533307,
+            "PninetyfiveSpeedup": 3.436337044662961,
+            "MinRecordingMedianSpeedup": 1.279063217084618,
+            "MaxRecordingMedianSpeedup": 3.8836994586522198,
+            "recordings": {
+              "narrowwide": 1.615529363533307,
+              "rellis": 1.4354224810349738,
+              "geode": 1.279063217084618,
+              "urbannav": 3.8836994586522198,
+              "cmht": 1.6468873887059274
+            }
+          }
+        }
+      },
+      "W3": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 113.84903149155434,
+            "PninetyfiveMS": 1409.848448340199,
+            "MaxMS": 3352.2495630022604,
+            "PhysicalMB": 1.533952,
+            "OpenMS": 24.106664015562274,
+            "ResolveMS": 30.757731496123597,
+            "AfterResolveMS": 23.16802150744479,
+            "ToFirstMS": 52.759947488084435,
+            "TailMS": 32.53918451082427,
+            "MedianRSSMiB": 1075.45703125,
+            "MaxRSSMiB": 1611.51953125,
+            "CpuSeconds": 0.03174800000007849
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 219.03067050152458,
+            "PninetyfiveMS": 1310.048213499249,
+            "MaxMS": 2650.5356440029573,
+            "PhysicalMB": 6.017024,
+            "OpenMS": 29.045443487120792,
+            "ResolveMS": 31.58542800520081,
+            "AfterResolveMS": 70.9578380046878,
+            "ToFirstMS": 100.67130699462723,
+            "TailMS": 85.42828650388401,
+            "MedianRSSMiB": 1077.130859375,
+            "MaxRSSMiB": 1485.8203125,
+            "CpuSeconds": 0.053253000000101025
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 182.80516300001182,
+            "PninetyfiveMS": 1298.3148561950657,
+            "MaxMS": 2919.5266799943056,
+            "PhysicalMB": 5.492736,
+            "OpenMS": 23.947835492435843,
+            "ResolveMS": 30.390059502678923,
+            "AfterResolveMS": 54.033414999139495,
+            "ToFirstMS": 81.86962248873897,
+            "TailMS": 74.62168700294569,
+            "MedianRSSMiB": 1082.900390625,
+            "MaxRSSMiB": 1611.50390625,
+            "CpuSeconds": 0.05275749999997714
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 214.53416949952953,
+            "PninetyfiveMS": 1385.2513107238337,
+            "MaxMS": 3178.193125000689,
+            "PhysicalMB": 7.585792,
+            "OpenMS": 31.366414521471597,
+            "ResolveMS": 33.186429500347,
+            "AfterResolveMS": 73.98874651698861,
+            "ToFirstMS": 106.73900999245234,
+            "TailMS": 94.95404649351258,
+            "MedianRSSMiB": 1079.275390625,
+            "MaxRSSMiB": 1611.50390625,
+            "CpuSeconds": 0.050743999999866674
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 500,
+            "NoSlower": 410,
+            "PairedPfiftySpeedup": 1.6810946913519496,
+            "PairedPninetyfiveSpeedup": 3.373638619868389,
+            "PairedMaxSpeedup": 6.402531798826101,
+            "PfiftySpeedup": 1.6810946913519496,
+            "PninetyfiveSpeedup": 3.373638619868389,
+            "MinRecordingMedianSpeedup": 0.9571919900672515,
+            "MaxRecordingMedianSpeedup": 2.791649084010716,
+            "recordings": {
+              "urbannav": 0.9571919900672515,
+              "cmht": 1.3622673043257754,
+              "narrowwide": 2.791649084010716,
+              "rellis": 1.3202617788529074,
+              "geode": 2.223048355111631
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 500,
+            "NoSlower": 403,
+            "PairedPfiftySpeedup": 1.4926772433053217,
+            "PairedPninetyfiveSpeedup": 2.868788031089677,
+            "PairedMaxSpeedup": 6.442258096250868,
+            "PfiftySpeedup": 1.4926772433053217,
+            "PninetyfiveSpeedup": 2.868788031089677,
+            "MinRecordingMedianSpeedup": 0.9689917474925226,
+            "MaxRecordingMedianSpeedup": 2.320976532622568,
+            "recordings": {
+              "urbannav": 0.9689917474925226,
+              "cmht": 1.2973699187984684,
+              "narrowwide": 2.320976532622568,
+              "rellis": 1.2871327862740776,
+              "geode": 1.7973703165058903
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 500,
+            "NoSlower": 432,
+            "PairedPfiftySpeedup": 1.7727417453667988,
+            "PairedPninetyfiveSpeedup": 3.1617066891540384,
+            "PairedMaxSpeedup": 6.829524783249994,
+            "PfiftySpeedup": 1.7727417453667988,
+            "PninetyfiveSpeedup": 3.1617066891540384,
+            "MinRecordingMedianSpeedup": 1.0559121123046917,
+            "MaxRecordingMedianSpeedup": 2.618928674034814,
+            "recordings": {
+              "urbannav": 1.0559121123046917,
+              "cmht": 1.6792787747357978,
+              "narrowwide": 2.618928674034814,
+              "rellis": 1.3328114640048585,
+              "geode": 2.15312925648423
+            }
+          }
+        }
+      },
+      "W4": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 134.06443400890566,
+            "PninetyfiveMS": 259.02965415880317,
+            "MaxMS": 317.15626097866334,
+            "PhysicalMB": 3.067904,
+            "OpenMS": 24.393908999627456,
+            "ResolveMS": 22.467352013336495,
+            "AfterResolveMS": 23.635943507542834,
+            "ToFirstMS": 41.536918506608345,
+            "TailMS": 50.58738650404848,
+            "MedianRSSMiB": 1082.744140625,
+            "MaxRSSMiB": 1611.53515625,
+            "CpuSeconds": 0.06492950000004072
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 230.2246714971261,
+            "PninetyfiveMS": 427.8847744077211,
+            "MaxMS": 489.9960529874079,
+            "PhysicalMB": 7.309312,
+            "OpenMS": 31.11265948973596,
+            "ResolveMS": 27.663295506499708,
+            "AfterResolveMS": 68.57386999763548,
+            "ToFirstMS": 98.38165149267297,
+            "TailMS": 110.52558549272362,
+            "MedianRSSMiB": 1082.259765625,
+            "MaxRSSMiB": 1611.50390625,
+            "CpuSeconds": 0.06800649999998853
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 201.09679199231323,
+            "PninetyfiveMS": 357.859504543012,
+            "MaxMS": 456.11526299035177,
+            "PhysicalMB": 6.723584,
+            "OpenMS": 24.52648950566072,
+            "ResolveMS": 28.144219002570026,
+            "AfterResolveMS": 54.50356951041613,
+            "ToFirstMS": 83.4187995060347,
+            "TailMS": 94.1952174907783,
+            "MedianRSSMiB": 1079.669921875,
+            "MaxRSSMiB": 1549.92578125,
+            "CpuSeconds": 0.06774999999987585
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 248.89746648841538,
+            "PninetyfiveMS": 406.764189687965,
+            "MaxMS": 469.6290070132818,
+            "PhysicalMB": 9.158656,
+            "OpenMS": 30.084574507782236,
+            "ResolveMS": 29.71671950945165,
+            "AfterResolveMS": 74.04622501053382,
+            "ToFirstMS": 104.78549299295992,
+            "TailMS": 123.24552351492457,
+            "MedianRSSMiB": 1081.20703125,
+            "MaxRSSMiB": 1611.50390625,
+            "CpuSeconds": 0.06755349999997406
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 500,
+            "NoSlower": 401,
+            "PairedPfiftySpeedup": 1.9165126209666674,
+            "PairedPninetyfiveSpeedup": 3.6239424201400037,
+            "PairedMaxSpeedup": 7.781372049914391,
+            "PfiftySpeedup": 1.9165126209666674,
+            "PninetyfiveSpeedup": 3.6239424201400037,
+            "MinRecordingMedianSpeedup": 0.8342728485046937,
+            "MaxRecordingMedianSpeedup": 2.999410270857556,
+            "recordings": {
+              "urbannav": 0.8342728485046937,
+              "rellis": 2.3961538107617786,
+              "narrowwide": 2.999410270857556,
+              "cmht": 1.322766558153506,
+              "geode": 1.9201035323815585
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 500,
+            "NoSlower": 404,
+            "PairedPfiftySpeedup": 1.499816258063903,
+            "PairedPninetyfiveSpeedup": 3.009349319459824,
+            "PairedMaxSpeedup": 5.7432055882783315,
+            "PfiftySpeedup": 1.499816258063903,
+            "PninetyfiveSpeedup": 3.009349319459824,
+            "MinRecordingMedianSpeedup": 0.8438870623300423,
+            "MaxRecordingMedianSpeedup": 2.5366561839206714,
+            "recordings": {
+              "urbannav": 0.8438870623300423,
+              "rellis": 2.056655305370356,
+              "narrowwide": 2.5366561839206714,
+              "cmht": 1.215510566080504,
+              "geode": 1.3999455406100076
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 500,
+            "NoSlower": 453,
+            "PairedPfiftySpeedup": 1.9293562542411111,
+            "PairedPninetyfiveSpeedup": 3.438788335634529,
+            "PairedMaxSpeedup": 6.870082290968959,
+            "PfiftySpeedup": 1.9293562542411111,
+            "PninetyfiveSpeedup": 3.438788335634529,
+            "MinRecordingMedianSpeedup": 1.046341633044648,
+            "MaxRecordingMedianSpeedup": 2.771244371973366,
+            "recordings": {
+              "urbannav": 1.046341633044648,
+              "rellis": 2.27867215333304,
+              "narrowwide": 2.771244371973366,
+              "cmht": 1.6738240401147557,
+              "geode": 1.8314625636483939
+            }
+          }
+        }
+      },
+      "first": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 1158.6543255107244,
+            "PninetyfiveMS": 2428.6033042517374,
+            "MaxMS": 2877.833703008946,
+            "PhysicalMB": 56.77056,
+            "OpenMS": 22.308889499981888,
+            "ResolveMS": 0.001617503585293889,
+            "AfterResolveMS": 1137.9288600001018,
+            "ToFirstMS": 1137.9304915026296,
+            "TailMS": 0.0010925141396000981,
+            "MedianRSSMiB": 1211.748046875,
+            "MaxRSSMiB": 1329.12109375,
+            "CpuSeconds": 0.2287939999999722
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 96.93293301097583,
+            "PninetyfiveMS": 154.41842271538917,
+            "MaxMS": 171.0985430108849,
+            "PhysicalMB": 2.463744,
+            "OpenMS": 16.029773018090054,
+            "ResolveMS": 0.0028130016289651394,
+            "AfterResolveMS": 87.73811449646018,
+            "ToFirstMS": 87.74110849481076,
+            "TailMS": 0.0007910130079835653,
+            "MedianRSSMiB": 990.09375,
+            "MaxRSSMiB": 1485.8203125,
+            "CpuSeconds": 0.030037999999988685
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 86.39163699990604,
+            "PninetyfiveMS": 131.8677190487506,
+            "MaxMS": 155.50009498838335,
+            "PhysicalMB": 2.463744,
+            "OpenMS": 13.05174249864649,
+            "ResolveMS": 0.0035745033528655767,
+            "AfterResolveMS": 71.60365299205296,
+            "ToFirstMS": 71.60687548457645,
+            "TailMS": 0.0007740163709968328,
+            "MedianRSSMiB": 1122.296875,
+            "MaxRSSMiB": 1266.23046875,
+            "CpuSeconds": 0.031556499999936705
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 103.670101496391,
+            "PninetyfiveMS": 128.40366245509358,
+            "MaxMS": 129.31133899837732,
+            "PhysicalMB": 3.510272,
+            "OpenMS": 13.743460003752261,
+            "ResolveMS": 0.0029779912438243628,
+            "AfterResolveMS": 84.09642649348825,
+            "ToFirstMS": 84.09960749850143,
+            "TailMS": 0.0008825154509395361,
+            "MedianRSSMiB": 987.37890625,
+            "MaxRSSMiB": 1266.23046875,
+            "CpuSeconds": 0.024413500000008526
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.10434030615188285,
+            "PairedPninetyfiveSpeedup": 0.4325451429690969,
+            "PairedMaxSpeedup": 0.45554121086859317,
+            "PfiftySpeedup": 0.10434030615188285,
+            "PninetyfiveSpeedup": 0.4325451429690969,
+            "MinRecordingMedianSpeedup": 0.03246636972526359,
+            "MaxRecordingMedianSpeedup": 0.45554121086859317,
+            "recordings": {
+              "citrusfarm": 0.10206257333273813,
+              "minimal-circles": 0.40443883775860157,
+              "rellis": 0.06611334385271032,
+              "openloris-office": 0.45554121086859317,
+              "cmht": 0.04173898902104415,
+              "geode": 0.10661803897102756,
+              "urbannav": 0.03246636972526359,
+              "tum-freiburg3-far": 0.13195418980897283,
+              "narrowwide": 0.03484324808037929,
+              "euroc": 0.1297073037619634
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.07056339997302202,
+            "PairedPninetyfiveSpeedup": 0.3971400954183831,
+            "PairedMaxSpeedup": 0.4715734606502325,
+            "PfiftySpeedup": 0.07056339997302202,
+            "PninetyfiveSpeedup": 0.3971400954183831,
+            "MinRecordingMedianSpeedup": 0.02783815110611469,
+            "MaxRecordingMedianSpeedup": 0.4715734606502325,
+            "recordings": {
+              "citrusfarm": 0.09275789009489088,
+              "minimal-circles": 0.3061659823572338,
+              "rellis": 0.035373251461962255,
+              "openloris-office": 0.4715734606502325,
+              "cmht": 0.07031273848871644,
+              "geode": 0.07081406145732762,
+              "urbannav": 0.03578514766289174,
+              "tum-freiburg3-far": 0.05101399918999991,
+              "narrowwide": 0.02783815110611469,
+              "euroc": 0.10817637536623322
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.08838862568098427,
+            "PairedPninetyfiveSpeedup": 0.43394137183848,
+            "PairedMaxSpeedup": 0.5414452590433831,
+            "PfiftySpeedup": 0.08838862568098427,
+            "PninetyfiveSpeedup": 0.43394137183848,
+            "MinRecordingMedianSpeedup": 0.014113562249729145,
+            "MaxRecordingMedianSpeedup": 0.5414452590433831,
+            "recordings": {
+              "citrusfarm": 0.07391404259025645,
+              "minimal-circles": 0.302547731921376,
+              "rellis": 0.028958438380418013,
+              "openloris-office": 0.5414452590433831,
+              "cmht": 0.12006751079166188,
+              "geode": 0.1028632087717121,
+              "urbannav": 0.038226404074748525,
+              "tum-freiburg3-far": 0.07222240787409481,
+              "narrowwide": 0.014113562249729145,
+              "euroc": 0.12698816958110906
+            }
+          }
+        }
+      }
+    },
+    "NVMe": {
+      "W1": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 63.64308300544508,
+            "PninetyfiveMS": 433.94533659302397,
+            "MaxMS": 825.1398669963237,
+            "PhysicalMB": 18.796544,
+            "OpenMS": 2.0919014932587743,
+            "ResolveMS": 0.3859169955831021,
+            "AfterResolveMS": 21.08129099360667,
+            "ToFirstMS": 21.463106488226913,
+            "TailMS": 28.865690997918136,
+            "MedianRSSMiB": 1100.701171875,
+            "MaxRSSMiB": 1888.8046875,
+            "CpuSeconds": 0.08582650000003866
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 107.8912090160884,
+            "PninetyfiveMS": 1169.045466008538,
+            "MaxMS": 2522.689725999953,
+            "PhysicalMB": 29.3888,
+            "OpenMS": 0.12414800585247576,
+            "ResolveMS": 0.0007084890967234969,
+            "AfterResolveMS": 18.04950350197032,
+            "ToFirstMS": 18.050156999379396,
+            "TailMS": 71.82601149543189,
+            "MedianRSSMiB": 1054.91796875,
+            "MaxRSSMiB": 1162.46875,
+            "CpuSeconds": 0.10062250000000894
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 125.59328999486752,
+            "PninetyfiveMS": 1249.8067894863198,
+            "MaxMS": 2882.792158983648,
+            "PhysicalMB": 25.915392,
+            "OpenMS": 0.12549599341582507,
+            "ResolveMS": 0.0006995105650275946,
+            "AfterResolveMS": 18.318737493245862,
+            "ToFirstMS": 18.319455994060263,
+            "TailMS": 79.98929501627572,
+            "MedianRSSMiB": 1039.697265625,
+            "MaxRSSMiB": 1163.4296875,
+            "CpuSeconds": 0.11749800000000477
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 95.76655350974761,
+            "PninetyfiveMS": 964.1454279160826,
+            "MaxMS": 1913.3629870193545,
+            "PhysicalMB": 33.841152,
+            "OpenMS": 0.12049300130456686,
+            "ResolveMS": 0.0007620110409334302,
+            "AfterResolveMS": 15.567424503387883,
+            "ToFirstMS": 15.568356000585482,
+            "TailMS": 66.6865209932439,
+            "MedianRSSMiB": 1059.560546875,
+            "MaxRSSMiB": 1185.609375,
+            "CpuSeconds": 0.08573299999999051
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 30,
+            "NoSlower": 25,
+            "PairedPfiftySpeedup": 1.8851233536621341,
+            "PairedPninetyfiveSpeedup": 3.269996915363977,
+            "PairedMaxSpeedup": 5.547589620667993,
+            "PfiftySpeedup": 1.8851233536621341,
+            "PninetyfiveSpeedup": 3.269996915363977,
+            "MinRecordingMedianSpeedup": 1.3632392930952764,
+            "MaxRecordingMedianSpeedup": 2.7943882237430833,
+            "recordings": {
+              "rellis": 2.618807729265467,
+              "geode": 1.8612911580283829,
+              "urbannav": 1.3632392930952764,
+              "cmht": 2.7943882237430833,
+              "narrowwide": 1.3910046865667534
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 30,
+            "NoSlower": 25,
+            "PairedPfiftySpeedup": 2.069443049273538,
+            "PairedPninetyfiveSpeedup": 3.518915192855552,
+            "PairedMaxSpeedup": 5.683604155700905,
+            "PfiftySpeedup": 2.069443049273538,
+            "PninetyfiveSpeedup": 3.518915192855552,
+            "MinRecordingMedianSpeedup": 1.521289165193711,
+            "MaxRecordingMedianSpeedup": 3.0836914972762806,
+            "recordings": {
+              "rellis": 3.0836914972762806,
+              "geode": 1.8331475051464203,
+              "urbannav": 1.521289165193711,
+              "cmht": 2.834899258719201,
+              "narrowwide": 1.614481878601809
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 30,
+            "NoSlower": 24,
+            "PairedPfiftySpeedup": 1.5769374853316525,
+            "PairedPninetyfiveSpeedup": 2.7340284872532954,
+            "PairedMaxSpeedup": 5.500490247502011,
+            "PfiftySpeedup": 1.5769374853316525,
+            "PninetyfiveSpeedup": 2.7340284872532954,
+            "MinRecordingMedianSpeedup": 1.189920762878574,
+            "MaxRecordingMedianSpeedup": 2.3815725733777295,
+            "recordings": {
+              "rellis": 2.241248118121217,
+              "geode": 1.6342867024376058,
+              "urbannav": 1.189920762878574,
+              "cmht": 2.3815725733777295,
+              "narrowwide": 1.3891002694423966
+            }
+          }
+        }
+      },
+      "W2": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 1702.3395280120894,
+            "PninetyfiveMS": 8041.59263659385,
+            "MaxMS": 8651.593813992804,
+            "PhysicalMB": 792.2688,
+            "OpenMS": 2.0525879808701575,
+            "ResolveMS": 38.4139739908278,
+            "AfterResolveMS": 320.62392399529926,
+            "ToFirstMS": 369.5217010099441,
+            "TailMS": 1530.990967003163,
+            "MedianRSSMiB": 1160.71484375,
+            "MaxRSSMiB": 1361.37109375,
+            "CpuSeconds": 6.185333000000085,
+            "PfiftySeconds": 1.7023395280120894
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 4417.615265992936,
+            "PninetyfiveMS": 18094.232829188695,
+            "MaxMS": 18790.44592898572,
+            "PhysicalMB": 1189.855232,
+            "OpenMS": 0.33636699663475156,
+            "ResolveMS": 32.68441100954078,
+            "AfterResolveMS": 29.337744985241443,
+            "ToFirstMS": 55.981565004913136,
+            "TailMS": 4392.964970989851,
+            "MedianRSSMiB": 1053.8203125,
+            "MaxRSSMiB": 1152.17578125,
+            "CpuSeconds": 4.117555000000024,
+            "PfiftySeconds": 4.417615265992936
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 4740.730749006616,
+            "PninetyfiveMS": 20816.89666037564,
+            "MaxMS": 21718.943150975974,
+            "PhysicalMB": 985.624576,
+            "OpenMS": 0.29591500060632825,
+            "ResolveMS": 33.13348098890856,
+            "AfterResolveMS": 30.219263018807396,
+            "ToFirstMS": 57.124295009998605,
+            "TailMS": 4715.865528996801,
+            "MedianRSSMiB": 1069.68359375,
+            "MaxRSSMiB": 1185.02734375,
+            "CpuSeconds": 4.443752000000014,
+            "PfiftySeconds": 4.740730749006616
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 3517.448555008741,
+            "PninetyfiveMS": 13908.982693002326,
+            "MaxMS": 14304.171586001758,
+            "PhysicalMB": 1532.583936,
+            "OpenMS": 0.3144939837511629,
+            "ResolveMS": 33.85016700485721,
+            "AfterResolveMS": 42.64823399716988,
+            "ToFirstMS": 57.153700006892905,
+            "TailMS": 3493.000993010355,
+            "MedianRSSMiB": 1091.23046875,
+            "MaxRSSMiB": 1162.46484375,
+            "CpuSeconds": 3.1653699999999816,
+            "PfiftySeconds": 3.517448555008741
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 5,
+            "NoSlower": 5,
+            "PairedPfiftySpeedup": 2.5950259588647486,
+            "PairedPninetyfiveSpeedup": 3.6014488527464112,
+            "PairedMaxSpeedup": 3.6631896708094462,
+            "PfiftySpeedup": 2.5950259588647486,
+            "PninetyfiveSpeedup": 3.6014488527464112,
+            "MinRecordingMedianSpeedup": 1.5577784109171673,
+            "MaxRecordingMedianSpeedup": 3.6631896708094462,
+            "recordings": {
+              "rellis": 3.354485580494273,
+              "narrowwide": 1.5577784109171673,
+              "cmht": 3.6631896708094462,
+              "urbannav": 1.7695445208303366,
+              "geode": 2.5950259588647486
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 5,
+            "NoSlower": 5,
+            "PairedPfiftySpeedup": 2.784832679378957,
+            "PairedPninetyfiveSpeedup": 3.873837031741518,
+            "PairedMaxSpeedup": 3.8772832693202837,
+            "PfiftySpeedup": 2.784832679378957,
+            "PninetyfiveSpeedup": 3.873837031741518,
+            "MinRecordingMedianSpeedup": 1.817880035441574,
+            "MaxRecordingMedianSpeedup": 3.8772832693202837,
+            "recordings": {
+              "rellis": 3.8772832693202837,
+              "narrowwide": 1.817880035441574,
+              "cmht": 3.860052081426454,
+              "urbannav": 1.989079823666884,
+              "geode": 2.784832679378957
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 5,
+            "NoSlower": 5,
+            "PairedPfiftySpeedup": 2.066243835103946,
+            "PairedPninetyfiveSpeedup": 2.8977650525540004,
+            "PairedMaxSpeedup": 2.983808250160949,
+            "PfiftySpeedup": 2.066243835103946,
+            "PninetyfiveSpeedup": 2.8977650525540004,
+            "MinRecordingMedianSpeedup": 1.311359955920946,
+            "MaxRecordingMedianSpeedup": 2.983808250160949,
+            "recordings": {
+              "rellis": 2.5535922621262057,
+              "narrowwide": 1.311359955920946,
+              "cmht": 2.983808250160949,
+              "urbannav": 1.4249660104321278,
+              "geode": 2.066243835103946
+            }
+          }
+        }
+      },
+      "W3": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 10.033830010797828,
+            "PninetyfiveMS": 384.6431482947082,
+            "MaxMS": 514.7330079926178,
+            "PhysicalMB": 1.60768,
+            "OpenMS": 2.1001244749641046,
+            "ResolveMS": 0.7467950053978711,
+            "AfterResolveMS": 1.1220334999961779,
+            "ToFirstMS": 1.89040599798318,
+            "TailMS": 6.817912493715994,
+            "MedianRSSMiB": 1065.5,
+            "MaxRSSMiB": 1297.9921875,
+            "CpuSeconds": 0.009710000000012542
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 22.801742496085353,
+            "PninetyfiveMS": 418.1217497171019,
+            "MaxMS": 543.788092007162,
+            "PhysicalMB": 4.964352,
+            "OpenMS": 0.3428324998822063,
+            "ResolveMS": 0.9290954913012683,
+            "AfterResolveMS": 10.697790494305082,
+            "ToFirstMS": 11.529577503097244,
+            "TailMS": 13.972020999062806,
+            "MedianRSSMiB": 1070.9609375,
+            "MaxRSSMiB": 1289.90234375,
+            "CpuSeconds": 0.019569000000039694
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 23.47911499964539,
+            "PninetyfiveMS": 413.7846669051214,
+            "MaxMS": 556.5369609976187,
+            "PhysicalMB": 4.386816,
+            "OpenMS": 0.33010149491019547,
+            "ResolveMS": 0.9335539944004267,
+            "AfterResolveMS": 10.691575487726368,
+            "ToFirstMS": 11.531257507158443,
+            "TailMS": 15.101447017514147,
+            "MedianRSSMiB": 1070.962890625,
+            "MaxRSSMiB": 1289.90234375,
+            "CpuSeconds": 0.020511499999969374
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 21.030429503298365,
+            "PninetyfiveMS": 415.35254147893284,
+            "MaxMS": 554.6955300087575,
+            "PhysicalMB": 6.275072,
+            "OpenMS": 0.3400925052119419,
+            "ResolveMS": 0.9284995176130906,
+            "AfterResolveMS": 10.711797993280925,
+            "ToFirstMS": 11.567099514650181,
+            "TailMS": 11.572301998967305,
+            "MedianRSSMiB": 1070.9609375,
+            "MaxRSSMiB": 1297.953125,
+            "CpuSeconds": 0.01763749999997799
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 500,
+            "NoSlower": 497,
+            "PairedPfiftySpeedup": 2.2196260285210077,
+            "PairedPninetyfiveSpeedup": 5.186011785469219,
+            "PairedMaxSpeedup": 9.332672998451061,
+            "PfiftySpeedup": 2.2196260285210077,
+            "PninetyfiveSpeedup": 5.186011785469219,
+            "MinRecordingMedianSpeedup": 1.1409500756727873,
+            "MaxRecordingMedianSpeedup": 4.860200013690934,
+            "recordings": {
+              "narrowwide": 4.860200013690934,
+              "geode": 2.3083356731907507,
+              "urbannav": 1.1409500756727873,
+              "cmht": 2.2354291706798604,
+              "rellis": 1.368645072698039
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 500,
+            "NoSlower": 496,
+            "PairedPfiftySpeedup": 2.2827693434128555,
+            "PairedPninetyfiveSpeedup": 5.570030868617389,
+            "PairedMaxSpeedup": 9.291158621864529,
+            "PfiftySpeedup": 2.2827693434128555,
+            "PninetyfiveSpeedup": 5.570030868617389,
+            "MinRecordingMedianSpeedup": 1.138566297592118,
+            "MaxRecordingMedianSpeedup": 5.15595920947513,
+            "recordings": {
+              "narrowwide": 5.15595920947513,
+              "geode": 2.3710379446705554,
+              "urbannav": 1.138566297592118,
+              "cmht": 2.2893927324182366,
+              "rellis": 1.4383945911827045
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 500,
+            "NoSlower": 495,
+            "PairedPfiftySpeedup": 2.00103967755006,
+            "PairedPninetyfiveSpeedup": 4.6532294096072375,
+            "PairedMaxSpeedup": 9.319071667940642,
+            "PfiftySpeedup": 2.00103967755006,
+            "PninetyfiveSpeedup": 4.6532294096072375,
+            "MinRecordingMedianSpeedup": 1.1274971217017664,
+            "MaxRecordingMedianSpeedup": 4.3646225586887155,
+            "recordings": {
+              "narrowwide": 4.3646225586887155,
+              "geode": 2.1579147968089516,
+              "urbannav": 1.1274971217017664,
+              "cmht": 1.9244614368423312,
+              "rellis": 1.4020735740176296
+            }
+          }
+        }
+      },
+      "W4": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 22.500264007248916,
+            "PninetyfiveMS": 41.01143280422548,
+            "MaxMS": 45.66106598940678,
+            "PhysicalMB": 3.035136,
+            "OpenMS": 2.1026979957241565,
+            "ResolveMS": 1.0091080039273947,
+            "AfterResolveMS": 1.1711815022863448,
+            "ToFirstMS": 2.205011507612653,
+            "TailMS": 8.069271018030122,
+            "MedianRSSMiB": 1065.50390625,
+            "MaxRSSMiB": 1289.93359375,
+            "CpuSeconds": 0.023156500000066416
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 42.30816550261807,
+            "PninetyfiveMS": 117.93523939122679,
+            "MaxMS": 143.13495098031126,
+            "PhysicalMB": 6.46144,
+            "OpenMS": 0.3397965047042817,
+            "ResolveMS": 1.2837174872402102,
+            "AfterResolveMS": 10.736879499745555,
+            "ToFirstMS": 12.09509398904629,
+            "TailMS": 22.439648004365154,
+            "MedianRSSMiB": 1065.47265625,
+            "MaxRSSMiB": 1289.8984375,
+            "CpuSeconds": 0.039486999999994055
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 43.30473950540181,
+            "PninetyfiveMS": 131.0699350637151,
+            "MaxMS": 151.13642299547791,
+            "PhysicalMB": 5.937152,
+            "OpenMS": 0.3255309857195243,
+            "ResolveMS": 1.2749829911626875,
+            "AfterResolveMS": 10.672933494788595,
+            "ToFirstMS": 11.965654499363154,
+            "TailMS": 22.494388002087362,
+            "MedianRSSMiB": 1054.7734375,
+            "MaxRSSMiB": 1297.953125,
+            "CpuSeconds": 0.040167500000007905
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 40.97690050548408,
+            "PninetyfiveMS": 101.00662236072822,
+            "MaxMS": 123.5669759917073,
+            "PhysicalMB": 8.210432,
+            "OpenMS": 0.33226501545868814,
+            "ResolveMS": 1.3064090016996488,
+            "AfterResolveMS": 10.713508512708358,
+            "ToFirstMS": 12.052443998982199,
+            "TailMS": 17.19824198517017,
+            "MedianRSSMiB": 1079.44140625,
+            "MaxRSSMiB": 1297.953125,
+            "CpuSeconds": 0.037786000000004094
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 500,
+            "NoSlower": 498,
+            "PairedPfiftySpeedup": 2.4163885497191195,
+            "PairedPninetyfiveSpeedup": 3.70653424932842,
+            "PairedMaxSpeedup": 6.255414941535374,
+            "PfiftySpeedup": 2.4163885497191195,
+            "PninetyfiveSpeedup": 3.70653424932842,
+            "MinRecordingMedianSpeedup": 2.1250680013047334,
+            "MaxRecordingMedianSpeedup": 3.2153118078230074,
+            "recordings": {
+              "narrowwide": 3.2153118078230074,
+              "rellis": 2.9675521695462512,
+              "geode": 2.1721440765364854,
+              "cmht": 2.1796997465424504,
+              "urbannav": 2.1250680013047334
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 500,
+            "NoSlower": 498,
+            "PairedPfiftySpeedup": 2.4872372671856247,
+            "PairedPninetyfiveSpeedup": 4.12802771290367,
+            "PairedMaxSpeedup": 6.8752437459132345,
+            "PfiftySpeedup": 2.4872372671856247,
+            "PninetyfiveSpeedup": 4.12802771290367,
+            "MinRecordingMedianSpeedup": 2.16480934960053,
+            "MaxRecordingMedianSpeedup": 3.5286561685361684,
+            "recordings": {
+              "narrowwide": 3.5286561685361684,
+              "rellis": 3.239034219101113,
+              "geode": 2.2549116945283254,
+              "cmht": 2.16480934960053,
+              "urbannav": 2.203228710731831
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 500,
+            "NoSlower": 495,
+            "PairedPfiftySpeedup": 2.142666670083292,
+            "PairedPninetyfiveSpeedup": 3.477913721399884,
+            "PairedMaxSpeedup": 5.834954641004637,
+            "PfiftySpeedup": 2.142666670083292,
+            "PninetyfiveSpeedup": 3.477913721399884,
+            "MinRecordingMedianSpeedup": 1.8073865996348983,
+            "MaxRecordingMedianSpeedup": 2.7947083545324753,
+            "recordings": {
+              "narrowwide": 2.7947083545324753,
+              "rellis": 2.5770569559497143,
+              "geode": 1.8116941588584403,
+              "cmht": 1.8073865996348983,
+              "urbannav": 2.0744316729855203
+            }
+          }
+        }
+      },
+      "first": {
+        "readers": {
+          "DREAM": {
+            "PfiftyMS": 107.77466550644021,
+            "PninetyfiveMS": 1054.3799460952869,
+            "MaxMS": 1304.4207369966898,
+            "PhysicalMB": 95.0272,
+            "OpenMS": 1.0137640056200325,
+            "ResolveMS": 0.0006345071597024798,
+            "AfterResolveMS": 105.32787899137475,
+            "ToFirstMS": 105.32856099598575,
+            "TailMS": 0.000884494511410594,
+            "MedianRSSMiB": 1109.58984375,
+            "MaxRSSMiB": 1285.54296875,
+            "CpuSeconds": 0.2321684999999647
+          },
+          "MCAP-Zstd3": {
+            "PfiftyMS": 12.679599502007477,
+            "PninetyfiveMS": 39.5990209071897,
+            "MaxMS": 40.41447400231846,
+            "PhysicalMB": 2.03776,
+            "OpenMS": 0.1466819958295673,
+            "ResolveMS": 0.0008419883670285344,
+            "AfterResolveMS": 12.51731050433591,
+            "ToFirstMS": 12.517874012701213,
+            "TailMS": 0.000443993485532701,
+            "MedianRSSMiB": 1099.48828125,
+            "MaxRSSMiB": 1152.17578125,
+            "CpuSeconds": 0.01174449999997762
+          },
+          "MCAP-Zstd19": {
+            "PfiftyMS": 13.003522006329149,
+            "PninetyfiveMS": 57.21352312975796,
+            "MaxMS": 58.6105449765455,
+            "PhysicalMB": 1.76128,
+            "OpenMS": 0.12427699402906,
+            "ResolveMS": 0.0007875059964135289,
+            "AfterResolveMS": 12.679361490882002,
+            "ToFirstMS": 12.68024300225079,
+            "TailMS": 0.00036350684240460396,
+            "MedianRSSMiB": 1043.73828125,
+            "MaxRSSMiB": 1255.60546875,
+            "CpuSeconds": 0.011658499999994909
+          },
+          "MCAP-LZ4": {
+            "PfiftyMS": 11.541468484210782,
+            "PninetyfiveMS": 55.1582531479653,
+            "MaxMS": 55.845625000074506,
+            "PhysicalMB": 2.88768,
+            "OpenMS": 0.12711199815385044,
+            "ResolveMS": 0.0008375063771381974,
+            "AfterResolveMS": 11.330019013257697,
+            "ToFirstMS": 11.33096900593955,
+            "TailMS": 0.0005684996722266078,
+            "MedianRSSMiB": 1041.37890625,
+            "MaxRSSMiB": 1146.17578125,
+            "CpuSeconds": 0.010366000000002984
+          }
+        },
+        "ratios": {
+          "MCAP-Zstd3": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.07162170053810182,
+            "PairedPninetyfiveSpeedup": 0.38385547566525013,
+            "PairedMaxSpeedup": 0.4061808411049522,
+            "PfiftySpeedup": 0.07162170053810182,
+            "PninetyfiveSpeedup": 0.38385547566525013,
+            "MinRecordingMedianSpeedup": 0.014276428368271945,
+            "MaxRecordingMedianSpeedup": 0.4061808411049522,
+            "recordings": {
+              "tum-freiburg3-far": 0.06677172998582426,
+              "minimal-circles": 0.4061808411049522,
+              "rellis": 0.05692739835086519,
+              "openloris-office": 0.35159572812901985,
+              "euroc": 0.0764716710903794,
+              "geode": 0.060014707481253926,
+              "cmht": 0.19362919978033152,
+              "urbannav": 0.029593485382654872,
+              "narrowwide": 0.014276428368271945,
+              "citrusfarm": 0.35656891790561435
+            }
+          },
+          "MCAP-Zstd19": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.08469074660912447,
+            "PairedPninetyfiveSpeedup": 0.40452429759661057,
+            "PairedMaxSpeedup": 0.4061918668018246,
+            "PfiftySpeedup": 0.08469074660912447,
+            "PninetyfiveSpeedup": 0.40452429759661057,
+            "MinRecordingMedianSpeedup": 0.0142105887405678,
+            "MaxRecordingMedianSpeedup": 0.4061918668018246,
+            "recordings": {
+              "tum-freiburg3-far": 0.06356784504340367,
+              "minimal-circles": 0.39698401588765836,
+              "rellis": 0.082558190445574,
+              "openloris-office": 0.4061918668018246,
+              "euroc": 0.08682330277267494,
+              "geode": 0.06247311968185697,
+              "cmht": 0.18750948425043718,
+              "urbannav": 0.04255226125236397,
+              "narrowwide": 0.0142105887405678,
+              "citrusfarm": 0.4024861574569045
+            }
+          },
+          "MCAP-LZ4": {
+            "Count": 10,
+            "NoSlower": 0,
+            "PairedPfiftySpeedup": 0.06907992972816664,
+            "PairedPninetyfiveSpeedup": 0.5486054052744169,
+            "PairedMaxSpeedup": 0.760477612984201,
+            "PfiftySpeedup": 0.06907992972816664,
+            "PninetyfiveSpeedup": 0.5486054052744169,
+            "MinRecordingMedianSpeedup": 0.014352079950727906,
+            "MaxRecordingMedianSpeedup": 0.760477612984201,
+            "recordings": {
+              "tum-freiburg3-far": 0.05822468582474671,
+              "minimal-circles": 0.760477612984201,
+              "rellis": 0.07866355356622727,
+              "openloris-office": 0.25459759513139874,
+              "euroc": 0.05949630589010601,
+              "geode": 0.05336097385200551,
+              "cmht": 0.16567949316482591,
+              "urbannav": 0.041641573500625216,
+              "narrowwide": 0.014352079950727906,
+              "citrusfarm": 0.28965048474023647
+            }
+          }
+        }
+      }
+    }
+  },
+  "replay": [
+    {
+      "name": "RELLIS points",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 3.8029522713671438,
+          "MCAP-Zstd19": 3.3261251901515347,
+          "MCAP-LZ4": 3.768239537121575
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 3.083839235989459,
+          "MCAP-Zstd19": 3.557221361847984,
+          "MCAP-LZ4": 2.3792392369852964
+        }
+      }
+    },
+    {
+      "name": "GEODE points",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 2.214362267993176,
+          "MCAP-Zstd19": 1.4194266336530836,
+          "MCAP-LZ4": 1.9255446686921425
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 2.662726649452172,
+          "MCAP-Zstd19": 2.857925579501539,
+          "MCAP-LZ4": 2.043507778375182
+        }
+      }
+    },
+    {
+      "name": "UrbanNav right",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 3.5114910886276878,
+          "MCAP-Zstd19": 3.5122530889986416,
+          "MCAP-LZ4": 4.982006928406355
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 1.9191169632922542,
+          "MCAP-Zstd19": 2.1174174537545185,
+          "MCAP-LZ4": 1.500309843332735
+        }
+      }
+    },
+    {
+      "name": "UrbanNav main",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 2.3494391575646842,
+          "MCAP-Zstd19": 2.1899611801549757,
+          "MCAP-LZ4": 4.384609832095993
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 2.0111765446638024,
+          "MCAP-Zstd19": 2.442035426452211,
+          "MCAP-LZ4": 1.4654269639520539
+        }
+      }
+    },
+    {
+      "name": "NarrowWide points",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 4.287098677022275,
+          "MCAP-Zstd19": 2.9975084566221897,
+          "MCAP-LZ4": 3.9772238166508713
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 1.9386235874697708,
+          "MCAP-Zstd19": 2.3665366749183594,
+          "MCAP-LZ4": 1.4472173748779553
+        }
+      }
+    },
+    {
+      "name": "CitrusFarm confidence",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 1.1867620374911474,
+          "MCAP-Zstd19": 1.1733305709262958,
+          "MCAP-LZ4": 1.01744317153428
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 3.405526877461273,
+          "MCAP-Zstd19": 4.054550002758358,
+          "MCAP-LZ4": 2.5353107389226737
+        }
+      }
+    },
+    {
+      "name": "CitrusFarm depth",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 1.1332820288944545,
+          "MCAP-Zstd19": 1.090797233724314,
+          "MCAP-LZ4": 1.0540838283377432
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 3.254118342572093,
+          "MCAP-Zstd19": 3.618457583512085,
+          "MCAP-LZ4": 2.7054220601684342
+        }
+      }
+    },
+    {
+      "name": "Freiburg3 depth",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 3.5063188450970495,
+          "MCAP-Zstd19": 2.7688540713180556,
+          "MCAP-LZ4": 3.487184575098564
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 5.4867266693039936,
+          "MCAP-Zstd19": 4.20430753071365,
+          "MCAP-LZ4": 4.755959235733786
+        }
+      }
+    },
+    {
+      "name": "ZED left colour",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 2.6172585973627367,
+          "MCAP-Zstd19": 2.255283572791294,
+          "MCAP-LZ4": 5.006529753933288
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 1.3870241600730047,
+          "MCAP-Zstd19": 1.596483537053645,
+          "MCAP-LZ4": 1.1486312423120972
+        }
+      }
+    },
+    {
+      "name": "ZED right colour",
+      "devices": {
+        "HDD": {
+          "MCAP-Zstd3": 2.6609882467367187,
+          "MCAP-Zstd19": 2.265307036086426,
+          "MCAP-LZ4": 5.22353295642491
+        },
+        "NVMe": {
+          "MCAP-Zstd3": 1.3649465429229168,
+          "MCAP-Zstd19": 1.5657697241411461,
+          "MCAP-LZ4": 1.119523468872125
+        }
+      }
+    }
+  ],
+  "xy_lidar": [
+    [
+      5.65,
+      0.82,
+      null
+    ],
+    [
+      5.91,
+      0.49,
+      null
+    ],
+    [
+      1.49,
+      0.21,
+      null
+    ],
+    [
+      1.45,
+      0.15,
+      null
+    ],
+    [
+      1.2,
+      0.147,
+      1.5
+    ]
+  ],
+  "xy_depth": [
+    [
+      1.14,
+      1.0
+    ],
+    [
+      1.25,
+      1.0
+    ],
+    [
+      1.76,
+      1.0
+    ]
+  ],
+  "xy_colour": [
+    [
+      1.5,
+      0.9892
+    ],
+    [
+      1.5,
+      0.9914
+    ]
+  ],
+  "build": [
+    [
+      "RELLIS points",
+      0.754,
+      1.14,
+      0.255
+    ],
+    [
+      "GEODE points",
+      0.517,
+      0.609,
+      0.149
+    ],
+    [
+      "UrbanNav right",
+      0.068,
+      0.118,
+      0.027
+    ],
+    [
+      "UrbanNav main",
+      0.254,
+      0.072,
+      0.11
+    ],
+    [
+      "NarrowWide points",
+      0.112,
+      0.177,
+      0.038
+    ],
+    [
+      "CitrusFarm confidence",
+      0.458,
+      0.963,
+      0.214
+    ],
+    [
+      "CitrusFarm depth",
+      0.314,
+      0.605,
+      0.162
+    ],
+    [
+      "Freiburg3 depth",
+      9.405,
+      12.445,
+      0.073
+    ],
+    [
+      "ZED left colour",
+      1.03,
+      5.641,
+      0.063
+    ],
+    [
+      "ZED right colour",
+      0.748,
+      5.625,
+      0.059
+    ]
+  ],
+  "payback": [
+    [
+      "S3 Standard",
+      1.0,
+      2.2
+    ],
+    [
+      "Standard-IA",
+      1.8,
+      4.1
+    ],
+    [
+      "Glacier Instant",
+      5.8,
+      12.8
+    ],
+    [
+      "Owned HDD",
+      12.6,
+      27.9
+    ]
+  ],
+  "patterns": {
+    "lidar": {
+      "source": "NarrowWide handheld-A-02, /velodyne_points (16-beam Velodyne), MCAP-Zstd3 control copy of the original messages; every 100th scan, 10 scans",
+      "fields": "x,y,z,intensity,ring,time; no range field",
+      "scans": 10,
+      "points_range_gt_1m": 171723,
+      "bin_width_deg": 0.1,
+      "nonzero_bins": 16,
+      "bins_total": 321,
+      "elev_bin_centres_deg": [
+        -15.0,
+        -13.0,
+        -11.0,
+        -9.0,
+        -7.0,
+        -5.0,
+        -3.0,
+        -1.0,
+        1.0,
+        3.0,
+        5.0,
+        7.0,
+        9.0,
+        11.0,
+        13.0,
+        15.0
+      ],
+      "elev_counts": [
+        9981,
+        10126,
+        10229,
+        10437,
+        10553,
+        10678,
+        10762,
+        10704,
+        10610,
+        10741,
+        10829,
+        10821,
+        11113,
+        11185,
+        11426,
+        11528
+      ],
+      "range_quantum_m": 0.002,
+      "range_residual_abs_max_quanta": 0.0066
+    },
+    "pramuka_colour_even_odd": [
+      [
+        1323175,
+        1327104
+      ],
+      [
+        834441,
+        1323648
+      ]
+    ],
+    "pramuka_rectified_even_odd": [
+      [
+        993288,
+        1327104
+      ],
+      [
+        984484,
+        1323648
+      ]
+    ]
+  }
+}

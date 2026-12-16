@@ -1,0 +1,51 @@
+{
+  "bytes": 11682250583,
+  "payload_B": 11668299064,
+  "catalog_B": 13951519,
+  "framing_B": 605745,
+  "native_B": {
+    "/imu/data": 17408701,
+    "/zed2/camera/left/camera_info": 358656,
+    "/zed2/camera/right/camera_info": 361407,
+    "/zed2/camera/left/image_raw": 2691291353,
+    "/zed2/camera/right/image_raw": 2667907026,
+    "/right/velodyne_points": 819011276,
+    "/left/lslidar_point_cloud": 1023099009,
+    "/velodyne_points": 4448096566,
+    "/novatel_data/inspvax": 94677,
+    "/time_reference": 64648
+  },
+  "encode_cpu_s": 127.2486879019998,
+  "recording": "UrbanNav-HK-Tunnel",
+  "codec": "MCAP-LZ4",
+  "topic_B": {
+    "/imu/data": 29248558,
+    "/left/lslidar_point_cloud": 1023394970,
+    "/novatel_data/inspvax": 124303,
+    "/right/velodyne_points": 819304787,
+    "/time_reference": 94200,
+    "/velodyne_points": 4448392230,
+    "/zed2/camera/left/camera_info": 801930,
+    "/zed2/camera/left/image_raw": 2691734626,
+    "/zed2/camera/right/camera_info": 804680,
+    "/zed2/camera/right/image_raw": 2668350299
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 11668299064,
+      "sha256": "d3fd8f61f807f589c41af39df50b120cb0af0fadc0b3dd1105febc1b939145b7"
+    },
+    "catalog.zst": {
+      "bytes": 13951519,
+      "sha256": "6fe583532d2cd197e2ab5da50dbfb0fde504a7c814f908b565431757f2bd6cf6"
+    }
+  },
+  "verified_messages": 196057,
+  "equal_time_positions": 0,
+  "chunks": 6800,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 61.94092452099994,
+  "file_directory": "urbannav/MCAP-LZ4"
+}

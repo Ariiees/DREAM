@@ -1,0 +1,13 @@
+{
+  "name": "narrowwide",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 65665,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/narrowwide/MCAP-Zstd19",
+  "deliveries.json": "d11877f7a2c14280621e34f89cb6560c6cf6897334f06b00848410bf8e9b0b9f",
+  "syscalls": "9aa4380ebfb4bbe89ff21004793e2491fb0a683ea316fc88164f0dbb976fe780",
+  "accesses.jsonl": "10eb63cc64c6766085c968c26c35e0635693855708e1f03292523978939fdf22",
+  "summary.json": "987d4a35d4ec60911bed07467d7211d7baff1224eefb21b215291634d6181544"
+}

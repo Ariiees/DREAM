@@ -1,0 +1,19 @@
+{
+  "recording": "geode",
+  "arm": "MCAP-LZ4",
+  "files": {
+    "control.mcap": {
+      "bytes": 3039605955,
+      "sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02"
+    },
+    "catalog.zst": {
+      "bytes": 3082523,
+      "sha256": "852cf05c31fab6d37f38d823dc429cf1131ad36d76730d3e32a4637efdbcb662"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 3042688478
+}

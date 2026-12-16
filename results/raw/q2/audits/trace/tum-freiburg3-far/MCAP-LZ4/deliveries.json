@@ -1,0 +1,13 @@
+[
+  {
+    "key": "tum-freiburg3-far/first/0",
+    "name": "tum-freiburg3-far",
+    "pattern": "first",
+    "arm": "MCAP-LZ4",
+    "messages": 1,
+    "returned_B": 190,
+    "tied_positions": 0,
+    "equal_time_changes": [],
+    "arrival_sha256": "05918bc715cc066990f285f3b7f66e1f1e29cb179bed3b7be947947b4cd35694"
+  }
+]

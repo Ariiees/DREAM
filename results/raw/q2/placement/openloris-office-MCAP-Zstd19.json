@@ -1,0 +1,19 @@
+{
+  "recording": "openloris-office",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 533779531,
+      "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+    },
+    "catalog.zst": {
+      "bytes": 74581,
+      "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 533854112
+}

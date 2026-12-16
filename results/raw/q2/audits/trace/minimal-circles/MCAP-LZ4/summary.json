@@ -1,0 +1,19 @@
+[
+  {
+    "name": "minimal-circles",
+    "key": "minimal-circles/first/0",
+    "pattern": "first",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 26,
+    "extents": 4,
+    "requested_B": 2899968,
+    "returned_B": 2895470,
+    "jump_B": 5678234451,
+    "paths": [
+      "/archives/minimal-circles/MCAP-LZ4/control.mcap"
+    ]
+  }
+]

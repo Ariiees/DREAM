@@ -1,0 +1,26 @@
+{
+  "/cam1/image_raw": {
+    "independent_frames": 2912,
+    "frames_above_literal": 0,
+    "payload_B": 530934587,
+    "raw_B": 1051249472,
+    "correction_B": 0,
+    "envelope_B": 133952,
+    "state_B": 530800635,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 2912
+  },
+  "/cam0/image_raw": {
+    "independent_frames": 2912,
+    "frames_above_literal": 0,
+    "payload_B": 533778584,
+    "raw_B": 1051249472,
+    "correction_B": 0,
+    "envelope_B": 133952,
+    "state_B": 533644632,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 2912
+  }
+}

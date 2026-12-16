@@ -1,0 +1,10 @@
+{
+  "name": "citrusfarm",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/citrusfarm/DREAM",
+  "deliveries.json": "618b5a3f6e1fbede828e471cb93748fbe692bd0c99d6327bb7ab04a1d62cbc9d"
+}

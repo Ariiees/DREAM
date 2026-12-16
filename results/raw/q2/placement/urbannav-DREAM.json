@@ -1,0 +1,55 @@
+{
+  "recording": "urbannav",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 10449051,
+      "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+    },
+    "1.bin": {
+      "bytes": 718755421,
+      "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+    },
+    "2.bin": {
+      "bytes": 43372,
+      "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+    },
+    "3.bin": {
+      "bytes": 381653834,
+      "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+    },
+    "4.bin": {
+      "bytes": 16598,
+      "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+    },
+    "5.bin": {
+      "bytes": 1748524067,
+      "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+    },
+    "6.bin": {
+      "bytes": 134756,
+      "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+    },
+    "7.bin": {
+      "bytes": 953379386,
+      "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+    },
+    "8.bin": {
+      "bytes": 137545,
+      "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+    },
+    "9.bin": {
+      "bytes": 939170682,
+      "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+    },
+    "catalog.sqlite": {
+      "bytes": 30629888,
+      "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 4782894600
+}

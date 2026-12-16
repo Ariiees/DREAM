@@ -1,0 +1,13 @@
+{
+  "name": "urbannav",
+  "arm": "MCAP-Zstd3",
+  "trace": true,
+  "deliveries": 115840,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/urbannav/MCAP-Zstd3",
+  "deliveries.json": "311270e5face446ae964ee5dd0c99518b767c24542c88cfbc10e5c7b5a099edd",
+  "syscalls": "479c9c2be36a9ea4e5a1409f48f803cf71415a9b7f5b4dd9b7302e6a65d3ce76",
+  "accesses.jsonl": "cafff9ce786ee65b9092280403695a553a365568a0b0ae7ab3387797fb516c61",
+  "summary.json": "003b0fd1cc9e9ebaf22c82738069c9bf742858d443f779d20034b73355d8ec56"
+}

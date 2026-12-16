@@ -1,0 +1,302 @@
+{
+  "RELLIS": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/RELLIS/MCAP-Zstd19-stored-files.json",
+      "sha256": "58c6fe3436ca2e5f78d88a9eb8fe2a2e0292e31eea5b23d0f208b1aeb58f091c",
+      "files": {
+        "catalog.zst": {
+          "bytes": 7109042,
+          "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+        },
+        "control.mcap": {
+          "bytes": 11255521533,
+          "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/RELLIS/MCAP-LZ4-stored-files.json",
+      "sha256": "9554c11bcf2f570cf14a7f95d45a6a151b182adfedb1561ed469353a516fa8ab",
+      "files": {
+        "catalog.zst": {
+          "bytes": 7109573,
+          "sha256": "3dbd286d406f9343c21b11c28047d4f513b505dcdc623c540e1272a970d47a1f"
+        },
+        "control.mcap": {
+          "bytes": 15646760067,
+          "sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c"
+        }
+      }
+    }
+  },
+  "GEODE": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/GEODE/MCAP-Zstd19-stored-files.json",
+      "sha256": "dda2c3bc751b98ce6d1ac69df0e6649884cfcaa9b43e40794a18e0b9531d5cee",
+      "files": {
+        "catalog.zst": {
+          "bytes": 3081316,
+          "sha256": "97725a4182c3c1f7039cd67104e9ee40c504221ff880a01d257799585a0d6d34"
+        },
+        "control.mcap": {
+          "bytes": 1945280169,
+          "sha256": "85534a43423d34c0ac256458eb8670c22cf58a455a7fedf6256962b0f353506c"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/GEODE/MCAP-LZ4-stored-files.json",
+      "sha256": "8dd33708138f7f8aaa3f40ee8d668d547e75083534b717c836893c46cf01b1cf",
+      "files": {
+        "catalog.zst": {
+          "bytes": 3082075,
+          "sha256": "809166271fdfede94e0abeee7cab0b6a3c877ac1654d1bc27596cea981e4184f"
+        },
+        "control.mcap": {
+          "bytes": 3039605955,
+          "sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02"
+        }
+      }
+    }
+  },
+  "OpenLORIS-office1-1": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/OpenLORIS-office1-1/MCAP-Zstd19-stored-files.json",
+      "sha256": "075f9e8070b36fb31ce1ac03b87b96e8804ae9c7eab028699e688d305cf1ee85",
+      "files": {
+        "catalog.zst": {
+          "bytes": 74581,
+          "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+        },
+        "control.mcap": {
+          "bytes": 533779531,
+          "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/OpenLORIS-office1-1/MCAP-LZ4-stored-files.json",
+      "sha256": "fb9d2ecd37f747eb6553235617d3ec298d317e836e33409834c8d934dcce32f8",
+      "files": {
+        "catalog.zst": {
+          "bytes": 74632,
+          "sha256": "f1e59e2873c55fc571e6afc1ea562d971493d160dd7000b11e9dab126dfdad3d"
+        },
+        "control.mcap": {
+          "bytes": 872495953,
+          "sha256": "b7d469c06c14e47af61ce6ac76c0cc7fd0a3f0ec64be0bcba08c25dbfacfd13f"
+        }
+      }
+    }
+  },
+  "UrbanNav-HK-Tunnel": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/UrbanNav-HK-Tunnel/MCAP-Zstd19-stored-files.json",
+      "sha256": "72e1545dc5422cf9d41859021d2f03685b6167ea0ad30645ced943a5ca95afb1",
+      "files": {
+        "catalog.zst": {
+          "bytes": 1121506,
+          "sha256": "9ff19d3a461fa877823cef3fbe05d663fc647f3afc3d70c50279dace08a271d7"
+        },
+        "control.mcap": {
+          "bytes": 544320090,
+          "sha256": "e9b8d5971281026a8408430bafe6a8015af0c34bee726637bd6d3080cc5214d5"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/UrbanNav-HK-Tunnel/MCAP-LZ4-stored-files.json",
+      "sha256": "d6932ce83db572847732b8aa09d6f1218abc00f397ab0675695f3f58403d7692",
+      "files": {
+        "catalog.zst": {
+          "bytes": 1121609,
+          "sha256": "9c27a77c1d2026e0c21f46e17265b5dcbe45691c7c910ad37ab7ba28a48103ee"
+        },
+        "control.mcap": {
+          "bytes": 840821476,
+          "sha256": "a7a8851e80f4d9836670657f62fb431bff7a0144229ee3cd5a376cd52607de8e"
+        }
+      }
+    }
+  },
+  "CMHT": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/CMHT/MCAP-Zstd19-stored-files.json",
+      "sha256": "730be17faaba7ba5a4f21b1ee8181d642fc062e03f766d00f41a64345c23610c",
+      "files": {
+        "catalog.zst": {
+          "bytes": 156864,
+          "sha256": "cc33850c39abb28b524b1c3b8abc24fc0847fd71aa3fa3877ccd9353745fe8e3"
+        },
+        "control.mcap": {
+          "bytes": 502386195,
+          "sha256": "82f81133fff78b9379f92deb918f8bb5e4508d254d5da2e6ddb6773c1d490d9d"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/CMHT/MCAP-LZ4-stored-files.json",
+      "sha256": "32829399af2d5e7d26d8883bf1c36a9e795c35ab1b5b42fc82a72f93e7206ee3",
+      "files": {
+        "catalog.zst": {
+          "bytes": 156836,
+          "sha256": "840258654bb4b8990926f0ca7bbd79e3f322badbc8e663c82cabec91f97bd2f6"
+        },
+        "control.mcap": {
+          "bytes": 849439884,
+          "sha256": "0d25166c4fbf12e7432c663e5f4247ba4664ab88576e3eed9d6a0bbb94373f75"
+        }
+      }
+    }
+  },
+  "CitrusFarm": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/CitrusFarm/MCAP-Zstd19-stored-files.json",
+      "sha256": "9f58985487f975c0b9375233d27986f45e81c89419f6dd525f0b1fad32cb5470",
+      "files": {
+        "catalog.zst": {
+          "bytes": 97187,
+          "sha256": "b5607f68f13c9a5ce68437a484a0266fde16cd07bbb207c36b839024fb6099f0"
+        },
+        "control.mcap": {
+          "bytes": 2349435383,
+          "sha256": "0672eb97f373c51fd401de658a5fc82cc4a567326d1664992db0fbadbef3c3e3"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/CitrusFarm/MCAP-LZ4-stored-files.json",
+      "sha256": "13b4e208ad8b8be603c621a3cdd51779840769dfa1d36e1c790406f8d6f884f4",
+      "files": {
+        "catalog.zst": {
+          "bytes": 97297,
+          "sha256": "4d9a8336f64fe394328170f2d7c2714bbeca63404c85de6bbcdde76a8ca235ed"
+        },
+        "control.mcap": {
+          "bytes": 3310712253,
+          "sha256": "87e85113e4df6812abd24e9a25eada46ae3c0a2846cd1055ace332b45002b626"
+        }
+      }
+    }
+  },
+  "EuRoC": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/EuRoC/MCAP-Zstd19-stored-files.json",
+      "sha256": "e64cadfbd5285ffa8badf045d4442bdd55f2a64bfdf4e2a3de13645d877ed760",
+      "files": {
+        "catalog.zst": {
+          "bytes": 413135,
+          "sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14"
+        },
+        "control.mcap": {
+          "bytes": 1340133489,
+          "sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/EuRoC/MCAP-LZ4-stored-files.json",
+      "sha256": "6f23381ab1561859844a825d8e682737bcbbd51fe4dec468126ee8a38bd5b689",
+      "files": {
+        "catalog.zst": {
+          "bytes": 413217,
+          "sha256": "3d8db7406b4bf0c5f3704f8d5c2fba2cbdcd6cce9e285d4b50956e07981cf547"
+        },
+        "control.mcap": {
+          "bytes": 1928061681,
+          "sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9"
+        }
+      }
+    }
+  },
+  "NarrowWide": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/NarrowWide/MCAP-Zstd19-stored-files.json",
+      "sha256": "08e2adbbb817dd8b124769bc443e6b082a5cf2b85fc499ab2481b7a0a4b39c4c",
+      "files": {
+        "catalog.zst": {
+          "bytes": 7668693,
+          "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+        },
+        "control.mcap": {
+          "bytes": 1497009393,
+          "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/NarrowWide/MCAP-LZ4-stored-files.json",
+      "sha256": "733b779e4c1543f770de7e02c59841e574902584c4b270f14e3f3a8eb54b643e",
+      "files": {
+        "catalog.zst": {
+          "bytes": 7668160,
+          "sha256": "ef9899133a93fc2c8ff456fe03f03914328d26565b25838b56ab5c4ed084293a"
+        },
+        "control.mcap": {
+          "bytes": 1871062864,
+          "sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2"
+        }
+      }
+    }
+  },
+  "Freiburg3-far": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/Freiburg3-far/MCAP-Zstd19-stored-files.json",
+      "sha256": "6f0461ec16fc8d05ab32c08e3536483d73e13002c8c1665fd192a8f6a08d40d7",
+      "files": {
+        "catalog.zst": {
+          "bytes": 277576,
+          "sha256": "c56224aa6426f84b06ea153d36d7714fd2793d3f3181e3d3f8d8c29803fa0f7c"
+        },
+        "control.mcap": {
+          "bytes": 259481539,
+          "sha256": "561cddab2cc58b0bb159ea73eda3a631b7a545174f5ba35d36eecfdece1fd6c3"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/Freiburg3-far/MCAP-LZ4-stored-files.json",
+      "sha256": "c59d7944a358907b903367d923b4ac8e38ffdcaf057b9a151fde7804be4629c5",
+      "files": {
+        "catalog.zst": {
+          "bytes": 277624,
+          "sha256": "52e3afe5532c228a9ca73ad61042e5810dad9ec05ecd73a07a30dc31edd19abf"
+        },
+        "control.mcap": {
+          "bytes": 492811812,
+          "sha256": "037c056b9855794ea36132ec253928c114bf97a05b2309eb52325a61a749c68c"
+        }
+      }
+    }
+  },
+  "Minimal-circles-02": {
+    "MCAP-Zstd19": {
+      "source": "results/solution/E8/public/Minimal-circles-02/MCAP-Zstd19-stored-files.json",
+      "sha256": "cebe43cdf96e14b7e93294711855d19ef78675b8bbf6638059cf39d332a44864",
+      "files": {
+        "catalog.zst": {
+          "bytes": 170431,
+          "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+        },
+        "control.mcap": {
+          "bytes": 1231452185,
+          "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+        }
+      }
+    },
+    "MCAP-LZ4": {
+      "source": "results/solution/E8/public/Minimal-circles-02/MCAP-LZ4-stored-files.json",
+      "sha256": "3557fb87ff573f4d6646a4b13a6f8a51945e9d440862733bd9aac557745dcb3f",
+      "files": {
+        "catalog.zst": {
+          "bytes": 170519,
+          "sha256": "a5c792c2d7cca6b0e173302fbf04542325f94fbfc59f0271a2ba771b423c2d54"
+        },
+        "control.mcap": {
+          "bytes": 2839076531,
+          "sha256": "fe7c1d33a16f194ebec683524351aade8a2a9b59e5ab48e198fdbab6c2cd177b"
+        }
+      }
+    }
+  }
+}

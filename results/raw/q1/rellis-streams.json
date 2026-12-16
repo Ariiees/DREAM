@@ -1,0 +1,146 @@
+{
+  "/img_node/range_image": {
+    "independent_frames": 2062,
+    "frames_above_literal": 0,
+    "payload_B": 67428899,
+    "raw_B": 270357068,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 67428899,
+    "record_fallbacks": 0,
+    "messages": 2062
+  },
+  "/img_node/noise_image": {
+    "independent_frames": 2062,
+    "frames_above_literal": 0,
+    "payload_B": 62660231,
+    "raw_B": 270357068,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 62660231,
+    "record_fallbacks": 0,
+    "messages": 2062
+  },
+  "/img_node/intensity_image": {
+    "independent_frames": 2062,
+    "frames_above_literal": 0,
+    "payload_B": 127299363,
+    "raw_B": 270357068,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 127299363,
+    "record_fallbacks": 0,
+    "messages": 2062
+  },
+  "/os1_cloud_node/points": {
+    "independent_frames": 2061,
+    "frames_above_literal": 0,
+    "payload_B": 1168478762,
+    "raw_B": 12967133931,
+    "correction_B": 176439245,
+    "envelope_B": 443115,
+    "state_B": 991596402,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 2061
+  },
+  "/pylon_camera_node/image_raw": {
+    "independent_frames": 2060,
+    "frames_above_literal": 0,
+    "payload_B": 2950387987,
+    "raw_B": 4746363600,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 2950387987,
+    "record_fallbacks": 0,
+    "messages": 2060
+  },
+  "/nerian_right/image_color": {
+    "independent_frames": 2231,
+    "frames_above_literal": 0,
+    "payload_B": 2300104052,
+    "raw_B": 3169923043,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 2300104052,
+    "record_fallbacks": 0,
+    "messages": 2231
+  },
+  "/nerian_left/image_color": {
+    "independent_frames": 2231,
+    "frames_above_literal": 0,
+    "payload_B": 2314144276,
+    "raw_B": 3169920812,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 2314144276,
+    "record_fallbacks": 0,
+    "messages": 2231
+  },
+  "/imu/data_raw": {
+    "raw_B": 2757069,
+    "payload_B": 326842,
+    "literal_B": 326842,
+    "messages": 8589
+  },
+  "/imu/data": {
+    "raw_B": 2748480,
+    "payload_B": 579994,
+    "literal_B": 579994,
+    "messages": 8589
+  },
+  "/odometry/filtered": {
+    "raw_B": 7313954,
+    "payload_B": 6087174,
+    "literal_B": 6087174,
+    "messages": 10258
+  },
+  "/os1_cloud_node/imu": {
+    "raw_B": 6740778,
+    "payload_B": 1009671,
+    "literal_B": 1009671,
+    "messages": 20614
+  },
+  "/nerian_left/camera_info": {
+    "raw_B": 779666,
+    "payload_B": 60731,
+    "literal_B": 60731,
+    "messages": 2234
+  },
+  "/nerian_right/camera_info": {
+    "raw_B": 779666,
+    "payload_B": 60733,
+    "literal_B": 60733,
+    "messages": 2234
+  },
+  "/vectornav/IMU": {
+    "raw_B": 3760000,
+    "payload_B": 875934,
+    "literal_B": 875934,
+    "messages": 11750
+  },
+  "/vectornav/Odom": {
+    "raw_B": 8319000,
+    "payload_B": 745088,
+    "literal_B": 745088,
+    "messages": 11750
+  },
+  "/pylon_camera_node/camera_info": {
+    "raw_B": 737480,
+    "payload_B": 58182,
+    "literal_B": 58182,
+    "messages": 2060
+  },
+  "/warthog_velocity_controller/odom": {
+    "raw_B": 2936847,
+    "payload_B": 226897,
+    "literal_B": 226897,
+    "messages": 4119
+  }
+}

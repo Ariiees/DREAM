@@ -1,0 +1,97 @@
+{
+  "programs": {
+    "4": {
+      "mode": "renderer",
+      "program": {
+        "family": "permutation",
+        "ops": [
+          "permute"
+        ],
+        "ir": [
+          {
+            "op": "permute",
+            "stride": 32
+          }
+        ],
+        "desc": "permute within records of 32 bytes into byte planes"
+      }
+    },
+    "5": {
+      "mode": "zstd"
+    },
+    "3": {
+      "mode": "zstd"
+    },
+    "1": {
+      "mode": "zstd"
+    },
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "grid",
+        "ir": [
+          {
+            "op": "cast",
+            "dtype": "|u1"
+          }
+        ],
+        "ops": [
+          "cast"
+        ],
+        "desc": "direct FFV1 image",
+        "shape": [
+          720,
+          1280,
+          3
+        ],
+        "direct": true,
+        "coders": [
+          "ffv1"
+        ]
+      }
+    },
+    "2": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          512,
+          640,
+          1,
+          "|u1"
+        ],
+        "variant": "quantize",
+        "ops": [
+          "quantize",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image integer origin, step and index plane",
+        "state_plane_coders": [
+          "jpegxl7"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "4": 0.05,
+    "5": 0.05,
+    "3": 0.05,
+    "1": 0.05,
+    "0": 0.05,
+    "2": 0.05
+  },
+  "direct_formats": {
+    "0": "JPEG-XL/default",
+    "2": "JPEG-XL/default",
+    "4": "transpose+Zstd3",
+    "5": "fpzip/lossless"
+  }
+}

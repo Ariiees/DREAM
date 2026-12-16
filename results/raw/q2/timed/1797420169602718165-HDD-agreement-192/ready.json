@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-16T11:22:52.918922+00:00",
+  "cores": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "block": "HDD-agreement",
+  "purge_MiB": 192,
+  "mcap": "1.3.1",
+  "trials": 426,
+  "dry": false,
+  "governor": [
+    "powersave",
+    "powersave",
+    "powersave",
+    "powersave"
+  ]
+}

@@ -2,10 +2,12 @@
 from collections import defaultdict
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
+from threading import Lock
 import json
 import os
 
 BLOCK_BYTES = 16 << 20
+SELECTIVE_GAP = 256 << 10
 WINDOW_BYTES = 128 << 20
 MAX_JOBS = 4096
 DECODE_BATCH_BYTES = 8 << 20
@@ -142,14 +144,50 @@ def read_extent(fd, off, size):
 
 def blocks(records, sequential):
     segment = []
+    max_gap = 0 if sequential else SELECTIVE_GAP
     for rec in sorted(records, key=lambda r: r.off):
-        if segment and (not sequential or rec.off != segment[-1].off+segment[-1].size
+        if segment and (not 0 <= rec.off - (segment[-1].off + segment[-1].size) <= max_gap
                         or rec.off+rec.size-segment[0].off > BLOCK_BYTES):
             yield segment
             segment = []
         segment.append(rec)
     if segment:
         yield segment
+
+
+def decode_when_ready(pool, decode, rec, group, data, dependencies):
+    """Dispatch from the last completed prerequisite without blocking a decode worker."""
+    waiting = [f for f in (data, *dependencies.values()) if not f.done()]
+    if not waiting:
+        return pool.submit(decode, rec, group, data, dependencies)
+
+    result = Future()
+    remaining = len(waiting)
+    lock = Lock()
+
+    def run():
+        try:
+            result.set_result(decode(rec, group, data, dependencies))
+        except BaseException as exc:
+            result.set_exception(exc)
+
+    def available(_):
+        nonlocal remaining, job
+        with lock:
+            remaining -= 1
+            if remaining:
+                return
+            # Release the callback's references to buffers and dependencies.
+            launch, job = job, None
+        try:
+            pool.submit(launch)
+        except BaseException as exc:
+            result.set_exception(exc)
+
+    job = run
+    for future in waiting:
+        future.add_done_callback(available)
+    return result
 
 
 class Pipeline:
@@ -196,6 +234,14 @@ class Pipeline:
         for i in sorted(members):
             groups[entries[i].record].append(entries[i])
 
+        if not sequential:
+            for rec, group in groups.items():
+                deps = {dep: tasks[dep] for entry in group for _, dep, _, _ in entry.deps}
+                task = decode_when_ready(self.workers, self.decode, rec, group, ready[rec.id], deps)
+                for entry in group:
+                    tasks[entry.row["i"]] = task
+            return tasks
+
         def decode_batch(batch):
             decoded = {}
             for rec, group, dependencies in batch:
@@ -208,8 +254,7 @@ class Pipeline:
                 for entry in group:
                     tasks[entry.row["i"]] = future
 
-        # Keep small requests parallel and amortize scheduling on long streams.
-        limit = min(DECODE_BATCH_RECORDS, max(1, len(groups) // self.cores)) if sequential else 1
+        limit = min(DECODE_BATCH_RECORDS, max(1, len(groups) // self.cores))
         pending, size = [], 0
         for rec, group in groups.items():
             refs = {dep for entry in group for _, dep, _, _ in entry.deps}
@@ -229,9 +274,6 @@ class Pipeline:
         selected = None
         if not sequential:
             selected = self.prefetch({v.record for v in entries.values()}, False)
-            # Selective access fetches all physical extents before starting decode.
-            for future in selected.values():
-                future.result()
 
         def carry(previous, i):
             # Keep just this verified predecessor when the record held several wires.

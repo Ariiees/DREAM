@@ -1,0 +1,13 @@
+{
+  "name": "geode",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 29827,
+  "units": 208,
+  "tied_positions": 21,
+  "path": "trace/geode/MCAP-Zstd19",
+  "deliveries.json": "5dd7ada3c732d66d0f517d1b99c48f1eafa35f6307c8cab548229a1ed38dae83",
+  "syscalls": "a885d51b5e7de9819f64bbda5a76b8f4804abfbace0a8f27c5783d4c84c70cf3",
+  "accesses.jsonl": "206347568a3ce93f2a23a639d1562e350c19dfc2c612b8f9e3bb202a90c59ef3",
+  "summary.json": "cdb1076913260015b769820a1b80c7832cb3317b63ed01f281e7abe3a28c008c"
+}

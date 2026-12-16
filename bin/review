@@ -1,14 +1,14 @@
 #!/bin/sh
-# Run a Make target in the image with data, measurements and plots owned by the reviewer.
+# Mount input data read-only. All generated files live under the reviewer's work directory.
 set -eu
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-data=${DREAM_DATA:-"$root/local/data"}
-work=${DREAM_WORK:-"$root/local/work"}
-mkdir -p "$data" "$work" "$work/scratch" "$root/results/raw/rerun" "$root/results/paper"
-set -- "${DREAM_IMAGE:-dream-v17}" nice -n 19 make DATA=/data WORK=/work "$@"
+data=${DREAM_DATA:-"$HOME/.cache/dream/data"}
+work=${DREAM_WORK:-"$HOME/.cache/dream/work"}
+mkdir -p "$data" "$work"
+set -- "${DREAM_IMAGE:-dream-review:$(git rev-parse --short HEAD)}" make "$@"
 if [ -n "${DREAM_CPUS:-}" ]; then set -- --cpuset-cpus "$DREAM_CPUS" "$@"; fi
-exec docker run --rm --init --user "$(id -u):$(id -g)" \
-    -e HOME=/work -e TMPDIR=/work/scratch -e MPLCONFIGDIR=/work/matplotlib -e VEHICLE_DATA_URL \
-    -v "$data:/data" -v "$work:/work" \
-    -v "$root/results/raw/rerun:/opt/dream/results/raw/rerun" \
-    -v "$root/results/paper:/opt/dream/results/paper" "$@"
+if [ -n "${DREAM_HDD:-}" ]; then set -- --mount "type=bind,src=$DREAM_HDD,dst=/hdd" "$@"; fi
+if [ -n "${DREAM_NVME:-}" ]; then set -- --mount "type=bind,src=$DREAM_NVME,dst=/nvme" "$@"; fi
+exec docker run --rm --init --network none --read-only --user "$(id -u):$(id -g)" \
+    -e HOME=/work -e TMPDIR=/work -e MPLCONFIGDIR=/work/matplotlib \
+    -e ARGS -e RECORDING -e DEVICE -e OUT -e ARCHIVES -e JOBS -e DREAM_DEDICATED \
+    --mount "type=bind,src=$data,dst=/data,readonly" --mount "type=bind,src=$work,dst=/work" "$@"

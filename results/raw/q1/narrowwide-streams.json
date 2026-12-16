@@ -1,0 +1,38 @@
+{
+  "/camera/color/image_raw/compressed": {
+    "independent_frames": 12080,
+    "frames_above_literal": 0,
+    "payload_B": 409168096,
+    "raw_B": 410932226,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 409168096,
+    "record_fallbacks": 0,
+    "messages": 12080
+  },
+  "/velodyne_points": {
+    "independent_frames": 3995,
+    "frames_above_literal": 0,
+    "payload_B": 563523874,
+    "raw_B": 1686836326,
+    "correction_B": 311299536,
+    "envelope_B": 591260,
+    "state_B": 251633078,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 3995
+  },
+  "/vectornav/IMU": {
+    "raw_B": 25869390,
+    "payload_B": 5490104,
+    "literal_B": 5490104,
+    "messages": 80590
+  },
+  "/camera/color/camera_info": {
+    "raw_B": 4493760,
+    "payload_B": 148054,
+    "literal_B": 148054,
+    "messages": 12080
+  }
+}

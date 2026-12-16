@@ -1,0 +1,1529 @@
+{
+  "bytes_each": 129137417500,
+  "files": {
+    "HDD/rellis/DREAM/0.bin": {
+      "size": 1168478762,
+      "mtime": 1797401232803426961,
+      "inode": 1170719267,
+      "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+    },
+    "HDD/rellis/DREAM/1.bin": {
+      "size": 127299363,
+      "mtime": 1797401246991393646,
+      "inode": 1170719268,
+      "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+    },
+    "HDD/rellis/DREAM/10.bin": {
+      "size": 60733,
+      "mtime": 1797401248622389836,
+      "inode": 1170719269,
+      "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+    },
+    "HDD/rellis/DREAM/11.bin": {
+      "size": 6087174,
+      "mtime": 1797401248694389668,
+      "inode": 1170719270,
+      "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+    },
+    "HDD/rellis/DREAM/12.bin": {
+      "size": 1009671,
+      "mtime": 1797401248891389207,
+      "inode": 1170719271,
+      "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+    },
+    "HDD/rellis/DREAM/13.bin": {
+      "size": 58182,
+      "mtime": 1797401248954389060,
+      "inode": 1170719272,
+      "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+    },
+    "HDD/rellis/DREAM/14.bin": {
+      "size": 875934,
+      "mtime": 1797401249016388915,
+      "inode": 1170719273,
+      "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+    },
+    "HDD/rellis/DREAM/15.bin": {
+      "size": 745088,
+      "mtime": 1797401249087388750,
+      "inode": 1170719274,
+      "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+    },
+    "HDD/rellis/DREAM/16.bin": {
+      "size": 226897,
+      "mtime": 1797401249158388584,
+      "inode": 1170719275,
+      "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+    },
+    "HDD/rellis/DREAM/2.bin": {
+      "size": 62660231,
+      "mtime": 1797401249342388154,
+      "inode": 1170719276,
+      "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+    },
+    "HDD/rellis/DREAM/3.bin": {
+      "size": 67428899,
+      "mtime": 1797401250290385939,
+      "inode": 1170719277,
+      "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+    },
+    "HDD/rellis/DREAM/4.bin": {
+      "size": 2314144276,
+      "mtime": 1797401256110372344,
+      "inode": 1170719278,
+      "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+    },
+    "HDD/rellis/DREAM/5.bin": {
+      "size": 2300104052,
+      "mtime": 1797401287488299048,
+      "inode": 1170719279,
+      "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+    },
+    "HDD/rellis/DREAM/6.bin": {
+      "size": 2950387987,
+      "mtime": 1797401319469224344,
+      "inode": 1170719280,
+      "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+    },
+    "HDD/rellis/DREAM/7.bin": {
+      "size": 579994,
+      "mtime": 1797401351733148978,
+      "inode": 1170719281,
+      "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+    },
+    "HDD/rellis/DREAM/8.bin": {
+      "size": 326842,
+      "mtime": 1797401351895148600,
+      "inode": 1170719282,
+      "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+    },
+    "HDD/rellis/DREAM/9.bin": {
+      "size": 60731,
+      "mtime": 1797401351952148466,
+      "inode": 1170719283,
+      "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+    },
+    "HDD/rellis/DREAM/catalog.sqlite": {
+      "size": 16007168,
+      "mtime": 1797401352045148249,
+      "inode": 1170719284,
+      "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+    },
+    "NVMe/rellis/DREAM/0.bin": {
+      "size": 1168478762,
+      "mtime": 1797401354950141463,
+      "inode": 2658647,
+      "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+    },
+    "NVMe/rellis/DREAM/1.bin": {
+      "size": 127299363,
+      "mtime": 1797401356611137584,
+      "inode": 2658648,
+      "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+    },
+    "NVMe/rellis/DREAM/10.bin": {
+      "size": 60733,
+      "mtime": 1797401356797137149,
+      "inode": 2658649,
+      "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+    },
+    "NVMe/rellis/DREAM/11.bin": {
+      "size": 6087174,
+      "mtime": 1797401356833137065,
+      "inode": 2658650,
+      "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+    },
+    "NVMe/rellis/DREAM/12.bin": {
+      "size": 1009671,
+      "mtime": 1797401356860137002,
+      "inode": 2658651,
+      "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+    },
+    "NVMe/rellis/DREAM/13.bin": {
+      "size": 58182,
+      "mtime": 1797401356874136969,
+      "inode": 2658652,
+      "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+    },
+    "NVMe/rellis/DREAM/14.bin": {
+      "size": 875934,
+      "mtime": 1797401356888136936,
+      "inode": 2658653,
+      "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+    },
+    "NVMe/rellis/DREAM/15.bin": {
+      "size": 745088,
+      "mtime": 1797401356903136901,
+      "inode": 2658654,
+      "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+    },
+    "NVMe/rellis/DREAM/16.bin": {
+      "size": 226897,
+      "mtime": 1797401356918136866,
+      "inode": 2658655,
+      "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+    },
+    "NVMe/rellis/DREAM/2.bin": {
+      "size": 62660231,
+      "mtime": 1797401357070136511,
+      "inode": 2658656,
+      "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+    },
+    "NVMe/rellis/DREAM/3.bin": {
+      "size": 67428899,
+      "mtime": 1797401357325135916,
+      "inode": 2658657,
+      "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+    },
+    "NVMe/rellis/DREAM/4.bin": {
+      "size": 2314144276,
+      "mtime": 1797401362694123374,
+      "inode": 2658658,
+      "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+    },
+    "NVMe/rellis/DREAM/5.bin": {
+      "size": 2300104052,
+      "mtime": 1797401370635104825,
+      "inode": 2658659,
+      "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+    },
+    "NVMe/rellis/DREAM/6.bin": {
+      "size": 2950387987,
+      "mtime": 1797401380509081760,
+      "inode": 2658660,
+      "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+    },
+    "NVMe/rellis/DREAM/7.bin": {
+      "size": 579994,
+      "mtime": 1797401385192070821,
+      "inode": 2658661,
+      "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+    },
+    "NVMe/rellis/DREAM/8.bin": {
+      "size": 326842,
+      "mtime": 1797401385220070755,
+      "inode": 2658662,
+      "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+    },
+    "NVMe/rellis/DREAM/9.bin": {
+      "size": 60731,
+      "mtime": 1797401385235070721,
+      "inode": 2658663,
+      "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+    },
+    "NVMe/rellis/DREAM/catalog.sqlite": {
+      "size": 16007168,
+      "mtime": 1797401385283070608,
+      "inode": 2658664,
+      "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+    },
+    "HDD/rellis/MCAP-Zstd3/control.mcap": {
+      "size": 12415049173,
+      "mtime": 1797399657899178852,
+      "inode": 1170719254,
+      "sha256": "838c38b79b50bd5f23d6f4caf3f94064d064bead8f3f80df0067a1ee6917ddd2"
+    },
+    "HDD/rellis/MCAP-Zstd3/catalog.zst": {
+      "size": 7108409,
+      "mtime": 1797399820877768995,
+      "inode": 1170719255,
+      "sha256": "26da0803347ca4f847f5f0371e1cba2bbe299dd2b9815eaf7b76c1c99ca537a3"
+    },
+    "NVMe/rellis/MCAP-Zstd3/control.mcap": {
+      "size": 12415049173,
+      "mtime": 1797399851712691294,
+      "inode": 2658591,
+      "sha256": "838c38b79b50bd5f23d6f4caf3f94064d064bead8f3f80df0067a1ee6917ddd2"
+    },
+    "NVMe/rellis/MCAP-Zstd3/catalog.zst": {
+      "size": 7108409,
+      "mtime": 1797399867929650429,
+      "inode": 2658592,
+      "sha256": "26da0803347ca4f847f5f0371e1cba2bbe299dd2b9815eaf7b76c1c99ca537a3"
+    },
+    "HDD/rellis/MCAP-Zstd19/control.mcap": {
+      "size": 11255521533,
+      "mtime": 1797405875425200933,
+      "inode": 1170723777,
+      "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+    },
+    "HDD/rellis/MCAP-Zstd19/catalog.zst": {
+      "size": 7109042,
+      "mtime": 1797405990042861548,
+      "inode": 1170723778,
+      "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+    },
+    "NVMe/rellis/MCAP-Zstd19/control.mcap": {
+      "size": 11255521533,
+      "mtime": 1797406011029799405,
+      "inode": 2658730,
+      "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+    },
+    "NVMe/rellis/MCAP-Zstd19/catalog.zst": {
+      "size": 7109042,
+      "mtime": 1797406031287739420,
+      "inode": 2658731,
+      "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+    },
+    "HDD/rellis/MCAP-LZ4/control.mcap": {
+      "size": 15646760067,
+      "mtime": 1797400385891395336,
+      "inode": 66618374,
+      "sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c"
+    },
+    "HDD/rellis/MCAP-LZ4/catalog.zst": {
+      "size": 7109837,
+      "mtime": 1797400532322059374,
+      "inode": 66618375,
+      "sha256": "bedf150f9aacb85138696ffdbcced21aab67e59e0724b52aedf9bd61b1af61a1"
+    },
+    "NVMe/rellis/MCAP-LZ4/control.mcap": {
+      "size": 15646760067,
+      "mtime": 1797400568774973277,
+      "inode": 2658617,
+      "sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c"
+    },
+    "NVMe/rellis/MCAP-LZ4/catalog.zst": {
+      "size": 7109837,
+      "mtime": 1797400595643909816,
+      "inode": 2658618,
+      "sha256": "bedf150f9aacb85138696ffdbcced21aab67e59e0724b52aedf9bd61b1af61a1"
+    },
+    "HDD/geode/DREAM/0.bin": {
+      "size": 916847944,
+      "mtime": 1797401387182066172,
+      "inode": 1617425585,
+      "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+    },
+    "HDD/geode/DREAM/1.bin": {
+      "size": 71126315,
+      "mtime": 1797401400579034878,
+      "inode": 1617425586,
+      "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+    },
+    "HDD/geode/DREAM/2.bin": {
+      "size": 59672337,
+      "mtime": 1797401401979031608,
+      "inode": 1617425587,
+      "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+    },
+    "HDD/geode/DREAM/3.bin": {
+      "size": 955585,
+      "mtime": 1797401403133028912,
+      "inode": 1617425588,
+      "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+    },
+    "HDD/geode/DREAM/4.bin": {
+      "size": 249941531,
+      "mtime": 1797401403659027684,
+      "inode": 1617425589,
+      "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+    },
+    "HDD/geode/DREAM/5.bin": {
+      "size": 260657974,
+      "mtime": 1797401408071017378,
+      "inode": 1617425590,
+      "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+    },
+    "HDD/geode/DREAM/6.bin": {
+      "size": 1092033,
+      "mtime": 1797401412237007646,
+      "inode": 1617425591,
+      "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+    },
+    "HDD/geode/DREAM/catalog.sqlite": {
+      "size": 7532544,
+      "mtime": 1797401412341007403,
+      "inode": 1617425592,
+      "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+    },
+    "NVMe/geode/DREAM/0.bin": {
+      "size": 916847944,
+      "mtime": 1797401413890003785,
+      "inode": 2658666,
+      "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+    },
+    "NVMe/geode/DREAM/1.bin": {
+      "size": 71126315,
+      "mtime": 1797401415293000508,
+      "inode": 2658667,
+      "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+    },
+    "NVMe/geode/DREAM/2.bin": {
+      "size": 59672337,
+      "mtime": 1797401415501000022,
+      "inode": 2658668,
+      "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+    },
+    "NVMe/geode/DREAM/3.bin": {
+      "size": 955585,
+      "mtime": 1797401415594999802,
+      "inode": 2658669,
+      "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+    },
+    "NVMe/geode/DREAM/4.bin": {
+      "size": 249941531,
+      "mtime": 1797401415951998968,
+      "inode": 2658670,
+      "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+    },
+    "NVMe/geode/DREAM/5.bin": {
+      "size": 260657974,
+      "mtime": 1797401416635997371,
+      "inode": 2658671,
+      "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+    },
+    "NVMe/geode/DREAM/6.bin": {
+      "size": 1092033,
+      "mtime": 1797401416996996527,
+      "inode": 2658672,
+      "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+    },
+    "NVMe/geode/DREAM/catalog.sqlite": {
+      "size": 7532544,
+      "mtime": 1797401417045996413,
+      "inode": 2658673,
+      "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+    },
+    "HDD/geode/MCAP-Zstd3/control.mcap": {
+      "size": 2354469733,
+      "mtime": 1797399362508898693,
+      "inode": 1617425567,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    "HDD/geode/MCAP-Zstd3/catalog.zst": {
+      "size": 3082157,
+      "mtime": 1797399420810762556,
+      "inode": 1617425568,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    },
+    "NVMe/geode/MCAP-Zstd3/control.mcap": {
+      "size": 2354469733,
+      "mtime": 1797399426877748390,
+      "inode": 2658584,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    "NVMe/geode/MCAP-Zstd3/catalog.zst": {
+      "size": 3082157,
+      "mtime": 1797399429120743152,
+      "inode": 2658585,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    },
+    "HDD/geode/MCAP-Zstd19/control.mcap": {
+      "size": 1945280169,
+      "mtime": 1797399267130081592,
+      "inode": 1170719251,
+      "sha256": "85534a43423d34c0ac256458eb8670c22cf58a455a7fedf6256962b0f353506c"
+    },
+    "HDD/geode/MCAP-Zstd19/catalog.zst": {
+      "size": 3081316,
+      "mtime": 1797399288576054807,
+      "inode": 1170719252,
+      "sha256": "97725a4182c3c1f7039cd67104e9ee40c504221ff880a01d257799585a0d6d34"
+    },
+    "NVMe/geode/MCAP-Zstd19/control.mcap": {
+      "size": 1945280169,
+      "mtime": 1797399293946048100,
+      "inode": 2658581,
+      "sha256": "85534a43423d34c0ac256458eb8670c22cf58a455a7fedf6256962b0f353506c"
+    },
+    "NVMe/geode/MCAP-Zstd19/catalog.zst": {
+      "size": 3081316,
+      "mtime": 1797399296195045291,
+      "inode": 2658582,
+      "sha256": "97725a4182c3c1f7039cd67104e9ee40c504221ff880a01d257799585a0d6d34"
+    },
+    "HDD/geode/MCAP-LZ4/control.mcap": {
+      "size": 3039605955,
+      "mtime": 1797400602526893560,
+      "inode": 555438119,
+      "sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02"
+    },
+    "HDD/geode/MCAP-LZ4/catalog.zst": {
+      "size": 3082523,
+      "mtime": 1797400631121826022,
+      "inode": 555438120,
+      "sha256": "852cf05c31fab6d37f38d823dc429cf1131ad36d76730d3e32a4637efdbcb662"
+    },
+    "NVMe/geode/MCAP-LZ4/control.mcap": {
+      "size": 3039605955,
+      "mtime": 1797400637372811258,
+      "inode": 2658620,
+      "sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02"
+    },
+    "NVMe/geode/MCAP-LZ4/catalog.zst": {
+      "size": 3082523,
+      "mtime": 1797400640674803459,
+      "inode": 2658621,
+      "sha256": "852cf05c31fab6d37f38d823dc429cf1131ad36d76730d3e32a4637efdbcb662"
+    },
+    "HDD/narrowwide/DREAM/0.bin": {
+      "size": 563523874,
+      "mtime": 1797401418182993757,
+      "inode": 66618383,
+      "sha256": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1"
+    },
+    "HDD/narrowwide/DREAM/1.bin": {
+      "size": 409168096,
+      "mtime": 1797401424190979723,
+      "inode": 66618384,
+      "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+    },
+    "HDD/narrowwide/DREAM/2.bin": {
+      "size": 148054,
+      "mtime": 1797401428345970017,
+      "inode": 66618385,
+      "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+    },
+    "HDD/narrowwide/DREAM/3.bin": {
+      "size": 5490104,
+      "mtime": 1797401428539969564,
+      "inode": 66618386,
+      "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+    },
+    "HDD/narrowwide/DREAM/catalog.sqlite": {
+      "size": 17788928,
+      "mtime": 1797401428751969069,
+      "inode": 66618387,
+      "sha256": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e"
+    },
+    "NVMe/narrowwide/DREAM/0.bin": {
+      "size": 563523874,
+      "mtime": 1797401429955966256,
+      "inode": 2658675,
+      "sha256": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1"
+    },
+    "NVMe/narrowwide/DREAM/1.bin": {
+      "size": 409168096,
+      "mtime": 1797401431360962974,
+      "inode": 2658676,
+      "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+    },
+    "NVMe/narrowwide/DREAM/2.bin": {
+      "size": 148054,
+      "mtime": 1797401431940961620,
+      "inode": 2658677,
+      "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+    },
+    "NVMe/narrowwide/DREAM/3.bin": {
+      "size": 5490104,
+      "mtime": 1797401431960961573,
+      "inode": 2658678,
+      "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+    },
+    "NVMe/narrowwide/DREAM/catalog.sqlite": {
+      "size": 17788928,
+      "mtime": 1797401432016961442,
+      "inode": 2658679,
+      "sha256": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e"
+    },
+    "HDD/narrowwide/MCAP-Zstd3/control.mcap": {
+      "size": 1635231242,
+      "mtime": 1797399871962640266,
+      "inode": 1617425570,
+      "sha256": "fda98a02564c6d13e7ac1cd9a34a8b2532a832d7010851d05ef44f3ee8bd4e9b"
+    },
+    "HDD/narrowwide/MCAP-Zstd3/catalog.zst": {
+      "size": 7667418,
+      "mtime": 1797399895681580497,
+      "inode": 1617425571,
+      "sha256": "907cd53aee0ef5acd84dadd8ce00773c8d56c041da457bfb8406875a8f350c75"
+    },
+    "NVMe/narrowwide/MCAP-Zstd3/control.mcap": {
+      "size": 1635231242,
+      "mtime": 1797399899358571231,
+      "inode": 2658594,
+      "sha256": "fda98a02564c6d13e7ac1cd9a34a8b2532a832d7010851d05ef44f3ee8bd4e9b"
+    },
+    "NVMe/narrowwide/MCAP-Zstd3/catalog.zst": {
+      "size": 7667418,
+      "mtime": 1797399901218566544,
+      "inode": 2658595,
+      "sha256": "907cd53aee0ef5acd84dadd8ce00773c8d56c041da457bfb8406875a8f350c75"
+    },
+    "HDD/narrowwide/MCAP-Zstd19/control.mcap": {
+      "size": 1497009393,
+      "mtime": 1797398570749728771,
+      "inode": 1170719248,
+      "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+    },
+    "HDD/narrowwide/MCAP-Zstd19/catalog.zst": {
+      "size": 7668693,
+      "mtime": 1797398588403685258,
+      "inode": 1170719249,
+      "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+    },
+    "NVMe/narrowwide/MCAP-Zstd19/control.mcap": {
+      "size": 1497009393,
+      "mtime": 1797398591916676599,
+      "inode": 2624111,
+      "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+    },
+    "NVMe/narrowwide/MCAP-Zstd19/catalog.zst": {
+      "size": 7668693,
+      "mtime": 1797398593820671907,
+      "inode": 2624115,
+      "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+    },
+    "HDD/narrowwide/MCAP-LZ4/control.mcap": {
+      "size": 1871062864,
+      "mtime": 1797400644728793885,
+      "inode": 1170719261,
+      "sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2"
+    },
+    "HDD/narrowwide/MCAP-LZ4/catalog.zst": {
+      "size": 7668533,
+      "mtime": 1797400664133748053,
+      "inode": 1170719262,
+      "sha256": "92bdd02ef8481341384ad33aad5b2f0d70d93640606da70a3128d507a6d0375f"
+    },
+    "NVMe/narrowwide/MCAP-LZ4/control.mcap": {
+      "size": 1871062864,
+      "mtime": 1797400667145740939,
+      "inode": 2658623,
+      "sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2"
+    },
+    "NVMe/narrowwide/MCAP-LZ4/catalog.zst": {
+      "size": 7668533,
+      "mtime": 1797400669447735502,
+      "inode": 2658624,
+      "sha256": "92bdd02ef8481341384ad33aad5b2f0d70d93640606da70a3128d507a6d0375f"
+    },
+    "HDD/urbannav/DREAM/0.bin": {
+      "size": 10449051,
+      "mtime": 1797404891970973718,
+      "inode": 555438138,
+      "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+    },
+    "HDD/urbannav/DREAM/1.bin": {
+      "size": 718755421,
+      "mtime": 1797404893421969719,
+      "inode": 555438139,
+      "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+    },
+    "HDD/urbannav/DREAM/2.bin": {
+      "size": 43372,
+      "mtime": 1797404900359950599,
+      "inode": 555438140,
+      "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+    },
+    "HDD/urbannav/DREAM/3.bin": {
+      "size": 381653834,
+      "mtime": 1797404900887949144,
+      "inode": 555438141,
+      "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+    },
+    "HDD/urbannav/DREAM/4.bin": {
+      "size": 16598,
+      "mtime": 1797404904613938876,
+      "inode": 555438142,
+      "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+    },
+    "HDD/urbannav/DREAM/5.bin": {
+      "size": 1748524067,
+      "mtime": 1797404907962929647,
+      "inode": 555438143,
+      "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+    },
+    "HDD/urbannav/DREAM/6.bin": {
+      "size": 134756,
+      "mtime": 1797404924938882865,
+      "inode": 555442560,
+      "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+    },
+    "HDD/urbannav/DREAM/7.bin": {
+      "size": 953379386,
+      "mtime": 1797404926750877872,
+      "inode": 555442561,
+      "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+    },
+    "HDD/urbannav/DREAM/8.bin": {
+      "size": 137545,
+      "mtime": 1797404935979852438,
+      "inode": 555442562,
+      "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+    },
+    "HDD/urbannav/DREAM/9.bin": {
+      "size": 939170682,
+      "mtime": 1797404937786847459,
+      "inode": 555442563,
+      "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+    },
+    "HDD/urbannav/DREAM/catalog.sqlite": {
+      "size": 30629888,
+      "mtime": 1797404947234821422,
+      "inode": 555442564,
+      "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+    },
+    "NVMe/urbannav/DREAM/0.bin": {
+      "size": 10449051,
+      "mtime": 1797404947751819997,
+      "inode": 2658718,
+      "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+    },
+    "NVMe/urbannav/DREAM/1.bin": {
+      "size": 718755421,
+      "mtime": 1797404949312815695,
+      "inode": 2658719,
+      "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+    },
+    "NVMe/urbannav/DREAM/2.bin": {
+      "size": 43372,
+      "mtime": 1797404950160813359,
+      "inode": 2658720,
+      "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+    },
+    "NVMe/urbannav/DREAM/3.bin": {
+      "size": 381653834,
+      "mtime": 1797404950980811099,
+      "inode": 2658721,
+      "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+    },
+    "NVMe/urbannav/DREAM/4.bin": {
+      "size": 16598,
+      "mtime": 1797404951449809806,
+      "inode": 2658722,
+      "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+    },
+    "NVMe/urbannav/DREAM/5.bin": {
+      "size": 1748524067,
+      "mtime": 1797404954397801682,
+      "inode": 2658723,
+      "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+    },
+    "NVMe/urbannav/DREAM/6.bin": {
+      "size": 134756,
+      "mtime": 1797404956371796243,
+      "inode": 2658724,
+      "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+    },
+    "NVMe/urbannav/DREAM/7.bin": {
+      "size": 953379386,
+      "mtime": 1797404957738792475,
+      "inode": 2658725,
+      "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+    },
+    "NVMe/urbannav/DREAM/8.bin": {
+      "size": 137545,
+      "mtime": 1797404958807789529,
+      "inode": 2658726,
+      "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+    },
+    "NVMe/urbannav/DREAM/9.bin": {
+      "size": 939170682,
+      "mtime": 1797404959951786377,
+      "inode": 2658727,
+      "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+    },
+    "NVMe/urbannav/DREAM/catalog.sqlite": {
+      "size": 30629888,
+      "mtime": 1797404961148783078,
+      "inode": 2658728,
+      "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+    },
+    "HDD/urbannav/MCAP-Zstd3/control.mcap": {
+      "size": 9132814005,
+      "mtime": 1797399956885426286,
+      "inode": 555438113,
+      "sha256": "546c31d2460019ccdc8ce774face44995d24933161484f486fdb8834d7c29bea"
+    },
+    "HDD/urbannav/MCAP-Zstd3/catalog.zst": {
+      "size": 13950214,
+      "mtime": 1797400055838177194,
+      "inode": 555438114,
+      "sha256": "eb5e9a46f71e5e6890fdc4c1b1ec7295a909318730c43e4b9922b675fa68f322"
+    },
+    "NVMe/urbannav/MCAP-Zstd3/control.mcap": {
+      "size": 9132814005,
+      "mtime": 1797400078221120850,
+      "inode": 2658598,
+      "sha256": "546c31d2460019ccdc8ce774face44995d24933161484f486fdb8834d7c29bea"
+    },
+    "NVMe/urbannav/MCAP-Zstd3/catalog.zst": {
+      "size": 13950214,
+      "mtime": 1797400091557087280,
+      "inode": 2658599,
+      "sha256": "eb5e9a46f71e5e6890fdc4c1b1ec7295a909318730c43e4b9922b675fa68f322"
+    },
+    "HDD/urbannav/MCAP-Zstd19/control.mcap": {
+      "size": 7532416501,
+      "mtime": 1797402827950615576,
+      "inode": 555438135,
+      "sha256": "e500019e7837988cbebbdae6e6381e0d4f2aa4f3f4aa7ec402da90ad2c3062f7"
+    },
+    "HDD/urbannav/MCAP-Zstd19/catalog.zst": {
+      "size": 13950112,
+      "mtime": 1797402899693440938,
+      "inode": 555438136,
+      "sha256": "b4e23644d33b03aad84834f4a1bbe4795b969e720e3ce25ca0e29615d0fb9166"
+    },
+    "NVMe/urbannav/MCAP-Zstd19/control.mcap": {
+      "size": 7532416501,
+      "mtime": 1797402915973401309,
+      "inode": 2658702,
+      "sha256": "e500019e7837988cbebbdae6e6381e0d4f2aa4f3f4aa7ec402da90ad2c3062f7"
+    },
+    "NVMe/urbannav/MCAP-Zstd19/catalog.zst": {
+      "size": 13950112,
+      "mtime": 1797402925130379019,
+      "inode": 2658596,
+      "sha256": "b4e23644d33b03aad84834f4a1bbe4795b969e720e3ce25ca0e29615d0fb9166"
+    },
+    "HDD/urbannav/MCAP-LZ4/control.mcap": {
+      "size": 11668299064,
+      "mtime": 1797400786904463755,
+      "inode": 1617425579,
+      "sha256": "d3fd8f61f807f589c41af39df50b120cb0af0fadc0b3dd1105febc1b939145b7"
+    },
+    "HDD/urbannav/MCAP-LZ4/catalog.zst": {
+      "size": 13951519,
+      "mtime": 1797400988689004469,
+      "inode": 1617425580,
+      "sha256": "6fe583532d2cd197e2ab5da50dbfb0fde504a7c814f908b565431757f2bd6cf6"
+    },
+    "NVMe/urbannav/MCAP-LZ4/control.mcap": {
+      "size": 11668299064,
+      "mtime": 1797401016653938312,
+      "inode": 2658626,
+      "sha256": "d3fd8f61f807f589c41af39df50b120cb0af0fadc0b3dd1105febc1b939145b7"
+    },
+    "NVMe/urbannav/MCAP-LZ4/catalog.zst": {
+      "size": 13951519,
+      "mtime": 1797401033368898769,
+      "inode": 2658616,
+      "sha256": "6fe583532d2cd197e2ab5da50dbfb0fde504a7c814f908b565431757f2bd6cf6"
+    },
+    "HDD/citrusfarm/DREAM/0.bin": {
+      "size": 749751937,
+      "mtime": 1797404179232047992,
+      "inode": 1617425598,
+      "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+    },
+    "HDD/citrusfarm/DREAM/1.bin": {
+      "size": 312975629,
+      "mtime": 1797404190031018522,
+      "inode": 1617425599,
+      "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+    },
+    "HDD/citrusfarm/DREAM/2.bin": {
+      "size": 462762154,
+      "mtime": 1797404195517003551,
+      "inode": 1617493184,
+      "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+    },
+    "HDD/citrusfarm/DREAM/3.bin": {
+      "size": 455423599,
+      "mtime": 1797404203293982327,
+      "inode": 1617493185,
+      "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+    },
+    "HDD/citrusfarm/DREAM/catalog.sqlite": {
+      "size": 290816,
+      "mtime": 1797404210400962863,
+      "inode": 1617493186,
+      "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+    },
+    "NVMe/citrusfarm/DREAM/0.bin": {
+      "size": 749751937,
+      "mtime": 1797404211682958679,
+      "inode": 2658708,
+      "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+    },
+    "NVMe/citrusfarm/DREAM/1.bin": {
+      "size": 312975629,
+      "mtime": 1797404213147953897,
+      "inode": 2658709,
+      "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+    },
+    "NVMe/citrusfarm/DREAM/2.bin": {
+      "size": 462762154,
+      "mtime": 1797404214185950509,
+      "inode": 2658710,
+      "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+    },
+    "NVMe/citrusfarm/DREAM/3.bin": {
+      "size": 455423599,
+      "mtime": 1797404215406946524,
+      "inode": 2658711,
+      "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+    },
+    "NVMe/citrusfarm/DREAM/catalog.sqlite": {
+      "size": 290816,
+      "mtime": 1797404215972944676,
+      "inode": 2658712,
+      "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+    },
+    "HDD/citrusfarm/MCAP-Zstd3/control.mcap": {
+      "size": 2549126017,
+      "mtime": 1797400099320067738,
+      "inode": 1170719257,
+      "sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd"
+    },
+    "HDD/citrusfarm/MCAP-Zstd3/catalog.zst": {
+      "size": 97224,
+      "mtime": 1797400128139995191,
+      "inode": 1170719258,
+      "sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35"
+    },
+    "NVMe/citrusfarm/MCAP-Zstd3/control.mcap": {
+      "size": 2549126017,
+      "mtime": 1797400134028980366,
+      "inode": 2658601,
+      "sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd"
+    },
+    "NVMe/citrusfarm/MCAP-Zstd3/catalog.zst": {
+      "size": 97224,
+      "mtime": 1797400136600973892,
+      "inode": 2658602,
+      "sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35"
+    },
+    "HDD/citrusfarm/MCAP-Zstd19/control.mcap": {
+      "size": 2349435383,
+      "mtime": 1797397819988475070,
+      "inode": 1170719245,
+      "sha256": "0672eb97f373c51fd401de658a5fc82cc4a567326d1664992db0fbadbef3c3e3"
+    },
+    "HDD/citrusfarm/MCAP-Zstd19/catalog.zst": {
+      "size": 97187,
+      "mtime": 1797397846977409900,
+      "inode": 1170719246,
+      "sha256": "b5607f68f13c9a5ce68437a484a0266fde16cd07bbb207c36b839024fb6099f0"
+    },
+    "NVMe/citrusfarm/MCAP-Zstd19/control.mcap": {
+      "size": 2349435383,
+      "mtime": 1797397850720400936,
+      "inode": 2623903,
+      "sha256": "0672eb97f373c51fd401de658a5fc82cc4a567326d1664992db0fbadbef3c3e3"
+    },
+    "NVMe/citrusfarm/MCAP-Zstd19/catalog.zst": {
+      "size": 97187,
+      "mtime": 1797397853578394092,
+      "inode": 2623905,
+      "sha256": "b5607f68f13c9a5ce68437a484a0266fde16cd07bbb207c36b839024fb6099f0"
+    },
+    "HDD/citrusfarm/MCAP-LZ4/control.mcap": {
+      "size": 3310712253,
+      "mtime": 1797401040446882024,
+      "inode": 66618377,
+      "sha256": "87e85113e4df6812abd24e9a25eada46ae3c0a2846cd1055ace332b45002b626"
+    },
+    "HDD/citrusfarm/MCAP-LZ4/catalog.zst": {
+      "size": 97297,
+      "mtime": 1797401070319811353,
+      "inode": 66618378,
+      "sha256": "2dca4839b603b01068a6d20f742d9c4bcee7cd3d0a132a953eaa00c6dde741e0"
+    },
+    "NVMe/citrusfarm/MCAP-LZ4/control.mcap": {
+      "size": 3310712253,
+      "mtime": 1797401077916793381,
+      "inode": 2658629,
+      "sha256": "87e85113e4df6812abd24e9a25eada46ae3c0a2846cd1055ace332b45002b626"
+    },
+    "NVMe/citrusfarm/MCAP-LZ4/catalog.zst": {
+      "size": 97297,
+      "mtime": 1797401081206785597,
+      "inode": 2658630,
+      "sha256": "2dca4839b603b01068a6d20f742d9c4bcee7cd3d0a132a953eaa00c6dde741e0"
+    },
+    "HDD/tum-freiburg3-far/DREAM/0.bin": {
+      "size": 6884,
+      "mtime": 1797401432057961346,
+      "inode": 555438128,
+      "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+    },
+    "HDD/tum-freiburg3-far/DREAM/1.bin": {
+      "size": 16878126,
+      "mtime": 1797401432258960877,
+      "inode": 555438129,
+      "sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513"
+    },
+    "HDD/tum-freiburg3-far/DREAM/2.bin": {
+      "size": 6997,
+      "mtime": 1797401432536960227,
+      "inode": 555438130,
+      "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+    },
+    "HDD/tum-freiburg3-far/DREAM/3.bin": {
+      "size": 255164271,
+      "mtime": 1797401433062958999,
+      "inode": 555438131,
+      "sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66"
+    },
+    "HDD/tum-freiburg3-far/DREAM/4.bin": {
+      "size": 113244,
+      "mtime": 1797401435800952603,
+      "inode": 555438132,
+      "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+    },
+    "HDD/tum-freiburg3-far/DREAM/catalog.sqlite": {
+      "size": 696320,
+      "mtime": 1797401435979952185,
+      "inode": 555438133,
+      "sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/0.bin": {
+      "size": 6884,
+      "mtime": 1797401436096951912,
+      "inode": 2658681,
+      "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/1.bin": {
+      "size": 16878126,
+      "mtime": 1797401436146951795,
+      "inode": 2658682,
+      "sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/2.bin": {
+      "size": 6997,
+      "mtime": 1797401436205951657,
+      "inode": 2658683,
+      "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/3.bin": {
+      "size": 255164271,
+      "mtime": 1797401436597950741,
+      "inode": 2658684,
+      "sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/4.bin": {
+      "size": 113244,
+      "mtime": 1797401436949949919,
+      "inode": 2658685,
+      "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+    },
+    "NVMe/tum-freiburg3-far/DREAM/catalog.sqlite": {
+      "size": 696320,
+      "mtime": 1797401436969949872,
+      "inode": 2658686,
+      "sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f"
+    },
+    "HDD/tum-freiburg3-far/MCAP-Zstd3/control.mcap": {
+      "size": 323841261,
+      "mtime": 1797400137203972374,
+      "inode": 1617425573,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    "HDD/tum-freiburg3-far/MCAP-Zstd3/catalog.zst": {
+      "size": 277581,
+      "mtime": 1797400140952962937,
+      "inode": 1617425574,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-Zstd3/control.mcap": {
+      "size": 323841261,
+      "mtime": 1797400141520961507,
+      "inode": 2658604,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-Zstd3/catalog.zst": {
+      "size": 277581,
+      "mtime": 1797400141919960503,
+      "inode": 2658605,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    },
+    "HDD/tum-freiburg3-far/MCAP-Zstd19/control.mcap": {
+      "size": 259481539,
+      "mtime": 1797399105383374084,
+      "inode": 66561852,
+      "sha256": "561cddab2cc58b0bb159ea73eda3a631b7a545174f5ba35d36eecfdece1fd6c3"
+    },
+    "HDD/tum-freiburg3-far/MCAP-Zstd19/catalog.zst": {
+      "size": 277576,
+      "mtime": 1797399108323366614,
+      "inode": 66561853,
+      "sha256": "c56224aa6426f84b06ea153d36d7714fd2793d3f3181e3d3f8d8c29803fa0f7c"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-Zstd19/control.mcap": {
+      "size": 259481539,
+      "mtime": 1797399108901365146,
+      "inode": 2656149,
+      "sha256": "561cddab2cc58b0bb159ea73eda3a631b7a545174f5ba35d36eecfdece1fd6c3"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-Zstd19/catalog.zst": {
+      "size": 277576,
+      "mtime": 1797399109241364282,
+      "inode": 2656261,
+      "sha256": "c56224aa6426f84b06ea153d36d7714fd2793d3f3181e3d3f8d8c29803fa0f7c"
+    },
+    "HDD/tum-freiburg3-far/MCAP-LZ4/control.mcap": {
+      "size": 492811812,
+      "mtime": 1797401082145783376,
+      "inode": 555438122,
+      "sha256": "037c056b9855794ea36132ec253928c114bf97a05b2309eb52325a61a749c68c"
+    },
+    "HDD/tum-freiburg3-far/MCAP-LZ4/catalog.zst": {
+      "size": 277625,
+      "mtime": 1797401087171771486,
+      "inode": 555438123,
+      "sha256": "015f74d7e555b4f470b1f49bd7a372177f97ee39c064c80f7c5afb0a0f1a63ae"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-LZ4/control.mcap": {
+      "size": 492811812,
+      "mtime": 1797401088097769295,
+      "inode": 2658632,
+      "sha256": "037c056b9855794ea36132ec253928c114bf97a05b2309eb52325a61a749c68c"
+    },
+    "NVMe/tum-freiburg3-far/MCAP-LZ4/catalog.zst": {
+      "size": 277625,
+      "mtime": 1797401088729767800,
+      "inode": 2658633,
+      "sha256": "015f74d7e555b4f470b1f49bd7a372177f97ee39c064c80f7c5afb0a0f1a63ae"
+    },
+    "HDD/cmht/DREAM/0.bin": {
+      "size": 587327572,
+      "mtime": 1797401497996807319,
+      "inode": 1170719286,
+      "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+    },
+    "HDD/cmht/DREAM/1.bin": {
+      "size": 9055,
+      "mtime": 1797401505960788789,
+      "inode": 1170719287,
+      "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+    },
+    "HDD/cmht/DREAM/2.bin": {
+      "size": 124679674,
+      "mtime": 1797401506253788107,
+      "inode": 1170719288,
+      "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+    },
+    "HDD/cmht/DREAM/3.bin": {
+      "size": 32216,
+      "mtime": 1797401507877784332,
+      "inode": 1170719289,
+      "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+    },
+    "HDD/cmht/DREAM/4.bin": {
+      "size": 389851096,
+      "mtime": 1797401508425783058,
+      "inode": 1170719290,
+      "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+    },
+    "HDD/cmht/DREAM/5.bin": {
+      "size": 16039882,
+      "mtime": 1797401513119772146,
+      "inode": 1170719291,
+      "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+    },
+    "HDD/cmht/DREAM/catalog.sqlite": {
+      "size": 876544,
+      "mtime": 1797401513626770967,
+      "inode": 1170719292,
+      "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+    },
+    "NVMe/cmht/DREAM/0.bin": {
+      "size": 587327572,
+      "mtime": 1797401514799768240,
+      "inode": 2658688,
+      "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+    },
+    "NVMe/cmht/DREAM/1.bin": {
+      "size": 9055,
+      "mtime": 1797401515558766476,
+      "inode": 2658689,
+      "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+    },
+    "NVMe/cmht/DREAM/2.bin": {
+      "size": 124679674,
+      "mtime": 1797401515909765660,
+      "inode": 2658690,
+      "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+    },
+    "NVMe/cmht/DREAM/3.bin": {
+      "size": 32216,
+      "mtime": 1797401516099765218,
+      "inode": 2658691,
+      "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+    },
+    "NVMe/cmht/DREAM/4.bin": {
+      "size": 389851096,
+      "mtime": 1797401516937763270,
+      "inode": 2658692,
+      "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+    },
+    "NVMe/cmht/DREAM/5.bin": {
+      "size": 16039882,
+      "mtime": 1797401517474762021,
+      "inode": 2658693,
+      "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+    },
+    "NVMe/cmht/DREAM/catalog.sqlite": {
+      "size": 876544,
+      "mtime": 1797401517523761907,
+      "inode": 2658694,
+      "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+    },
+    "HDD/cmht/MCAP-Zstd3/control.mcap": {
+      "size": 1386441882,
+      "mtime": 1797400145270952067,
+      "inode": 66618371,
+      "sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274"
+    },
+    "HDD/cmht/MCAP-Zstd3/catalog.zst": {
+      "size": 354272,
+      "mtime": 1797400156521923745,
+      "inode": 66618372,
+      "sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170"
+    },
+    "NVMe/cmht/MCAP-Zstd3/control.mcap": {
+      "size": 1386441882,
+      "mtime": 1797400158865917845,
+      "inode": 2658607,
+      "sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274"
+    },
+    "NVMe/cmht/MCAP-Zstd3/catalog.zst": {
+      "size": 354272,
+      "mtime": 1797400160570913553,
+      "inode": 2658608,
+      "sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170"
+    },
+    "HDD/cmht/MCAP-Zstd19/control.mcap": {
+      "size": 1134344293,
+      "mtime": 1797397438590250333,
+      "inode": 66561846,
+      "sha256": "25e1560dafd3915fa49e40271e84ec8793aa4ea9235eb3d3fa9c0f03c2c22441"
+    },
+    "HDD/cmht/MCAP-Zstd19/catalog.zst": {
+      "size": 354283,
+      "mtime": 1797397449033236780,
+      "inode": 66561847,
+      "sha256": "d1a95b74f91530bfd8cf9fe8a755686ade865f222cd73c389262c93cc382a4f1"
+    },
+    "NVMe/cmht/MCAP-Zstd19/control.mcap": {
+      "size": 1134344293,
+      "mtime": 1797397450931234317,
+      "inode": 2623502,
+      "sha256": "25e1560dafd3915fa49e40271e84ec8793aa4ea9235eb3d3fa9c0f03c2c22441"
+    },
+    "NVMe/cmht/MCAP-Zstd19/catalog.zst": {
+      "size": 354283,
+      "mtime": 1797397452341232487,
+      "inode": 2623517,
+      "sha256": "d1a95b74f91530bfd8cf9fe8a755686ade865f222cd73c389262c93cc382a4f1"
+    },
+    "HDD/cmht/MCAP-LZ4/control.mcap": {
+      "size": 1890259631,
+      "mtime": 1797401092287759383,
+      "inode": 1170719264,
+      "sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d"
+    },
+    "HDD/cmht/MCAP-LZ4/catalog.zst": {
+      "size": 354322,
+      "mtime": 1797401114432706994,
+      "inode": 1170719265,
+      "sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65"
+    },
+    "NVMe/cmht/MCAP-LZ4/control.mcap": {
+      "size": 1890259631,
+      "mtime": 1797401117518699693,
+      "inode": 2658635,
+      "sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d"
+    },
+    "NVMe/cmht/MCAP-LZ4/catalog.zst": {
+      "size": 354322,
+      "mtime": 1797401119772694361,
+      "inode": 2658636,
+      "sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65"
+    },
+    "HDD/openloris-office/DREAM/0.bin": {
+      "size": 569723097,
+      "mtime": 1797402294214922380,
+      "inode": 66618389,
+      "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+    },
+    "HDD/openloris-office/DREAM/catalog.sqlite": {
+      "size": 204800,
+      "mtime": 1797402299848908674,
+      "inode": 66618390,
+      "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+    },
+    "NVMe/openloris-office/DREAM/0.bin": {
+      "size": 569723097,
+      "mtime": 1797402300755906468,
+      "inode": 2658699,
+      "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+    },
+    "NVMe/openloris-office/DREAM/catalog.sqlite": {
+      "size": 204800,
+      "mtime": 1797402301465904741,
+      "inode": 2658700,
+      "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+    },
+    "HDD/openloris-office/MCAP-Zstd3/control.mcap": {
+      "size": 703258862,
+      "mtime": 1797399460752666135,
+      "inode": 66561855,
+      "sha256": "332655b775b60c102a515e04152a8abec558fff05e3b71b65c93b53f90013dd4"
+    },
+    "HDD/openloris-office/MCAP-Zstd3/catalog.zst": {
+      "size": 74595,
+      "mtime": 1797399467444649747,
+      "inode": 66618368,
+      "sha256": "24bc1f82fa683537746859352935ab273bd8610291c67e9f65dc1a12d8418c58"
+    },
+    "NVMe/openloris-office/MCAP-Zstd3/control.mcap": {
+      "size": 703258862,
+      "mtime": 1797399468638646823,
+      "inode": 2658587,
+      "sha256": "332655b775b60c102a515e04152a8abec558fff05e3b71b65c93b53f90013dd4"
+    },
+    "NVMe/openloris-office/MCAP-Zstd3/catalog.zst": {
+      "size": 74595,
+      "mtime": 1797399469578644521,
+      "inode": 2658588,
+      "sha256": "24bc1f82fa683537746859352935ab273bd8610291c67e9f65dc1a12d8418c58"
+    },
+    "HDD/openloris-office/MCAP-Zstd19/control.mcap": {
+      "size": 533779531,
+      "mtime": 1797396495554398593,
+      "inode": 1170719241,
+      "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+    },
+    "HDD/openloris-office/MCAP-Zstd19/catalog.zst": {
+      "size": 74581,
+      "mtime": 1797396502001377995,
+      "inode": 1170719242,
+      "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+    },
+    "NVMe/openloris-office/MCAP-Zstd19/control.mcap": {
+      "size": 533779531,
+      "mtime": 1797396502940374994,
+      "inode": 2623419,
+      "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+    },
+    "NVMe/openloris-office/MCAP-Zstd19/catalog.zst": {
+      "size": 74581,
+      "mtime": 1797396503646372739,
+      "inode": 2623420,
+      "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+    },
+    "HDD/openloris-office/MCAP-LZ4/control.mcap": {
+      "size": 872495953,
+      "mtime": 1797401121738689710,
+      "inode": 1617425582,
+      "sha256": "b7d469c06c14e47af61ce6ac76c0cc7fd0a3f0ec64be0bcba08c25dbfacfd13f"
+    },
+    "HDD/openloris-office/MCAP-LZ4/catalog.zst": {
+      "size": 74635,
+      "mtime": 1797401133641661551,
+      "inode": 1617425583,
+      "sha256": "cd16ab5c5dba6a2521c5cdae54358cdb62ad8b4fbaf716d740b0b73b50a02bbe"
+    },
+    "NVMe/openloris-office/MCAP-LZ4/control.mcap": {
+      "size": 872495953,
+      "mtime": 1797401134933658494,
+      "inode": 2658638,
+      "sha256": "b7d469c06c14e47af61ce6ac76c0cc7fd0a3f0ec64be0bcba08c25dbfacfd13f"
+    },
+    "NVMe/openloris-office/MCAP-LZ4/catalog.zst": {
+      "size": 74635,
+      "mtime": 1797401136003655963,
+      "inode": 2658639,
+      "sha256": "cd16ab5c5dba6a2521c5cdae54358cdb62ad8b4fbaf716d740b0b73b50a02bbe"
+    },
+    "HDD/euroc/DREAM/0.bin": {
+      "size": 533778584,
+      "mtime": 1797404367221459470,
+      "inode": 66618392,
+      "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+    },
+    "HDD/euroc/DREAM/1.bin": {
+      "size": 530934587,
+      "mtime": 1797404373226441799,
+      "inode": 66618393,
+      "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+    },
+    "HDD/euroc/DREAM/catalog.sqlite": {
+      "size": 1142784,
+      "mtime": 1797404378227427083,
+      "inode": 66618394,
+      "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+    },
+    "NVMe/euroc/DREAM/0.bin": {
+      "size": 533778584,
+      "mtime": 1797404379191424247,
+      "inode": 2658714,
+      "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+    },
+    "NVMe/euroc/DREAM/1.bin": {
+      "size": 530934587,
+      "mtime": 1797404380639419986,
+      "inode": 2658715,
+      "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+    },
+    "NVMe/euroc/DREAM/catalog.sqlite": {
+      "size": 1142784,
+      "mtime": 1797404381270418129,
+      "inode": 2658716,
+      "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+    },
+    "HDD/euroc/MCAP-Zstd3/control.mcap": {
+      "size": 1650459036,
+      "mtime": 1797400165391901417,
+      "inode": 555438116,
+      "sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba"
+    },
+    "HDD/euroc/MCAP-Zstd3/catalog.zst": {
+      "size": 413203,
+      "mtime": 1797400187564845602,
+      "inode": 555438117,
+      "sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479"
+    },
+    "NVMe/euroc/MCAP-Zstd3/control.mcap": {
+      "size": 1650459036,
+      "mtime": 1797400192435833340,
+      "inode": 2658610,
+      "sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba"
+    },
+    "NVMe/euroc/MCAP-Zstd3/catalog.zst": {
+      "size": 413203,
+      "mtime": 1797400194372828464,
+      "inode": 2658611,
+      "sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479"
+    },
+    "HDD/euroc/MCAP-Zstd19/control.mcap": {
+      "size": 1340133489,
+      "mtime": 1797398489694928550,
+      "inode": 66561849,
+      "sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11"
+    },
+    "HDD/euroc/MCAP-Zstd19/catalog.zst": {
+      "size": 413135,
+      "mtime": 1797398502414897198,
+      "inode": 66561850,
+      "sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14"
+    },
+    "NVMe/euroc/MCAP-Zstd19/control.mcap": {
+      "size": 1340133489,
+      "mtime": 1797398504779891369,
+      "inode": 2624021,
+      "sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11"
+    },
+    "NVMe/euroc/MCAP-Zstd19/catalog.zst": {
+      "size": 413135,
+      "mtime": 1797398506461887224,
+      "inode": 2624022,
+      "sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14"
+    },
+    "HDD/euroc/MCAP-LZ4/control.mcap": {
+      "size": 1928061681,
+      "mtime": 1797401139639647361,
+      "inode": 66618380,
+      "sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9"
+    },
+    "HDD/euroc/MCAP-LZ4/catalog.zst": {
+      "size": 413181,
+      "mtime": 1797401156315607910,
+      "inode": 66618381,
+      "sha256": "36c8b6a3a83cee29d003528d5e29c7a2aad7c28e073b227f7c7c9218495908c8"
+    },
+    "NVMe/euroc/MCAP-LZ4/control.mcap": {
+      "size": 1928061681,
+      "mtime": 1797401159392600631,
+      "inode": 2658641,
+      "sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9"
+    },
+    "NVMe/euroc/MCAP-LZ4/catalog.zst": {
+      "size": 413181,
+      "mtime": 1797401161640595313,
+      "inode": 2658642,
+      "sha256": "36c8b6a3a83cee29d003528d5e29c7a2aad7c28e073b227f7c7c9218495908c8"
+    },
+    "HDD/minimal-circles/DREAM/0.bin": {
+      "size": 1255560777,
+      "mtime": 1797403798238092924,
+      "inode": 1170719294,
+      "sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe"
+    },
+    "HDD/minimal-circles/DREAM/catalog.sqlite": {
+      "size": 438272,
+      "mtime": 1797403814643045947,
+      "inode": 1170719295,
+      "sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1"
+    },
+    "NVMe/minimal-circles/DREAM/0.bin": {
+      "size": 1255560777,
+      "mtime": 1797403816185041532,
+      "inode": 2658705,
+      "sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe"
+    },
+    "NVMe/minimal-circles/DREAM/catalog.sqlite": {
+      "size": 438272,
+      "mtime": 1797403817547037632,
+      "inode": 2658706,
+      "sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1"
+    },
+    "HDD/minimal-circles/MCAP-Zstd3/control.mcap": {
+      "size": 1621083814,
+      "mtime": 1797400200491813061,
+      "inode": 1617425576,
+      "sha256": "f3912a5ce8c3f5961534ebcd6b5322736a7d8a4a9064f376b1dafaa0fb9ee83f"
+    },
+    "HDD/minimal-circles/MCAP-Zstd3/catalog.zst": {
+      "size": 170400,
+      "mtime": 1797400242358716805,
+      "inode": 1617425577,
+      "sha256": "7bc75de2cf97f23e71b29d4a77b673e4bca58c5c4dad55b4144cf9bfca3bd0b2"
+    },
+    "NVMe/minimal-circles/MCAP-Zstd3/control.mcap": {
+      "size": 1621083814,
+      "mtime": 1797400248676702655,
+      "inode": 2658614,
+      "sha256": "f3912a5ce8c3f5961534ebcd6b5322736a7d8a4a9064f376b1dafaa0fb9ee83f"
+    },
+    "NVMe/minimal-circles/MCAP-Zstd3/catalog.zst": {
+      "size": 170400,
+      "mtime": 1797400250988697477,
+      "inode": 2658615,
+      "sha256": "7bc75de2cf97f23e71b29d4a77b673e4bca58c5c4dad55b4144cf9bfca3bd0b2"
+    },
+    "HDD/minimal-circles/MCAP-Zstd19/control.mcap": {
+      "size": 1231452185,
+      "mtime": 1797402089610412767,
+      "inode": 1617425594,
+      "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+    },
+    "HDD/minimal-circles/MCAP-Zstd19/catalog.zst": {
+      "size": 170431,
+      "mtime": 1797402108974366401,
+      "inode": 1617425596,
+      "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+    },
+    "NVMe/minimal-circles/MCAP-Zstd19/control.mcap": {
+      "size": 1231452185,
+      "mtime": 1797402110872361856,
+      "inode": 2658696,
+      "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+    },
+    "NVMe/minimal-circles/MCAP-Zstd19/catalog.zst": {
+      "size": 170431,
+      "mtime": 1797402112347358324,
+      "inode": 2658697,
+      "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+    },
+    "HDD/minimal-circles/MCAP-LZ4/control.mcap": {
+      "size": 2839076531,
+      "mtime": 1797401167215582124,
+      "inode": 555438125,
+      "sha256": "fe7c1d33a16f194ebec683524351aade8a2a9b59e5ab48e198fdbab6c2cd177b"
+    },
+    "HDD/minimal-circles/MCAP-LZ4/catalog.zst": {
+      "size": 170527,
+      "mtime": 1797401192708521814,
+      "inode": 555438126,
+      "sha256": "0c276f6cc328dc6af1e0041b604be50ef46842ec8eab86607e6b83654c088904"
+    },
+    "NVMe/minimal-circles/MCAP-LZ4/control.mcap": {
+      "size": 2839076531,
+      "mtime": 1797401197246511079,
+      "inode": 2658644,
+      "sha256": "fe7c1d33a16f194ebec683524351aade8a2a9b59e5ab48e198fdbab6c2cd177b"
+    },
+    "NVMe/minimal-circles/MCAP-LZ4/catalog.zst": {
+      "size": 170527,
+      "mtime": 1797401200300503854,
+      "inode": 2658645,
+      "sha256": "0c276f6cc328dc6af1e0041b604be50ef46842ec8eab86607e6b83654c088904"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "rellis",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 53809,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/rellis/MCAP-LZ4",
+  "deliveries.json": "20e179a98875bd8c06c6bd392dad458fb325a8f61fa25d144be51f70908532d0",
+  "syscalls": "c78c8ae5a28c9919a0a8b89e81c55e50534bc3e36e88f8cdf405b3482329defb",
+  "accesses.jsonl": "e3e37569649ab6a75775ab08feb08d95a44ac01487f0382250597800268d50fa",
+  "summary.json": "e0537a6dd0b3a61f32edbc859b4d91ec4fe8a4d9bd05d899da795b373bc1b36c"
+}

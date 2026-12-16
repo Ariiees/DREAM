@@ -1,0 +1,34 @@
+{
+  "0.bin": {
+    "bytes": 798737075,
+    "sha256": "ff2ebbe5215588a39fbe45f28ab3c66e45f987357da7b670bc23de562c16eca3"
+  },
+  "1.bin": {
+    "bytes": 47745853,
+    "sha256": "05e81c3d2e0de823ea33a6c616830b28acd88214c1a46be341a271ae11ab9008"
+  },
+  "2.bin": {
+    "bytes": 45240988,
+    "sha256": "821984101c4fb028a872275304ce0bd7ae480f6bdf8efdcbb9d49c39f54eb833"
+  },
+  "3.bin": {
+    "bytes": 955585,
+    "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+  },
+  "4.bin": {
+    "bytes": 249941531,
+    "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+  },
+  "5.bin": {
+    "bytes": 260657974,
+    "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+  },
+  "6.bin": {
+    "bytes": 1092033,
+    "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+  },
+  "catalog.sqlite": {
+    "bytes": 7520256,
+    "sha256": "3f39aec13f0d92e6cd7f07e69336df6870804b03e412e114aa42ea828d41c700"
+  }
+}

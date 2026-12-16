@@ -1,0 +1,65 @@
+{
+  "bytes": 11262630575,
+  "payload_B": 11255521533,
+  "catalog_B": 7109042,
+  "framing_B": 666898,
+  "native_B": {
+    "/imu/data_raw": 524339,
+    "/imu/data": 764899,
+    "/odometry/filtered": 6121743,
+    "/img_node/range_image": 65257325,
+    "/img_node/noise_image": 62793344,
+    "/img_node/intensity_image": 126686011,
+    "/os1_cloud_node/imu": 1470904,
+    "/nerian_left/camera_info": 124814,
+    "/nerian_right/camera_info": 124635,
+    "/os1_cloud_node/points": 3464336505,
+    "/vectornav/IMU": 1113123,
+    "/vectornav/Odom": 1000800,
+    "/pylon_camera_node/camera_info": 119492,
+    "/pylon_camera_node/image_raw": 2950213603,
+    "/warthog_velocity_controller/odom": 335517,
+    "/nerian_right/image_color": 2279693960,
+    "/nerian_left/image_color": 2294173621
+  },
+  "encode_cpu_s": 9905.349335982999,
+  "recording": "RELLIS",
+  "codec": "MCAP-Zstd19",
+  "topic_B": {
+    "/os1_cloud_node/points": 3464501782,
+    "/img_node/intensity_image": 126851368,
+    "/img_node/noise_image": 62958701,
+    "/img_node/range_image": 65422682,
+    "/nerian_left/image_color": 2294352530,
+    "/nerian_right/image_color": 2279872869,
+    "/pylon_camera_node/image_raw": 2950378799,
+    "/imu/data": 1453672,
+    "/imu/data_raw": 1213112,
+    "/nerian_left/camera_info": 303964,
+    "/nerian_right/camera_info": 303785,
+    "/odometry/filtered": 6944357,
+    "/os1_cloud_node/imu": 3123991,
+    "/pylon_camera_node/camera_info": 284688,
+    "/vectornav/IMU": 2055384,
+    "/vectornav/Odom": 1943061,
+    "/warthog_velocity_controller/odom": 665830
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 11255521533,
+      "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+    },
+    "catalog.zst": {
+      "bytes": 7109042,
+      "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+    }
+  },
+  "verified_messages": 96966,
+  "equal_time_positions": 2,
+  "chunks": 7430,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 93.82236594700043,
+  "file_directory": "rellis/MCAP-Zstd19"
+}

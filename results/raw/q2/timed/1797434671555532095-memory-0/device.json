@@ -1,0 +1,183 @@
+{
+  "device": "nvme0n1",
+  "start": [
+    40861554,
+    36853,
+    8349272267,
+    6422703,
+    2009226,
+    112845,
+    422644378,
+    59506199,
+    0,
+    3333649,
+    65977341,
+    0,
+    0,
+    0,
+    0,
+    300466,
+    48438
+  ],
+  "end": [
+    41954244,
+    36853,
+    8626327395,
+    6497412,
+    2009226,
+    112845,
+    422644378,
+    59506199,
+    0,
+    3366257,
+    66052051,
+    0,
+    0,
+    0,
+    0,
+    300466,
+    48438
+  ],
+  "clearance": {
+    "start": {
+      "device": "259:0",
+      "at": "2026-12-16T10:24:41-05:00",
+      "cgroups": {
+        ".": [
+          216393921536,
+          2009226
+        ],
+        "user.slice": [
+          215821586432,
+          1725927
+        ],
+        "system.slice": [
+          202736640,
+          305910
+        ],
+        "system.slice/system-systemd\\x2dfsck.slice": [
+          27152896,
+          6638
+        ],
+        "system.slice/systemd-udevd.service": [
+          0,
+          0
+        ],
+        "system.slice/mnt-storage.mount": [
+          4096,
+          1
+        ],
+        "system.slice/snapd.service": [
+          0,
+          3
+        ],
+        "system.slice/boot-efi.mount": [
+          512,
+          1
+        ],
+        "system.slice/docker-0104cd7ca48ac4f3c942a30e2f1f9b248e1c47e80e33f2486b30974367845a8c.scope": [
+          0,
+          0
+        ],
+        "system.slice/udisks2.service": [
+          0,
+          8
+        ],
+        "system.slice/systemd-logind.service": [
+          0,
+          0
+        ]
+      },
+      "stat": [
+        40861554,
+        36853,
+        8349272267,
+        6422703,
+        2009226,
+        112845,
+        422644378,
+        59506199,
+        0,
+        3333649,
+        65977341,
+        0,
+        0,
+        0,
+        0,
+        300466,
+        48438
+      ]
+    },
+    "finish": {
+      "device": "259:0",
+      "at": "2026-12-16T10:24:46-05:00",
+      "cgroups": {
+        ".": [
+          216393921536,
+          2009226
+        ],
+        "user.slice": [
+          215821586432,
+          1725927
+        ],
+        "system.slice": [
+          202736640,
+          305910
+        ],
+        "system.slice/system-systemd\\x2dfsck.slice": [
+          27152896,
+          6638
+        ],
+        "system.slice/systemd-udevd.service": [
+          0,
+          0
+        ],
+        "system.slice/mnt-storage.mount": [
+          4096,
+          1
+        ],
+        "system.slice/snapd.service": [
+          0,
+          3
+        ],
+        "system.slice/boot-efi.mount": [
+          512,
+          1
+        ],
+        "system.slice/docker-0104cd7ca48ac4f3c942a30e2f1f9b248e1c47e80e33f2486b30974367845a8c.scope": [
+          0,
+          0
+        ],
+        "system.slice/udisks2.service": [
+          0,
+          8
+        ],
+        "system.slice/systemd-logind.service": [
+          0,
+          0
+        ]
+      },
+      "stat": [
+        40861554,
+        36853,
+        8349272267,
+        6422703,
+        2009226,
+        112845,
+        422644378,
+        59506199,
+        0,
+        3333649,
+        65977341,
+        0,
+        0,
+        0,
+        0,
+        300466,
+        48438
+      ]
+    },
+    "changed": []
+  },
+  "write_bytes": 0
+}

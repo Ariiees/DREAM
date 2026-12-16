@@ -1,0 +1,19 @@
+{
+  "recording": "cmht",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 1134344293,
+      "sha256": "25e1560dafd3915fa49e40271e84ec8793aa4ea9235eb3d3fa9c0f03c2c22441"
+    },
+    "catalog.zst": {
+      "bytes": 354283,
+      "sha256": "d1a95b74f91530bfd8cf9fe8a755686ade865f222cd73c389262c93cc382a4f1"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1134698576
+}

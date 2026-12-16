@@ -1,0 +1,347 @@
+{
+  "at": "2026-12-16T10:04:22-05:00",
+  "state": {
+    "valid": true,
+    "boot": "<boot>",
+    "units": "Id=apt-daily.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290468547\nInactiveEnterTimestampMonotonic=135238714559\n\nId=apt-daily-upgrade.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290488705\nInactiveEnterTimestampMonotonic=135238715247\n\nId=update-notifier-download.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290489009\nInactiveEnterTimestampMonotonic=135238715854\n\nId=fwupd-refresh.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290489283\nInactiveEnterTimestampMonotonic=135238716460\n\nId=plocate-updatedb.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290490819\nInactiveEnterTimestampMonotonic=135238717016\n\nId=apt-daily.service\nActiveState=inactive\nActiveEnterTimestampMonotonic=0\nInactiveEnterTimestampMonotonic=126303541990\n\nId=apt-daily-upgrade.service\nActiveState=inactive\nActiveEnterTimestampMonotonic=0\nInactiveEnterTimestampMonotonic=89282837741",
+    "inhibitor": [
+      "DREAM-Q2-registered               1000 <user> 1679137 systemd-inhibit shutdown:sleep:idle                                      Full recordings and registered measurements                    block"
+    ],
+    "hold": "2026-12-16T23:24:00-05:00",
+    "pending": [],
+    "latest_change": "916  Done    2026-12-15T23:24:23-05:00  2026-12-15T23:24:23-05:00  Hold auto-refreshes for all snaps",
+    "governor": [
+      "powersave",
+      "powersave",
+      "powersave",
+      "powersave"
+    ],
+    "mounts": {
+      "HDD": "<hdd>",
+      "NVMe": "<nvme>"
+    },
+    "usb_Mbps": "5000"
+  },
+  "git": "e655b1d3111b3a56b00efdd5e68a34eb56a550e2",
+  "registration": "1f826457372ebb648216a4489325c769a04aae52",
+  "image": "sha256:62239fee10684d03ba0e7c795cbf871505676bde842c10296701b9420d779a71",
+  "design": {
+    "units": "b3966444eaca12609cb64ea385e99f0ff3902233481df958769514cb6f28952b",
+    "schedule": "a9c1816d888b0ba5a0cc1b0de132dcf0d83114809d677827b4f18ee0aee09152",
+    "seeds": "405808caefc0ea36a2abc1a813b7a93e166694b1464ffe8cfe185ca5f08291b2"
+  },
+  "prior_blocks": [
+    {
+      "label": "pilot",
+      "folder": "1797409851238019472-pilot-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 120,
+      "ratios": {
+        "MCAP-Zstd3": 0.987335253931138,
+        "DREAM": 1.0022677922166838
+      },
+      "start": "2026-12-16T08:30:59.924276+00:00",
+      "finish": "2026-12-16T08:35:02.568869+00:00",
+      "sha256": "988b6f0e03ef2ef3658d81c3cd1dfb9709fd1885ac202f5fc6f1fb12cdf94a13"
+    },
+    {
+      "label": "HDD",
+      "folder": "1797410104888871996-HDD-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 4260,
+      "ratios": null,
+      "start": "2026-12-16T08:35:13.697749+00:00",
+      "finish": "2026-12-16T11:22:47.249974+00:00",
+      "sha256": "32f968146bf7e484c09a981d2e2747183ba5f317d1480987f4c41972fc0d32fb"
+    },
+    {
+      "label": "HDD-agreement",
+      "folder": "1797420169602718165-HDD-agreement-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 426,
+      "ratios": null,
+      "start": "2026-12-16T11:22:58.333542+00:00",
+      "finish": "2026-12-16T11:40:36.090419+00:00",
+      "sha256": "066ec07dc98070e755848a24f96f586cb80c5abd2550dd440210431bfad80c2b"
+    }
+  ],
+  "sn810": 129137417500,
+  "margin": 12913741750,
+  "free": 13026541568,
+  "dry": {
+    "attempts": [
+      {
+        "label": "pilot",
+        "folder": "1797409665009162553-pilot-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 120,
+        "ratios": null,
+        "start": "2026-12-16T08:27:48.982692+00:00",
+        "finish": "2026-12-16T08:27:48.998846+00:00",
+        "sha256": "4b66c6510a716ad4098b2dc12ccaf3254a353f1db0197484cfaebbbdc83dbb02"
+      },
+      {
+        "label": "HDD",
+        "folder": "1797409671302367630-HDD-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 4260,
+        "ratios": null,
+        "start": "2026-12-16T08:27:55.327588+00:00",
+        "finish": "2026-12-16T08:27:55.390586+00:00",
+        "sha256": "554130695ec3ea1b049c950d9989adfd35a4ad01b2e58e7407df9a6b5c120876"
+      },
+      {
+        "label": "HDD-agreement",
+        "folder": "1797409677718583629-HDD-agreement-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 426,
+        "ratios": null,
+        "start": "2026-12-16T08:28:01.712245+00:00",
+        "finish": "2026-12-16T08:28:01.732278+00:00",
+        "sha256": "b0123e436ea887845fcec5346e0a28f7308f15090a832dfd63be4b9241e95592"
+      },
+      {
+        "label": "NVMe",
+        "folder": "1797432851824563812-NVMe-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:27.947054+00:00",
+        "finish": "2026-12-16T14:54:27.970387+00:00",
+        "trials": 4260,
+        "sha256": "68ba3d46056dc95ff84bab5412dd3e9a8fd2e0f771ef5dc7a28a3923987ec2f2"
+      },
+      {
+        "label": "NVMe-agreement",
+        "folder": "1797432870284737448-NVMe-agreement-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:34.086529+00:00",
+        "finish": "2026-12-16T14:54:34.089959+00:00",
+        "trials": 426,
+        "sha256": "b5c3cd7cc570117a7b7907ebaebc9822535fb578468e176376493bf569aac88b"
+      },
+      {
+        "label": "memory",
+        "folder": "1797432876384189198-memory-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:40.122859+00:00",
+        "finish": "2026-12-16T14:54:40.124362+00:00",
+        "trials": 40,
+        "sha256": "8f4b54d7f7a4538e982b47c26620dbe19e7ead2f6304aef5c0d73d36d8d203a2"
+      }
+    ],
+    "used": [
+      {
+        "label": "pilot",
+        "folder": "1797409665009162553-pilot-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 120,
+        "ratios": null,
+        "start": "2026-12-16T08:27:48.982692+00:00",
+        "finish": "2026-12-16T08:27:48.998846+00:00",
+        "sha256": "4b66c6510a716ad4098b2dc12ccaf3254a353f1db0197484cfaebbbdc83dbb02"
+      },
+      {
+        "label": "HDD",
+        "folder": "1797409671302367630-HDD-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 4260,
+        "ratios": null,
+        "start": "2026-12-16T08:27:55.327588+00:00",
+        "finish": "2026-12-16T08:27:55.390586+00:00",
+        "sha256": "554130695ec3ea1b049c950d9989adfd35a4ad01b2e58e7407df9a6b5c120876"
+      },
+      {
+        "label": "HDD-agreement",
+        "folder": "1797409677718583629-HDD-agreement-192",
+        "size": 192,
+        "flagged": false,
+        "trials": 426,
+        "ratios": null,
+        "start": "2026-12-16T08:28:01.712245+00:00",
+        "finish": "2026-12-16T08:28:01.732278+00:00",
+        "sha256": "b0123e436ea887845fcec5346e0a28f7308f15090a832dfd63be4b9241e95592"
+      },
+      {
+        "label": "NVMe",
+        "folder": "1797432851824563812-NVMe-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:27.947054+00:00",
+        "finish": "2026-12-16T14:54:27.970387+00:00",
+        "trials": 4260,
+        "sha256": "68ba3d46056dc95ff84bab5412dd3e9a8fd2e0f771ef5dc7a28a3923987ec2f2"
+      },
+      {
+        "label": "NVMe-agreement",
+        "folder": "1797432870284737448-NVMe-agreement-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:34.086529+00:00",
+        "finish": "2026-12-16T14:54:34.089959+00:00",
+        "trials": 426,
+        "sha256": "b5c3cd7cc570117a7b7907ebaebc9822535fb578468e176376493bf569aac88b"
+      },
+      {
+        "label": "memory",
+        "folder": "1797432876384189198-memory-0",
+        "size": 0,
+        "flagged": false,
+        "ratios": null,
+        "start": "2026-12-16T14:54:40.122859+00:00",
+        "finish": "2026-12-16T14:54:40.124362+00:00",
+        "trials": 40,
+        "sha256": "8f4b54d7f7a4538e982b47c26620dbe19e7ead2f6304aef5c0d73d36d8d203a2"
+      }
+    ],
+    "purge_MiB": 192,
+    "dry": true
+  },
+  "counters": {
+    "start": {
+      "device": "259:0",
+      "at": "2026-12-16T10:04:17-05:00",
+      "cgroups": {
+        ".": [
+          216393430016,
+          1990686
+        ],
+        "user.slice": [
+          215821398016,
+          1725878
+        ],
+        "system.slice": [
+          202736640,
+          287437
+        ],
+        "system.slice/system-systemd\\x2dfsck.slice": [
+          27152896,
+          6638
+        ],
+        "system.slice/systemd-udevd.service": [
+          0,
+          0
+        ],
+        "system.slice/mnt-storage.mount": [
+          4096,
+          1
+        ],
+        "system.slice/snapd.service": [
+          0,
+          3
+        ],
+        "system.slice/boot-efi.mount": [
+          512,
+          1
+        ],
+        "system.slice/udisks2.service": [
+          0,
+          8
+        ],
+        "system.slice/systemd-logind.service": [
+          0,
+          0
+        ]
+      },
+      "stat": [
+        36827187,
+        36853,
+        7724492651,
+        5968060,
+        1990686,
+        112789,
+        422643418,
+        59504546,
+        0,
+        3075944,
+        65519540,
+        0,
+        0,
+        0,
+        0,
+        281980,
+        46933
+      ]
+    },
+    "finish": {
+      "device": "259:0",
+      "at": "2026-12-16T10:04:22-05:00",
+      "cgroups": {
+        ".": [
+          216393430016,
+          1990686
+        ],
+        "user.slice": [
+          215821398016,
+          1725878
+        ],
+        "system.slice": [
+          202736640,
+          287437
+        ],
+        "system.slice/system-systemd\\x2dfsck.slice": [
+          27152896,
+          6638
+        ],
+        "system.slice/systemd-udevd.service": [
+          0,
+          0
+        ],
+        "system.slice/mnt-storage.mount": [
+          4096,
+          1
+        ],
+        "system.slice/snapd.service": [
+          0,
+          3
+        ],
+        "system.slice/boot-efi.mount": [
+          512,
+          1
+        ],
+        "system.slice/udisks2.service": [
+          0,
+          8
+        ],
+        "system.slice/systemd-logind.service": [
+          0,
+          0
+        ]
+      },
+      "stat": [
+        36827187,
+        36853,
+        7724492651,
+        5968060,
+        1990686,
+        112789,
+        422643418,
+        59504546,
+        0,
+        3075944,
+        65519540,
+        0,
+        0,
+        0,
+        0,
+        281980,
+        46933
+      ]
+    },
+    "changed": []
+  }
+}

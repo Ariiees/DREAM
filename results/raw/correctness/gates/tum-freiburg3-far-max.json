@@ -1,0 +1,122 @@
+{
+  "recording": "tum-freiburg3-far",
+  "arm": "max",
+  "status": "matched",
+  "messages": 4104,
+  "ordered_sha256": "f93e18c661b271080b71d194b4409792446fbd88b9f8350196c41413ea8d5ff4",
+  "published_ordered_sha256": "f93e18c661b271080b71d194b4409792446fbd88b9f8350196c41413ea8d5ff4",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 6884,
+        "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+      },
+      "rebuilt": {
+        "bytes": 6884,
+        "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 7096920,
+        "sha256": "e627503621e79361cf765c612ba01b99405bd77a5470bc07fd2779190ec7b8da"
+      },
+      "rebuilt": {
+        "bytes": 7096920,
+        "sha256": "e627503621e79361cf765c612ba01b99405bd77a5470bc07fd2779190ec7b8da"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 6997,
+        "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+      },
+      "rebuilt": {
+        "bytes": 6997,
+        "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 123684192,
+        "sha256": "1769a5e2d7705aabac666ab20e7d45c0eeea8f92e58eeb9908e0a2d0571a6bb2"
+      },
+      "rebuilt": {
+        "bytes": 123684192,
+        "sha256": "1769a5e2d7705aabac666ab20e7d45c0eeea8f92e58eeb9908e0a2d0571a6bb2"
+      },
+      "match": true
+    },
+    "4.bin": {
+      "published": {
+        "bytes": 113244,
+        "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+      },
+      "rebuilt": {
+        "bytes": 113244,
+        "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 700416,
+        "sha256": "ad1e7c5258d3a6192fba3036cfee9862af7740f83c01910cdd7e80e61bef5a3d"
+      },
+      "rebuilt": {
+        "bytes": 700416,
+        "sha256": "ad1e7c5258d3a6192fba3036cfee9862af7740f83c01910cdd7e80e61bef5a3d"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/camera/depth/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 459
+    },
+    "/camera/depth/image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 459
+    },
+    "/camera/rgb/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 475
+    },
+    "/camera/rgb/image_color": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 474
+    },
+    "/tf": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2237
+    }
+  },
+  "choices_sha256": "d504bfe285e36edbccbae52bf584520f48451e8a309105cb58514b55c307353e",
+  "write_verified": 4104,
+  "replay_verified": 4104,
+  "path": "tum-freiburg3-far/equivalence/max"
+}

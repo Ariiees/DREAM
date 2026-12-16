@@ -1,0 +1,46 @@
+{
+  "recording": "minimal-circles",
+  "arm": "max",
+  "status": "matched",
+  "messages": 1915,
+  "ordered_sha256": "c0cefca2f2d0f2798717a83fea2951d6c66728587010de7e22f2919547bf0424",
+  "published_ordered_sha256": "c0cefca2f2d0f2798717a83fea2951d6c66728587010de7e22f2919547bf0424",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 901435431,
+        "sha256": "b0cefb9d936daea7ea2a3a3e92e9c2bfc1838317d9fd23b48ede4a100b23e79d"
+      },
+      "rebuilt": {
+        "bytes": 901435431,
+        "sha256": "b0cefb9d936daea7ea2a3a3e92e9c2bfc1838317d9fd23b48ede4a100b23e79d"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 442368,
+        "sha256": "ccc7fdbf9f5c9decb1065fe78769dd9cbe5ae5da69571a508946ca6618f93a5a"
+      },
+      "rebuilt": {
+        "bytes": 442368,
+        "sha256": "ccc7fdbf9f5c9decb1065fe78769dd9cbe5ae5da69571a508946ca6618f93a5a"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/camera/color/image_raw": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1915
+    }
+  },
+  "choices_sha256": "bf8044ddb7e6d58f2eb9ca8b0a421c857a9815b61af456f8c385ed79eee423ce",
+  "write_verified": 1915,
+  "replay_verified": 1915,
+  "path": "minimal-circles/equivalence/max"
+}

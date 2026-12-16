@@ -1,0 +1,10 @@
+{
+  "name": "euroc",
+  "arm": "MCAP-Zstd3",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/euroc/MCAP-Zstd3",
+  "deliveries.json": "4bc7386cbf29304f50b7ec7f5d8adfc4df817ff23ccefb2ec012c39e132883c0"
+}

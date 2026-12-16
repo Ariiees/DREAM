@@ -1,0 +1,74 @@
+{
+  "/right_camera/image/compressed": {
+    "independent_frames": 1838,
+    "frames_above_literal": 0,
+    "payload_B": 260657974,
+    "raw_B": 264945703,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 260657974,
+    "record_fallbacks": 0,
+    "messages": 1838
+  },
+  "/left_camera/image/compressed": {
+    "independent_frames": 1838,
+    "frames_above_literal": 0,
+    "payload_B": 249941531,
+    "raw_B": 252492644,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 249941531,
+    "record_fallbacks": 0,
+    "messages": 1838
+  },
+  "/ouster/points": {
+    "independent_frames": 1838,
+    "frames_above_literal": 0,
+    "payload_B": 916847944,
+    "raw_B": 5782232206,
+    "correction_B": 427413466,
+    "envelope_B": 384142,
+    "state_B": 489050336,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 1838
+  },
+  "/ouster/range_image": {
+    "independent_frames": 1838,
+    "frames_above_literal": 0,
+    "payload_B": 71126315,
+    "raw_B": 241004074,
+    "correction_B": 0,
+    "envelope_B": 80529,
+    "state_B": 61108050,
+    "literal_B": 9937736,
+    "record_fallbacks": 0,
+    "messages": 1838
+  },
+  "/ouster/reflec_image": {
+    "independent_frames": 1838,
+    "frames_above_literal": 0,
+    "payload_B": 59672337,
+    "raw_B": 241004074,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 59672337,
+    "record_fallbacks": 0,
+    "messages": 1838
+  },
+  "/imu/data": {
+    "raw_B": 5880640,
+    "payload_B": 1092033,
+    "literal_B": 1092033,
+    "messages": 18377
+  },
+  "/ouster/imu": {
+    "raw_B": 5843568,
+    "payload_B": 955585,
+    "literal_B": 955585,
+    "messages": 18376
+  }
+}

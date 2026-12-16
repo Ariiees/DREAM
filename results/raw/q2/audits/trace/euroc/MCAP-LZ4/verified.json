@@ -1,0 +1,13 @@
+{
+  "name": "euroc",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/euroc/MCAP-LZ4",
+  "deliveries.json": "6268017ad4cc82ee03ebde7c4209b35611f8ba3816cc49f617e6c5cdc72254bb",
+  "syscalls": "5b6ab6e775b3ebfb02e2bd6e63714d3c8d787fdc04295f83b55b7804502e49ef",
+  "accesses.jsonl": "7680edb303797eafe5d09ef084ce3c0503e93da975743cb6531bbe1657470685",
+  "summary.json": "0a9d05b4f27fcd980fad20657bae544b165b7d57a2b30cea35a8f169cfbfb130"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "minimal-circles",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/minimal-circles/DREAM",
+  "deliveries.json": "991c6a5da315a32355644c5b1be1dad78427ebdcf3073683d28dc6b72ae6e0f0",
+  "syscalls": "f128962143a3e417fd11b745c048e9330b531a7809b4da2ab2e971285e283f91",
+  "accesses.jsonl": "f58a8b58310dbd1e13276644947d1ad84c4cf2acfaaf24d6c3742b917f7e7d45",
+  "summary.json": "609b0307215b81e0fb216c6ab04e82ed35c456fb6ba585aa8a621c5b91b8ea42"
+}

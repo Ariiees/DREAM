@@ -1,0 +1,10 @@
+{
+  "name": "cmht",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 4555,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/cmht/DREAM",
+  "deliveries.json": "69ac7d61ccf3149d8c14360d1a24a41b2929d0660f52db8113f1eac0a356a7c9"
+}

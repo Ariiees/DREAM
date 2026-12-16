@@ -1,0 +1,82 @@
+{
+  "/zed2/camera/left/image_raw": {
+    "payload_B": 953379386,
+    "raw_B": 4525659990,
+    "correction_B": 94776009,
+    "envelope_B": 304470,
+    "state_B": 858298907,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 5970
+  },
+  "/zed2/camera/right/image_raw": {
+    "payload_B": 939170682,
+    "raw_B": 4525665960,
+    "correction_B": 79646597,
+    "envelope_B": 310440,
+    "state_B": 859213645,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 5970
+  },
+  "/right/velodyne_points": {
+    "payload_B": 381653834,
+    "raw_B": 968886226,
+    "correction_B": 189234033,
+    "envelope_B": 608762,
+    "state_B": 191811039,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 3953
+  },
+  "/left/lslidar_point_cloud": {
+    "payload_B": 718755421,
+    "raw_B": 2525807464,
+    "correction_B": 163234567,
+    "envelope_B": 186296,
+    "state_B": 28095320,
+    "literal_B": 527239238,
+    "record_fallbacks": 0,
+    "messages": 3986
+  },
+  "/velodyne_points": {
+    "payload_B": 1748524067,
+    "raw_B": 5419010322,
+    "correction_B": 855367077,
+    "envelope_B": 589336,
+    "state_B": 892567654,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 3982
+  },
+  "/imu/data": {
+    "raw_B": 50389044,
+    "payload_B": 10449051,
+    "literal_B": 10449051,
+    "messages": 159459
+  },
+  "/zed2/camera/left/camera_info": {
+    "raw_B": 2125320,
+    "payload_B": 134756,
+    "literal_B": 134756,
+    "messages": 5970
+  },
+  "/zed2/camera/right/camera_info": {
+    "raw_B": 2131290,
+    "payload_B": 137545,
+    "literal_B": 137545,
+    "messages": 5970
+  },
+  "/novatel_data/inspvax": {
+    "raw_B": 59850,
+    "payload_B": 43372,
+    "literal_B": 43372,
+    "messages": 399
+  },
+  "/time_reference": {
+    "raw_B": 14328,
+    "payload_B": 16598,
+    "literal_B": 16598,
+    "messages": 398
+  }
+}

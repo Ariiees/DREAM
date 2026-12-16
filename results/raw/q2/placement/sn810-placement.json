@@ -1,0 +1,1284 @@
+{
+  "at": "2026-12-16T10:04:05-05:00",
+  "mount": "<nvme>",
+  "device": "nvme0n1p2",
+  "model": "WDC PC SN810",
+  "prior_nvme": "SN580 retained unused",
+  "files": [
+    {
+      "file": "citrusfarm/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/citrusfarm/default/0.bin",
+      "size": 749751937,
+      "inode": 12725070,
+      "mtime": 1797219196545035579,
+      "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa",
+      "phase1_sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+    },
+    {
+      "file": "citrusfarm/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/citrusfarm/default/1.bin",
+      "size": 312975629,
+      "inode": 12725071,
+      "mtime": 1797219192841048548,
+      "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac",
+      "phase1_sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+    },
+    {
+      "file": "citrusfarm/DREAM/2.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/citrusfarm/default/2.bin",
+      "size": 462762154,
+      "inode": 12725072,
+      "mtime": 1797219183113082611,
+      "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959",
+      "phase1_sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+    },
+    {
+      "file": "citrusfarm/DREAM/3.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/citrusfarm/default/3.bin",
+      "size": 455423599,
+      "inode": 12725073,
+      "mtime": 1797219189194061318,
+      "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab",
+      "phase1_sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+    },
+    {
+      "file": "citrusfarm/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/citrusfarm/default/catalog.sqlite",
+      "size": 290816,
+      "inode": 12725069,
+      "mtime": 1797219196553035551,
+      "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948",
+      "phase1_sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+    },
+    {
+      "file": "citrusfarm/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/citrusfarm/MCAP-Zstd3/catalog.zst",
+      "size": 97224,
+      "inode": 12860768,
+      "mtime": 1797342449950328264,
+      "sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35",
+      "phase1_sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35"
+    },
+    {
+      "file": "citrusfarm/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/citrusfarm/MCAP-Zstd3/control.mcap",
+      "size": 2549126017,
+      "inode": 12865658,
+      "mtime": 1797374234594226461,
+      "sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd",
+      "phase1_sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd"
+    },
+    {
+      "file": "euroc/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/euroc/default/0.bin",
+      "size": 533778584,
+      "inode": 12718466,
+      "mtime": 1797210619008228576,
+      "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b",
+      "phase1_sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+    },
+    {
+      "file": "euroc/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/euroc/default/1.bin",
+      "size": 530934587,
+      "inode": 12718467,
+      "mtime": 1797210618146231457,
+      "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4",
+      "phase1_sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+    },
+    {
+      "file": "euroc/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/euroc/default/catalog.sqlite",
+      "size": 1142784,
+      "inode": 12718465,
+      "mtime": 1797210619009228573,
+      "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e",
+      "phase1_sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+    },
+    {
+      "file": "euroc/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/euroc/MCAP-Zstd3/catalog.zst",
+      "size": 413203,
+      "inode": 12860840,
+      "mtime": 1797344754140197407,
+      "sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479",
+      "phase1_sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479"
+    },
+    {
+      "file": "euroc/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/euroc/MCAP-Zstd3/control.mcap",
+      "size": 1650459036,
+      "inode": 12865756,
+      "mtime": 1797373036714585454,
+      "sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba",
+      "phase1_sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba"
+    },
+    {
+      "file": "geode/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/0.bin",
+      "size": 916847944,
+      "inode": 12718478,
+      "mtime": 1797210420276892798,
+      "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c",
+      "phase1_sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+    },
+    {
+      "file": "geode/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/1.bin",
+      "size": 71126315,
+      "inode": 12718479,
+      "mtime": 1797210419810894356,
+      "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1",
+      "phase1_sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+    },
+    {
+      "file": "geode/DREAM/2.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/2.bin",
+      "size": 59672337,
+      "inode": 12718480,
+      "mtime": 1797210420136893266,
+      "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6",
+      "phase1_sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+    },
+    {
+      "file": "geode/DREAM/3.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/3.bin",
+      "size": 955585,
+      "inode": 12718481,
+      "mtime": 1797210420302892712,
+      "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585",
+      "phase1_sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+    },
+    {
+      "file": "geode/DREAM/4.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/4.bin",
+      "size": 249941531,
+      "inode": 12718482,
+      "mtime": 1797210419436895606,
+      "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636",
+      "phase1_sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+    },
+    {
+      "file": "geode/DREAM/5.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/5.bin",
+      "size": 260657974,
+      "inode": 12718488,
+      "mtime": 1797210419436895606,
+      "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038",
+      "phase1_sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+    },
+    {
+      "file": "geode/DREAM/6.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/6.bin",
+      "size": 1092033,
+      "inode": 12718489,
+      "mtime": 1797210420277892795,
+      "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f",
+      "phase1_sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+    },
+    {
+      "file": "geode/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/geode/default/catalog.sqlite",
+      "size": 7532544,
+      "inode": 12718477,
+      "mtime": 1797210420281892782,
+      "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c",
+      "phase1_sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+    },
+    {
+      "file": "geode/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/geode/MCAP-Zstd3/catalog.zst",
+      "size": 3082157,
+      "inode": 12860493,
+      "mtime": 1797318388716998998,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680",
+      "phase1_sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    },
+    {
+      "file": "geode/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/geode/MCAP-Zstd3/control.mcap",
+      "size": 2354469733,
+      "inode": 12865709,
+      "mtime": 1797372357123442373,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483",
+      "phase1_sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    {
+      "file": "minimal-circles/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/minimal-circles/default/0.bin",
+      "size": 1255560777,
+      "inode": 12976613,
+      "mtime": 1797222190022814857,
+      "sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe",
+      "phase1_sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe"
+    },
+    {
+      "file": "minimal-circles/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/minimal-circles/default/catalog.sqlite",
+      "size": 438272,
+      "inode": 12976611,
+      "mtime": 1797222190024814851,
+      "sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1",
+      "phase1_sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1"
+    },
+    {
+      "file": "minimal-circles/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/minimal-circles/MCAP-Zstd3/catalog.zst",
+      "size": 170400,
+      "inode": 12860851,
+      "mtime": 1797344789255072950,
+      "sha256": "7bc75de2cf97f23e71b29d4a77b673e4bca58c5c4dad55b4144cf9bfca3bd0b2",
+      "phase1_sha256": "7bc75de2cf97f23e71b29d4a77b673e4bca58c5c4dad55b4144cf9bfca3bd0b2"
+    },
+    {
+      "file": "minimal-circles/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/minimal-circles/MCAP-Zstd3/control.mcap",
+      "size": 1621083814,
+      "inode": 12865776,
+      "mtime": 1797373442132444732,
+      "sha256": "f3912a5ce8c3f5961534ebcd6b5322736a7d8a4a9064f376b1dafaa0fb9ee83f",
+      "phase1_sha256": "f3912a5ce8c3f5961534ebcd6b5322736a7d8a4a9064f376b1dafaa0fb9ee83f"
+    },
+    {
+      "file": "narrowwide/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work><scratch>/narrowwide-r41jk6zc/default/0.bin",
+      "size": 563523874,
+      "inode": 12715081,
+      "mtime": 1797207883353440549,
+      "sha256": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1",
+      "phase1_sha256": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1"
+    },
+    {
+      "file": "narrowwide/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work><scratch>/narrowwide-r41jk6zc/default/1.bin",
+      "size": 409168096,
+      "inode": 12715082,
+      "mtime": 1797207883328440651,
+      "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae",
+      "phase1_sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+    },
+    {
+      "file": "narrowwide/DREAM/2.bin",
+      "method": "hard link on SN810",
+      "source": "<work><scratch>/narrowwide-r41jk6zc/default/2.bin",
+      "size": 148054,
+      "inode": 12715084,
+      "mtime": 1797207883428440243,
+      "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843",
+      "phase1_sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+    },
+    {
+      "file": "narrowwide/DREAM/3.bin",
+      "method": "hard link on SN810",
+      "source": "<work><scratch>/narrowwide-r41jk6zc/default/3.bin",
+      "size": 5490104,
+      "inode": 12715085,
+      "mtime": 1797207883353440549,
+      "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97",
+      "phase1_sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+    },
+    {
+      "file": "narrowwide/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work><scratch>/narrowwide-r41jk6zc/default/catalog.sqlite",
+      "size": 17788928,
+      "inode": 12715079,
+      "mtime": 1797207883356440537,
+      "sha256": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e",
+      "phase1_sha256": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e"
+    },
+    {
+      "file": "narrowwide/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/narrowwide/MCAP-Zstd3/catalog.zst",
+      "size": 7667418,
+      "inode": 12860574,
+      "mtime": 1797326264335337156,
+      "sha256": "907cd53aee0ef5acd84dadd8ce00773c8d56c041da457bfb8406875a8f350c75",
+      "phase1_sha256": "907cd53aee0ef5acd84dadd8ce00773c8d56c041da457bfb8406875a8f350c75"
+    },
+    {
+      "file": "narrowwide/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/narrowwide/MCAP-Zstd3/control.mcap",
+      "size": 1635231242,
+      "inode": 12865734,
+      "mtime": 1797372816941205239,
+      "sha256": "fda98a02564c6d13e7ac1cd9a34a8b2532a832d7010851d05ef44f3ee8bd4e9b",
+      "phase1_sha256": "fda98a02564c6d13e7ac1cd9a34a8b2532a832d7010851d05ef44f3ee8bd4e9b"
+    },
+    {
+      "file": "openloris-office/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/openloris-office/default/0.bin",
+      "size": 569723097,
+      "inode": 12719797,
+      "mtime": 1797214589846874458,
+      "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a",
+      "phase1_sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+    },
+    {
+      "file": "openloris-office/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/openloris-office/default/catalog.sqlite",
+      "size": 204800,
+      "inode": 12719795,
+      "mtime": 1797214589848874449,
+      "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd",
+      "phase1_sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+    },
+    {
+      "file": "openloris-office/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/openloris-office/MCAP-Zstd3/catalog.zst",
+      "size": 74595,
+      "inode": 12860831,
+      "mtime": 1797344742885237298,
+      "sha256": "24bc1f82fa683537746859352935ab273bd8610291c67e9f65dc1a12d8418c58",
+      "phase1_sha256": "24bc1f82fa683537746859352935ab273bd8610291c67e9f65dc1a12d8418c58"
+    },
+    {
+      "file": "openloris-office/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/openloris-office/MCAP-Zstd3/control.mcap",
+      "size": 703258862,
+      "inode": 12860832,
+      "mtime": 1797344749932212321,
+      "sha256": "332655b775b60c102a515e04152a8abec558fff05e3b71b65c93b53f90013dd4",
+      "phase1_sha256": "332655b775b60c102a515e04152a8abec558fff05e3b71b65c93b53f90013dd4"
+    },
+    {
+      "file": "rellis/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/0.bin",
+      "size": 1168478762,
+      "inode": 12719892,
+      "mtime": 1797218810589405856,
+      "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec",
+      "phase1_sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+    },
+    {
+      "file": "rellis/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/1.bin",
+      "size": 127299363,
+      "inode": 12719893,
+      "mtime": 1797218810825404987,
+      "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc",
+      "phase1_sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+    },
+    {
+      "file": "rellis/DREAM/10.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/10.bin",
+      "size": 60733,
+      "inode": 12719921,
+      "mtime": 1797218812054400460,
+      "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902",
+      "phase1_sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+    },
+    {
+      "file": "rellis/DREAM/11.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/11.bin",
+      "size": 6087174,
+      "inode": 12719925,
+      "mtime": 1797218812008400630,
+      "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993",
+      "phase1_sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+    },
+    {
+      "file": "rellis/DREAM/12.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/12.bin",
+      "size": 1009671,
+      "inode": 12719927,
+      "mtime": 1797218812055400457,
+      "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6",
+      "phase1_sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+    },
+    {
+      "file": "rellis/DREAM/13.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/13.bin",
+      "size": 58182,
+      "inode": 12719931,
+      "mtime": 1797218812055400457,
+      "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b",
+      "phase1_sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+    },
+    {
+      "file": "rellis/DREAM/14.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/14.bin",
+      "size": 875934,
+      "inode": 12719933,
+      "mtime": 1797218812056400453,
+      "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551",
+      "phase1_sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+    },
+    {
+      "file": "rellis/DREAM/15.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/15.bin",
+      "size": 745088,
+      "inode": 12719942,
+      "mtime": 1797218812056400453,
+      "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a",
+      "phase1_sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+    },
+    {
+      "file": "rellis/DREAM/16.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/16.bin",
+      "size": 226897,
+      "inode": 12719944,
+      "mtime": 1797218812057400449,
+      "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6",
+      "phase1_sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+    },
+    {
+      "file": "rellis/DREAM/2.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/2.bin",
+      "size": 62660231,
+      "inode": 12719894,
+      "mtime": 1797218810748405270,
+      "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e",
+      "phase1_sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+    },
+    {
+      "file": "rellis/DREAM/3.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/3.bin",
+      "size": 67428899,
+      "inode": 12719899,
+      "mtime": 1797218810686405499,
+      "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66",
+      "phase1_sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+    },
+    {
+      "file": "rellis/DREAM/4.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/4.bin",
+      "size": 2314144276,
+      "inode": 12719900,
+      "mtime": 1797218812006400637,
+      "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810",
+      "phase1_sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+    },
+    {
+      "file": "rellis/DREAM/5.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/5.bin",
+      "size": 2300104052,
+      "inode": 12719901,
+      "mtime": 1797218811443402711,
+      "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931",
+      "phase1_sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+    },
+    {
+      "file": "rellis/DREAM/6.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/6.bin",
+      "size": 2950387987,
+      "inode": 12719902,
+      "mtime": 1797218810450406368,
+      "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb",
+      "phase1_sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+    },
+    {
+      "file": "rellis/DREAM/7.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/7.bin",
+      "size": 579994,
+      "inode": 12719913,
+      "mtime": 1797218812052400468,
+      "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a",
+      "phase1_sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+    },
+    {
+      "file": "rellis/DREAM/8.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/8.bin",
+      "size": 326842,
+      "inode": 12719915,
+      "mtime": 1797218812053400464,
+      "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d",
+      "phase1_sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+    },
+    {
+      "file": "rellis/DREAM/9.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/9.bin",
+      "size": 60731,
+      "inode": 12719919,
+      "mtime": 1797218812053400464,
+      "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7",
+      "phase1_sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+    },
+    {
+      "file": "rellis/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/equivalence/rellis/default/catalog.sqlite",
+      "size": 16007168,
+      "inode": 12719891,
+      "mtime": 1797218812011400619,
+      "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b",
+      "phase1_sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+    },
+    {
+      "file": "rellis/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/pilot/nvme-archives/rellis/MCAP-Zstd3/catalog.zst",
+      "size": 7108409,
+      "inode": 12865630,
+      "mtime": 1797367966546423310,
+      "sha256": "26da0803347ca4f847f5f0371e1cba2bbe299dd2b9815eaf7b76c1c99ca537a3",
+      "phase1_sha256": "26da0803347ca4f847f5f0371e1cba2bbe299dd2b9815eaf7b76c1c99ca537a3"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/0.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/0.bin",
+      "size": 6884,
+      "inode": 12855207,
+      "mtime": 1797242369195436421,
+      "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480",
+      "phase1_sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/1.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/1.bin",
+      "size": 16878126,
+      "inode": 12855208,
+      "mtime": 1797242369191436439,
+      "sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513",
+      "phase1_sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/2.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/2.bin",
+      "size": 6997,
+      "inode": 12855209,
+      "mtime": 1797242369197436413,
+      "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76",
+      "phase1_sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/3.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/3.bin",
+      "size": 255164271,
+      "inode": 12855210,
+      "mtime": 1797242360742473713,
+      "sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66",
+      "phase1_sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/4.bin",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/4.bin",
+      "size": 113244,
+      "inode": 12855211,
+      "mtime": 1797242369198436408,
+      "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53",
+      "phase1_sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+    },
+    {
+      "file": "tum-freiburg3-far/DREAM/catalog.sqlite",
+      "method": "hard link on SN810",
+      "source": "<work>/full-proof-docker-work/qualified-archives/tum-freiburg3-far/default/catalog.sqlite",
+      "size": 696320,
+      "inode": 12855206,
+      "mtime": 1797242369194436426,
+      "sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f",
+      "phase1_sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-Zstd3/catalog.zst",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/tum-freiburg3-far/MCAP-Zstd3/catalog.zst",
+      "size": 277581,
+      "inode": 12859556,
+      "mtime": 1797285853030085783,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445",
+      "phase1_sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-Zstd3/control.mcap",
+      "method": "hard link on SN810",
+      "source": "<work>/q2-registered/nvme/tum-freiburg3-far/MCAP-Zstd3/control.mcap",
+      "size": 323841261,
+      "inode": 12859557,
+      "mtime": 1797285855609076329,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0",
+      "phase1_sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    {
+      "file": "citrusfarm/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/citrusfarm/MCAP-LZ4/catalog.zst",
+      "size": 97297,
+      "inode": 12867967,
+      "mtime": 1797433174277422415,
+      "sha256": "2dca4839b603b01068a6d20f742d9c4bcee7cd3d0a132a953eaa00c6dde741e0",
+      "phase1_sha256": "2dca4839b603b01068a6d20f742d9c4bcee7cd3d0a132a953eaa00c6dde741e0"
+    },
+    {
+      "file": "citrusfarm/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/citrusfarm/MCAP-LZ4/control.mcap",
+      "size": 3310712253,
+      "inode": 12867968,
+      "mtime": 1797433180518395878,
+      "sha256": "87e85113e4df6812abd24e9a25eada46ae3c0a2846cd1055ace332b45002b626",
+      "phase1_sha256": "87e85113e4df6812abd24e9a25eada46ae3c0a2846cd1055ace332b45002b626"
+    },
+    {
+      "file": "citrusfarm/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/citrusfarm/MCAP-Zstd19/catalog.zst",
+      "size": 97187,
+      "inode": 12867970,
+      "mtime": 1797433175389417687,
+      "sha256": "b5607f68f13c9a5ce68437a484a0266fde16cd07bbb207c36b839024fb6099f0",
+      "phase1_sha256": "b5607f68f13c9a5ce68437a484a0266fde16cd07bbb207c36b839024fb6099f0"
+    },
+    {
+      "file": "citrusfarm/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/citrusfarm/MCAP-Zstd19/control.mcap",
+      "size": 2349435383,
+      "inode": 12867971,
+      "mtime": 1797433180184397299,
+      "sha256": "0672eb97f373c51fd401de658a5fc82cc4a567326d1664992db0fbadbef3c3e3",
+      "phase1_sha256": "0672eb97f373c51fd401de658a5fc82cc4a567326d1664992db0fbadbef3c3e3"
+    },
+    {
+      "file": "cmht/DREAM/0.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/0.bin",
+      "size": 587327572,
+      "inode": 12867974,
+      "mtime": 1797433192872343350,
+      "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80",
+      "phase1_sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+    },
+    {
+      "file": "cmht/DREAM/1.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/1.bin",
+      "size": 9055,
+      "inode": 12867975,
+      "mtime": 1797433194652335781,
+      "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921",
+      "phase1_sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+    },
+    {
+      "file": "cmht/DREAM/2.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/2.bin",
+      "size": 124679674,
+      "inode": 12867976,
+      "mtime": 1797433194856334914,
+      "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399",
+      "phase1_sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+    },
+    {
+      "file": "cmht/DREAM/3.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/3.bin",
+      "size": 32216,
+      "inode": 12867977,
+      "mtime": 1797433195073333991,
+      "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391",
+      "phase1_sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+    },
+    {
+      "file": "cmht/DREAM/4.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/4.bin",
+      "size": 389851096,
+      "inode": 12867978,
+      "mtime": 1797433195816330832,
+      "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7",
+      "phase1_sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+    },
+    {
+      "file": "cmht/DREAM/5.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/5.bin",
+      "size": 16039882,
+      "inode": 12867979,
+      "mtime": 1797433195228333332,
+      "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1",
+      "phase1_sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+    },
+    {
+      "file": "cmht/DREAM/catalog.sqlite",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/default/catalog.sqlite",
+      "size": 876544,
+      "inode": 12867980,
+      "mtime": 1797433195276333128,
+      "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984",
+      "phase1_sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+    },
+    {
+      "file": "cmht/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-LZ4/catalog.zst",
+      "size": 354322,
+      "inode": 12867982,
+      "mtime": 1797433195289333073,
+      "sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65",
+      "phase1_sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65"
+    },
+    {
+      "file": "cmht/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-LZ4/control.mcap",
+      "size": 1890259631,
+      "inode": 12867983,
+      "mtime": 1797433198494319445,
+      "sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d",
+      "phase1_sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d"
+    },
+    {
+      "file": "cmht/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-Zstd19/catalog.zst",
+      "size": 354283,
+      "inode": 12867985,
+      "mtime": 1797433197350324309,
+      "sha256": "d1a95b74f91530bfd8cf9fe8a755686ade865f222cd73c389262c93cc382a4f1",
+      "phase1_sha256": "d1a95b74f91530bfd8cf9fe8a755686ade865f222cd73c389262c93cc382a4f1"
+    },
+    {
+      "file": "cmht/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-Zstd19/control.mcap",
+      "size": 1134344293,
+      "inode": 12867986,
+      "mtime": 1797433199332315882,
+      "sha256": "25e1560dafd3915fa49e40271e84ec8793aa4ea9235eb3d3fa9c0f03c2c22441",
+      "phase1_sha256": "25e1560dafd3915fa49e40271e84ec8793aa4ea9235eb3d3fa9c0f03c2c22441"
+    },
+    {
+      "file": "cmht/MCAP-Zstd3/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-Zstd3/catalog.zst",
+      "size": 354272,
+      "inode": 12867988,
+      "mtime": 1797433205910287912,
+      "sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170",
+      "phase1_sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170"
+    },
+    {
+      "file": "cmht/MCAP-Zstd3/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/cmht/MCAP-Zstd3/control.mcap",
+      "size": 1386441882,
+      "inode": 12867989,
+      "mtime": 1797433208495276921,
+      "sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274",
+      "phase1_sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274"
+    },
+    {
+      "file": "euroc/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/euroc/MCAP-LZ4/catalog.zst",
+      "size": 413181,
+      "inode": 12867991,
+      "mtime": 1797433206600284979,
+      "sha256": "36c8b6a3a83cee29d003528d5e29c7a2aad7c28e073b227f7c7c9218495908c8",
+      "phase1_sha256": "36c8b6a3a83cee29d003528d5e29c7a2aad7c28e073b227f7c7c9218495908c8"
+    },
+    {
+      "file": "euroc/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/euroc/MCAP-LZ4/control.mcap",
+      "size": 1928061681,
+      "inode": 12867992,
+      "mtime": 1797433210045270331,
+      "sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9",
+      "phase1_sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9"
+    },
+    {
+      "file": "euroc/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/euroc/MCAP-Zstd19/catalog.zst",
+      "size": 413135,
+      "inode": 12867994,
+      "mtime": 1797433215560246881,
+      "sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14",
+      "phase1_sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14"
+    },
+    {
+      "file": "euroc/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/euroc/MCAP-Zstd19/control.mcap",
+      "size": 1340133489,
+      "inode": 12867995,
+      "mtime": 1797433218128235962,
+      "sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11",
+      "phase1_sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11"
+    },
+    {
+      "file": "geode/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/geode/MCAP-LZ4/catalog.zst",
+      "size": 3082523,
+      "inode": 12867997,
+      "mtime": 1797433216287243790,
+      "sha256": "852cf05c31fab6d37f38d823dc429cf1131ad36d76730d3e32a4637efdbcb662",
+      "phase1_sha256": "852cf05c31fab6d37f38d823dc429cf1131ad36d76730d3e32a4637efdbcb662"
+    },
+    {
+      "file": "geode/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/geode/MCAP-LZ4/control.mcap",
+      "size": 3039605955,
+      "inode": 12867998,
+      "mtime": 1797433221521221535,
+      "sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02",
+      "phase1_sha256": "48350849b933fb01e2e3f7bd18ea3066e3ffb0c1ee4a43647a73187a666ebe02"
+    },
+    {
+      "file": "geode/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/geode/MCAP-Zstd19/catalog.zst",
+      "size": 3081316,
+      "inode": 12868000,
+      "mtime": 1797433221147223125,
+      "sha256": "97725a4182c3c1f7039cd67104e9ee40c504221ff880a01d257799585a0d6d34",
+      "phase1_sha256": "97725a4182c3c1f7039cd67104e9ee40c504221ff880a01d257799585a0d6d34"
+    },
+    {
+      "file": "geode/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/geode/MCAP-Zstd19/control.mcap",
+      "size": 1945280169,
+      "inode": 12868001,
+      "mtime": 1797433224324209617,
+      "sha256": "85534a43423d34c0ac256458eb8670c22cf58a455a7fedf6256962b0f353506c",
+      "phase1_sha256": "85534a43423d34c0ac256458eb8670c22cf58a455a7fedf6256962b0f353506c"
+    },
+    {
+      "file": "minimal-circles/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/minimal-circles/MCAP-LZ4/catalog.zst",
+      "size": 170527,
+      "inode": 12868003,
+      "mtime": 1797433229993185512,
+      "sha256": "0c276f6cc328dc6af1e0041b604be50ef46842ec8eab86607e6b83654c088904",
+      "phase1_sha256": "0c276f6cc328dc6af1e0041b604be50ef46842ec8eab86607e6b83654c088904"
+    },
+    {
+      "file": "minimal-circles/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/minimal-circles/MCAP-LZ4/control.mcap",
+      "size": 2839076531,
+      "inode": 12868004,
+      "mtime": 1797433234943164465,
+      "sha256": "fe7c1d33a16f194ebec683524351aade8a2a9b59e5ab48e198fdbab6c2cd177b",
+      "phase1_sha256": "fe7c1d33a16f194ebec683524351aade8a2a9b59e5ab48e198fdbab6c2cd177b"
+    },
+    {
+      "file": "minimal-circles/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/minimal-circles/MCAP-Zstd19/catalog.zst",
+      "size": 170431,
+      "inode": 12868006,
+      "mtime": 1797433230385183845,
+      "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274",
+      "phase1_sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+    },
+    {
+      "file": "minimal-circles/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/minimal-circles/MCAP-Zstd19/control.mcap",
+      "size": 1231452185,
+      "inode": 12868007,
+      "mtime": 1797433233026172616,
+      "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3",
+      "phase1_sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+    },
+    {
+      "file": "narrowwide/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/narrowwide/MCAP-LZ4/catalog.zst",
+      "size": 7668533,
+      "inode": 12868009,
+      "mtime": 1797433239633144523,
+      "sha256": "92bdd02ef8481341384ad33aad5b2f0d70d93640606da70a3128d507a6d0375f",
+      "phase1_sha256": "92bdd02ef8481341384ad33aad5b2f0d70d93640606da70a3128d507a6d0375f"
+    },
+    {
+      "file": "narrowwide/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/narrowwide/MCAP-LZ4/control.mcap",
+      "size": 1871062864,
+      "inode": 12868010,
+      "mtime": 1797433242989130254,
+      "sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2",
+      "phase1_sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2"
+    },
+    {
+      "file": "narrowwide/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/narrowwide/MCAP-Zstd19/catalog.zst",
+      "size": 7668693,
+      "inode": 12868012,
+      "mtime": 1797433240872139255,
+      "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3",
+      "phase1_sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+    },
+    {
+      "file": "narrowwide/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/narrowwide/MCAP-Zstd19/control.mcap",
+      "size": 1497009393,
+      "inode": 12868013,
+      "mtime": 1797433243749127022,
+      "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4",
+      "phase1_sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+    },
+    {
+      "file": "openloris-office/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/openloris-office/MCAP-LZ4/catalog.zst",
+      "size": 74635,
+      "inode": 12868015,
+      "mtime": 1797433248874105231,
+      "sha256": "cd16ab5c5dba6a2521c5cdae54358cdb62ad8b4fbaf716d740b0b73b50a02bbe",
+      "phase1_sha256": "cd16ab5c5dba6a2521c5cdae54358cdb62ad8b4fbaf716d740b0b73b50a02bbe"
+    },
+    {
+      "file": "openloris-office/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/openloris-office/MCAP-LZ4/control.mcap",
+      "size": 872495953,
+      "inode": 12868016,
+      "mtime": 1797433250479098406,
+      "sha256": "b7d469c06c14e47af61ce6ac76c0cc7fd0a3f0ec64be0bcba08c25dbfacfd13f",
+      "phase1_sha256": "b7d469c06c14e47af61ce6ac76c0cc7fd0a3f0ec64be0bcba08c25dbfacfd13f"
+    },
+    {
+      "file": "openloris-office/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/openloris-office/MCAP-Zstd19/catalog.zst",
+      "size": 74581,
+      "inode": 12868018,
+      "mtime": 1797433249121104181,
+      "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1",
+      "phase1_sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+    },
+    {
+      "file": "openloris-office/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/openloris-office/MCAP-Zstd19/control.mcap",
+      "size": 533779531,
+      "inode": 12868019,
+      "mtime": 1797433250233099452,
+      "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9",
+      "phase1_sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+    },
+    {
+      "file": "rellis/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/rellis/MCAP-LZ4/catalog.zst",
+      "size": 7109837,
+      "inode": 12868021,
+      "mtime": 1797433252387090294,
+      "sha256": "bedf150f9aacb85138696ffdbcced21aab67e59e0724b52aedf9bd61b1af61a1",
+      "phase1_sha256": "bedf150f9aacb85138696ffdbcced21aab67e59e0724b52aedf9bd61b1af61a1"
+    },
+    {
+      "file": "rellis/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/rellis/MCAP-LZ4/control.mcap",
+      "size": 15646760067,
+      "inode": 12868022,
+      "mtime": 1797433290075930041,
+      "sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c",
+      "phase1_sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c"
+    },
+    {
+      "file": "rellis/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/rellis/MCAP-Zstd19/catalog.zst",
+      "size": 7109042,
+      "inode": 12868024,
+      "mtime": 1797433252724088861,
+      "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81",
+      "phase1_sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+    },
+    {
+      "file": "rellis/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/rellis/MCAP-Zstd19/control.mcap",
+      "size": 11255521533,
+      "inode": 12868025,
+      "mtime": 1797433280396971196,
+      "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5",
+      "phase1_sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+    },
+    {
+      "file": "rellis/MCAP-Zstd3/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/rellis/MCAP-Zstd3/control.mcap",
+      "size": 12415049173,
+      "inode": 12868027,
+      "mtime": 1797433338316729068,
+      "sha256": "838c38b79b50bd5f23d6f4caf3f94064d064bead8f3f80df0067a1ee6917ddd2",
+      "phase1_sha256": "838c38b79b50bd5f23d6f4caf3f94064d064bead8f3f80df0067a1ee6917ddd2"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/tum-freiburg3-far/MCAP-LZ4/catalog.zst",
+      "size": 277625,
+      "inode": 12868029,
+      "mtime": 1797433324690782860,
+      "sha256": "015f74d7e555b4f470b1f49bd7a372177f97ee39c064c80f7c5afb0a0f1a63ae",
+      "phase1_sha256": "015f74d7e555b4f470b1f49bd7a372177f97ee39c064c80f7c5afb0a0f1a63ae"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/tum-freiburg3-far/MCAP-LZ4/control.mcap",
+      "size": 492811812,
+      "inode": 12868030,
+      "mtime": 1797433325653778765,
+      "sha256": "037c056b9855794ea36132ec253928c114bf97a05b2309eb52325a61a749c68c",
+      "phase1_sha256": "037c056b9855794ea36132ec253928c114bf97a05b2309eb52325a61a749c68c"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/tum-freiburg3-far/MCAP-Zstd19/catalog.zst",
+      "size": 277576,
+      "inode": 12868032,
+      "mtime": 1797433328650766022,
+      "sha256": "c56224aa6426f84b06ea153d36d7714fd2793d3f3181e3d3f8d8c29803fa0f7c",
+      "phase1_sha256": "c56224aa6426f84b06ea153d36d7714fd2793d3f3181e3d3f8d8c29803fa0f7c"
+    },
+    {
+      "file": "tum-freiburg3-far/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/tum-freiburg3-far/MCAP-Zstd19/control.mcap",
+      "size": 259481539,
+      "inode": 12868033,
+      "mtime": 1797433329454762603,
+      "sha256": "561cddab2cc58b0bb159ea73eda3a631b7a545174f5ba35d36eecfdece1fd6c3",
+      "phase1_sha256": "561cddab2cc58b0bb159ea73eda3a631b7a545174f5ba35d36eecfdece1fd6c3"
+    },
+    {
+      "file": "urbannav/DREAM/0.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/0.bin",
+      "size": 10449051,
+      "inode": 12868036,
+      "mtime": 1797433331492754647,
+      "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54",
+      "phase1_sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+    },
+    {
+      "file": "urbannav/DREAM/1.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/1.bin",
+      "size": 718755421,
+      "inode": 12868037,
+      "mtime": 1797433333352747675,
+      "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381",
+      "phase1_sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+    },
+    {
+      "file": "urbannav/DREAM/2.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/2.bin",
+      "size": 43372,
+      "inode": 12868038,
+      "mtime": 1797433337698731384,
+      "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40",
+      "phase1_sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+    },
+    {
+      "file": "urbannav/DREAM/3.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/3.bin",
+      "size": 381653834,
+      "inode": 12868039,
+      "mtime": 1797433338529728270,
+      "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810",
+      "phase1_sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+    },
+    {
+      "file": "urbannav/DREAM/4.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/4.bin",
+      "size": 16598,
+      "inode": 12868040,
+      "mtime": 1797433341714716331,
+      "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa",
+      "phase1_sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+    },
+    {
+      "file": "urbannav/DREAM/5.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/5.bin",
+      "size": 1748524067,
+      "inode": 12868041,
+      "mtime": 1797433344606705490,
+      "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74",
+      "phase1_sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+    },
+    {
+      "file": "urbannav/DREAM/6.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/6.bin",
+      "size": 134756,
+      "inode": 12868042,
+      "mtime": 1797433359019651464,
+      "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4",
+      "phase1_sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+    },
+    {
+      "file": "urbannav/DREAM/7.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/7.bin",
+      "size": 953379386,
+      "inode": 12868043,
+      "mtime": 1797433360985644094,
+      "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c",
+      "phase1_sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+    },
+    {
+      "file": "urbannav/DREAM/8.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/8.bin",
+      "size": 137545,
+      "inode": 12868044,
+      "mtime": 1797433363933633044,
+      "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700",
+      "phase1_sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+    },
+    {
+      "file": "urbannav/DREAM/9.bin",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/9.bin",
+      "size": 939170682,
+      "inode": 12868045,
+      "mtime": 1797433365394627567,
+      "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716",
+      "phase1_sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+    },
+    {
+      "file": "urbannav/DREAM/catalog.sqlite",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/default/catalog.sqlite",
+      "size": 30629888,
+      "inode": 12868046,
+      "mtime": 1797433368387616348,
+      "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb",
+      "phase1_sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+    },
+    {
+      "file": "urbannav/MCAP-LZ4/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-LZ4/catalog.zst",
+      "size": 13951519,
+      "inode": 12868048,
+      "mtime": 1797433368546615752,
+      "sha256": "6fe583532d2cd197e2ab5da50dbfb0fde504a7c814f908b565431757f2bd6cf6",
+      "phase1_sha256": "6fe583532d2cd197e2ab5da50dbfb0fde504a7c814f908b565431757f2bd6cf6"
+    },
+    {
+      "file": "urbannav/MCAP-LZ4/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-LZ4/control.mcap",
+      "size": 11668299064,
+      "inode": 12868049,
+      "mtime": 1797433395576514431,
+      "sha256": "d3fd8f61f807f589c41af39df50b120cb0af0fadc0b3dd1105febc1b939145b7",
+      "phase1_sha256": "d3fd8f61f807f589c41af39df50b120cb0af0fadc0b3dd1105febc1b939145b7"
+    },
+    {
+      "file": "urbannav/MCAP-Zstd19/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-Zstd19/catalog.zst",
+      "size": 13950112,
+      "inode": 12868051,
+      "mtime": 1797433374027595207,
+      "sha256": "b4e23644d33b03aad84834f4a1bbe4795b969e720e3ce25ca0e29615d0fb9166",
+      "phase1_sha256": "b4e23644d33b03aad84834f4a1bbe4795b969e720e3ce25ca0e29615d0fb9166"
+    },
+    {
+      "file": "urbannav/MCAP-Zstd19/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-Zstd19/control.mcap",
+      "size": 7532416501,
+      "inode": 12868052,
+      "mtime": 1797433394171519698,
+      "sha256": "e500019e7837988cbebbdae6e6381e0d4f2aa4f3f4aa7ec402da90ad2c3062f7",
+      "phase1_sha256": "e500019e7837988cbebbdae6e6381e0d4f2aa4f3f4aa7ec402da90ad2c3062f7"
+    },
+    {
+      "file": "urbannav/MCAP-Zstd3/catalog.zst",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-Zstd3/catalog.zst",
+      "size": 13950214,
+      "inode": 12868054,
+      "mtime": 1797433414470443608,
+      "sha256": "eb5e9a46f71e5e6890fdc4c1b1ec7295a909318730c43e4b9922b675fa68f322",
+      "phase1_sha256": "eb5e9a46f71e5e6890fdc4c1b1ec7295a909318730c43e4b9922b675fa68f322"
+    },
+    {
+      "file": "urbannav/MCAP-Zstd3/control.mcap",
+      "method": "verified copy from Extreme",
+      "source": "work/urbannav/MCAP-Zstd3/control.mcap",
+      "size": 9132814005,
+      "inode": 12868055,
+      "mtime": 1797433428028392786,
+      "sha256": "546c31d2460019ccdc8ce774face44995d24933161484f486fdb8834d7c29bea",
+      "phase1_sha256": "546c31d2460019ccdc8ce774face44995d24933161484f486fdb8834d7c29bea"
+    }
+  ],
+  "bytes": 129137417500,
+  "free": 13026582528,
+  "margin": 12913741750,
+  "verified": 127,
+  "reused": 64
+}

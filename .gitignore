@@ -1,0 +1,12 @@
+.build/
+local/
+.venv/
+__pycache__/
+*.pyc
+*.so
+*.egg-info/
+build/
+results/raw/rerun/
+.agents/
+.aws/
+.codex/

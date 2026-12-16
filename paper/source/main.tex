@@ -1,0 +1,83 @@
+% Drafting on Overleaf's free plan: uncomment the next line to skip microtype font expansion,
+% which makes each pass much faster. Line breaks shift slightly, so re-enable it before checking the page count.
+% \PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[sigconf, nonacm]{acmart}
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+\raggedbottom
+\usepackage{tabularx}
+\DeclareMathSizes{7.6}{7.6}{7.2}{7.2}
+\DeclareMathSizes{8.5}{8.5}{7.2}{7.2}
+\definecolor{archiveblue}{RGB}{39,93,120}
+\ifdefined\DREAMprint
+  \definecolor{authorred}{gray}{0.27}
+\else
+  \definecolor{authorred}{RGB}{167,20,32}
+\fi
+\DeclareRobustCommand{\pending}[1]{\textcolor{authorred}{\textbf{Pending:} #1}}
+\DeclareRobustCommand{\figurepending}[1]{\textcolor{black!68}{\normalfont\itshape pending (#1)}}
+\AtBeginEnvironment{figure}{\let\pending\figurepending}
+\AtBeginEnvironment{figure*}{\let\pending\figurepending}
+% A research question, set on its own line beside the finding that raises it.
+\newcommand{\rqline}[3]{\par\smallskip\noindent\hspace*{1em}\textbf{#1.} \emph{#2} (#3)\par\smallskip}
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}% Q2 values pending re-measurement
+\newcommand{\finding}[2]{\par\smallskip\noindent\textbf{Finding #1. #2.}\enspace}
+\newcommand{\pc}{\texttt{PointCloud2}}
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+% Set the public artifact URL when supplied by the authors.
+\renewcommand\vldbavailabilityurl{}
+\DeclareRobustCommand{\tablepending}[1]{\textcolor{black!75}{\normalfont\itshape Pending: #1}}
+\AtBeginEnvironment{table}{\let\pending\tablepending\hypersetup{allcolors=black}}
+\AtBeginEnvironment{table*}{\let\pending\tablepending\hypersetup{allcolors=black}}
+% Keep the object numbers stable across first mention and two-column float placement.
+\newcommand{\dreamtable}[1]{\setcounter{table}{\numexpr#1-1\relax}}
+\newcommand{\dreamfigure}[1]{\setcounter{figure}{\numexpr#1-1\relax}}
+\input{data/final-values}
+\input{data/topic-values} % [Changed 2026-12-08]
+\input{data/public-results}
+\input{data/storage-totals}
+\input{data/round5-values}
+\input{data/deployment-values} % [Added 2026-12-11] E10 real-vehicle drive
+\input{data/topic-reads-slim} % [Added 2026-12-11]
+\input{data/topic-sizes-slim} % [Added 2026-12-11]
+\input{data/topic-reads-final}
+\newcommand{\ReaderCrossover}{\pending{bandwidth crossover on matched topics, F8.csv and transferred-byte receipts}}
+\newcommand{\ReaderFrames}{\pending{cold single-frame and group decode times, gop-random-access.csv}}
+\begin{document}
+\title{DREAM: De-Rendering Exact Archives for Autonomous Mobility Sensor Recordings}
+% \author{Yuxin Wang}
+% \author{Weisong Shi}
+% \affiliation{\department{Department of Computer and Information Sciences}
+%   \institution{University of Delaware}\city{Newark}\state{Delaware}\country{USA}}
+
+\input{sections/00-abstract}
+\maketitle
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+% With a URL set, the template supplies the heading and link.
+\begingroup\small
+\ifdefempty{\vldbavailabilityurl}{\par\smallskip\noindent\textbf{PVLDB Artifact Availability}\par}{\par}
+\noindent The DREAM artifact covers the Apache-2.0 code, measurement receipts and figure data. Its release manifest identifies the manuscript recordings, software versions and figure scripts.
+\ifdefempty{\vldbavailabilityurl}{\textit{Public artifact URL to be supplied by the authors.}}{}\par % [Changed 2026-12-08]
+
+\endgroup
+
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-overview}
+\input{sections/04-writer}
+\input{sections/05-access}
+\input{sections/06-evaluation}
+\input{sections/07-lessons}
+\input{sections/08-related-work}
+\input{sections/09-conclusion}
+\bibliographystyle{ACM-Reference-Format}
+% Give the balanced reference columns enough stretch and shrink for the last line.
+\addtolength{\bibsep}{0pt plus .25pt minus .25pt}
+\bibliography{references}
+\end{document}

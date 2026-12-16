@@ -1,0 +1,19 @@
+[
+  {
+    "name": "euroc",
+    "key": "euroc/first/0",
+    "pattern": "first",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 18,
+    "extents": 4,
+    "requested_B": 3997696,
+    "returned_B": 3992896,
+    "jump_B": 3856171681,
+    "paths": [
+      "/archives/euroc/MCAP-LZ4/control.mcap"
+    ]
+  }
+]

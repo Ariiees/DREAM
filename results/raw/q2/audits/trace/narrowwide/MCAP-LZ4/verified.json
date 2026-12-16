@@ -1,0 +1,13 @@
+{
+  "name": "narrowwide",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 65665,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/narrowwide/MCAP-LZ4",
+  "deliveries.json": "a55b9331265a01f718317f8f22c97877c3141070000ee039ff31a98a0a6d14d3",
+  "syscalls": "239b7844325883e9116b563b004bc5e91a46750ac35d35350b78711e2fcfbbc5",
+  "accesses.jsonl": "f701cadbb639ed9e63f87150effc79e02ce42cccedf6340808ef05312fdadea9",
+  "summary.json": "9d26600d599405d95dc808556314e2ecaa81348b7fdc47ffce16eaefd7e699e1"
+}

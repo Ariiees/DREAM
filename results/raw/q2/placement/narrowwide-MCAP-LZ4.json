@@ -1,0 +1,19 @@
+{
+  "recording": "narrowwide",
+  "arm": "MCAP-LZ4",
+  "files": {
+    "control.mcap": {
+      "bytes": 1871062864,
+      "sha256": "b4e39c1792ae6c839fd190023a873e08ff4897575a776e324820f2ac1c582de2"
+    },
+    "catalog.zst": {
+      "bytes": 7668533,
+      "sha256": "92bdd02ef8481341384ad33aad5b2f0d70d93640606da70a3128d507a6d0375f"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1878731397
+}

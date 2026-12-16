@@ -1,0 +1,56 @@
+{
+  "field": "ordered.result.cpu_s",
+  "recordings": {
+    "RELLIS": {
+      "cpu_s": 65.74548875100001,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/RELLIS/size.json",
+      "sha256": "fc0ca93d18fa755423b09bcf176c4bd82c44c69ee32794286b8d9c7240b52b45"
+    },
+    "GEODE": {
+      "cpu_s": 21.841788968,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/GEODE/size.json",
+      "sha256": "58cc555b0ddcbb88c644fff9744636bb2640b24ec41355e15a26dc1fc5a47a95"
+    },
+    "NarrowWide": {
+      "cpu_s": 9.849735498,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/NarrowWide/size.json",
+      "sha256": "318269edf4dbdcac2744b7a81c031b76a9fe747e50f9cc57befa9a4eae42a91b"
+    },
+    "UrbanNav-HK-Tunnel": {
+      "cpu_s": 151.5262101039998,
+      "receipt": "<source-receipts>/build/urbannav-default.json",
+      "sha256": "4325d310455ee052e190fe98fffa765561facb0c60380f2af7350c2fe5805259"
+    },
+    "CitrusFarm": {
+      "cpu_s": 19.628818175000003,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/CitrusFarm/size.json",
+      "sha256": "fd2ac902b33a65d08b411dc580f85eaaf29b5228064addfcd28743b4a1000596"
+    },
+    "Freiburg3-far": {
+      "cpu_s": 1.5192430410000002,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/size.json",
+      "sha256": "831bfd42ca70d52b9a0bfd0e15c7550b64a5e564b17bf045c052d794d2425d93"
+    },
+    "CMHT": {
+      "cpu_s": 16.449738041000046,
+      "receipt": "<source-receipts>/build/cmht-default.json",
+      "sha256": "be16c33b6b63e35c9210050d0366f0964eb462e1264230fac20570b498a7e6e0"
+    },
+    "OpenLORIS-office1-1": {
+      "cpu_s": 2.197965042,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/size.json",
+      "sha256": "6496c473b52d3acba7f5819aceb2657f05619519893f8f59c53e00375ff074d1"
+    },
+    "EuRoC": {
+      "cpu_s": 16.467637801000002,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/EuRoC/size.json",
+      "sha256": "76c3ba0803fc5645b8ed40cddb227c5964bd8d72ec051f3ab462ac4e44a113b2"
+    },
+    "Minimal-circles-02": {
+      "cpu_s": 6.85342982,
+      "receipt": "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/size.json",
+      "sha256": "5262ac9537e6e92e55ae4b122165fef877811f808ed213adcdc6fa6062f21301"
+    }
+  },
+  "complete_field": "verify_cpu_s"
+}

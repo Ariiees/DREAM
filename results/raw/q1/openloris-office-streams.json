@@ -1,0 +1,14 @@
+{
+  "/d400/color/image_raw": {
+    "independent_frames": 809,
+    "frames_above_literal": 0,
+    "payload_B": 569723097,
+    "raw_B": 987927339,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 569723097,
+    "record_fallbacks": 0,
+    "messages": 809
+  }
+}

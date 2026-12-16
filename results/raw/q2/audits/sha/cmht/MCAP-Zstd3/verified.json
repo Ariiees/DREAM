@@ -1,0 +1,10 @@
+{
+  "name": "cmht",
+  "arm": "MCAP-Zstd3",
+  "trace": false,
+  "deliveries": 4555,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/cmht/MCAP-Zstd3",
+  "deliveries.json": "e47ea922e1e291853c61290c22a46184a1f9f01cddaf7b00ec23a7beed642706"
+}

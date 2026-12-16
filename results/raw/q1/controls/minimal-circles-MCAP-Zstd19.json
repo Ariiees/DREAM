@@ -1,0 +1,33 @@
+{
+  "bytes": 1231622616,
+  "payload_B": 1231452185,
+  "catalog_B": 170431,
+  "framing_B": 86603,
+  "native_B": {
+    "/camera/color/image_raw": 1231365582
+  },
+  "encode_cpu_s": 3444.530591747,
+  "recording": "Minimal-circles-02",
+  "codec": "MCAP-Zstd19",
+  "topic_B": {
+    "/camera/color/image_raw": 1231622616
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 1231452185,
+      "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+    },
+    "catalog.zst": {
+      "bytes": 170431,
+      "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+    }
+  },
+  "verified_messages": 1915,
+  "equal_time_positions": 0,
+  "chunks": 967,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 18.38816995200068,
+  "file_directory": "minimal-circles/MCAP-Zstd19"
+}

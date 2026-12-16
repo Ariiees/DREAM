@@ -1,0 +1,39 @@
+{
+  "bytes": 1504678086,
+  "payload_B": 1497009393,
+  "catalog_B": 7668693,
+  "framing_B": 167390,
+  "native_B": {
+    "/vectornav/IMU": 7171903,
+    "/camera/color/camera_info": 440733,
+    "/camera/color/image_raw/compressed": 397425409,
+    "/velodyne_points": 1091803958
+  },
+  "encode_cpu_s": 726.678603721,
+  "recording": "NarrowWide",
+  "codec": "MCAP-Zstd19",
+  "topic_B": {
+    "/velodyne_points": 1092091834,
+    "/camera/color/image_raw/compressed": 398295885,
+    "/camera/color/camera_info": 1311209,
+    "/vectornav/IMU": 12979158
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 1497009393,
+      "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+    },
+    "catalog.zst": {
+      "bytes": 7668693,
+      "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+    }
+  },
+  "verified_messages": 108745,
+  "equal_time_positions": 0,
+  "chunks": 1752,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 13.264276891000009,
+  "file_directory": "narrowwide/MCAP-Zstd19"
+}

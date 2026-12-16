@@ -1,0 +1,1066 @@
+{
+  "rellis": {
+    "qualified": 307,
+    "digests": [
+      {
+        "key": "rellis/W1/5",
+        "name": "rellis",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 1493,
+        "returned_B": 1064509,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "0236b9bf290fcc4310a53577fbd5d6a0ec29915a55b8954e81b5c52700669911"
+      },
+      {
+        "key": "rellis/W1/1",
+        "name": "rellis",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 326,
+        "returned_B": 463197752,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "47c43acb95e74c3a81b5820c7ba62fdb3cca35595872493b353710dd87f54680"
+      },
+      {
+        "key": "rellis/W1/4",
+        "name": "rellis",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 249,
+        "returned_B": 177537,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "13877bb867ee57a6e183adeb8d272906f1d8289a441e55b4aa52f5df390a4aa0"
+      },
+      {
+        "key": "rellis/W1/3",
+        "name": "rellis",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 300,
+        "returned_B": 1887501300,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "4598989109f6dc100e275c14ddeff1386535d8994a1033bb2f68551968698bef"
+      },
+      {
+        "key": "rellis/W2/6",
+        "name": "rellis",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 48473,
+        "returned_B": 12457508548,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1116,
+          "sha256": "df36ca05c1da8977192bb930a9d45ca4f1861fc79e1184e0e28457f3ea30a994"
+        },
+        "arrival_sha256": "64e58322bc588591823085930b8fcbc699c6ac4b2b04dfc0bbeab71a95763580"
+      },
+      {
+        "key": "rellis/W2/6",
+        "name": "rellis",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 48473,
+        "returned_B": 12457508548,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1116,
+          "sha256": "df36ca05c1da8977192bb930a9d45ca4f1861fc79e1184e0e28457f3ea30a994"
+        },
+        "arrival_sha256": "64e58322bc588591823085930b8fcbc699c6ac4b2b04dfc0bbeab71a95763580"
+      },
+      {
+        "key": "rellis/W2/6",
+        "name": "rellis",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 48473,
+        "returned_B": 12457508548,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1116,
+          "sha256": "df36ca05c1da8977192bb930a9d45ca4f1861fc79e1184e0e28457f3ea30a994"
+        },
+        "arrival_sha256": "64e58322bc588591823085930b8fcbc699c6ac4b2b04dfc0bbeab71a95763580"
+      },
+      {
+        "key": "rellis/W2/6",
+        "name": "rellis",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 48473,
+        "returned_B": 12457508548,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1116,
+          "sha256": "df36ca05c1da8977192bb930a9d45ca4f1861fc79e1184e0e28457f3ea30a994"
+        },
+        "arrival_sha256": "64e58322bc588591823085930b8fcbc699c6ac4b2b04dfc0bbeab71a95763580"
+      },
+      {
+        "key": "rellis/W3/54",
+        "name": "rellis",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 5,
+        "returned_B": 7714298,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "abab2393993c2d08bcd4a5ddd0b01c0d30cb9ce97db891d78c5c8c65a4d1d93e"
+      },
+      {
+        "key": "rellis/W3/103",
+        "name": "rellis",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 6,
+        "returned_B": 7715011,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "a9e493b8131db31ec55173debd74c2c1b0b5473b268540a39b601fc57ea14bda"
+      },
+      {
+        "key": "rellis/W3/65",
+        "name": "rellis",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 7715724,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "2319e22e78a446d50da359b3f0e3abe6ca4f773382c9be3c733ca582b45cc4bf"
+      },
+      {
+        "key": "rellis/W3/51",
+        "name": "rellis",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 5,
+        "returned_B": 7714298,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "eb9eee1614d08f625ccf51af1dd86760415187d678c78a4e258b353146ebced0"
+      },
+      {
+        "key": "rellis/W4/211",
+        "name": "rellis",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 62930970,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "a570b095c59efb407c863446b5669e64a6f702353327c3883489f3b0a7b7add6"
+      },
+      {
+        "key": "rellis/W4/275",
+        "name": "rellis",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 62930970,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "2f19faccb590da22bf07e02b3d1e4963e85a762562bc7f8368cbf2bc4c0f6b8e"
+      },
+      {
+        "key": "rellis/W4/226",
+        "name": "rellis",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 62930970,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "a0c986a0553f5bbfc5ba09048bc61810d3cb25d89592ab30e989d691b369e2a0"
+      },
+      {
+        "key": "rellis/W4/177",
+        "name": "rellis",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 15,
+        "returned_B": 31465485,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "969432ece8567fdb4e4d259956cccd377267c818bd030c40155b2c6899b8c3a3"
+      }
+    ],
+    "archive_sha256": {
+      "5.bin": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931",
+      "16.bin": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6",
+      "0.bin": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec",
+      "13.bin": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b",
+      "4.bin": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810",
+      "10.bin": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902",
+      "2.bin": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e",
+      "12.bin": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6",
+      "14.bin": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551",
+      "catalog.sqlite": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b",
+      "3.bin": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66",
+      "8.bin": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d",
+      "15.bin": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a",
+      "1.bin": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc",
+      "7.bin": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a",
+      "9.bin": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7",
+      "6.bin": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb",
+      "11.bin": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+    },
+    "comparisons": {
+      "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3": "2d2dd539eb94a38ad9bbc148229f09b45c5531eb08a684f1bb3f2b7bdfbfa243",
+      "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873": "2d2dd539eb94a38ad9bbc148229f09b45c5531eb08a684f1bb3f2b7bdfbfa243"
+    }
+  },
+  "geode": {
+    "qualified": 307,
+    "digests": [
+      {
+        "key": "geode/W1/5",
+        "name": "geode",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 3000,
+        "returned_B": 954000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "0614e90712de92e8a342a8bd020c0b3b39b5f06e1735e70976ab82779b06f92e"
+      },
+      {
+        "key": "geode/W1/1",
+        "name": "geode",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 300,
+        "returned_B": 41582193,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "9dd5717682076c6381e9385ff78a71ad758b589400c4afe4e510658638368b9d"
+      },
+      {
+        "key": "geode/W1/4",
+        "name": "geode",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 500,
+        "returned_B": 159000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "d2a1f389f9206cb9e14e312f3dd75aece95b96b97e187d96ed678e0398109007"
+      },
+      {
+        "key": "geode/W1/3",
+        "name": "geode",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 300,
+        "returned_B": 943781100,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "b0d4f34c70bd7934b806b82a076bbf41e20dc1524a5e05b382cb3915e4602947"
+      },
+      {
+        "key": "geode/W2/6",
+        "name": "geode",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 22976,
+        "returned_B": 3396921868,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 918,
+          "sha256": "7f4efd46c2f15fee324e73245f7ee241d497ccd30d53d98d26ae3c5a71c20313"
+        },
+        "arrival_sha256": "840ef4db0255f940b296de8eb3964fa07c757b2cf40abae07e19e28fa88b0863"
+      },
+      {
+        "key": "geode/W2/6",
+        "name": "geode",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 22976,
+        "returned_B": 3396921868,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 918,
+          "sha256": "7f4efd46c2f15fee324e73245f7ee241d497ccd30d53d98d26ae3c5a71c20313"
+        },
+        "arrival_sha256": "840ef4db0255f940b296de8eb3964fa07c757b2cf40abae07e19e28fa88b0863"
+      },
+      {
+        "key": "geode/W2/6",
+        "name": "geode",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 22976,
+        "returned_B": 3396921868,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 918,
+          "sha256": "7f4efd46c2f15fee324e73245f7ee241d497ccd30d53d98d26ae3c5a71c20313"
+        },
+        "arrival_sha256": "840ef4db0255f940b296de8eb3964fa07c757b2cf40abae07e19e28fa88b0863"
+      },
+      {
+        "key": "geode/W2/6",
+        "name": "geode",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 22976,
+        "returned_B": 3396921868,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 918,
+          "sha256": "7f4efd46c2f15fee324e73245f7ee241d497ccd30d53d98d26ae3c5a71c20313"
+        },
+        "arrival_sha256": "840ef4db0255f940b296de8eb3964fa07c757b2cf40abae07e19e28fa88b0863"
+      },
+      {
+        "key": "geode/W3/54",
+        "name": "geode",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 4,
+        "returned_B": 3288306,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "fba69ea62714a57da463b17592660ac05297f75295796e276f162bea2296207f"
+      },
+      {
+        "key": "geode/W3/103",
+        "name": "geode",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 4,
+        "returned_B": 3280800,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "f7b6a9ad1fb2d216c7973262d30867529af6aed9ad3c1e9cd7cf7c582c5a5c43"
+      },
+      {
+        "key": "geode/W3/65",
+        "name": "geode",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 4,
+        "returned_B": 3299739,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "167be100c973c355cbb488e83458a1bc3296159be1c894fed8aab17765ce523c"
+      },
+      {
+        "key": "geode/W3/51",
+        "name": "geode",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 4,
+        "returned_B": 3291090,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "b6a861ed4a4509a57afc1877c7f3de68388f664730bdaf1b1ff091fc54dcb98b"
+      },
+      {
+        "key": "geode/W4/211",
+        "name": "geode",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 31465730,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "e40de9397c864b8ea1181365ba4d4463ab89aae311cc57a88dcbbc07777f5dc2"
+      },
+      {
+        "key": "geode/W4/275",
+        "name": "geode",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 31465730,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "6217de530651bf92986ab86b2a84c25764cf7c6de8b194feafaadb866e0d0d8d"
+      },
+      {
+        "key": "geode/W4/226",
+        "name": "geode",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 31465730,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "b4e5bb07b9af2ce8131117348ba829fa2b64fed0cb7e9d9d5ed3884df2f89a21"
+      },
+      {
+        "key": "geode/W4/177",
+        "name": "geode",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 15,
+        "returned_B": 15732865,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "6586e4a39ab530a4e6a7616c3338f72a31772a00064fd1d938f526677638cd72"
+      }
+    ],
+    "archive_sha256": {
+      "5.bin": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038",
+      "0.bin": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c",
+      "4.bin": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636",
+      "2.bin": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6",
+      "catalog.sqlite": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c",
+      "3.bin": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585",
+      "1.bin": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1",
+      "6.bin": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+    },
+    "comparisons": {
+      "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3": "5044acc909ad875cff16a7c7f1d2113200fecdc5de1fbdde8ec6afd33502a396",
+      "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873": "5044acc909ad875cff16a7c7f1d2113200fecdc5de1fbdde8ec6afd33502a396"
+    }
+  },
+  "narrowwide": {
+    "qualified": 307,
+    "digests": [
+      {
+        "key": "narrowwide/W1/5",
+        "name": "narrowwide",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 6000,
+        "returned_B": 1926000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "03b80435e069424f71660cf8509e8a9918c66912953e9d0c3a44fbb1ca36b1c7"
+      },
+      {
+        "key": "narrowwide/W1/1",
+        "name": "narrowwide",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 900,
+        "returned_B": 26132876,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "2794ae7d330ec10de2ce4eaabf3b1d65d6ba9c3fdac989987fc4c527468df611"
+      },
+      {
+        "key": "narrowwide/W1/4",
+        "name": "narrowwide",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 1000,
+        "returned_B": 321000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "04235e33dca3d2ba93fb4e0901b9b26577717f0c37a89b032ce3dfc575b2c758"
+      },
+      {
+        "key": "narrowwide/W1/3",
+        "name": "narrowwide",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 297,
+        "returned_B": 119165882,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "e93ed4ceb324547a9859d74a6547f498c9152f1f426cbbd9e71575b2cedcfa63"
+      },
+      {
+        "key": "narrowwide/W2/6",
+        "name": "narrowwide",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 54372,
+        "returned_B": 1052382672,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1998,
+          "sha256": "52cb6d3cee6585f37139eea7e16023a8b23ad8dd2b17e62a5c76ca5181329ca7"
+        },
+        "arrival_sha256": "eac5c65bd554429718c75054b57fe6a8baf3b77743d6ebf690e051a104448b56"
+      },
+      {
+        "key": "narrowwide/W2/6",
+        "name": "narrowwide",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 54372,
+        "returned_B": 1052382672,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1998,
+          "sha256": "52cb6d3cee6585f37139eea7e16023a8b23ad8dd2b17e62a5c76ca5181329ca7"
+        },
+        "arrival_sha256": "eac5c65bd554429718c75054b57fe6a8baf3b77743d6ebf690e051a104448b56"
+      },
+      {
+        "key": "narrowwide/W2/6",
+        "name": "narrowwide",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 54372,
+        "returned_B": 1052382672,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1998,
+          "sha256": "52cb6d3cee6585f37139eea7e16023a8b23ad8dd2b17e62a5c76ca5181329ca7"
+        },
+        "arrival_sha256": "eac5c65bd554429718c75054b57fe6a8baf3b77743d6ebf690e051a104448b56"
+      },
+      {
+        "key": "narrowwide/W2/6",
+        "name": "narrowwide",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 54372,
+        "returned_B": 1052382672,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 1998,
+          "sha256": "52cb6d3cee6585f37139eea7e16023a8b23ad8dd2b17e62a5c76ca5181329ca7"
+        },
+        "arrival_sha256": "eac5c65bd554429718c75054b57fe6a8baf3b77743d6ebf690e051a104448b56"
+      },
+      {
+        "key": "narrowwide/W3/54",
+        "name": "narrowwide",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 624396,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "d6cd6fa3f01daecd50f2c990adffee49f507a5f3cab41049f8eaea5778b37623"
+      },
+      {
+        "key": "narrowwide/W3/103",
+        "name": "narrowwide",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 640173,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "e3d6a623aae0887b46616eb645defd9cb267b0ece1368290c7f09df76a993b54"
+      },
+      {
+        "key": "narrowwide/W3/65",
+        "name": "narrowwide",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 416517,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "2232083497d232bced1bad2eb80ac69b170139ba6c2b9c7cba77866434dbf501"
+      },
+      {
+        "key": "narrowwide/W3/51",
+        "name": "narrowwide",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 394300,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "91abcbb0bce8cc0d0e854cc9362fc6a79ebfce208c403e2e35fdb6c1a7d55c63"
+      },
+      {
+        "key": "narrowwide/W4/211",
+        "name": "narrowwide",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 4119216,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "454a4b0b21546a8215c816ae918a097cd76e447173c477a2889965604ba0edb5"
+      },
+      {
+        "key": "narrowwide/W4/275",
+        "name": "narrowwide",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 3953534,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "0a4d2fce510d39209acfe1a88a2ebb0eb9b38fe19a88e90eb5fa3f08b72ad4ec"
+      },
+      {
+        "key": "narrowwide/W4/226",
+        "name": "narrowwide",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 4838220,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "97efeac9ddf071013fe00406b80f490b92e0dc6cf492d46c4da0c6ac82bbd668"
+      },
+      {
+        "key": "narrowwide/W4/177",
+        "name": "narrowwide",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 15,
+        "returned_B": 2335444,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "40be60305f8459c0e3e6aa0885354bb6ee9f472a14bd3097d9044ca74f732f79"
+      }
+    ],
+    "archive_sha256": {
+      "0.bin": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1",
+      "2.bin": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843",
+      "catalog.sqlite": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e",
+      "3.bin": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97",
+      "1.bin": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+    },
+    "comparisons": {
+      "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3": "ba65f3bef328fcb6a2990b30fe0f4e2905ce22ee893c9b56e879da630e36814f",
+      "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873": "ba65f3bef328fcb6a2990b30fe0f4e2905ce22ee893c9b56e879da630e36814f"
+    }
+  },
+  "urbannav": {
+    "qualified": 307,
+    "digests": [
+      {
+        "key": "urbannav/W1/5",
+        "name": "urbannav",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 12000,
+        "returned_B": 3792000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "de0e3fe899b524fc3f71c6b668e78c9a0130c8d633634268a7860ca396053b75"
+      },
+      {
+        "key": "urbannav/W1/1",
+        "name": "urbannav",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 450,
+        "returned_B": 341130150,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "bdfc34c871b960762182b9cb19d26986ef733af8aeff9f3d229b411ca64e4c19"
+      },
+      {
+        "key": "urbannav/W1/4",
+        "name": "urbannav",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 2000,
+        "returned_B": 632000,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "8dae7a72dcf0c9c34943c42d8816b3e1be3db57946c077ef52ac520433a107ee"
+      },
+      {
+        "key": "urbannav/W1/3",
+        "name": "urbannav",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 300,
+        "returned_B": 257486320,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "7ed03bfe859c9cb9e8ea16195ae3406e29e9254e2ad7a5101710504002727d0b"
+      },
+      {
+        "key": "urbannav/W2/6",
+        "name": "urbannav",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 98029,
+        "returned_B": 9048964108,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 2985,
+          "sha256": "80122f4d2ff15bbddbee9af9678363f7cd3515461139578c3827f1a46d2753b1"
+        },
+        "arrival_sha256": "df086783ddbc0a5b29865f317808528b94bcf772be0eca9838b29a3e4fbf9e29"
+      },
+      {
+        "key": "urbannav/W2/6",
+        "name": "urbannav",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 98029,
+        "returned_B": 9048964108,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 2985,
+          "sha256": "80122f4d2ff15bbddbee9af9678363f7cd3515461139578c3827f1a46d2753b1"
+        },
+        "arrival_sha256": "df086783ddbc0a5b29865f317808528b94bcf772be0eca9838b29a3e4fbf9e29"
+      },
+      {
+        "key": "urbannav/W2/6",
+        "name": "urbannav",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 98029,
+        "returned_B": 9048964108,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 2985,
+          "sha256": "80122f4d2ff15bbddbee9af9678363f7cd3515461139578c3827f1a46d2753b1"
+        },
+        "arrival_sha256": "df086783ddbc0a5b29865f317808528b94bcf772be0eca9838b29a3e4fbf9e29"
+      },
+      {
+        "key": "urbannav/W2/6",
+        "name": "urbannav",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 98029,
+        "returned_B": 9048964108,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 2985,
+          "sha256": "80122f4d2ff15bbddbee9af9678363f7cd3515461139578c3827f1a46d2753b1"
+        },
+        "arrival_sha256": "df086783ddbc0a5b29865f317808528b94bcf772be0eca9838b29a3e4fbf9e29"
+      },
+      {
+        "key": "urbannav/W3/54",
+        "name": "urbannav",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 1234107,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "0b2e4eb896211d5cf86d0736fd63fd310a923710b27a173d807521dadccd52c6"
+      },
+      {
+        "key": "urbannav/W3/103",
+        "name": "urbannav",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 6,
+        "returned_B": 1484191,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "8a7a1a15b5cf5ed857bc37ed14d963c8bcc1a8a5069f0190f59e761de8434bc8"
+      },
+      {
+        "key": "urbannav/W3/65",
+        "name": "urbannav",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 1620763,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "f6804806c99c00aa19294b60ebb62d9bcc8a5e38ec71917e211cda742ec49eb8"
+      },
+      {
+        "key": "urbannav/W3/51",
+        "name": "urbannav",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 7,
+        "returned_B": 1397115,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "441bf149a80223ab522fffeaf5273a271442efac5c599fc9d048177ba39a9dff"
+      },
+      {
+        "key": "urbannav/W4/211",
+        "name": "urbannav",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 8640280,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "971711b62a7431c0d52e761ae1382fced3b6791bd5369f0137c7cf78b6aee936"
+      },
+      {
+        "key": "urbannav/W4/275",
+        "name": "urbannav",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 4994520,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "c3d33a9949e4ea0cd8f7e0b353d2fd9657592e0214c48ee99361abb8ccc80981"
+      },
+      {
+        "key": "urbannav/W4/226",
+        "name": "urbannav",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 30,
+        "returned_B": 8602104,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "d1f18ec1f0d02501fc991d445395cc43d6f28173e3e7668baf6635212ab9d452"
+      },
+      {
+        "key": "urbannav/W4/177",
+        "name": "urbannav",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 15,
+        "returned_B": 2008092,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "6900be7a6a428e9510bf858b45f45cce348953e468ffe24c5d49f4fbac202ebe"
+      }
+    ],
+    "archive_sha256": {
+      "catalog.sqlite": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb",
+      "0.bin": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54",
+      "1.bin": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381",
+      "2.bin": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40",
+      "3.bin": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810",
+      "4.bin": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa",
+      "5.bin": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74",
+      "6.bin": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4",
+      "7.bin": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c",
+      "8.bin": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700",
+      "9.bin": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+    },
+    "comparisons": {
+      "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3": "cf3175fb593f65decd81b590b2ca7ff7cd0e1414906ceaef2965ddd8293193ad",
+      "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873": "cf3175fb593f65decd81b590b2ca7ff7cd0e1414906ceaef2965ddd8293193ad"
+    }
+  },
+  "cmht": {
+    "qualified": 307,
+    "digests": [
+      {
+        "key": "cmht/W1/5",
+        "name": "cmht",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 300,
+        "returned_B": 94800,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "9568e12dd0b842bbc03bff18535d0bf0018b0adade7f60eb760bb4d89ab199cd"
+      },
+      {
+        "key": "cmht/W1/1",
+        "name": "cmht",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 301,
+        "returned_B": 832219248,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "cf46caf1289b9a5622bcd4a51daf110232b1e15c98a96c5014fd8007e8bb173d"
+      },
+      {
+        "key": "cmht/W1/4",
+        "name": "cmht",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 50,
+        "returned_B": 15800,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "125d6d241682f2d28a6090989d88de3487a22449df63a4f2ca123bf3b60e00db"
+      },
+      {
+        "key": "cmht/W1/3",
+        "name": "cmht",
+        "pattern": "W1",
+        "arm": "DREAM",
+        "messages": 301,
+        "returned_B": 560202356,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "37cd85d6b75dcbe6d93ec097b161a6219a258e6d94d2edab7481ee514f6b2e4e"
+      },
+      {
+        "key": "cmht/W2/6",
+        "name": "cmht",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 2352,
+        "returned_B": 1676582652,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "arrival_sha256": "e98a696d7a19cc7e3a8b871b6712ffea8d23eda2f17befbea1a82e998ffea237"
+      },
+      {
+        "key": "cmht/W2/6",
+        "name": "cmht",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 2352,
+        "returned_B": 1676582652,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "arrival_sha256": "e98a696d7a19cc7e3a8b871b6712ffea8d23eda2f17befbea1a82e998ffea237"
+      },
+      {
+        "key": "cmht/W2/6",
+        "name": "cmht",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 2352,
+        "returned_B": 1676582652,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "arrival_sha256": "e98a696d7a19cc7e3a8b871b6712ffea8d23eda2f17befbea1a82e998ffea237"
+      },
+      {
+        "key": "cmht/W2/6",
+        "name": "cmht",
+        "pattern": "W2",
+        "arm": "DREAM",
+        "messages": 2352,
+        "returned_B": 1676582652,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "callbacks": {
+          "pairs": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "arrival_sha256": "e98a696d7a19cc7e3a8b871b6712ffea8d23eda2f17befbea1a82e998ffea237"
+      },
+      {
+        "key": "cmht/W3/54",
+        "name": "cmht",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 3,
+        "returned_B": 4591216,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "c0bbba1cd401597638282f1758b549fa3c5abcbd9d074b60f574cbf5f0c36722"
+      },
+      {
+        "key": "cmht/W3/103",
+        "name": "cmht",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 3,
+        "returned_B": 4582608,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "d65a6d2f372530b71dcdb4f9618e1d4034e224ea2bc15e8e3a75c66610d40b3f"
+      },
+      {
+        "key": "cmht/W3/65",
+        "name": "cmht",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 3,
+        "returned_B": 4552016,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "6c4f2d3a0e1384883885e15518e122ed20dc50bc0401e72e2dc070fe38d93199"
+      },
+      {
+        "key": "cmht/W3/51",
+        "name": "cmht",
+        "pattern": "W3",
+        "arm": "DREAM",
+        "messages": 3,
+        "returned_B": 4499024,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "2d6f2b8c3abe3e2efe54aea08fc22f10b75b06a1b8631833081994f7eaea709d"
+      },
+      {
+        "key": "cmht/W4/211",
+        "name": "cmht",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 11,
+        "returned_B": 18017380,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "5b8219bf4e649f22d6b2c51337a29ab2e15ce90e6e8ac620c91687e0a6573fd7"
+      },
+      {
+        "key": "cmht/W4/275",
+        "name": "cmht",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 11,
+        "returned_B": 17221604,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "1e69d5673b5d1b81afaa4af82d0b4cfc22da4fd3201ea933440e1f5106c83d5e"
+      },
+      {
+        "key": "cmht/W4/226",
+        "name": "cmht",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 11,
+        "returned_B": 17226724,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "0eff96ae273878f9301ce9411d89115834b5375c2e51061b3bf40295ff9d1cd3"
+      },
+      {
+        "key": "cmht/W4/177",
+        "name": "cmht",
+        "pattern": "W4",
+        "arm": "DREAM",
+        "messages": 6,
+        "returned_B": 8488528,
+        "tied_positions": 0,
+        "equal_time_changes": [],
+        "arrival_sha256": "c3237aa31b475e12cca661d3b4a174696583dd30acc326077b1d0174d41c31bc"
+      }
+    ],
+    "archive_sha256": {
+      "catalog.sqlite": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984",
+      "0.bin": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80",
+      "1.bin": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921",
+      "2.bin": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399",
+      "3.bin": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391",
+      "4.bin": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7",
+      "5.bin": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+    },
+    "comparisons": {
+      "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3": "fb3918011f8d9ee042a73e6c0ae0f04fee1f96e583995f40b78bbaecadb07b7c",
+      "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873": "fb3918011f8d9ee042a73e6c0ae0f04fee1f96e583995f40b78bbaecadb07b7c"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "minimal-circles",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/minimal-circles/DREAM",
+  "deliveries.json": "991c6a5da315a32355644c5b1be1dad78427ebdcf3073683d28dc6b72ae6e0f0"
+}

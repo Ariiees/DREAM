@@ -1,0 +1,14 @@
+{
+  "/camera/color/image_raw": {
+    "independent_frames": 1915,
+    "frames_above_literal": 0,
+    "payload_B": 1255560777,
+    "raw_B": 5294720305,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 1255560777,
+    "record_fallbacks": 0,
+    "messages": 1915
+  }
+}

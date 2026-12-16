@@ -1,0 +1,65 @@
+{
+  "recording": "euroc",
+  "arm": "max",
+  "status": "matched",
+  "messages": 5824,
+  "ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+  "published_ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 442909194,
+        "sha256": "6a0e7a6b0c03dc3a4dfaa37511bd7152db7d3d564afbd2572469e7bb5051b510"
+      },
+      "rebuilt": {
+        "bytes": 442909194,
+        "sha256": "6a0e7a6b0c03dc3a4dfaa37511bd7152db7d3d564afbd2572469e7bb5051b510"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 439508864,
+        "sha256": "bd340933cbc5848b387a7bfa2341a5300f757001ec649759a9ed5d080e56cc1f"
+      },
+      "rebuilt": {
+        "bytes": 439508864,
+        "sha256": "bd340933cbc5848b387a7bfa2341a5300f757001ec649759a9ed5d080e56cc1f"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 1122304,
+        "sha256": "1b5d2c597b8c42bf3067ed99f9af49d4e15e43e128ecc43929a768ffbb73a9b8"
+      },
+      "rebuilt": {
+        "bytes": 1122304,
+        "sha256": "1b5d2c597b8c42bf3067ed99f9af49d4e15e43e128ecc43929a768ffbb73a9b8"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/cam0/image_raw": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2912
+    },
+    "/cam1/image_raw": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2912
+    }
+  },
+  "choices_sha256": "5d3c203969645b22cfce3121d2dcf91b205f19e6c5558bf1e6e870085e1e9731",
+  "write_verified": 5824,
+  "replay_verified": 5824,
+  "path": "euroc/equivalence/max"
+}

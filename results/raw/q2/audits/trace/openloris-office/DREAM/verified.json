@@ -1,0 +1,13 @@
+{
+  "name": "openloris-office",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/openloris-office/DREAM",
+  "deliveries.json": "579ade84ef3895715930af9ab049742f6666c417f73002cd8666c49362ff67a5",
+  "syscalls": "b54599d785ef84d664b91b79f1876f02c4d32f609019ac1b21970d4448ef602d",
+  "accesses.jsonl": "dbc59dfe017077d9703c04bd850b45b27155133202988fbeb4e7dafba60ccc5c",
+  "summary.json": "7721afd970e88ef433085c6e0949bcd4a81b95d505911810ff74cdde97459e6f"
+}

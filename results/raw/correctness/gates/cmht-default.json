@@ -1,0 +1,90 @@
+{
+  "recording": "cmht",
+  "arm": "default",
+  "reference": "full selection, independent fixed-choice rebuild",
+  "status": "matched",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 587327572,
+        "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+      },
+      "rebuilt": {
+        "bytes": 587327572,
+        "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 9055,
+        "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+      },
+      "rebuilt": {
+        "bytes": 9055,
+        "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 124679674,
+        "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+      },
+      "rebuilt": {
+        "bytes": 124679674,
+        "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 32216,
+        "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+      },
+      "rebuilt": {
+        "bytes": 32216,
+        "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+      },
+      "match": true
+    },
+    "4.bin": {
+      "published": {
+        "bytes": 389851096,
+        "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+      },
+      "rebuilt": {
+        "bytes": 389851096,
+        "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+      },
+      "match": true
+    },
+    "5.bin": {
+      "published": {
+        "bytes": 16039882,
+        "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+      },
+      "rebuilt": {
+        "bytes": 16039882,
+        "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 876544,
+        "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+      },
+      "rebuilt": {
+        "bytes": 876544,
+        "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+      },
+      "match": true
+    }
+  },
+  "messages": 4700,
+  "ordered_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4",
+  "write_verified": 4700,
+  "replay_verified": 4700,
+  "path": "cmht/equivalence/default"
+}

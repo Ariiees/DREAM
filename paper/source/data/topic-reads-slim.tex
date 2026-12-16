@@ -1,0 +1,21 @@
+\input{data/q2-values}
+\newcommand{\TopicReadsQtwo}{
+RELLIS & 0.27 & 1.37 & 16.51 & 4.34 & \textemdash{} & 39.27 & 12.73 & \textemdash{}\\
+GEODE & 0.51 & 1.56 & 15.57 & 7.03 & \textemdash{} & 69.48 & 26.09 & \textemdash{}\\
+UrbanNav right & 0.43 & 2.49 & 107.00 & 30.47 & \textemdash{} & 404.17 & 210.60 & \textemdash{}\\
+UrbanNav main & 0.45 & 2.26 & 25.65 & 10.92 & \textemdash{} & 89.26 & 44.38 & \textemdash{}\\
+NarrowWide & 0.39 & 2.29 & 79.58 & 18.56 & \textemdash{} & 269.20 & 138.86 & \textemdash{}\\
+Citrus confid. & 0.78 & 1.25 & 3.22 & 2.71 & \textemdash{} & 61.42 & 18.04 & \textemdash{}\\
+Citrus depth & 0.71 & 1.32 & 6.52 & 5.75 & \textemdash{} & 73.87 & 22.70 & \textemdash{}\\
+Freiburg3 & 0.47 & 0.70 & 64.79 & 18.48 & \textemdash{} & 138.18 & 25.18 & \textemdash{}\\
+ZED left & 0.42 & 3.22 & 45.06 & 17.22 & \textemdash{} & 82.72 & 59.64 & \textemdash{}\\
+ZED right & 0.41 & 3.25 & 45.76 & 17.20 & \textemdash{} & 81.26 & 59.54 & \textemdash{}\\}
+\newcommand{\TopicReadsTableQtwo}{
+\begin{table*}[t]
+\caption{Full-topic replays on four physical cores. Bytes include each topic's share of the archive. $W$ is CPU time per recorded second with all files resident. Rates are recorded seconds per wall second.}
+\label{tab:topicread}\centering\small
+\begin{tabular}{llrrrrr}\toprule
+Topic & Reader & Bytes (MB) & $W$ & Memory & HDD & NVMe\\
+\midrule
+\QtwoAllTopicRows
+\bottomrule\end{tabular}\end{table*}}

@@ -1,0 +1,40 @@
+{
+  "ordered": {
+    "messages": 4700,
+    "returned_wire_B": 3329526904,
+    "ordered_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4",
+    "source_intervals": 68,
+    "cpu_s": 16.449738041000046
+  },
+  "bytes": 1118816039,
+  "files": {
+    "catalog.sqlite": {
+      "bytes": 876544,
+      "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+    },
+    "0.bin": {
+      "bytes": 587327572,
+      "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+    },
+    "1.bin": {
+      "bytes": 9055,
+      "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+    },
+    "2.bin": {
+      "bytes": 124679674,
+      "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+    },
+    "3.bin": {
+      "bytes": 32216,
+      "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+    },
+    "4.bin": {
+      "bytes": 389851096,
+      "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+    },
+    "5.bin": {
+      "bytes": 16039882,
+      "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+    }
+  }
+}

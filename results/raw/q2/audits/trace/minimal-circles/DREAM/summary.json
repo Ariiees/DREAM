@@ -1,0 +1,20 @@
+[
+  {
+    "name": "minimal-circles",
+    "key": "minimal-circles/first/0",
+    "pattern": "first",
+    "arm": "DREAM",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 1,
+    "calls": 88,
+    "extents": 48,
+    "requested_B": 59459482,
+    "returned_B": 59459482,
+    "jump_B": 1003620,
+    "paths": [
+      "/archives/minimal-circles/DREAM/0.bin",
+      "/archives/minimal-circles/DREAM/catalog.sqlite"
+    ]
+  }
+]

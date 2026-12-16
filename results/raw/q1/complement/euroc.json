@@ -1,0 +1,40 @@
+{
+  "/cam0/image_raw": {
+    "plain_B": 823204558,
+    "payload_B": 533778584,
+    "messages": 2912,
+    "records": {
+      "fitted image_state/quantize": 2912
+    },
+    "coder_savings_B": {
+      "fitted image_state/quantize": 289425974
+    },
+    "med_saving_within_fitted_B": 289308682,
+    "MCAP_B": 825654013,
+    "DREAM_B": 534349976,
+    "MCAP_catalog_B": 206602,
+    "DREAM_catalog_B": 571392,
+    "layout_saving_B": 2242853,
+    "catalog_saving_B": -364790,
+    "coding_saving_B": 289425974
+  },
+  "/cam1/image_raw": {
+    "plain_B": 822459609,
+    "payload_B": 530934587,
+    "messages": 2912,
+    "records": {
+      "fitted image_state/quantize": 2912
+    },
+    "coder_savings_B": {
+      "fitted image_state/quantize": 291525022
+    },
+    "med_saving_within_fitted_B": 291360534,
+    "MCAP_B": 825218226,
+    "DREAM_B": 531505979,
+    "MCAP_catalog_B": 206601,
+    "DREAM_catalog_B": 571392,
+    "layout_saving_B": 2552016,
+    "catalog_saving_B": -364791,
+    "coding_saving_B": 291525022
+  }
+}

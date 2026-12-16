@@ -1,0 +1,46 @@
+{
+  "bytes": 2357551890,
+  "payload_B": 2354469733,
+  "catalog_B": 3082157,
+  "framing_B": 187081,
+  "native_B": {
+    "/ouster/points": 1681184368,
+    "/ouster/range_image": 82306748,
+    "/ouster/reflec_image": 78944382,
+    "/right_camera/image/compressed": 259899371,
+    "/left_camera/image/compressed": 248995421,
+    "/imu/data": 1551601,
+    "/ouster/imu": 1400761
+  },
+  "encode_cpu_s": 60.35882310700026,
+  "recording": "GEODE",
+  "codec": "MCAP-Zstd3",
+  "topic_B": {
+    "/ouster/points": 1681315158,
+    "/ouster/range_image": 82437538,
+    "/ouster/reflec_image": 79075171,
+    "/ouster/imu": 2708371,
+    "/left_camera/image/compressed": 249126210,
+    "/right_camera/image/compressed": 260030160,
+    "/imu/data": 2859282
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 2354469733,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    "catalog.zst": {
+      "bytes": 3082157,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    }
+  },
+  "sealed_match": true,
+  "verified_messages": 45943,
+  "equal_time_positions": 48,
+  "chunks": 2043,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 24.69775952000009,
+  "file_directory": "geode/MCAP-Zstd3"
+}

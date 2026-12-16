@@ -1,0 +1,13 @@
+{
+  "name": "rellis",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 53809,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/rellis/MCAP-Zstd19",
+  "deliveries.json": "594a02b8004e7d54dbb1e9d1ef9950128f6c274d027f64e343b80a82721d26b4",
+  "syscalls": "5711ade76dd708d212faed4760346aa8b4c58dd2a6feb3f3d9d7463c571fadf5",
+  "accesses.jsonl": "0c9f38cbd47b90ab0c2342b31f5214e5be21e3c9cbb65ebfa3dcaee67f2a6748",
+  "summary.json": "e492bf5d21c76d3a94f82b7283d6cc8dde06b4964d88382e074b85dd600575a2"
+}

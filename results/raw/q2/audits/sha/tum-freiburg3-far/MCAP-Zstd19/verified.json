@@ -1,0 +1,10 @@
+{
+  "name": "tum-freiburg3-far",
+  "arm": "MCAP-Zstd19",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/tum-freiburg3-far/MCAP-Zstd19",
+  "deliveries.json": "de5c723e5768aecfb85722ed94eb62f44a559d9c6d210822f6977d6f45a0dc89"
+}

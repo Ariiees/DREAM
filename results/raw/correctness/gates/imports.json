@@ -1,0 +1,8 @@
+{
+  "purpose": "Only baseline import locations changed. The reader manifest retains the hashes at measurement.",
+  "release": {
+    "dream/build.py": "052f0c058e0bff53a457f0009b8bde8689b90377810e7b1e797243c02d7996a4",
+    "dream/direct.py": "3e4ac4c84e916e6cb946645653cb9fe61e80f437bdd7e0be24245e3773198644",
+    "dream/reader.py": "b6f091bb6fd895d74c3072b5ce7612580cd1b37a39a53d950055e64df8674a30"
+  }
+}

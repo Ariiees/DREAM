@@ -1,0 +1,108 @@
+{
+  "/imu/data": {
+    "plain_B": 10449051,
+    "payload_B": 10449051,
+    "messages": 159459,
+    "records": {
+      "Zstd3 chunks": 399
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 26037502,
+    "DREAM_B": 35361252,
+    "MCAP_catalog_B": 11346125,
+    "DREAM_catalog_B": 24912201,
+    "layout_saving_B": 4242326,
+    "catalog_saving_B": -13566076,
+    "coding_saving_B": 0
+  },
+  "/left/lslidar_point_cloud": {
+    "plain_B": 783605894,
+    "payload_B": 718755421,
+    "messages": 3986,
+    "records": {
+      "transpose+Zstd3": 2380,
+      "fitted projection": 1606
+    },
+    "coder_savings_B": {
+      "transpose+Zstd3": 58145194,
+      "fitted projection": 6705279
+    },
+    "med_saving_within_fitted_B": 11738606,
+    "MCAP_B": 739004858,
+    "DREAM_B": 719378152,
+    "MCAP_catalog_B": 283619,
+    "DREAM_catalog_B": 622731,
+    "layout_saving_B": -44884655,
+    "catalog_saving_B": -339112,
+    "coding_saving_B": 64850473
+  },
+  "/novatel_data/inspvax": {
+    "plain_B": 43372,
+    "payload_B": 43372,
+    "messages": 399,
+    "records": {
+      "Zstd3 chunks": 399
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 112852,
+    "DREAM_B": 105708,
+    "MCAP_catalog_B": 28390,
+    "DREAM_catalog_B": 62336,
+    "layout_saving_B": 41090,
+    "catalog_saving_B": -33946,
+    "coding_saving_B": 0
+  },
+  "/time_reference": {
+    "plain_B": 16598,
+    "payload_B": 16598,
+    "messages": 398,
+    "records": {
+      "Zstd3 chunks": 396
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 86772,
+    "DREAM_B": 78777,
+    "MCAP_catalog_B": 28319,
+    "DREAM_catalog_B": 62179,
+    "layout_saving_B": 41855,
+    "catalog_saving_B": -33860,
+    "coding_saving_B": 0
+  },
+  "/zed2/camera/left/camera_info": {
+    "plain_B": 134756,
+    "payload_B": 134756,
+    "messages": 5970,
+    "records": {
+      "Zstd3 chunks": 399
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 750012,
+    "DREAM_B": 1067446,
+    "MCAP_catalog_B": 424789,
+    "DREAM_catalog_B": 932690,
+    "layout_saving_B": 190467,
+    "catalog_saving_B": -507901,
+    "coding_saving_B": 0
+  },
+  "/zed2/camera/right/camera_info": {
+    "plain_B": 137545,
+    "payload_B": 137545,
+    "messages": 5970,
+    "records": {
+      "Zstd3 chunks": 399
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 750731,
+    "DREAM_B": 1070235,
+    "MCAP_catalog_B": 424789,
+    "DREAM_catalog_B": 932690,
+    "layout_saving_B": 188397,
+    "catalog_saving_B": -507901,
+    "coding_saving_B": 0
+  }
+}

@@ -1,0 +1,26 @@
+recording,topic,field,bit_exact,count,exact_fraction
+RELLIS,/os1_cloud_node/points,x,204335567,270139392,0.7564078881172577
+RELLIS,/os1_cloud_node/points,y,199497011,270139392,0.7384965573625042
+RELLIS,/os1_cloud_node/points,z,260058358,270139392,0.9626821030233162
+RELLIS,/os1_cloud_node/points,intensity,189112996,270139392,0.7000570875646304
+RELLIS,/os1_cloud_node/points,t,270139392,270139392,1.0
+RELLIS,/os1_cloud_node/points,ring,270135360,270139392,0.9999850743722707
+RELLIS,/os1_cloud_node/points,range,270134412,270139392,0.9999815650728939
+RELLIS,/pylon_camera_node/image_raw,bayer_rggb8 lane 0,195840000,195840000,1.0
+RELLIS,/pylon_camera_node/image_raw,whole pixel,195840000,195840000,1.0
+RELLIS,/img_node/noise_image,mono8 lane 0,4456448,4456448,1.0
+RELLIS,/img_node/noise_image,whole pixel,4456448,4456448,1.0
+UrbanNav-HK-Tunnel,/zed2/camera/left/image_raw,bgr8 lane 0,112442209,113702400,0.9889167598924913
+UrbanNav-HK-Tunnel,/zed2/camera/left/image_raw,bgr8 lane 1,112820617,113702400,0.9922448162923562
+UrbanNav-HK-Tunnel,/zed2/camera/left/image_raw,bgr8 lane 2,112259512,113702400,0.9873099600360239
+UrbanNav-HK-Tunnel,/zed2/camera/left/image_raw,whole pixel,110266174,113702400,0.9697787733592255
+UrbanNav-HK-Tunnel,/zed2/camera/right/image_raw,bgr8 lane 0,112838239,113702400,0.9923997998283237
+UrbanNav-HK-Tunnel,/zed2/camera/right/image_raw,bgr8 lane 1,113118251,113702400,0.9948624743189238
+UrbanNav-HK-Tunnel,/zed2/camera/right/image_raw,bgr8 lane 2,112328095,113702400,0.9879131399161319
+UrbanNav-HK-Tunnel,/zed2/camera/right/image_raw,whole pixel,110981770,113702400,0.9760723608296746
+UrbanNav-HK-Tunnel,/right/velodyne_points,x,3518,2762188,0.0012736280079415304
+UrbanNav-HK-Tunnel,/right/velodyne_points,y,5274,2762188,0.0019093559163967115
+UrbanNav-HK-Tunnel,/right/velodyne_points,z,1249372,2762188,0.4523124421654138
+UrbanNav-HK-Tunnel,/velodyne_points,x,1991284,17061380,0.11671295053506808
+UrbanNav-HK-Tunnel,/velodyne_points,y,2107737,17061380,0.12353848281909201
+UrbanNav-HK-Tunnel,/velodyne_points,z,6627856,17061380,0.3884712725465349

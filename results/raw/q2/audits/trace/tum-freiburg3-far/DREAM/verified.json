@@ -1,0 +1,13 @@
+{
+  "name": "tum-freiburg3-far",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/tum-freiburg3-far/DREAM",
+  "deliveries.json": "9445df9d096c37fc50b168971b622255d6ef87f8ce9559de28d894eb71410938",
+  "syscalls": "dfab5f1b9331267d4083ed4adab1e765fd053f95316bd5a96bfbd0199557dc61",
+  "accesses.jsonl": "eac1fee63d527d999a1bcb301048c0ed9848953e518b71e2b285e8bfb727eb57",
+  "summary.json": "0d058f457c01697f6f5ea69d52c5fc9673c7035c22d4f23fb3b58f43b06d50bd"
+}

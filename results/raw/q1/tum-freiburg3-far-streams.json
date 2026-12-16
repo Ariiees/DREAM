@@ -1,0 +1,44 @@
+{
+  "/camera/rgb/image_color": {
+    "independent_frames": 474,
+    "frames_above_literal": 0,
+    "payload_B": 255164271,
+    "raw_B": 436869684,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 255164271,
+    "record_fallbacks": 0,
+    "messages": 474
+  },
+  "/camera/depth/image": {
+    "independent_frames": 459,
+    "frames_above_literal": 0,
+    "payload_B": 16878126,
+    "raw_B": 564049953,
+    "correction_B": 0,
+    "envelope_B": 3953,
+    "state_B": 2242732,
+    "literal_B": 14631441,
+    "record_fallbacks": 0,
+    "messages": 459
+  },
+  "/tf": {
+    "raw_B": 379161,
+    "payload_B": 113244,
+    "literal_B": 113244,
+    "messages": 2237
+  },
+  "/camera/rgb/camera_info": {
+    "raw_B": 176225,
+    "payload_B": 6997,
+    "literal_B": 6997,
+    "messages": 475
+  },
+  "/camera/depth/camera_info": {
+    "raw_B": 170289,
+    "payload_B": 6884,
+    "literal_B": 6884,
+    "messages": 459
+  }
+}

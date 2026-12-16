@@ -1,0 +1,3739 @@
+[
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/0",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 61,
+    "extents": 9,
+    "requested_B": 5726208,
+    "returned_B": 5719792,
+    "jump_B": 2830319271,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/1",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 136,
+    "extents": 34,
+    "requested_B": 26902528,
+    "returned_B": 26896112,
+    "jump_B": 2909427163,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/2",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 8,
+    "requested_B": 23740416,
+    "returned_B": 23734000,
+    "jump_B": 2809516608,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/3",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 137,
+    "extents": 33,
+    "requested_B": 105496576,
+    "returned_B": 105490160,
+    "jump_B": 2832178528,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/4",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 61,
+    "extents": 9,
+    "requested_B": 323584,
+    "returned_B": 317168,
+    "jump_B": 2830922168,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W1/5",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 136,
+    "extents": 34,
+    "requested_B": 937984,
+    "returned_B": 931568,
+    "jump_B": 2934459560,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W2/6",
+    "pattern": "W2",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 7335,
+    "extents": 1980,
+    "requested_B": 958816356,
+    "returned_B": 958809940,
+    "jump_B": 3027918531,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/7",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5501028,
+    "returned_B": 5494612,
+    "jump_B": 3739923180,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/8",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4604004,
+    "returned_B": 4597588,
+    "jump_B": 2961119023,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/9",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 6479972,
+    "returned_B": 6473556,
+    "jump_B": 2479447660,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/10",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4702308,
+    "returned_B": 4695892,
+    "jump_B": 3192124137,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/11",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4669540,
+    "returned_B": 4663124,
+    "jump_B": 3434918507,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/12",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 3711076,
+    "returned_B": 3704660,
+    "jump_B": 2175118431,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/13",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 5226596,
+    "returned_B": 5220180,
+    "jump_B": 1986607358,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/14",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4935780,
+    "returned_B": 4929364,
+    "jump_B": 3657140500,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/15",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4862052,
+    "returned_B": 4855636,
+    "jump_B": 3025588312,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/16",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4296804,
+    "returned_B": 4290388,
+    "jump_B": 3182252602,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/17",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4431972,
+    "returned_B": 4425556,
+    "jump_B": 2406649980,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/18",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4870244,
+    "returned_B": 4863828,
+    "jump_B": 2318219099,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/19",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 3694692,
+    "returned_B": 3688276,
+    "jump_B": 2217086012,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/20",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4636772,
+    "returned_B": 4630356,
+    "jump_B": 3425622956,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/21",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4509796,
+    "returned_B": 4503380,
+    "jump_B": 3351277600,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/22",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5484644,
+    "returned_B": 5478228,
+    "jump_B": 2583882037,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/23",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5501028,
+    "returned_B": 5494612,
+    "jump_B": 3695703066,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/24",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 4526180,
+    "returned_B": 4519764,
+    "jump_B": 3593926035,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/25",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4972644,
+    "returned_B": 4966228,
+    "jump_B": 2842769332,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/26",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4841572,
+    "returned_B": 4835156,
+    "jump_B": 3450533380,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/27",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 1716324,
+    "returned_B": 1709908,
+    "jump_B": 3644877852,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/28",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 1744996,
+    "returned_B": 1738580,
+    "jump_B": 3286130786,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/29",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 4694116,
+    "returned_B": 4687700,
+    "jump_B": 3058892532,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/30",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4132964,
+    "returned_B": 4126548,
+    "jump_B": 2764480710,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/31",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4862052,
+    "returned_B": 4855636,
+    "jump_B": 2789141766,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/32",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4804708,
+    "returned_B": 4798292,
+    "jump_B": 3571405197,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/33",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4763748,
+    "returned_B": 4757332,
+    "jump_B": 2282172574,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/34",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4411492,
+    "returned_B": 4405076,
+    "jump_B": 2097685075,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/35",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 18,
+    "requested_B": 4829284,
+    "returned_B": 4822868,
+    "jump_B": 2554826765,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/36",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4604004,
+    "returned_B": 4597588,
+    "jump_B": 2966138095,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/37",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 16,
+    "requested_B": 5673060,
+    "returned_B": 5666644,
+    "jump_B": 2604579500,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/38",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 3051620,
+    "returned_B": 3045204,
+    "jump_B": 3788168204,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/39",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5660772,
+    "returned_B": 5654356,
+    "jump_B": 2606306176,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/40",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4493412,
+    "returned_B": 4486996,
+    "jump_B": 2714545174,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/41",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5795940,
+    "returned_B": 5789524,
+    "jump_B": 2588621535,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/42",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4780132,
+    "returned_B": 4773716,
+    "jump_B": 2287148128,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/43",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4964452,
+    "returned_B": 4958036,
+    "jump_B": 3640612643,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/44",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 16,
+    "requested_B": 5431396,
+    "returned_B": 5424980,
+    "jump_B": 2055648405,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/45",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 1609828,
+    "returned_B": 1603412,
+    "jump_B": 3286453568,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/46",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5431396,
+    "returned_B": 5424980,
+    "jump_B": 2615375181,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/47",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 18,
+    "requested_B": 4563044,
+    "returned_B": 4556628,
+    "jump_B": 2938321267,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/48",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 5148772,
+    "returned_B": 5142356,
+    "jump_B": 3776359486,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/49",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 1744996,
+    "returned_B": 1738580,
+    "jump_B": 3286081634,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/50",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 15,
+    "requested_B": 5173348,
+    "returned_B": 5166932,
+    "jump_B": 2823410666,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/51",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 17,
+    "requested_B": 4755556,
+    "returned_B": 4749140,
+    "jump_B": 2435325019,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/52",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4767844,
+    "returned_B": 4761428,
+    "jump_B": 3029976277,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/53",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 5021796,
+    "returned_B": 5015380,
+    "jump_B": 3636082146,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/54",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5501028,
+    "returned_B": 5494612,
+    "jump_B": 3739923180,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/55",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4604004,
+    "returned_B": 4597588,
+    "jump_B": 2704986195,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/56",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4354148,
+    "returned_B": 4347732,
+    "jump_B": 2944247566,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/57",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 3608676,
+    "returned_B": 3602260,
+    "jump_B": 2200888782,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/58",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5001316,
+    "returned_B": 4994900,
+    "jump_B": 2811613107,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/59",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5148772,
+    "returned_B": 5142356,
+    "jump_B": 3791650960,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/60",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 5034084,
+    "returned_B": 5027668,
+    "jump_B": 2031814385,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/61",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 17,
+    "requested_B": 1581156,
+    "returned_B": 1574740,
+    "jump_B": 2837849999,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/62",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5103716,
+    "returned_B": 5097300,
+    "jump_B": 2528887857,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/63",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4280420,
+    "returned_B": 4274004,
+    "jump_B": 2734436037,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/64",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4845668,
+    "returned_B": 4839252,
+    "jump_B": 3205541013,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/65",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4722788,
+    "returned_B": 4716372,
+    "jump_B": 2698338895,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/66",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 2490468,
+    "returned_B": 2484052,
+    "jump_B": 3752428836,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/67",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5718116,
+    "returned_B": 5711700,
+    "jump_B": 2639464048,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/68",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 17,
+    "requested_B": 3801188,
+    "returned_B": 3794772,
+    "jump_B": 3315829219,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/69",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4698212,
+    "returned_B": 4691796,
+    "jump_B": 2277610342,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/70",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4497508,
+    "returned_B": 4491092,
+    "jump_B": 2231130596,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/71",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5415012,
+    "returned_B": 5408596,
+    "jump_B": 2678650786,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/72",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4829284,
+    "returned_B": 4822868,
+    "jump_B": 3661818226,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/73",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4952164,
+    "returned_B": 4945748,
+    "jump_B": 2390873574,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/74",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5922916,
+    "returned_B": 5916500,
+    "jump_B": 3122758614,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/75",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 1790052,
+    "returned_B": 1783636,
+    "jump_B": 2866808875,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/76",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 3829860,
+    "returned_B": 3823444,
+    "jump_B": 2124817858,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/77",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4436068,
+    "returned_B": 4429652,
+    "jump_B": 2945049955,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/78",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 3780708,
+    "returned_B": 3774292,
+    "jump_B": 3312528571,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/79",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5648484,
+    "returned_B": 5642068,
+    "jump_B": 2637789492,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/80",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5648484,
+    "returned_B": 5642068,
+    "jump_B": 2637510964,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/81",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5152868,
+    "returned_B": 5146452,
+    "jump_B": 3673137673,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/82",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 5255268,
+    "returned_B": 5248852,
+    "jump_B": 2013820860,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/83",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5501028,
+    "returned_B": 5494612,
+    "jump_B": 3739923180,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/84",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 5263460,
+    "returned_B": 5257044,
+    "jump_B": 2090551906,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/85",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4571236,
+    "returned_B": 4564820,
+    "jump_B": 2239302577,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/86",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4874340,
+    "returned_B": 4867924,
+    "jump_B": 2806915306,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/87",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4509796,
+    "returned_B": 4503380,
+    "jump_B": 2250934759,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/88",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4636772,
+    "returned_B": 4630356,
+    "jump_B": 3425655724,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/89",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 5296228,
+    "returned_B": 5289812,
+    "jump_B": 2343390806,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/90",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 4481124,
+    "returned_B": 4474708,
+    "jump_B": 2949029316,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/91",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 3481700,
+    "returned_B": 3475284,
+    "jump_B": 3146303547,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/92",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4722788,
+    "returned_B": 4716372,
+    "jump_B": 2704077649,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/93",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5345380,
+    "returned_B": 5338964,
+    "jump_B": 2507047240,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/94",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4870244,
+    "returned_B": 4863828,
+    "jump_B": 2318178139,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/95",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4730980,
+    "returned_B": 4724564,
+    "jump_B": 3556663003,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/96",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 5136484,
+    "returned_B": 5130068,
+    "jump_B": 2385918853,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/97",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4862052,
+    "returned_B": 4855636,
+    "jump_B": 3025588312,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/98",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4948068,
+    "returned_B": 4941652,
+    "jump_B": 2384676326,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/99",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 4857956,
+    "returned_B": 4851540,
+    "jump_B": 3223264587,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/100",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 4857956,
+    "returned_B": 4851540,
+    "jump_B": 3228751731,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/101",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 5079140,
+    "returned_B": 5072724,
+    "jump_B": 3228477165,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/102",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 17,
+    "requested_B": 5107812,
+    "returned_B": 5101396,
+    "jump_B": 2394112653,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/103",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 68,
+    "extents": 20,
+    "requested_B": 3080292,
+    "returned_B": 3073876,
+    "jump_B": 3765710311,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/104",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 16,
+    "requested_B": 6479972,
+    "returned_B": 6473556,
+    "jump_B": 2479480428,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/105",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 18,
+    "requested_B": 4063332,
+    "returned_B": 4056916,
+    "jump_B": 2143761270,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W3/106",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 17,
+    "requested_B": 5300324,
+    "returned_B": 5293908,
+    "jump_B": 2076742456,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/190",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4239460,
+    "returned_B": 4233044,
+    "jump_B": 2403205773,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/168",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 3989604,
+    "returned_B": 3983188,
+    "jump_B": 2542651676,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/179",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 6111332,
+    "returned_B": 6104916,
+    "jump_B": 2487899493,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/171",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 6832228,
+    "returned_B": 6825812,
+    "jump_B": 2508419392,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/130",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4010084,
+    "returned_B": 4003668,
+    "jump_B": 2980512526,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/120",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 3104868,
+    "returned_B": 3098452,
+    "jump_B": 3173014054,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/152",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 20,
+    "requested_B": 3387492,
+    "returned_B": 3381076,
+    "jump_B": 2261448173,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/159",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 22,
+    "requested_B": 8261732,
+    "returned_B": 8255316,
+    "jump_B": 3104803755,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/200",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 4067428,
+    "returned_B": 4061012,
+    "jump_B": 3185764094,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/202",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 3461220,
+    "returned_B": 3454804,
+    "jump_B": 2726732886,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/132",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 3178596,
+    "returned_B": 3172180,
+    "jump_B": 2154836854,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/172",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 6099044,
+    "returned_B": 6092628,
+    "jump_B": 2240471500,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/175",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 2981988,
+    "returned_B": 2975572,
+    "jump_B": 2211443763,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/121",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4272228,
+    "returned_B": 4265812,
+    "jump_B": 2842288357,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/145",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 929892,
+    "returned_B": 923476,
+    "jump_B": 3297168864,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/146",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 8118372,
+    "returned_B": 8111956,
+    "jump_B": 2834408840,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/197",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 4296804,
+    "returned_B": 4290388,
+    "jump_B": 2562566066,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/154",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 7348324,
+    "returned_B": 7341908,
+    "jump_B": 2664873493,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/206",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 8118372,
+    "returned_B": 8111956,
+    "jump_B": 2418196215,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/192",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 4382820,
+    "returned_B": 4376404,
+    "jump_B": 3650365534,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/149",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 3928164,
+    "returned_B": 3921748,
+    "jump_B": 2912637691,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/186",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 19,
+    "requested_B": 4284516,
+    "returned_B": 4278100,
+    "jump_B": 3048919976,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/160",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 62,
+    "extents": 18,
+    "requested_B": 4243556,
+    "returned_B": 4237140,
+    "jump_B": 2851683014,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/123",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 3965028,
+    "returned_B": 3958612,
+    "jump_B": 2977133071,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/134",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4132964,
+    "returned_B": 4126548,
+    "jump_B": 3285418031,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/173",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4079716,
+    "returned_B": 4073300,
+    "jump_B": 3190184911,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/166",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 6791268,
+    "returned_B": 6784852,
+    "jump_B": 2327025606,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/125",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 21,
+    "requested_B": 3969124,
+    "returned_B": 3962708,
+    "jump_B": 2913835294,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/195",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 6537316,
+    "returned_B": 6530900,
+    "jump_B": 2263353565,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/180",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 8147044,
+    "returned_B": 8140628,
+    "jump_B": 2376291965,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/133",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 3932260,
+    "returned_B": 3925844,
+    "jump_B": 2390931898,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/205",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 3199076,
+    "returned_B": 3192660,
+    "jump_B": 2484694910,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/177",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 7553124,
+    "returned_B": 7546708,
+    "jump_B": 3505963949,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/153",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 6586468,
+    "returned_B": 6580052,
+    "jump_B": 2715029565,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/122",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 4272228,
+    "returned_B": 4265812,
+    "jump_B": 3395178571,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/187",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 21,
+    "requested_B": 7819364,
+    "returned_B": 7812948,
+    "jump_B": 3530042938,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/109",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 7344228,
+    "returned_B": 7337812,
+    "jump_B": 2419357153,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/170",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 7381092,
+    "returned_B": 7374676,
+    "jump_B": 2645269862,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/108",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 4067428,
+    "returned_B": 4061012,
+    "jump_B": 3252297198,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/117",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4206692,
+    "returned_B": 4200276,
+    "jump_B": 2085470342,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/185",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 4264036,
+    "returned_B": 4257620,
+    "jump_B": 2871132609,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/118",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 64,
+    "extents": 20,
+    "requested_B": 3297380,
+    "returned_B": 3290964,
+    "jump_B": 2489146489,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/157",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 22,
+    "requested_B": 8376420,
+    "returned_B": 8370004,
+    "jump_B": 3218560836,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/115",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 22,
+    "requested_B": 6271076,
+    "returned_B": 6264660,
+    "jump_B": 2753292045,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/150",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 3100772,
+    "returned_B": 3094356,
+    "jump_B": 3172960806,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/116",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 22,
+    "requested_B": 8106084,
+    "returned_B": 8099668,
+    "jump_B": 2937987362,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/137",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 21,
+    "requested_B": 5546084,
+    "returned_B": 5539668,
+    "jump_B": 3763234786,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/139",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 20,
+    "requested_B": 7925860,
+    "returned_B": 7919444,
+    "jump_B": 3404063911,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/178",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 4067428,
+    "returned_B": 4061012,
+    "jump_B": 3257797788,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/188",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 19,
+    "requested_B": 3883108,
+    "returned_B": 3876692,
+    "jump_B": 3489671171,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/230",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8880228,
+    "returned_B": 8873812,
+    "jump_B": 3708979140,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/249",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 8171620,
+    "returned_B": 8165204,
+    "jump_B": 2989723143,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/232",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7979108,
+    "returned_B": 7972692,
+    "jump_B": 2066175411,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/231",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 8089700,
+    "returned_B": 8083284,
+    "jump_B": 3673063291,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/274",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8257636,
+    "returned_B": 8251220,
+    "jump_B": 2557491170,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/253",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 7073892,
+    "returned_B": 7067476,
+    "jump_B": 2653976276,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/250",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 27,
+    "requested_B": 7729252,
+    "returned_B": 7722836,
+    "jump_B": 3013397620,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/276",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 77,
+    "extents": 27,
+    "requested_B": 8020068,
+    "returned_B": 8013652,
+    "jump_B": 2969327841,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/209",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6664292,
+    "returned_B": 6657876,
+    "jump_B": 2292301185,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/304",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7893092,
+    "returned_B": 7886676,
+    "jump_B": 3392029411,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/293",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 7237732,
+    "returned_B": 7231316,
+    "jump_B": 2120027313,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/238",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 4395108,
+    "returned_B": 4388692,
+    "jump_B": 2913900830,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/215",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 7663716,
+    "returned_B": 7657300,
+    "jump_B": 3190100002,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/303",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 7954532,
+    "returned_B": 7948116,
+    "jump_B": 3060947441,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/306",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6111332,
+    "returned_B": 6104916,
+    "jump_B": 2450781437,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/272",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 8355940,
+    "returned_B": 8349524,
+    "jump_B": 2390460037,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/240",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 8052836,
+    "returned_B": 8046420,
+    "jump_B": 3265470460,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/305",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 8126564,
+    "returned_B": 8120148,
+    "jump_B": 2083948283,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/260",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 6873188,
+    "returned_B": 6866772,
+    "jump_B": 2331648683,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/301",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 5894244,
+    "returned_B": 5887828,
+    "jump_B": 2198981637,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/217",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7802980,
+    "returned_B": 7796564,
+    "jump_B": 3212479427,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/247",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7680100,
+    "returned_B": 7673684,
+    "jump_B": 2627278511,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/222",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8355940,
+    "returned_B": 8349524,
+    "jump_B": 3199608016,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/278",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8188004,
+    "returned_B": 8181588,
+    "jump_B": 3484946010,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/261",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 1761380,
+    "returned_B": 1754964,
+    "jump_B": 3298673957,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/241",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 28,
+    "requested_B": 5902436,
+    "returned_B": 5896020,
+    "jump_B": 2175666894,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/271",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 69,
+    "extents": 23,
+    "requested_B": 4374628,
+    "returned_B": 4368212,
+    "jump_B": 2398475631,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/252",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6516836,
+    "returned_B": 6510420,
+    "jump_B": 2278761058,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/280",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 7356516,
+    "returned_B": 7350100,
+    "jump_B": 2419377633,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/256",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 9244772,
+    "returned_B": 9238356,
+    "jump_B": 3766962884,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/234",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 7962724,
+    "returned_B": 7956308,
+    "jump_B": 3498569397,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/227",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6844516,
+    "returned_B": 6838100,
+    "jump_B": 2424507130,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/212",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8159332,
+    "returned_B": 8152916,
+    "jump_B": 3293933348,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/226",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8159332,
+    "returned_B": 8152916,
+    "jump_B": 2984780173,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/265",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 3825764,
+    "returned_B": 3819348,
+    "jump_B": 3320750541,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/262",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8261732,
+    "returned_B": 8255316,
+    "jump_B": 3240609638,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/242",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 8081508,
+    "returned_B": 8075092,
+    "jump_B": 3285662381,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/285",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 8786020,
+    "returned_B": 8779604,
+    "jump_B": 3691259699,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/245",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 7909476,
+    "returned_B": 7903060,
+    "jump_B": 3150955520,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/254",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 26,
+    "requested_B": 8192100,
+    "returned_B": 8185684,
+    "jump_B": 3024876468,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/255",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7893092,
+    "returned_B": 7886676,
+    "jump_B": 3392013027,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/270",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 25,
+    "requested_B": 8212580,
+    "returned_B": 8206164,
+    "jump_B": 2071188923,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/282",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 25,
+    "requested_B": 7983204,
+    "returned_B": 7976788,
+    "jump_B": 3060624353,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/214",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 76,
+    "extents": 28,
+    "requested_B": 6713444,
+    "returned_B": 6707028,
+    "jump_B": 2737033942,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/296",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6307940,
+    "returned_B": 6301524,
+    "jump_B": 2796386050,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/237",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 6905956,
+    "returned_B": 6899540,
+    "jump_B": 3156048752,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/210",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 7258212,
+    "returned_B": 7251796,
+    "jump_B": 2697066613,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/300",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 2625636,
+    "returned_B": 2619220,
+    "jump_B": 3302125869,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/216",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 26,
+    "requested_B": 5836900,
+    "returned_B": 5830484,
+    "jump_B": 2175142098,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/W4/257",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 25,
+    "requested_B": 7811172,
+    "returned_B": 7804756,
+    "jump_B": 2094893390,
+    "paths": [
+      "/archives/narrowwide/DREAM/catalog.sqlite",
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "narrowwide",
+    "key": "narrowwide/first/0",
+    "pattern": "first",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 4,
+    "requested_B": 204800,
+    "returned_B": 198384,
+    "jump_B": 3742287119,
+    "paths": [
+      "/archives/narrowwide/MCAP-LZ4/control.mcap"
+    ]
+  }
+]

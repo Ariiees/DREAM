@@ -1,0 +1,13 @@
+{
+  "name": "geode",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 29827,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/geode/DREAM",
+  "deliveries.json": "3c04d94f7b00f98a422ffdd27e5780560834bdd0922076b585bd3568d48a7640",
+  "syscalls": "bc559548d1da50e35da4c077d325ba82cf4868d911604befdf467760fd90027b",
+  "accesses.jsonl": "c9a11bbcf4533d8ee8b7a076bf985beeea8df6da77b7239fbe987b9063609e0e",
+  "summary.json": "43ec663326255961a320d9b7df35dc709da354b466267293d36b5064dcfd91f9"
+}

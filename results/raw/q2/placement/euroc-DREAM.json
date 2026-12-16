@@ -1,0 +1,23 @@
+{
+  "recording": "euroc",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 533778584,
+      "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+    },
+    "1.bin": {
+      "bytes": 530934587,
+      "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+    },
+    "catalog.sqlite": {
+      "bytes": 1142784,
+      "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1065855955
+}

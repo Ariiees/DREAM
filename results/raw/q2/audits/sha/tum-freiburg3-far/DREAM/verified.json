@@ -1,0 +1,10 @@
+{
+  "name": "tum-freiburg3-far",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/tum-freiburg3-far/DREAM",
+  "deliveries.json": "9445df9d096c37fc50b168971b622255d6ef87f8ce9559de28d894eb71410938"
+}

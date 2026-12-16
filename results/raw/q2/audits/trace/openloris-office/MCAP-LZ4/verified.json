@@ -1,0 +1,13 @@
+{
+  "name": "openloris-office",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/openloris-office/MCAP-LZ4",
+  "deliveries.json": "9d980edfda8facb1eb4df23d2e8b8a7763978c9230bde0aad295c5d450fccdf5",
+  "syscalls": "7d587746afffd142c400cfcd1f47946b7e77cd8e839c8ab316eed658c00fc485",
+  "accesses.jsonl": "a5b978635710908c3da8aafaa7393616cfe806c71397db74c9e0d30e6c60dcdc",
+  "summary.json": "5315579312a04c390dbad94af6567202520996fd2243a68bd968d57e14849365"
+}

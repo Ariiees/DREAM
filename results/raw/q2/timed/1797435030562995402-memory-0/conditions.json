@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-16T10:30:30-05:00",
+  "valid": true,
+  "boot": "<boot>",
+  "units": "Id=apt-daily.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290468547\nInactiveEnterTimestampMonotonic=135238714559\n\nId=apt-daily-upgrade.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290488705\nInactiveEnterTimestampMonotonic=135238715247\n\nId=update-notifier-download.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290489009\nInactiveEnterTimestampMonotonic=135238715854\n\nId=fwupd-refresh.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290489283\nInactiveEnterTimestampMonotonic=135238716460\n\nId=plocate-updatedb.timer\nActiveState=inactive\nActiveEnterTimestampMonotonic=126290490819\nInactiveEnterTimestampMonotonic=135238717016\n\nId=apt-daily.service\nActiveState=inactive\nActiveEnterTimestampMonotonic=0\nInactiveEnterTimestampMonotonic=126303541990\n\nId=apt-daily-upgrade.service\nActiveState=inactive\nActiveEnterTimestampMonotonic=0\nInactiveEnterTimestampMonotonic=89282837741",
+  "inhibitor": [
+    "DREAM-Q2-registered               1000 <user> 1679137 systemd-inhibit shutdown:sleep:idle                                      Full recordings and registered measurements                    block"
+  ],
+  "hold": "2026-12-16T23:24:00-05:00",
+  "pending": [],
+  "latest_change": "916  Done    2026-12-15T23:24:23-05:00  2026-12-15T23:24:23-05:00  Hold auto-refreshes for all snaps",
+  "governor": [
+    "powersave",
+    "powersave",
+    "powersave",
+    "powersave"
+  ],
+  "mounts": {
+    "HDD": "<hdd>",
+    "NVMe": "<nvme>"
+  },
+  "usb_Mbps": "5000"
+}

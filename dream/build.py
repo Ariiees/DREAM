@@ -3,9 +3,9 @@ from collections import defaultdict
 from pathlib import Path
 from time import process_time
 from tempfile import TemporaryDirectory
-from baselines.prices import measure
+from baselines.best_per_topic.prices import measure
 from baselines.best_per_topic import candidates, NATIVE
-from baselines.codecs import sensor
+from baselines.best_per_topic.codecs import sensor
 from dream.message import info_for
 from dream.coders import configure
 from dream.layout import materialize

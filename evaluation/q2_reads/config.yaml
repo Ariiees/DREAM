@@ -1,0 +1,16 @@
+{
+  "question": "q2",
+  "description": "Verify Q2 deliveries, prepare identical inputs, or replay registered orders.",
+  "recordings": [
+    "rellis",
+    "geode",
+    "narrowwide",
+    "urbannav",
+    "citrusfarm",
+    "tum-freiburg3-far",
+    "cmht",
+    "openloris-office",
+    "euroc",
+    "minimal-circles"
+  ]
+}

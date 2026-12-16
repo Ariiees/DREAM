@@ -1,0 +1,13 @@
+{
+  "name": "citrusfarm",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/citrusfarm/MCAP-LZ4",
+  "deliveries.json": "10f4887ead0f536a7468329c8f5b4f2e7da48a02989e14b51fa0afed65c211f9",
+  "syscalls": "8630ace22b13d5a4f87675b91d242893d8cee7cdd864cea21c2d97c80d75dc16",
+  "accesses.jsonl": "9c1f6dab0ea4300ea8cf577cb27bad7643d0bd381040394b7076d888d55ce05f",
+  "summary.json": "b78f2262700d8f74889247e8ad08b30801b8ef2fbac1704241e01fc8e473d1a7"
+}

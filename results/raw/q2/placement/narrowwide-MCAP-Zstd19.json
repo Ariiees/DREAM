@@ -1,0 +1,19 @@
+{
+  "recording": "narrowwide",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 1497009393,
+      "sha256": "08bdeff11939c800fb892088ace9cc7eeb10ca78dd2a56de34165f34552d5da4"
+    },
+    "catalog.zst": {
+      "bytes": 7668693,
+      "sha256": "c5fb30c5b6afbff8e8393ae787fecd890c0f2092fc60b09d0509cd03fad6fbe3"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1504678086
+}

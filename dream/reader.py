@@ -2,7 +2,7 @@
 from dream.native import read_wire, whole_scan
 from dream.read_plan import Pipeline, catalog, read_extent
 from baselines.best_per_topic import decode_packet
-from baselines.codecs import sensor as sensors
+from baselines.best_per_topic.codecs import sensor as sensors
 from base64 import b64decode
 from dream import record as archive
 from dream.workloads import resolve

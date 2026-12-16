@@ -1,0 +1,13 @@
+[
+  {
+    "key": "citrusfarm/first/0",
+    "name": "citrusfarm",
+    "pattern": "first",
+    "arm": "DREAM",
+    "messages": 1,
+    "returned_B": 3686473,
+    "tied_positions": 0,
+    "equal_time_changes": [],
+    "arrival_sha256": "454168fe7050cd8d37b0d3aec285b706a368aa22837049bc26f7dace0ddd4efb"
+  }
+]

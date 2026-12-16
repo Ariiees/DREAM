@@ -1,0 +1,10 @@
+{
+  "name": "citrusfarm",
+  "arm": "MCAP-Zstd19",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/citrusfarm/MCAP-Zstd19",
+  "deliveries.json": "10ebf5038902c85bbf89015441cc95b8e85e0374b806edd0d08848aa970d118f"
+}

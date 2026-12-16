@@ -1,0 +1,215 @@
+{
+  "topic": "/d400/color/image_raw",
+  "frames": [
+    {
+      "ordinal": 0,
+      "wire_sha256": "4a1a00b0e347d02317628990feca0ea48df3fe26d272b87001b4881eabc0d57c"
+    },
+    {
+      "ordinal": 115,
+      "wire_sha256": "ffde97be4eb2b7c44b993b1e1ec6a09c61e4643f79d792c3ad3689a2b99ad4d9"
+    },
+    {
+      "ordinal": 231,
+      "wire_sha256": "0fa0a906410e9e508526bdf87cd96cff886febc6c864f69a11b078db621fcf81"
+    },
+    {
+      "ordinal": 346,
+      "wire_sha256": "c0037f3f20dfb6b3d27c488642c135ee0eff7217546ddf5467e65fc8c7541091"
+    },
+    {
+      "ordinal": 462,
+      "wire_sha256": "ba944abd3afe93d760ce03729407fcb829e6de87aab04de09a89e78e401417d9"
+    },
+    {
+      "ordinal": 577,
+      "wire_sha256": "36cbd6e67fd32dcef1755b6f595113f8fd247940cd34ac77d769458f6c4aa919"
+    },
+    {
+      "ordinal": 693,
+      "wire_sha256": "9ebcad361b72f6ffa7fa0f8b2449374c5ce9de92a314b9c67c2cf24a1e5d6fe7"
+    },
+    {
+      "ordinal": 808,
+      "wire_sha256": "3be0eaf5d7c0ec2df8296494be5558e5380d387fe7af063cab95b20e50010d3c"
+    }
+  ],
+  "conversions": [
+    {
+      "family": "image_state",
+      "shape": [
+        480,
+        848,
+        3,
+        "|u1"
+      ],
+      "variant": "color",
+      "ops": [
+        "lattice",
+        "permute",
+        "color",
+        "quantize",
+        "cast"
+      ],
+      "ir": [
+        {
+          "op": "lattice"
+        },
+        {
+          "op": "permute"
+        },
+        {
+          "op": "color"
+        },
+        {
+          "op": "quantize"
+        },
+        {
+          "op": "cast"
+        }
+      ],
+      "desc": "subsampled chroma and fitted integer colour conversion",
+      "grid": [
+        1,
+        0,
+        0
+      ],
+      "horizontal": "point",
+      "vertical": "point",
+      "reverse": false,
+      "alpha": null,
+      "coefficients": [
+        [
+          1024,
+          0,
+          1613
+        ],
+        [
+          1024,
+          -192,
+          -479
+        ],
+        [
+          1024,
+          1900,
+          0
+        ]
+      ],
+      "offset": [
+        0,
+        128,
+        128
+      ],
+      "k": 10,
+      "rule": "half-up",
+      "bias": 512,
+      "exact_inverse": true,
+      "state_plane_coders": [
+        "jpegxl7",
+        "jpegxl7",
+        "jpegxl7"
+      ]
+    },
+    {
+      "family": "image_state",
+      "shape": [
+        480,
+        848,
+        3,
+        "|u1"
+      ],
+      "variant": "color",
+      "ops": [
+        "lattice",
+        "permute",
+        "color",
+        "quantize",
+        "cast"
+      ],
+      "ir": [
+        {
+          "op": "lattice"
+        },
+        {
+          "op": "permute"
+        },
+        {
+          "op": "color"
+        },
+        {
+          "op": "quantize"
+        },
+        {
+          "op": "cast"
+        }
+      ],
+      "desc": "subsampled chroma and fitted integer colour conversion",
+      "grid": [
+        2,
+        0,
+        0
+      ],
+      "horizontal": "point",
+      "vertical": "point",
+      "reverse": false,
+      "alpha": null,
+      "coefficients": [
+        [
+          4097,
+          18,
+          6470
+        ],
+        [
+          4097,
+          -723,
+          -1865
+        ],
+        [
+          4094,
+          7603,
+          26
+        ]
+      ],
+      "offset": [
+        0,
+        128,
+        128
+      ],
+      "k": 12,
+      "rule": "half-up",
+      "bias": 2048,
+      "exact_inverse": true,
+      "state_plane_coders": [
+        "jpegxl7",
+        "jpegxl7",
+        "jpegxl7"
+      ]
+    }
+  ],
+  "counts": {
+    "pixel": {
+      "n": 73728,
+      "zero": 51643,
+      "one": 6711,
+      "multiple": 15374,
+      "unresolved": 0,
+      "share": 0.2085232204861111
+    },
+    "2x1": {
+      "n": 36864,
+      "zero": 25880,
+      "one": 3351,
+      "multiple": 7633,
+      "unresolved": 0,
+      "share": 0.2070583767361111
+    },
+    "2x2": {
+      "n": 18432,
+      "zero": 15998,
+      "one": 1549,
+      "multiple": 885,
+      "unresolved": 0,
+      "share": 0.048014322916666664
+    }
+  }
+}

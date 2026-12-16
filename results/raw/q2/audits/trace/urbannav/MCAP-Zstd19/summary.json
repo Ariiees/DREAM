@@ -1,0 +1,3739 @@
+[
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/0",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 191,
+    "extents": 10,
+    "requested_B": 18624512,
+    "returned_B": 18618539,
+    "jump_B": 11438149039,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/1",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 369,
+    "extents": 37,
+    "requested_B": 105226240,
+    "returned_B": 105220267,
+    "jump_B": 11856501154,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/2",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 9,
+    "requested_B": 13627392,
+    "returned_B": 13621419,
+    "jump_B": 11453908923,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/3",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 306,
+    "extents": 35,
+    "requested_B": 72454144,
+    "returned_B": 72448171,
+    "jump_B": 11900728302,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/4",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 170,
+    "extents": 9,
+    "requested_B": 794624,
+    "returned_B": 788651,
+    "jump_B": 11469989846,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W1/5",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 245,
+    "extents": 34,
+    "requested_B": 1511424,
+    "returned_B": 1505451,
+    "jump_B": 11959225924,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W2/6",
+    "pattern": "W2",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 17636,
+    "extents": 7124,
+    "requested_B": 3873312868,
+    "returned_B": 3873306895,
+    "jump_B": 26952651522,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/7",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 288,
+    "extents": 133,
+    "requested_B": 3944548,
+    "returned_B": 3938575,
+    "jump_B": 15162704165,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/8",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2267,
+    "extents": 2109,
+    "requested_B": 11808868,
+    "returned_B": 11802895,
+    "jump_B": 12190206122,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/9",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3485,
+    "extents": 3327,
+    "requested_B": 16756836,
+    "returned_B": 16750863,
+    "jump_B": 10235254369,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/10",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1629,
+    "extents": 1471,
+    "requested_B": 9039972,
+    "returned_B": 9033999,
+    "jump_B": 13217925892,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/11",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 944,
+    "extents": 788,
+    "requested_B": 6332516,
+    "returned_B": 6326543,
+    "jump_B": 14198208502,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/12",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4387,
+    "extents": 4228,
+    "requested_B": 20361316,
+    "returned_B": 20355343,
+    "jump_B": 8829351440,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/13",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4914,
+    "extents": 4755,
+    "requested_B": 22716516,
+    "returned_B": 22710543,
+    "jump_B": 8079866333,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/14",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 394,
+    "extents": 239,
+    "requested_B": 4288612,
+    "returned_B": 4282639,
+    "jump_B": 14991169402,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/15",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2119,
+    "extents": 1961,
+    "requested_B": 11260004,
+    "returned_B": 11254031,
+    "jump_B": 12427221288,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/16",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1682,
+    "extents": 1524,
+    "requested_B": 9990244,
+    "returned_B": 9984271,
+    "jump_B": 13151115323,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/17",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3718,
+    "extents": 3559,
+    "requested_B": 18071652,
+    "returned_B": 18065679,
+    "jump_B": 9871724191,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/18",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3964,
+    "extents": 3805,
+    "requested_B": 19353700,
+    "returned_B": 19347727,
+    "jump_B": 9480286245,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/19",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4264,
+    "extents": 4105,
+    "requested_B": 20263012,
+    "returned_B": 20257039,
+    "jump_B": 9019303191,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/20",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 953,
+    "extents": 797,
+    "requested_B": 6332516,
+    "returned_B": 6326543,
+    "jump_B": 14197961095,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/21",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1128,
+    "extents": 972,
+    "requested_B": 7164004,
+    "returned_B": 7158031,
+    "jump_B": 13952727197,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/22",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3256,
+    "extents": 3098,
+    "requested_B": 15814756,
+    "returned_B": 15808783,
+    "jump_B": 10605108603,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/23",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 305,
+    "extents": 150,
+    "requested_B": 3965028,
+    "returned_B": 3959055,
+    "jump_B": 15144873762,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/24",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 554,
+    "extents": 399,
+    "requested_B": 4743268,
+    "returned_B": 4737295,
+    "jump_B": 14732414881,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/25",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2549,
+    "extents": 2391,
+    "requested_B": 12951652,
+    "returned_B": 12945679,
+    "jump_B": 11708557063,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/26",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 886,
+    "extents": 730,
+    "requested_B": 5976164,
+    "returned_B": 5970191,
+    "jump_B": 14293644614,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/27",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 431,
+    "extents": 276,
+    "requested_B": 3551332,
+    "returned_B": 3545359,
+    "jump_B": 14934574163,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/28",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1350,
+    "extents": 1193,
+    "requested_B": 8196196,
+    "returned_B": 8190223,
+    "jump_B": 13671788218,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/29",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2034,
+    "extents": 1876,
+    "requested_B": 10231908,
+    "returned_B": 10225935,
+    "jump_B": 12558483806,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/30",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2782,
+    "extents": 2624,
+    "requested_B": 13963364,
+    "returned_B": 13957391,
+    "jump_B": 11342656878,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/31",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2711,
+    "extents": 2553,
+    "requested_B": 13553764,
+    "returned_B": 13547791,
+    "jump_B": 11462949058,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/32",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 598,
+    "extents": 443,
+    "requested_B": 4182116,
+    "returned_B": 4176143,
+    "jump_B": 14680284168,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/33",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4045,
+    "extents": 3886,
+    "requested_B": 18624612,
+    "returned_B": 18618639,
+    "jump_B": 9349753593,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/34",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4639,
+    "extents": 4480,
+    "requested_B": 21389412,
+    "returned_B": 21383439,
+    "jump_B": 8489665677,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/35",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3334,
+    "extents": 3176,
+    "requested_B": 15462500,
+    "returned_B": 15456527,
+    "jump_B": 10482000292,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/36",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2268,
+    "extents": 2110,
+    "requested_B": 11812964,
+    "returned_B": 11806991,
+    "jump_B": 12190263466,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/37",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3201,
+    "extents": 3043,
+    "requested_B": 15646820,
+    "returned_B": 15640847,
+    "jump_B": 10702491404,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/38",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 199,
+    "extents": 44,
+    "requested_B": 2744420,
+    "returned_B": 2738447,
+    "jump_B": 15249606346,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/39",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3207,
+    "extents": 3049,
+    "requested_B": 15741028,
+    "returned_B": 15735055,
+    "jump_B": 10683043772,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/40",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2948,
+    "extents": 2790,
+    "requested_B": 13987940,
+    "returned_B": 13981967,
+    "jump_B": 11098799379,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/41",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3228,
+    "extents": 3070,
+    "requested_B": 15827044,
+    "returned_B": 15821071,
+    "jump_B": 10650126448,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/42",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4033,
+    "extents": 3874,
+    "requested_B": 18354276,
+    "returned_B": 18348303,
+    "jump_B": 9368587049,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/43",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 430,
+    "extents": 275,
+    "requested_B": 4309092,
+    "returned_B": 4303119,
+    "jump_B": 14936729241,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/44",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4749,
+    "extents": 4590,
+    "requested_B": 22216804,
+    "returned_B": 22210831,
+    "jump_B": 8323074511,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/45",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1361,
+    "extents": 1204,
+    "requested_B": 8331364,
+    "returned_B": 8325391,
+    "jump_B": 13656448549,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/46",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3171,
+    "extents": 3013,
+    "requested_B": 15540324,
+    "returned_B": 15534351,
+    "jump_B": 10735034820,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/47",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2343,
+    "extents": 2185,
+    "requested_B": 12071012,
+    "returned_B": 12065039,
+    "jump_B": 12061579349,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/48",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 204,
+    "extents": 49,
+    "requested_B": 3297380,
+    "returned_B": 3291407,
+    "jump_B": 15227614924,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/49",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1343,
+    "extents": 1186,
+    "requested_B": 8188004,
+    "returned_B": 8182031,
+    "jump_B": 13668126327,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/50",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2595,
+    "extents": 2437,
+    "requested_B": 13205604,
+    "returned_B": 13199631,
+    "jump_B": 11633473448,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/51",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3644,
+    "extents": 3485,
+    "requested_B": 17772644,
+    "returned_B": 17766671,
+    "jump_B": 9998414070,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/52",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2101,
+    "extents": 1943,
+    "requested_B": 11137124,
+    "returned_B": 11131151,
+    "jump_B": 12443869714,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/53",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 449,
+    "extents": 294,
+    "requested_B": 4395108,
+    "returned_B": 4389135,
+    "jump_B": 14904987814,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/54",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 286,
+    "extents": 131,
+    "requested_B": 3936356,
+    "returned_B": 3930383,
+    "jump_B": 15162720549,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/55",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2953,
+    "extents": 2795,
+    "requested_B": 14610532,
+    "returned_B": 14604559,
+    "jump_B": 11060927767,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/56",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2326,
+    "extents": 2168,
+    "requested_B": 12071012,
+    "returned_B": 12065039,
+    "jump_B": 12091394410,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/57",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4322,
+    "extents": 4163,
+    "requested_B": 19456100,
+    "returned_B": 19450127,
+    "jump_B": 8919268852,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/58",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2644,
+    "extents": 2486,
+    "requested_B": 13303908,
+    "returned_B": 13297935,
+    "jump_B": 11572192707,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/59",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 177,
+    "extents": 22,
+    "requested_B": 3055716,
+    "returned_B": 3049743,
+    "jump_B": 15264226846,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/60",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4805,
+    "extents": 4646,
+    "requested_B": 22364260,
+    "returned_B": 22358287,
+    "jump_B": 8240724204,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/61",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2593,
+    "extents": 2435,
+    "requested_B": 13181028,
+    "returned_B": 13175055,
+    "jump_B": 11633354664,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/62",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3390,
+    "extents": 3232,
+    "requested_B": 16433252,
+    "returned_B": 16427279,
+    "jump_B": 10392114488,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/63",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2880,
+    "extents": 2722,
+    "requested_B": 14401636,
+    "returned_B": 14395663,
+    "jump_B": 11195084035,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/64",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1607,
+    "extents": 1450,
+    "requested_B": 9199716,
+    "returned_B": 9193743,
+    "jump_B": 13264520369,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/65",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2979,
+    "extents": 2821,
+    "requested_B": 14692452,
+    "returned_B": 14686479,
+    "jump_B": 11015692054,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/66",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 254,
+    "extents": 99,
+    "requested_B": 2560100,
+    "returned_B": 2554127,
+    "jump_B": 15108810117,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/67",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3139,
+    "extents": 2981,
+    "requested_B": 15470692,
+    "returned_B": 15464719,
+    "jump_B": 10804069924,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/68",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1243,
+    "extents": 1086,
+    "requested_B": 7450724,
+    "returned_B": 7444751,
+    "jump_B": 13801509879,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/69",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4050,
+    "extents": 3891,
+    "requested_B": 20226148,
+    "returned_B": 20220175,
+    "jump_B": 9351057993,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/70",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4181,
+    "extents": 4022,
+    "requested_B": 20389988,
+    "returned_B": 20384015,
+    "jump_B": 9129948389,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/71",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3055,
+    "extents": 2897,
+    "requested_B": 15077476,
+    "returned_B": 15071503,
+    "jump_B": 10932590334,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/72",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 377,
+    "extents": 222,
+    "requested_B": 4186212,
+    "returned_B": 4180239,
+    "jump_B": 15011312567,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/73",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3783,
+    "extents": 3624,
+    "requested_B": 18161764,
+    "returned_B": 18155791,
+    "jump_B": 9762497290,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/74",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1884,
+    "extents": 1726,
+    "requested_B": 10174564,
+    "returned_B": 10168591,
+    "jump_B": 12802754612,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/75",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2508,
+    "extents": 2350,
+    "requested_B": 12767332,
+    "returned_B": 12761359,
+    "jump_B": 11762532989,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/76",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4553,
+    "extents": 4394,
+    "requested_B": 21028964,
+    "returned_B": 21022991,
+    "jump_B": 8574495683,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/77",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2310,
+    "extents": 2152,
+    "requested_B": 11350116,
+    "returned_B": 11344143,
+    "jump_B": 12107019085,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/78",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1254,
+    "extents": 1097,
+    "requested_B": 7499876,
+    "returned_B": 7493903,
+    "jump_B": 13786444192,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/79",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3124,
+    "extents": 2966,
+    "requested_B": 15302756,
+    "returned_B": 15296783,
+    "jump_B": 10816592250,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/80",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3122,
+    "extents": 2964,
+    "requested_B": 15294564,
+    "returned_B": 15288591,
+    "jump_B": 10814306682,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/81",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 356,
+    "extents": 201,
+    "requested_B": 4051044,
+    "returned_B": 4045071,
+    "jump_B": 15042495929,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/82",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4850,
+    "extents": 4691,
+    "requested_B": 22470756,
+    "returned_B": 22464783,
+    "jump_B": 8179975477,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/83",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 289,
+    "extents": 134,
+    "requested_B": 3948644,
+    "returned_B": 3942671,
+    "jump_B": 15103693093,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/84",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4681,
+    "extents": 4522,
+    "requested_B": 21717092,
+    "returned_B": 21711119,
+    "jump_B": 8431214344,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/85",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4163,
+    "extents": 4004,
+    "requested_B": 19988580,
+    "returned_B": 19982607,
+    "jump_B": 9167278679,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/86",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2661,
+    "extents": 2502,
+    "requested_B": 12685412,
+    "returned_B": 12679439,
+    "jump_B": 11551781699,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/87",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4150,
+    "extents": 3991,
+    "requested_B": 19832932,
+    "returned_B": 19826959,
+    "jump_B": 9182732170,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/88",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 952,
+    "extents": 796,
+    "requested_B": 6328420,
+    "returned_B": 6322447,
+    "jump_B": 14197891463,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/89",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3899,
+    "extents": 3740,
+    "requested_B": 17555556,
+    "returned_B": 17549583,
+    "jump_B": 9597673201,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/90",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2296,
+    "extents": 2138,
+    "requested_B": 11296868,
+    "returned_B": 11290895,
+    "jump_B": 12124511925,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/91",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1824,
+    "extents": 1666,
+    "requested_B": 9949284,
+    "returned_B": 9943311,
+    "jump_B": 12885904540,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/92",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2980,
+    "extents": 2822,
+    "requested_B": 14663780,
+    "returned_B": 14657807,
+    "jump_B": 11013893910,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/93",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3420,
+    "extents": 3262,
+    "requested_B": 16523364,
+    "returned_B": 16517391,
+    "jump_B": 10361351109,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/94",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3959,
+    "extents": 3800,
+    "requested_B": 19484772,
+    "returned_B": 19478799,
+    "jump_B": 9480815935,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/95",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 629,
+    "extents": 473,
+    "requested_B": 4976740,
+    "returned_B": 4970767,
+    "jump_B": 14634076414,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/96",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3803,
+    "extents": 3644,
+    "requested_B": 17293412,
+    "returned_B": 17287439,
+    "jump_B": 9741228146,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/97",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2119,
+    "extents": 1961,
+    "requested_B": 10383460,
+    "returned_B": 10377487,
+    "jump_B": 12428160142,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/98",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3775,
+    "extents": 3616,
+    "requested_B": 18042980,
+    "returned_B": 18037007,
+    "jump_B": 9778696686,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/99",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1546,
+    "extents": 1389,
+    "requested_B": 9052260,
+    "returned_B": 9046287,
+    "jump_B": 13358028510,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/100",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1553,
+    "extents": 1396,
+    "requested_B": 7954532,
+    "returned_B": 7948559,
+    "jump_B": 13354994696,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/101",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1535,
+    "extents": 1378,
+    "requested_B": 8986724,
+    "returned_B": 8980751,
+    "jump_B": 13354536093,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/102",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3757,
+    "extents": 3598,
+    "requested_B": 17858660,
+    "returned_B": 17852687,
+    "jump_B": 9795314257,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/103",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 232,
+    "extents": 77,
+    "requested_B": 3461220,
+    "returned_B": 3455247,
+    "jump_B": 15146770341,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/104",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 3490,
+    "extents": 3332,
+    "requested_B": 16875620,
+    "returned_B": 16869647,
+    "jump_B": 10235336289,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/105",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4490,
+    "extents": 4331,
+    "requested_B": 19279972,
+    "returned_B": 19273999,
+    "jump_B": 8678494752,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W3/106",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4700,
+    "extents": 4541,
+    "requested_B": 21958756,
+    "returned_B": 21952783,
+    "jump_B": 8400641718,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/125",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 20,
+    "requested_B": 3039332,
+    "returned_B": 3033359,
+    "jump_B": 11637757972,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/204",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 21,
+    "requested_B": 1691748,
+    "returned_B": 1685775,
+    "jump_B": 8135590312,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/115",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 181,
+    "extents": 24,
+    "requested_B": 3113060,
+    "returned_B": 3107087,
+    "jump_B": 10983852672,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/166",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1937508,
+    "returned_B": 1931535,
+    "jump_B": 9175852551,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/202",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 22,
+    "requested_B": 1937508,
+    "returned_B": 1931535,
+    "jump_B": 10835352840,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/123",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3117156,
+    "returned_B": 3111183,
+    "jump_B": 11998310191,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/156",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1699940,
+    "returned_B": 1693967,
+    "jump_B": 13812168714,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/107",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2580580,
+    "returned_B": 2574607,
+    "jump_B": 14826961013,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/184",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3125348,
+    "returned_B": 3119375,
+    "jump_B": 11958983316,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/151",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 177,
+    "extents": 22,
+    "requested_B": 3002468,
+    "returned_B": 2996495,
+    "jump_B": 10890130928,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/137",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2416740,
+    "returned_B": 2410767,
+    "jump_B": 15151401115,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/112",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1671268,
+    "returned_B": 1665295,
+    "jump_B": 14167219979,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/135",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1744996,
+    "returned_B": 1739023,
+    "jump_B": 13664783335,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/175",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1679460,
+    "returned_B": 1673487,
+    "jump_B": 8699046813,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/127",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1720420,
+    "returned_B": 1714447,
+    "jump_B": 13732945499,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/206",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1802340,
+    "returned_B": 1796367,
+    "jump_B": 9548867786,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/193",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3276900,
+    "returned_B": 3270927,
+    "jump_B": 9907842005,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/119",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1904740,
+    "returned_B": 1898767,
+    "jump_B": 10033941418,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/150",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 22,
+    "requested_B": 1851492,
+    "returned_B": 1845519,
+    "jump_B": 12818602206,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/118",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3129444,
+    "returned_B": 3123471,
+    "jump_B": 9996225294,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/205",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 179,
+    "extents": 22,
+    "requested_B": 3035236,
+    "returned_B": 3029263,
+    "jump_B": 9953370091,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/143",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1814628,
+    "returned_B": 1808655,
+    "jump_B": 8849027513,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/134",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 22,
+    "requested_B": 1908836,
+    "returned_B": 1902863,
+    "jump_B": 13354535157,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/155",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3149924,
+    "returned_B": 3143951,
+    "jump_B": 12737925812,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/131",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2674788,
+    "returned_B": 2668815,
+    "jump_B": 8696728931,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/177",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 175,
+    "extents": 22,
+    "requested_B": 1658980,
+    "returned_B": 1653007,
+    "jump_B": 14224839806,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/133",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1658980,
+    "returned_B": 1653007,
+    "jump_B": 9479191199,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/180",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 177,
+    "extents": 22,
+    "requested_B": 2453604,
+    "returned_B": 2447631,
+    "jump_B": 9400452639,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/114",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 182,
+    "extents": 23,
+    "requested_B": 3563620,
+    "returned_B": 3557647,
+    "jump_B": 15056254173,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/169",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1880164,
+    "returned_B": 1874191,
+    "jump_B": 12637125455,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/201",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1990756,
+    "returned_B": 1984783,
+    "jump_B": 9639779334,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/190",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2834532,
+    "returned_B": 2828559,
+    "jump_B": 9587148743,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/128",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1892452,
+    "returned_B": 1886479,
+    "jump_B": 12943456687,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/191",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2613348,
+    "returned_B": 2607375,
+    "jump_B": 9732250965,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/186",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 176,
+    "extents": 21,
+    "requested_B": 3047524,
+    "returned_B": 3041551,
+    "jump_B": 12246963585,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/113",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 173,
+    "extents": 20,
+    "requested_B": 1728612,
+    "returned_B": 1722639,
+    "jump_B": 13616635939,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/141",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3059812,
+    "returned_B": 3053839,
+    "jump_B": 10380297628,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/197",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 176,
+    "extents": 21,
+    "requested_B": 3051620,
+    "returned_B": 3045647,
+    "jump_B": 10203043053,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/110",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 177,
+    "extents": 22,
+    "requested_B": 3137636,
+    "returned_B": 3131663,
+    "jump_B": 12712410471,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/185",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3014756,
+    "returned_B": 3008783,
+    "jump_B": 11580186450,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/164",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 177,
+    "extents": 22,
+    "requested_B": 3031140,
+    "returned_B": 3025167,
+    "jump_B": 11352538275,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/172",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2814052,
+    "returned_B": 2808079,
+    "jump_B": 8870293478,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/199",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1781860,
+    "returned_B": 1775887,
+    "jump_B": 8044816091,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/173",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 176,
+    "extents": 21,
+    "requested_B": 3113060,
+    "returned_B": 3107087,
+    "jump_B": 12943546799,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/138",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1650788,
+    "returned_B": 1644815,
+    "jump_B": 8202272200,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/176",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2695268,
+    "returned_B": 2689295,
+    "jump_B": 13947102193,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/161",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 176,
+    "extents": 21,
+    "requested_B": 3027044,
+    "returned_B": 3021071,
+    "jump_B": 11218204151,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/147",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 2678884,
+    "returned_B": 2672911,
+    "jump_B": 14916664468,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/124",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 174,
+    "extents": 21,
+    "requested_B": 1736804,
+    "returned_B": 1730831,
+    "jump_B": 13648922181,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/149",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 23,
+    "requested_B": 3125348,
+    "returned_B": 3119375,
+    "jump_B": 11754725007,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/218",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3633252,
+    "returned_B": 3627279,
+    "jump_B": 9472537253,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/236",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 190,
+    "extents": 31,
+    "requested_B": 4313188,
+    "returned_B": 4307215,
+    "jump_B": 11757038067,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/272",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 3117156,
+    "returned_B": 3111183,
+    "jump_B": 9478242299,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/295",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2740324,
+    "returned_B": 2734351,
+    "jump_B": 13633588382,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/293",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2678884,
+    "returned_B": 2672911,
+    "jump_B": 8222562516,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/260",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 3694692,
+    "returned_B": 3688719,
+    "jump_B": 9285934471,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/207",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4333668,
+    "returned_B": 4327695,
+    "jump_B": 11662142609,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/302",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4350052,
+    "returned_B": 4344079,
+    "jump_B": 12326682338,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/228",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4309092,
+    "returned_B": 4303119,
+    "jump_B": 10830255219,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/259",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2646116,
+    "returned_B": 2640143,
+    "jump_B": 14031542870,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/257",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2768996,
+    "returned_B": 2763023,
+    "jump_B": 8154953884,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/245",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4157540,
+    "returned_B": 4151567,
+    "jump_B": 12638988393,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/290",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 183,
+    "extents": 30,
+    "requested_B": 1749092,
+    "returned_B": 1743119,
+    "jump_B": 8016970884,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/284",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 190,
+    "extents": 31,
+    "requested_B": 4284516,
+    "returned_B": 4278543,
+    "jump_B": 10914898253,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/243",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 183,
+    "extents": 28,
+    "requested_B": 3186788,
+    "returned_B": 3180815,
+    "jump_B": 11892783305,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/244",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 187,
+    "extents": 30,
+    "requested_B": 2650212,
+    "returned_B": 2644239,
+    "jump_B": 14244397645,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/242",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3305572,
+    "returned_B": 3299599,
+    "jump_B": 13326192795,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/254",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4243556,
+    "returned_B": 4237583,
+    "jump_B": 12159808387,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/281",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3854436,
+    "returned_B": 3848463,
+    "jump_B": 15137133788,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/264",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4210788,
+    "returned_B": 4204815,
+    "jump_B": 11841209248,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/298",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3203172,
+    "returned_B": 3197199,
+    "jump_B": 15151487131,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/287",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 183,
+    "extents": 28,
+    "requested_B": 3129444,
+    "returned_B": 3123471,
+    "jump_B": 11625396073,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/276",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4391012,
+    "returned_B": 4385039,
+    "jump_B": 11904223357,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/209",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3551332,
+    "returned_B": 3545359,
+    "jump_B": 9105065450,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/282",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4284516,
+    "returned_B": 4278543,
+    "jump_B": 12287025198,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/292",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 190,
+    "extents": 31,
+    "requested_B": 3305572,
+    "returned_B": 3299599,
+    "jump_B": 13397930033,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/230",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 187,
+    "extents": 30,
+    "requested_B": 2814052,
+    "returned_B": 2808079,
+    "jump_B": 14970988829,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/238",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4317284,
+    "returned_B": 4311311,
+    "jump_B": 11700718041,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/221",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4214884,
+    "returned_B": 4208911,
+    "jump_B": 11822894057,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/241",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 180,
+    "extents": 27,
+    "requested_B": 1912932,
+    "returned_B": 1906959,
+    "jump_B": 8430903289,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/212",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 3588196,
+    "returned_B": 3582223,
+    "jump_B": 13356620343,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/283",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4304996,
+    "returned_B": 4299023,
+    "jump_B": 10618155087,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/305",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 182,
+    "extents": 27,
+    "requested_B": 2613348,
+    "returned_B": 2607375,
+    "jump_B": 9715605668,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/300",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 187,
+    "extents": 30,
+    "requested_B": 2789476,
+    "returned_B": 2783503,
+    "jump_B": 8607924124,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/250",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4272228,
+    "returned_B": 4266255,
+    "jump_B": 12104343738,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/210",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 190,
+    "extents": 31,
+    "requested_B": 4255844,
+    "returned_B": 4249871,
+    "jump_B": 10706135530,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/280",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 183,
+    "extents": 28,
+    "requested_B": 1966180,
+    "returned_B": 1960207,
+    "jump_B": 9571418046,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/255",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 181,
+    "extents": 28,
+    "requested_B": 1732708,
+    "returned_B": 1726735,
+    "jump_B": 13829704301,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/226",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 4345956,
+    "returned_B": 4339983,
+    "jump_B": 11960328828,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/220",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 189,
+    "extents": 30,
+    "requested_B": 3981412,
+    "returned_B": 3975439,
+    "jump_B": 13288707185,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/285",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2703460,
+    "returned_B": 2697487,
+    "jump_B": 14916742292,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/222",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4337764,
+    "returned_B": 4331791,
+    "jump_B": 12975571030,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/247",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 191,
+    "extents": 32,
+    "requested_B": 4296804,
+    "returned_B": 4290831,
+    "jump_B": 10446380404,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/234",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2674788,
+    "returned_B": 2668815,
+    "jump_B": 14206354599,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/225",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 190,
+    "extents": 31,
+    "requested_B": 4337764,
+    "returned_B": 4331791,
+    "jump_B": 10267047171,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/304",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2838628,
+    "returned_B": 2832655,
+    "jump_B": 8066709088,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/279",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 29,
+    "requested_B": 4276324,
+    "returned_B": 4270351,
+    "jump_B": 11860467918,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/227",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2343012,
+    "returned_B": 2337039,
+    "jump_B": 9646511008,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/235",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 187,
+    "extents": 30,
+    "requested_B": 2658404,
+    "returned_B": 2652431,
+    "jump_B": 14176245731,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/W4/265",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 186,
+    "extents": 29,
+    "requested_B": 2826340,
+    "returned_B": 2820367,
+    "jump_B": 13603726247,
+    "paths": [
+      "/archives/urbannav/DREAM/catalog.sqlite",
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "urbannav",
+    "key": "urbannav/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 155,
+    "extents": 4,
+    "requested_B": 659456,
+    "returned_B": 653483,
+    "jump_B": 15065441300,
+    "paths": [
+      "/archives/urbannav/MCAP-Zstd19/control.mcap"
+    ]
+  }
+]

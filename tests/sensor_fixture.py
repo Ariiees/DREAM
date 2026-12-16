@@ -4,9 +4,9 @@ from struct import pack
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from contextlib import closing
-from baselines.mcap_writer import write as mcap
-from baselines.mcap_reader_parallel import IndexedMCAP
-from experiments.archives import oracle,mcap_wires
+from baselines.mcap.writer import write as mcap
+from baselines.mcap.reader import verify_control, open_reader, native_support
+from evaluation.common.archives import oracle
 from dream.reader import Reader
 from dream.guards import direct_wins,needs_refit
 from dream.restore import restore
@@ -71,15 +71,21 @@ def main():
         verify(src,dest/"archive")
         mcap(src,dest/"shared.mcap","MCAP-Zstd3")
         truth,_=oracle(src)
-        with Reader(dest/"archive") as rd,closing(IndexedMCAP(dest/"shared.mcap")) as control:
+        result=verify_control(dest/"shared.mcap",names,[(*r[:5],r[5].hex()) for r in truth])
+        assert result['verified_messages']==len(msgs) and result['validate_crcs']
+        with Reader(dest/"archive") as rd,(dest/"shared.mcap").open("rb") as file:
+            control=open_reader(file)
             for family,opts in (("W1",dict(sid=1,begin=NS,end=3*NS)),("W2",dict(begin=11*NS)),
                                 ("W3",dict(anchor=23)),("W4",dict(anchor=43,history=3))):
                 indices,missing=rd.resolve(family,**opts)
                 assert indices and indices==sorted(set(indices)) and not missing
                 want=[(i,msgs[i].data) for i in indices]
                 assert list(rd.deliver(indices))==want
-                for stock in (False,True):
-                    assert list(mcap_wires(control,indices,truth,2,stock))==want
+                topics={}
+                for i in indices:
+                    sid,ts,pub,seq,*_=truth[i]
+                    topics.setdefault(sid,{})[ts,pub,seq]=i
+                assert [(r[0],r[5]) for r in native_support(control,names,indices,topics)]==want
             assert rd.resolve("W4",anchor=3,history=5)[1]==["scan history"]
             from unittest.mock import patch
             import os
@@ -93,7 +99,10 @@ def main():
             requested = [topic[-1],topic[0],topic[0]]
             with patch("dream.read_plan.os.pread", wraps=os.pread) as fetch:
                 assert list(rd.deliver(iter(requested))) == [(i,msgs[i].data) for i in requested]
-                assert fetch.call_count == 2
+                # The requested endpoints fit one selective block. The gap is never decoded.
+                lo, end = rd.db.execute(
+                    "select min(off), max(off+bytes) from records where sid=1").fetchone()
+                fetch.assert_called_once_with(rd.fds[1], end-lo, lo)
             assert list(rd.deliver(iter(()))) == []
             repeated = [*topic, topic[0], topic[1], topic[0]]
             with patch("dream.read_plan.WINDOW_BYTES", 2 * len(msgs[topic[0]].data)):
@@ -123,7 +132,7 @@ def main():
         assert not direct_wins(4,3,[b"x"]) and direct_wins(5,3,[b"x"])
         assert needs_refit(6,100,.05) and not needs_refit(5,100,.05)
         assert restore(b"a",b"\x03",b"\x01",b"z")==b"a\x02z"
-        print("48 messages, four workload families, both MCAP readers, time ties and guards verified.")
+        print("48 messages, four workload families, official MCAP, time ties and guards verified.")
 
 if __name__ == "__main__":
     main()

@@ -4,7 +4,7 @@ from hashlib import sha256
 import zstandard as zs
 from dream.message import packed
 from baselines.best_per_topic import encode_packet, decode_packet, packet_layout
-from baselines.codecs import sensor as sensors
+from baselines.best_per_topic.codecs import sensor as sensors
 
 def encode_group(mode, jobs):
     frames = [(job[1].data, packet_layout(mode, job[4])) for (job, record, digest) in jobs]

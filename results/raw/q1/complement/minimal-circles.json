@@ -1,0 +1,21 @@
+{
+  "/camera/color/image_raw": {
+    "plain_B": 1622187462,
+    "payload_B": 1255560777,
+    "messages": 1915,
+    "records": {
+      "per-message Zstd19": 1915
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 366626685
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 1621254214,
+    "DREAM_B": 1255999049,
+    "MCAP_catalog_B": 170400,
+    "DREAM_catalog_B": 438272,
+    "layout_saving_B": -1103648,
+    "catalog_saving_B": -267872,
+    "coding_saving_B": 366626685
+  }
+}

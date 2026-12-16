@@ -1,0 +1,22 @@
+{
+  "0.bin": {
+    "bytes": 534539177,
+    "sha256": "7796974da96ce40d37fb0fcf0c1b0a5ea56785da6abcd123043cd99ccffcb57e"
+  },
+  "1.bin": {
+    "bytes": 409168096,
+    "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+  },
+  "2.bin": {
+    "bytes": 148054,
+    "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+  },
+  "3.bin": {
+    "bytes": 5490104,
+    "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+  },
+  "catalog.sqlite": {
+    "bytes": 17788928,
+    "sha256": "e65cf53f1c52337a2f128a934a6850b8748f4a25488947c004ac2df377b71dfc"
+  }
+}

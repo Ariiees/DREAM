@@ -1,0 +1,19 @@
+{
+  "recording": "minimal-circles",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 1255560777,
+      "sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe"
+    },
+    "catalog.sqlite": {
+      "bytes": 438272,
+      "sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1255999049
+}

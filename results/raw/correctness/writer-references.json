@@ -1,0 +1,968 @@
+{
+  "cases": {
+    "rellis/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 18,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 1168478762,
+          "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+        },
+        "1.bin": {
+          "bytes": 127299363,
+          "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+        },
+        "10.bin": {
+          "bytes": 60733,
+          "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+        },
+        "11.bin": {
+          "bytes": 6087174,
+          "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+        },
+        "12.bin": {
+          "bytes": 1009671,
+          "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+        },
+        "13.bin": {
+          "bytes": 58182,
+          "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+        },
+        "14.bin": {
+          "bytes": 875934,
+          "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+        },
+        "15.bin": {
+          "bytes": 745088,
+          "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+        },
+        "16.bin": {
+          "bytes": 226897,
+          "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+        },
+        "2.bin": {
+          "bytes": 62660231,
+          "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+        },
+        "3.bin": {
+          "bytes": 67428899,
+          "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+        },
+        "4.bin": {
+          "bytes": 2314144276,
+          "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+        },
+        "5.bin": {
+          "bytes": 2300104052,
+          "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+        },
+        "6.bin": {
+          "bytes": 2950387987,
+          "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+        },
+        "7.bin": {
+          "bytes": 579994,
+          "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+        },
+        "8.bin": {
+          "bytes": 326842,
+          "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+        },
+        "9.bin": {
+          "bytes": 60731,
+          "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+        },
+        "catalog.sqlite": {
+          "bytes": 16007168,
+          "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+        }
+      },
+      "ordered_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/RELLIS/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/RELLIS/size.json",
+        "results/solution/E8/reader-01i/dream-fast/RELLIS/encoded.json"
+      ]
+    },
+    "rellis/max": {
+      "writer_tree": "036b93864922e5838300738e381953770f9f83731512dc9f7e0c52dfed1295fe",
+      "files": 18,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 992362814,
+          "sha256": "9f03b91f8012c71fe562bc98aed9662a2b2cbcfc0e1efc5dcba0162f2efed29b"
+        },
+        "1.bin": {
+          "bytes": 121937925,
+          "sha256": "b7e2d49c80050a4b51924f6617f71e6bf4caf510062bb3cc9f67315e8e5f5c5d"
+        },
+        "10.bin": {
+          "bytes": 60733,
+          "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+        },
+        "11.bin": {
+          "bytes": 6087174,
+          "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+        },
+        "12.bin": {
+          "bytes": 1009671,
+          "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+        },
+        "13.bin": {
+          "bytes": 58182,
+          "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+        },
+        "14.bin": {
+          "bytes": 875934,
+          "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+        },
+        "15.bin": {
+          "bytes": 745088,
+          "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+        },
+        "16.bin": {
+          "bytes": 226897,
+          "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+        },
+        "2.bin": {
+          "bytes": 62193433,
+          "sha256": "c32bd837d9618775d11508201d424e5f626d737e0104156c1c74908127f25983"
+        },
+        "3.bin": {
+          "bytes": 58565472,
+          "sha256": "2712432ffa55368f40ad2134956812346009d348a5732747f53b8834f3005273"
+        },
+        "4.bin": {
+          "bytes": 1695458283,
+          "sha256": "1ae79e1eeca26226062d823feafe1184e38dc7d8aa442f6a89d20ed5b322281a"
+        },
+        "5.bin": {
+          "bytes": 1648869092,
+          "sha256": "5855289afbb9a071f1730359d5887b8e1308d1fd07ed63a911c0c67e8c667aa9"
+        },
+        "6.bin": {
+          "bytes": 2817251217,
+          "sha256": "1c520fe154bd42fb708457ec5a10139921d3972421a4c8ebd3d7d39f50808a92"
+        },
+        "7.bin": {
+          "bytes": 579994,
+          "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+        },
+        "8.bin": {
+          "bytes": 326842,
+          "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+        },
+        "9.bin": {
+          "bytes": 60731,
+          "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+        },
+        "catalog.sqlite": {
+          "bytes": 16003072,
+          "sha256": "ac28afcf261d3a471ff6184425479c946ea48222bd22ea9c94215f1670c2bcfa"
+        }
+      },
+      "ordered_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585",
+      "ordered_receipt": "results/solution/E8/public/RELLIS/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/RELLIS/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "geode/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 8,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 916847944,
+          "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+        },
+        "1.bin": {
+          "bytes": 71126315,
+          "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+        },
+        "2.bin": {
+          "bytes": 59672337,
+          "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+        },
+        "3.bin": {
+          "bytes": 955585,
+          "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+        },
+        "4.bin": {
+          "bytes": 249941531,
+          "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+        },
+        "5.bin": {
+          "bytes": 260657974,
+          "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+        },
+        "6.bin": {
+          "bytes": 1092033,
+          "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+        },
+        "catalog.sqlite": {
+          "bytes": 7532544,
+          "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+        }
+      },
+      "ordered_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/GEODE/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/GEODE/size.json",
+        "results/solution/E8/reader-01i/dream-fast/GEODE/encoded.json"
+      ]
+    },
+    "geode/max": {
+      "writer_tree": "036b93864922e5838300738e381953770f9f83731512dc9f7e0c52dfed1295fe",
+      "files": 8,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 798737075,
+          "sha256": "ff2ebbe5215588a39fbe45f28ab3c66e45f987357da7b670bc23de562c16eca3"
+        },
+        "1.bin": {
+          "bytes": 47745853,
+          "sha256": "05e81c3d2e0de823ea33a6c616830b28acd88214c1a46be341a271ae11ab9008"
+        },
+        "2.bin": {
+          "bytes": 45240988,
+          "sha256": "821984101c4fb028a872275304ce0bd7ae480f6bdf8efdcbb9d49c39f54eb833"
+        },
+        "3.bin": {
+          "bytes": 955585,
+          "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+        },
+        "4.bin": {
+          "bytes": 249941531,
+          "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+        },
+        "5.bin": {
+          "bytes": 260657974,
+          "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+        },
+        "6.bin": {
+          "bytes": 1092033,
+          "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+        },
+        "catalog.sqlite": {
+          "bytes": 7520256,
+          "sha256": "3f39aec13f0d92e6cd7f07e69336df6870804b03e412e114aa42ea828d41c700"
+        }
+      },
+      "ordered_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633",
+      "ordered_receipt": "results/solution/E8/public/GEODE/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/GEODE/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "narrowwide/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 5,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 563523874,
+          "sha256": "b335e119971bfc8d69b568c8ff974dc5e85a351ad0747e61ea3637a527dcafc1"
+        },
+        "1.bin": {
+          "bytes": 409168096,
+          "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+        },
+        "2.bin": {
+          "bytes": 148054,
+          "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+        },
+        "3.bin": {
+          "bytes": 5490104,
+          "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+        },
+        "catalog.sqlite": {
+          "bytes": 17788928,
+          "sha256": "944c69c616e86af3be9111d45282ec3b16a2cdb506af9b00eafbc40dcb352a5e"
+        }
+      },
+      "ordered_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/NarrowWide/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/NarrowWide/size.json",
+        "results/solution/E8/reader-01i/dream-fast/NarrowWide/encoded.json"
+      ]
+    },
+    "narrowwide/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 5,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 534539177,
+          "sha256": "7796974da96ce40d37fb0fcf0c1b0a5ea56785da6abcd123043cd99ccffcb57e"
+        },
+        "1.bin": {
+          "bytes": 409168096,
+          "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+        },
+        "2.bin": {
+          "bytes": 148054,
+          "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+        },
+        "3.bin": {
+          "bytes": 5490104,
+          "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+        },
+        "catalog.sqlite": {
+          "bytes": 17788928,
+          "sha256": "e65cf53f1c52337a2f128a934a6850b8748f4a25488947c004ac2df377b71dfc"
+        }
+      },
+      "ordered_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812",
+      "ordered_receipt": "results/solution/E8/public/NarrowWide/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/NarrowWide/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "urbannav/default": {
+      "files": 11,
+      "stored_files": {
+        "catalog.sqlite": {
+          "bytes": 30629888,
+          "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+        },
+        "0.bin": {
+          "bytes": 10449051,
+          "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+        },
+        "1.bin": {
+          "bytes": 718755421,
+          "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+        },
+        "2.bin": {
+          "bytes": 43372,
+          "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+        },
+        "3.bin": {
+          "bytes": 381653834,
+          "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+        },
+        "4.bin": {
+          "bytes": 16598,
+          "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+        },
+        "5.bin": {
+          "bytes": 1748524067,
+          "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+        },
+        "6.bin": {
+          "bytes": 134756,
+          "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+        },
+        "7.bin": {
+          "bytes": 953379386,
+          "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+        },
+        "8.bin": {
+          "bytes": 137545,
+          "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+        },
+        "9.bin": {
+          "bytes": 939170682,
+          "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+        }
+      },
+      "messages": 196057,
+      "ordered_sha256": "2a21a17314272134d9f88c10d4e7c14b739fa251b7b93e254360dc31e0b4fb5d",
+      "reference": "complete recording",
+      "ordered_receipt": "<source-receipts>/build/urbannav-default.json",
+      "reference_receipts": [
+        "<source-receipts>/build/urbannav-default.json"
+      ],
+      "writer_tree": "a47b2695d42e21694e2030850bcc3f69a90cb6dd3a58d46637c9e3d856a6df25"
+    },
+    "urbannav/max": {
+      "files": 11,
+      "stored_files": {
+        "catalog.sqlite": {
+          "bytes": 30896128,
+          "sha256": "7d725665d0df42e259ae2c2eb8ca0cdb5307cfe0f72e6bb963e42ef0eff98653"
+        },
+        "0.bin": {
+          "bytes": 10449051,
+          "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+        },
+        "1.bin": {
+          "bytes": 634994737,
+          "sha256": "c50451011838b386b096664a039b6aa2442c03c6d799fa5114459a2f52db3634"
+        },
+        "2.bin": {
+          "bytes": 43372,
+          "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+        },
+        "3.bin": {
+          "bytes": 357515736,
+          "sha256": "05f2d7567faa3b49b40b956956aceb1855bb5acbd6bbfedca43981331587f5e9"
+        },
+        "4.bin": {
+          "bytes": 16598,
+          "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+        },
+        "5.bin": {
+          "bytes": 1611393852,
+          "sha256": "86ded7b76922ad0c3e21e92f7f1f5bcff2c495228e116e486b995228ba65f7ca"
+        },
+        "6.bin": {
+          "bytes": 134756,
+          "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+        },
+        "7.bin": {
+          "bytes": 663904139,
+          "sha256": "5bf39f328c0eb478c41ea4a7e9ded4f320d70c0b3165b8b09cc5137ed5662544"
+        },
+        "8.bin": {
+          "bytes": 137545,
+          "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+        },
+        "9.bin": {
+          "bytes": 651140401,
+          "sha256": "6c68d746d89db67c097abe792c868b844aa7c856e8b1f54d44ba3330008de769"
+        }
+      },
+      "messages": 196057,
+      "ordered_sha256": "2a21a17314272134d9f88c10d4e7c14b739fa251b7b93e254360dc31e0b4fb5d",
+      "reference": "complete recording",
+      "ordered_receipt": "<source-receipts>/build/urbannav-max.json",
+      "reference_receipts": [
+        "<source-receipts>/build/urbannav-max.json"
+      ],
+      "writer_tree": "a47b2695d42e21694e2030850bcc3f69a90cb6dd3a58d46637c9e3d856a6df25"
+    },
+    "citrusfarm/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 5,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 749751937,
+          "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+        },
+        "1.bin": {
+          "bytes": 312975629,
+          "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+        },
+        "2.bin": {
+          "bytes": 462762154,
+          "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+        },
+        "3.bin": {
+          "bytes": 455423599,
+          "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+        },
+        "catalog.sqlite": {
+          "bytes": 290816,
+          "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+        }
+      },
+      "ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/CitrusFarm/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/CitrusFarm/size.json",
+        "results/solution/E8/reader-01i/dream-fast/CitrusFarm/encoded.json"
+      ]
+    },
+    "citrusfarm/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 5,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 670698356,
+          "sha256": "ca5b894f58bdbca06e4868fc91885727a561c69c1400f0bdeaa5b0b96988a33c"
+        },
+        "1.bin": {
+          "bytes": 277386589,
+          "sha256": "c4c555930128c8f43cf88e82bc9b7527cfeb14a9d6332d69c6fc12a31920a64f"
+        },
+        "2.bin": {
+          "bytes": 254664041,
+          "sha256": "cea407300cb2faa515b4a06147e26eab3a95fbb79756ba6b122b333ef13bded0"
+        },
+        "3.bin": {
+          "bytes": 254211689,
+          "sha256": "019747a0d521dab2ff35ec12d0e35e18c4c21198d22b3fb8663d5c47e6aee1e5"
+        },
+        "catalog.sqlite": {
+          "bytes": 286720,
+          "sha256": "11e604808147adc32a3e0329af033a62ba16930e719d0af55c5f3aef4f9a4b9c"
+        }
+      },
+      "ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+      "ordered_receipt": "results/solution/E8/public/CitrusFarm/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/CitrusFarm/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "tum-freiburg3-far/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 6,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 6884,
+          "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+        },
+        "1.bin": {
+          "bytes": 16878126,
+          "sha256": "24109fad761fc8f88df486f4b42fd44ce1f3be4d56819520f9c0e098ac270513"
+        },
+        "2.bin": {
+          "bytes": 6997,
+          "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+        },
+        "3.bin": {
+          "bytes": 255164271,
+          "sha256": "2cd5bdb8e3b43e92495854a2ee2412f95fda098c8434cbf1ef6bb34e3d48ac66"
+        },
+        "4.bin": {
+          "bytes": 113244,
+          "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+        },
+        "catalog.sqlite": {
+          "bytes": 696320,
+          "sha256": "446ca6060a4d7f5bf42f89e0570c05bd1f6f457ede55934ad652d6784b03c21f"
+        }
+      },
+      "ordered_sha256": "f93e18c661b271080b71d194b4409792446fbd88b9f8350196c41413ea8d5ff4",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/size.json",
+        "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/encoded.json"
+      ]
+    },
+    "tum-freiburg3-far/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 6,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 6884,
+          "sha256": "2a325bbbc463c52af2e5e16ed70e95d5a915134b0b873c6517ffc4df49281480"
+        },
+        "1.bin": {
+          "bytes": 7096920,
+          "sha256": "e627503621e79361cf765c612ba01b99405bd77a5470bc07fd2779190ec7b8da"
+        },
+        "2.bin": {
+          "bytes": 6997,
+          "sha256": "c25e6c41578bf677899a1122678a5af3b97eb24116861f1675821350b30f7b76"
+        },
+        "3.bin": {
+          "bytes": 123684192,
+          "sha256": "1769a5e2d7705aabac666ab20e7d45c0eeea8f92e58eeb9908e0a2d0571a6bb2"
+        },
+        "4.bin": {
+          "bytes": 113244,
+          "sha256": "e50ec621e8542875dfd28e3af8f84f5d13f589c71f3e86c22ae50c7414271c53"
+        },
+        "catalog.sqlite": {
+          "bytes": 700416,
+          "sha256": "ad1e7c5258d3a6192fba3036cfee9862af7740f83c01910cdd7e80e61bef5a3d"
+        }
+      },
+      "ordered_sha256": "f93e18c661b271080b71d194b4409792446fbd88b9f8350196c41413ea8d5ff4",
+      "ordered_receipt": "results/solution/E8/public/Freiburg3-far/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/Freiburg3-far/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "cmht/default": {
+      "files": 7,
+      "stored_files": {
+        "catalog.sqlite": {
+          "bytes": 876544,
+          "sha256": "323d6cccda558af8679113f4c5ce142eca98f87c4a9e82c7a6786a9a45e37984"
+        },
+        "0.bin": {
+          "bytes": 587327572,
+          "sha256": "269100ffaf03a5bc3ff1585ce0bb1ef15f4b77288df99d6932c655a705a83b80"
+        },
+        "1.bin": {
+          "bytes": 9055,
+          "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+        },
+        "2.bin": {
+          "bytes": 124679674,
+          "sha256": "887d3968485a5529ee12ffc485542ff2b322060046d6daeae3f1d67c697fb399"
+        },
+        "3.bin": {
+          "bytes": 32216,
+          "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+        },
+        "4.bin": {
+          "bytes": 389851096,
+          "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+        },
+        "5.bin": {
+          "bytes": 16039882,
+          "sha256": "130ea78f80d5ce70fbda1033d539fa93e688a99bdc485b118420373776a1c6c1"
+        }
+      },
+      "messages": 4700,
+      "ordered_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4",
+      "reference": "complete recording",
+      "ordered_receipt": "<source-receipts>/build/cmht-default.json",
+      "reference_receipts": [
+        "<source-receipts>/build/cmht-default.json"
+      ],
+      "writer_tree": "a47b2695d42e21694e2030850bcc3f69a90cb6dd3a58d46637c9e3d856a6df25"
+    },
+    "cmht/max": {
+      "files": 7,
+      "stored_files": {
+        "catalog.sqlite": {
+          "bytes": 1028096,
+          "sha256": "4a5dc747408216f1b4fe55dbd01af16e537c8484be94a63ad2e1dee008a20f27"
+        },
+        "0.bin": {
+          "bytes": 252308068,
+          "sha256": "268d31d3b84058c6ae045c23359202667e02883101837509676c37c40e9e920f"
+        },
+        "1.bin": {
+          "bytes": 9055,
+          "sha256": "fa5db1bfd711d9944bbf0cd57b8a32e0d8d2c9c52ceb5422bb6a41cddd14b921"
+        },
+        "2.bin": {
+          "bytes": 111165744,
+          "sha256": "d1ac40bb12e384016d0e978272dce2e6303c34ba46192d16abe622df60c76e5f"
+        },
+        "3.bin": {
+          "bytes": 32216,
+          "sha256": "848667e5213d1c557e3b761f7aab22c5ecf71f27d3365a472fc36eec99f1c391"
+        },
+        "4.bin": {
+          "bytes": 389851096,
+          "sha256": "1a3745d6567cff4da9bfe9688b5d131d172b05b0cd36c639a33a72d717ddc3c7"
+        },
+        "5.bin": {
+          "bytes": 14048378,
+          "sha256": "9a6286e8608fee9484f3564b7e1786952278048cc1d422cae22b88248188c7e2"
+        }
+      },
+      "messages": 4700,
+      "ordered_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4",
+      "reference": "complete recording",
+      "ordered_receipt": "<source-receipts>/build/cmht-max.json",
+      "reference_receipts": [
+        "<source-receipts>/build/cmht-max.json"
+      ],
+      "writer_tree": "a47b2695d42e21694e2030850bcc3f69a90cb6dd3a58d46637c9e3d856a6df25"
+    },
+    "openloris-office/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 2,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 569723097,
+          "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+        },
+        "catalog.sqlite": {
+          "bytes": 204800,
+          "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+        }
+      },
+      "ordered_sha256": "626b39b5e2743299bc40e237a47448bf10577c578a3804a03b3f61f071248596",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/size.json",
+        "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/encoded.json"
+      ]
+    },
+    "openloris-office/max": {
+      "writer_tree": "036b93864922e5838300738e381953770f9f83731512dc9f7e0c52dfed1295fe",
+      "files": 2,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 237077876,
+          "sha256": "6fdd146df1a34b6b558e76eacffa72059d4e0576e5eeb06d83a1e444c19a78b9"
+        },
+        "catalog.sqlite": {
+          "bytes": 204800,
+          "sha256": "87e4505402f2fdf08639cd05cd7c0081e2dccc9ad91f765d2ae0b5265ebbaed9"
+        }
+      },
+      "ordered_sha256": "626b39b5e2743299bc40e237a47448bf10577c578a3804a03b3f61f071248596",
+      "ordered_receipt": "results/solution/E8/public/OpenLORIS-office1-1/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/OpenLORIS-office1-1/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "euroc/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 3,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 533778584,
+          "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+        },
+        "1.bin": {
+          "bytes": 530934587,
+          "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+        },
+        "catalog.sqlite": {
+          "bytes": 1142784,
+          "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+        }
+      },
+      "ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/EuRoC/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/EuRoC/size.json",
+        "results/solution/E8/reader-01i/dream-fast/EuRoC/encoded.json"
+      ]
+    },
+    "euroc/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 3,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 442909194,
+          "sha256": "6a0e7a6b0c03dc3a4dfaa37511bd7152db7d3d564afbd2572469e7bb5051b510"
+        },
+        "1.bin": {
+          "bytes": 439508864,
+          "sha256": "bd340933cbc5848b387a7bfa2341a5300f757001ec649759a9ed5d080e56cc1f"
+        },
+        "catalog.sqlite": {
+          "bytes": 1122304,
+          "sha256": "1b5d2c597b8c42bf3067ed99f9af49d4e15e43e128ecc43929a768ffbb73a9b8"
+        }
+      },
+      "ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+      "ordered_receipt": "results/solution/E8/public/EuRoC/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/EuRoC/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "minimal-circles/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 2,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 1255560777,
+          "sha256": "b170e54dd62b66f5e940c666300206ab5772ba963290ec2ec50956b9cae576fe"
+        },
+        "catalog.sqlite": {
+          "bytes": 438272,
+          "sha256": "d249eaf83ce1b897a7273afd7e51028fa1037d31ddad1d92d7830f627c6c02c1"
+        }
+      },
+      "ordered_sha256": "c0cefca2f2d0f2798717a83fea2951d6c66728587010de7e22f2919547bf0424",
+      "ordered_receipt": "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/size.json",
+        "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/encoded.json"
+      ]
+    },
+    "minimal-circles/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 2,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 901435431,
+          "sha256": "b0cefb9d936daea7ea2a3a3e92e9c2bfc1838317d9fd23b48ede4a100b23e79d"
+        },
+        "catalog.sqlite": {
+          "bytes": 442368,
+          "sha256": "ccc7fdbf9f5c9decb1065fe78769dd9cbe5ae5da69571a508946ca6618f93a5a"
+        }
+      },
+      "ordered_sha256": "c0cefca2f2d0f2798717a83fea2951d6c66728587010de7e22f2919547bf0424",
+      "ordered_receipt": "results/solution/E8/public/Minimal-circles-02/archive-encoded.json",
+      "reference_receipts": [
+        "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json",
+        "results/solution/E8/public/Minimal-circles-02/archive-stored-files.json",
+        "results/solution/E8/reader-01i/archive-hashes-after.json",
+        "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json",
+        "results/solution/E8/reader-01i/archive-hashes-before.json"
+      ]
+    },
+    "vehicle/default": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 9,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 84542,
+          "sha256": "13fbb60ed40ce1c6467c629af2451385812f63d049077c4a3eadd1649460b539"
+        },
+        "1.bin": {
+          "bytes": 12629558697,
+          "sha256": "979648849c89f74a3c368c8ba82fe0aebc9dae42d26428b2954e99ab0925dd52"
+        },
+        "2.bin": {
+          "bytes": 84663,
+          "sha256": "fe141714aff13a3f4627ff8b7dac2e03bfe79eb4dbaa7aa17674d7f596c22b9d"
+        },
+        "3.bin": {
+          "bytes": 13116099835,
+          "sha256": "296aef9a43cbf7459d894204e61da3abae8caad122e0d93f8bb8068c6ac2b273"
+        },
+        "4.bin": {
+          "bytes": 3005043012,
+          "sha256": "0e30eae32a9cb2e96de6512b03b9daffb0b573fcf66984b93d099b20fccfe033"
+        },
+        "5.bin": {
+          "bytes": 604410,
+          "sha256": "8bd152a6ec0fad193101e4af4abadf0957f91ec85c7177777baebcbbd0622b85"
+        },
+        "6.bin": {
+          "bytes": 4089723,
+          "sha256": "b6976f6e8d11e9c51edaf158ca77e128373a2024379e2ba51acec9fdf01ab131"
+        },
+        "7.bin": {
+          "bytes": 341081,
+          "sha256": "06823077fa4e93efac861f24907e2ed71c31ffad4b0f8b9fcfa5ff99ae945905"
+        },
+        "catalog.sqlite": {
+          "bytes": 23732224,
+          "sha256": "73290d78570b46ee0266a643dc8309e2af8d2fa189a901121ea4c55ba927f0c3"
+        }
+      },
+      "ordered_sha256": "dc5fccbece1724e64e7d26f60fb39dcf8c63567879561cc4f1340ed750d14023",
+      "ordered_receipt": "results/solution/E10/arms/F/encoded.json",
+      "reference_receipts": [
+        "results/solution/E10/arms/F/files.json"
+      ]
+    },
+    "vehicle/max": {
+      "writer_tree": "b0dd7add9b03ec0f9608380f59664c8b3ee327963d81834361e2b851af7bac12",
+      "files": 9,
+      "stored_files": {
+        "0.bin": {
+          "bytes": 84542,
+          "sha256": "13fbb60ed40ce1c6467c629af2451385812f63d049077c4a3eadd1649460b539"
+        },
+        "1.bin": {
+          "bytes": 10362024217,
+          "sha256": "f63d329bfd5ab59fd81a0d967fe3ae0b60d6ccfc52b27099645414076d4189e6"
+        },
+        "2.bin": {
+          "bytes": 84663,
+          "sha256": "fe141714aff13a3f4627ff8b7dac2e03bfe79eb4dbaa7aa17674d7f596c22b9d"
+        },
+        "3.bin": {
+          "bytes": 10841841169,
+          "sha256": "28633b478b2417e8b0c87440bc5c7040595d8640299e019a7a271cc04985695c"
+        },
+        "4.bin": {
+          "bytes": 2737493790,
+          "sha256": "f3995f8d0314ef0628674cc70b5ac7ce3133efe26911e13747996f67317a4c4c"
+        },
+        "5.bin": {
+          "bytes": 604410,
+          "sha256": "8bd152a6ec0fad193101e4af4abadf0957f91ec85c7177777baebcbbd0622b85"
+        },
+        "6.bin": {
+          "bytes": 4089723,
+          "sha256": "b6976f6e8d11e9c51edaf158ca77e128373a2024379e2ba51acec9fdf01ab131"
+        },
+        "7.bin": {
+          "bytes": 341081,
+          "sha256": "06823077fa4e93efac861f24907e2ed71c31ffad4b0f8b9fcfa5ff99ae945905"
+        },
+        "catalog.sqlite": {
+          "bytes": 23728128,
+          "sha256": "70f348c6b8b8b6765f0709f12ba68a6fcce13d19f6b96c7138f92fab048a5a36"
+        }
+      },
+      "ordered_sha256": "dc5fccbece1724e64e7d26f60fb39dcf8c63567879561cc4f1340ed750d14023",
+      "ordered_receipt": "results/solution/E10/arms/S/encoded.json",
+      "reference_receipts": [
+        "results/solution/E10/arms/S/files.json"
+      ]
+    }
+  },
+  "receipts_sha256": {
+    "results/solution/E8/reader-01i/01ib/paper-runs/measurement-seal.json": "91714c32dac2738761660832b2661a8e54a183d9c23ee62223c2db11c91e293a",
+    "results/solution/E8/reader-01i/dream-fast/RELLIS/size.json": "fc0ca93d18fa755423b09bcf176c4bd82c44c69ee32794286b8d9c7240b52b45",
+    "results/solution/E8/reader-01i/dream-fast/RELLIS/encoded.json": "cc51526b2eb5c1253311ce75725f5c32a6732b793e3d482b4675791629cb79b1",
+    "results/solution/E8/public/RELLIS/archive-stored-files.json": "f68a7cf01ccb45215b0025795a7c3db6cc0818905ba44113cfb8c0c204a9d617",
+    "results/solution/E8/reader-01i/archive-hashes-after.json": "e3fb15aa9d8aefeb64972212f36e8de65c4158b96204476c3cc0d3d10a20f0ab",
+    "results/solution/E8/reader-01i/archive-hashes-before-first-nine.json": "9ccad0ef2c8a1e32fd124d9622e58ff02cd0438227d94ed23133ac3de7bc8fc5",
+    "results/solution/E8/reader-01i/archive-hashes-before-ten-historical.json": "121ff7fe1fc48f0e12a4def0798f57178814633ee56a31fad4e4dcbd521b5b69",
+    "results/solution/E8/reader-01i/archive-hashes-before.json": "ac4e1ccf1e4dd9f3c46cc6d7a6ccd684dcde6259e154735cbe28a3a95fbb03d6",
+    "results/solution/E8/public/RELLIS/archive-encoded.json": "d4afcb8c06d1f74defcb4e17c06f71bb3f27e4387e6e605b34a31e53b514d8c2",
+    "results/solution/E8/reader-01i/dream-fast/GEODE/size.json": "58cc555b0ddcbb88c644fff9744636bb2640b24ec41355e15a26dc1fc5a47a95",
+    "results/solution/E8/reader-01i/dream-fast/GEODE/encoded.json": "e9277dddca9ca8c05a8787f99e24e3e00e17f27ed3e660fb13d1af8ec04e1aab",
+    "results/solution/E8/public/GEODE/archive-stored-files.json": "93676f30bcb94a92baaa0f28bfd01dd702eeffd898cf6b24319fc9424f0722a8",
+    "results/solution/E8/public/GEODE/archive-encoded.json": "a3805ff627c5efbe85ba50d3c633dce044f3ea129a9d19ee0507047173d179e8",
+    "results/solution/E8/reader-01i/dream-fast/NarrowWide/size.json": "318269edf4dbdcac2744b7a81c031b76a9fe747e50f9cc57befa9a4eae42a91b",
+    "results/solution/E8/reader-01i/dream-fast/NarrowWide/encoded.json": "79b996d0b9e35a0522f1c13d72d14fccae7f303055c467f5612cb91ee9fafa45",
+    "results/solution/E8/public/NarrowWide/archive-stored-files.json": "6259d9affc6fe138ed7866427f39d775c0e0f964aa21cb7a6296c3f3d7dfad60",
+    "results/solution/E8/public/NarrowWide/archive-encoded.json": "30356e75c0fb4fb63266b1eecea92f93bb72e502e9f2070de5517a96d913a029",
+    "results/solution/E8/reader-01i/dream-fast/UrbanNav-HK-Tunnel/size.json": "44353bf333a78f447f5c234619a81cb81165d2b7c9fbf0fc18fe75d1c604a4c7",
+    "results/solution/E8/reader-01i/dream-fast/UrbanNav-HK-Tunnel/encoded.json": "1e3742bcbe3682f40da3206662436b55042a2a85b3a032a91233f1dac6eb70d5",
+    "results/solution/E8/public/UrbanNav-HK-Tunnel/archive-stored-files.json": "be2f7ea591603764f0d19bc999901d7dfbf0d4ea81ca546efa9ac435e0b28dac",
+    "results/solution/E8/public/UrbanNav-HK-Tunnel/archive-encoded.json": "0ce036c055bee9df3120fcec4b7adf540cf3823252a0c8d64023779588595a02",
+    "results/solution/E8/reader-01i/dream-fast/CitrusFarm/size.json": "fd2ac902b33a65d08b411dc580f85eaaf29b5228064addfcd28743b4a1000596",
+    "results/solution/E8/reader-01i/dream-fast/CitrusFarm/encoded.json": "da18d93680ed13cfd17c400666ddfc82baeab1563d339817fdcbf2da3e12394a",
+    "results/solution/E8/public/CitrusFarm/archive-stored-files.json": "9f60f4c95993bc13c2a36bda744e24f189c174b9a7fc0954e403ad2a726fc496",
+    "results/solution/E8/public/CitrusFarm/archive-encoded.json": "8f835c4f4771b02895f369298febca8fcf388bb567bcf4922a4698be5ec869a9",
+    "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/size.json": "831bfd42ca70d52b9a0bfd0e15c7550b64a5e564b17bf045c052d794d2425d93",
+    "results/solution/E8/reader-01i/dream-fast/Freiburg3-far/encoded.json": "c0631d5f36ba8682a3a19b1aeb053aaf5b29e0335a46107ba98d22f4371ca3b0",
+    "results/solution/E8/public/Freiburg3-far/archive-stored-files.json": "baf58d85b37f916fc7669d1bf7d980b557ab6234d9e085b107f63e52eeeffa5d",
+    "results/solution/E8/public/Freiburg3-far/archive-encoded.json": "c57514738eff9488ca1aff21e78474b6d1bfeedb94c29c943e4a1d64b1bba7c0",
+    "results/solution/E8/reader-01i/dream-fast/CMHT/size.json": "e8234cd8e46f2cf5d11a01d2eac118e204ee26562fe091a7c149e097cd03e65f",
+    "results/solution/E8/reader-01i/dream-fast/CMHT/encoded.json": "ed5c43204b9df3ff62d3dc8c98120cef448e8483c8536fb6d2c5eed969210f90",
+    "results/solution/E8/public/CMHT/archive-stored-files.json": "9c07ba45a1bc9ff65cbc4ebfc60a958bcd426c9e5667649b97754992905eac10",
+    "results/solution/E8/public/CMHT/archive-encoded.json": "3d4224e317ecdb2ceca7ba75821f021ffd538ca7e7a459b03c9d9810759d9e31",
+    "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/size.json": "6496c473b52d3acba7f5819aceb2657f05619519893f8f59c53e00375ff074d1",
+    "results/solution/E8/reader-01i/dream-fast/OpenLORIS-office1-1/encoded.json": "050f811f9c01558fa097ed1fb208480e0564b181f7bc2edbd0b4bf357070d12d",
+    "results/solution/E8/public/OpenLORIS-office1-1/archive-stored-files.json": "1ea19500b2ee202bc495ae9fd35f1ae739ec280354fda02acece0c1311aeb17a",
+    "results/solution/E8/public/OpenLORIS-office1-1/archive-encoded.json": "3c3c39071ded38c8a1fcda8396300d0448062564ef67ca1f1eb3b8d09b5600a6",
+    "results/solution/E8/reader-01i/dream-fast/EuRoC/size.json": "76c3ba0803fc5645b8ed40cddb227c5964bd8d72ec051f3ab462ac4e44a113b2",
+    "results/solution/E8/reader-01i/dream-fast/EuRoC/encoded.json": "d8750962a830a7a651341450bb28be9a5f21d4e6f947eab8cd660fa9b0d501e7",
+    "results/solution/E8/public/EuRoC/archive-stored-files.json": "4198365ecc3456e2754a09105c409ecb04b7732617b6a6dfe5f3747f1b97795e",
+    "results/solution/E8/public/EuRoC/archive-encoded.json": "98ecdbfe25a5a38960926e09c1ca83aa223c00f14996984ddd6f3b2944a860f0",
+    "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/size.json": "5262ac9537e6e92e55ae4b122165fef877811f808ed213adcdc6fa6062f21301",
+    "results/solution/E8/reader-01i/dream-fast/Minimal-circles-02/encoded.json": "000e126f52a5cf502e2500fc5e1eb4c9cfc3c7204c5f64fb094f1703f8c8df90",
+    "results/solution/E8/public/Minimal-circles-02/archive-stored-files.json": "902a182fbddefa948ab251a02b068ec3186844d796cef7eb1b17d1e2e94380c5",
+    "results/solution/E8/public/Minimal-circles-02/archive-encoded.json": "6fc6a1d4c06c79619e6d9f8c3fd1cc73694fb8ea3cd5bedaa03002ded5373e24",
+    "results/solution/E10/arms/F/files.json": "5f8693007406aaa7e17c18d717bbca9988bd077b2ed5dac98d047831f2bf5ce3",
+    "results/solution/E10/arms/F/encoded.json": "bceaa16656192d634d7f84555ac18ea9ce39b319c64d91172292a14c984944f9",
+    "results/solution/E10/arms/S/files.json": "eda96e6a917c22c3dcbcfda30db9b660f404ff5a147d81fc7a51b8913a7500d3",
+    "results/solution/E10/arms/S/encoded.json": "48fab3e92270cef5c8f6b0d935e4ac79e82b0365b3ba5826bd0d83d72f98f94a"
+  }
+}

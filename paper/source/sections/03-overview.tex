@@ -1,0 +1,35 @@
+% [Rewritten 2026-12-09 v4, trimmed for redundancy] Section 3 opens with the goals derived from the findings, then the objective (3.1)
+% and the architecture of Figure 3 (3.2). Sections 4, 5 and 6 detail one part each.
+\begin{figure*}[t]\centering
+\includegraphics{figures/fig2.pdf}
+\caption{One RELLIS scan through DREAM. (a) What the writer receives: a 48-byte point slot whose hatched coordinates were rendered from the range. (b) Write path (Section~\ref{sec:method}): five steps and the mean fitted record over all 2,061 scans with the max-compression option. (c) Storage layout (Section~\ref{sec:layout}): per-topic record files and the two-clock catalog. (d) Read path (Section~\ref{sec:layout}): a W3 read whose nearest image arrived before the recorder-time window.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{DREAM Overview: Archive the Measurement, Not the Rendering}\label{sec:overview}
+Section~\ref{sec:background} suggests a simple design. If about half of the recorded bytes are renderings (Finding~1) and their computation leaves traces in the values (Finding~3), an archive can keep what the driver started from and redo the driver's work on demand. Because the driver cannot simply be rerun (Finding~2), all of this must come from the recorded messages. Because a recovered computation may miss the last bit of a float, the archive must also keep what it misses and check every message it returns. And because not every stream can be undone (Finding~4), it must price each stream both ways.
+
+One fact shapes the whole system. A driver's computation is shared by every frame of a stream, while an application usually reads one frame and a few related messages. DREAM therefore shares one program across each stream, stores only a state and a correction per frame, and gives every scan or frame its own entry point. The write path (Section~\ref{sec:method}) and the layout and read path (Section~\ref{sec:layout}) are the two sides of this choice. Below, we state what DREAM optimizes (Section~\ref{sec:objective}) and walk through its parts (Section~\ref{sec:parts}).
+
+\subsection{Objective}\label{sec:objective}
+Let $b_i$ be the complete serialized message at source ordinal $i$, split at the modelled array into a byte prefix $p_i$, the array and a byte suffix $q_i$. Let $m_i$ be a measurement state, $d_i$ its explicitly identified dependencies, and $R_\theta$ a rendering with shared parameters $\theta$. The correction $c_i$ is the bitwise exclusive-or (XOR) between the predicted and the original array, so every message is restored as
+\begin{equation}
+ b_i=p_i\Vert\big(R_\theta(m_i,d_i)\mathbin{\mathrm{xor}}c_i\big)\Vert q_i .
+ \label{eq:restore}\end{equation}
+The identity is bitwise: a different NaN payload, padding byte or low-order coordinate bit counts as an error. The archive also returns each message's identity $\mathrm{id}_i$, namely its topic, available timestamps and ordinal. Let $S(A)$ count every byte a reader needs from archive $A$. DREAM seeks the smallest archive that keeps an \emph{archive contract}: every message returns exactly, because an archive is the record of what the vehicle saw, and every scan or frame keeps its own entry point, because most reads ask for a few (Section~\ref{sec:layout}):
+\begin{equation}
+ \begin{aligned}
+ \min_{\text{archive }A}\quad&S(A)\\[-2pt]
+ \text{subject to}\quad&\mathrm{read}_A(i)= (b_i,\mathrm{id}_i)\quad\forall i,\\
+ &\text{each scan or frame has its own entry point}.
+ \end{aligned}\label{eq:objective}\end{equation}
+Sections~\ref{sec:method}--\ref{sec:layout} implement this contract and Section~\ref{sec:setup} checks it; how fast the archive decodes is a separate choice of coders (Section~\ref{sec:coders}).
+
+\subsection{Architecture}\label{sec:parts}
+Figure~\ref{fig:architecture} follows one RELLIS scan through the three parts. The scan arrives as an array of 48-byte point slots (Figure~\ref{fig:architecture}a); in each slot the driver rendered $x$, $y$ and $z$ from a measured range, while intensity, time and ring arrive unprojected. The state keeps the ranges and these side fields, the program reproduces the projection, and the correction holds the bits it misses.
+
+\emph{Write path} (Figure~\ref{fig:architecture}b, Section~\ref{sec:method}). The writer binds roles from the values, fits a finite-precision program from a library of \emph{renderer families}, computes the XOR correction, keeps the fitted record only if it beats direct coding, and verifies it before writing.
+
+\emph{Storage layout} (Figure~\ref{fig:architecture}c, Section~\ref{sec:layout}). Each topic has its own file of independent records, one per scan or frame. A catalog lists every message with both clocks, the location of its record, its program and its digest.
+
+\emph{Read path} (Figure~\ref{fig:architecture}d, Section~\ref{sec:layout}). For a request for one scan with its supporting messages (W3 in Section~\ref{sec:layout}), the reader looks up the scan by recorder time and its supporting messages by sensor time. Here the nearest image arrived before the recorder-time window opened, so only the sensor-time index finds it. The reader fetches the records, regenerates each as $R_\theta(m)\mathbin{\mathrm{xor}}c$, verifies the digests and delivers the messages in source order.

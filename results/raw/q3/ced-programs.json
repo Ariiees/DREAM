@@ -1,0 +1,56 @@
+{
+  "programs": {
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          260,
+          346,
+          1,
+          "|u1"
+        ],
+        "variant": "quantize",
+        "ops": [
+          "quantize",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image integer origin, step and index plane",
+        "state_plane_coders": [
+          "jpegxl7"
+        ]
+      }
+    },
+    "1": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_pair",
+        "ops": [
+          "copy",
+          "color"
+        ],
+        "ir": {
+          "src": 0,
+          "shape": [
+            260,
+            346
+          ],
+          "code": 135
+        },
+        "desc": "prior mosaic 0, BGGR demosaic _EA"
+      }
+    }
+  },
+  "thresholds": {
+    "0": 0.05,
+    "1": 0.05
+  }
+}

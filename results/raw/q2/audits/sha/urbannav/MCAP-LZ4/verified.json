@@ -1,0 +1,10 @@
+{
+  "name": "urbannav",
+  "arm": "MCAP-LZ4",
+  "trace": false,
+  "deliveries": 115840,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/urbannav/MCAP-LZ4",
+  "deliveries.json": "7f03e71cfa2fcd18c446e29e1811c264ba276c5ab4e5e1d7a7d455f26111da9a"
+}

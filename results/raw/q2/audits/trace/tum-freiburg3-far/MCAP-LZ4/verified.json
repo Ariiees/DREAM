@@ -1,0 +1,13 @@
+{
+  "name": "tum-freiburg3-far",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/tum-freiburg3-far/MCAP-LZ4",
+  "deliveries.json": "c02070324fae92b95a19d80d8691d2c616a904c9803ae9e2267fff9988767181",
+  "syscalls": "691bb21cee8815df3dce4d6b6254005e72c2cad1e592affaac85507b29a6cb34",
+  "accesses.jsonl": "3ec89affc159cb93831d119aa5415ba92a487a527c10c1ad9820adf65ee8cacf",
+  "summary.json": "ba57aeb0a658d2329006bc4987836fb594118a1138997bcd7427dbf5f65c426c"
+}

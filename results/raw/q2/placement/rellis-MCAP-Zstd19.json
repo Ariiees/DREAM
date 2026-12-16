@@ -1,0 +1,19 @@
+{
+  "recording": "rellis",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 11255521533,
+      "sha256": "931f97a87dbb11e73a33630bdc16d6ecf707f4625d0a7de860e0546e408211a5"
+    },
+    "catalog.zst": {
+      "bytes": 7109042,
+      "sha256": "52beed5ec9f19a91ba024d9cc95e9baa48cf2c5199a931fea8a5f94fa17f6b81"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 11262630575
+}

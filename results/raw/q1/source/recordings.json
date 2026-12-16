@@ -1,0 +1,279 @@
+{
+  "rellis": {
+    "topics": [
+      "/os1_cloud_node/points",
+      "/img_node/intensity_image",
+      "/img_node/noise_image",
+      "/img_node/range_image",
+      "/nerian_left/image_color",
+      "/nerian_right/image_color",
+      "/pylon_camera_node/image_raw",
+      "/imu/data",
+      "/imu/data_raw",
+      "/nerian_left/camera_info",
+      "/nerian_right/camera_info",
+      "/odometry/filtered",
+      "/os1_cloud_node/imu",
+      "/pylon_camera_node/camera_info",
+      "/vectornav/IMU",
+      "/vectornav/Odom",
+      "/warthog_velocity_controller/odom"
+    ],
+    "kinds": [
+      "LiDAR",
+      "Camera",
+      "Camera",
+      "Camera",
+      "Camera",
+      "Camera",
+      "Camera",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other",
+      "Other"
+    ],
+    "ordered_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585",
+    "inventory_cpu_s": 63.321399315,
+    "first_ns": 1581791678229661588,
+    "last_ns": 1581791884416148711,
+    "files": [
+      "d7f5797e3f007625d844a5a9fbc25ad42aaad69f792ab6598d80d68a6b4598d1",
+      "fa5db784b77756cd7f1bad7e2ee6b30dabdf4e36b9bad2ca304d2bf696a8e77f",
+      "4ebb33d334ca524ee3cd47d396238861476b119e13f6fae3adb3a2758ceadc9f",
+      "c6d77c5ddab12a823e33273c0fb43a127bddd7877985f774dc0ce285aba24ddd"
+    ],
+    "messages": 96966,
+    "inventory_sha256": "9a608fa4eaba9617b1047974c549f3fc75b068d088d754b96ed2668331a5517c",
+    "wire_B": 24901285530
+  },
+  "geode": {
+    "topics": [
+      "/ouster/points",
+      "/ouster/range_image",
+      "/ouster/reflec_image",
+      "/ouster/imu",
+      "/left_camera/image/compressed",
+      "/right_camera/image/compressed",
+      "/imu/data"
+    ],
+    "kinds": [
+      "LiDAR",
+      "Camera",
+      "Camera",
+      "Other",
+      "Other",
+      "Other",
+      "Other"
+    ],
+    "ordered_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633",
+    "inventory_cpu_s": 7.2125186910000005,
+    "first_ns": 1709439704145208835,
+    "last_ns": 1709439888012901782,
+    "files": [
+      "b49a42088ebe1cb71be0f75cc2b70e84dd688406168dbc5c2b0f0f8c7671c43c"
+    ],
+    "messages": 45943,
+    "inventory_sha256": "c21c7a07c8108dcec47f6d49f9f55fc69791cdf2a72e0e1695074b26228fa4a5",
+    "wire_B": 6793402909
+  },
+  "narrowwide": {
+    "topics": [
+      "/velodyne_points",
+      "/camera/color/image_raw/compressed",
+      "/camera/color/camera_info",
+      "/vectornav/IMU"
+    ],
+    "kinds": [
+      "LiDAR",
+      "Other",
+      "Other",
+      "Other"
+    ],
+    "ordered_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812",
+    "inventory_cpu_s": 1.9147199349999995,
+    "first_ns": 1762393214172861060,
+    "last_ns": 1762393617126073164,
+    "files": [
+      "a5b84f2023932f46bce8dd59392f22263d02966969ce76244936cfb6133a6616"
+    ],
+    "messages": 108745,
+    "inventory_sha256": "c5aa0f7b6c6b78ae7bb6540b0ccad444c526892cba8aab1f7a4b43c500e6cc94",
+    "wire_B": 2128131702
+  },
+  "urbannav": {
+    "topics": [
+      "/imu/data",
+      "/left/lslidar_point_cloud",
+      "/novatel_data/inspvax",
+      "/right/velodyne_points",
+      "/time_reference",
+      "/velodyne_points",
+      "/zed2/camera/left/camera_info",
+      "/zed2/camera/left/image_raw",
+      "/zed2/camera/right/camera_info",
+      "/zed2/camera/right/image_raw"
+    ],
+    "kinds": [
+      "Other",
+      "LiDAR",
+      "Other",
+      "LiDAR",
+      "Other",
+      "LiDAR",
+      "Other",
+      "Camera",
+      "Other",
+      "Camera"
+    ],
+    "ordered_sha256": "2a21a17314272134d9f88c10d4e7c14b739fa251b7b93e254360dc31e0b4fb5d",
+    "inventory_cpu_s": 12.983405070999998,
+    "first_ns": 1621322428512210669,
+    "last_ns": 1621322827153245877,
+    "files": [
+      "ce09a8eff1fd60b3adcccce155e902c3bb5b3a8f8eb35e8ad9058a2862e1b04f"
+    ],
+    "messages": 196057,
+    "inventory_sha256": "61a0c24433ae73ce14c780e773ed9396fdc34d531873b0de472c272a6acecddb",
+    "wire_B": 18019749794
+  },
+  "citrusfarm": {
+    "topics": [
+      "/zed2i/zed_node/confidence/confidence_map",
+      "/zed2i/zed_node/depth/depth_registered",
+      "/zed2i/zed_node/left/image_rect_color",
+      "/zed2i/zed_node/right/image_rect_color"
+    ],
+    "kinds": [
+      "Camera",
+      "Camera",
+      "Camera",
+      "Camera"
+    ],
+    "ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+    "inventory_cpu_s": 3.4677982399999996,
+    "first_ns": 1689715609069018616,
+    "last_ns": 1689715637947149528,
+    "files": [
+      "4c8cf85bd0ccf17b0eea9895c3f60d2ec37f2f6286960290c6e45ba6bdf2323f"
+    ],
+    "messages": 1152,
+    "inventory_sha256": "76dce662f8c35acd6fc76945f90fee51dd2f679543e7143b733526923d71e051",
+    "wire_B": 4246817183
+  },
+  "tum-freiburg3-far": {
+    "topics": [
+      "/camera/depth/camera_info",
+      "/camera/depth/image",
+      "/camera/rgb/camera_info",
+      "/camera/rgb/image_color",
+      "/tf"
+    ],
+    "kinds": [
+      "Other",
+      "Camera",
+      "Other",
+      "Camera",
+      "Other"
+    ],
+    "ordered_sha256": "f93e18c661b271080b71d194b4409792446fbd88b9f8350196c41413ea8d5ff4",
+    "inventory_cpu_s": 18.239071319,
+    "first_ns": 1341840839113314099,
+    "last_ns": 1341840855211075613,
+    "files": [
+      "4b98c2985c4cdd6290baf91c32850582f6735f4b4d861807cf978530379bbe1e"
+    ],
+    "messages": 4104,
+    "inventory_sha256": "c9f4f47952b0fddf4859f6472fc1bd9306718b694889a29a2a5a49604c089b0b",
+    "wire_B": 1001645312
+  },
+  "cmht": {
+    "topics": [
+      "/Cam_Image",
+      "/Gps",
+      "/IR_Image",
+      "/Imu",
+      "/PCL",
+      "/Radar"
+    ],
+    "kinds": [
+      "Camera",
+      "Other",
+      "Camera",
+      "Other",
+      "LiDAR",
+      "LiDAR"
+    ],
+    "ordered_sha256": "cef908aa08343fc5a969dbfdcc75e69f28b2d1dddfa7b115a441cace38399ff4",
+    "inventory_cpu_s": 3.06117834,
+    "first_ns": 1661215539418728266,
+    "last_ns": 1661215606557019991,
+    "files": [
+      "b17897098ddffe4ad7523ce0135efa23e6e0a7635b54e039d1a2cf5d346a2c4a"
+    ],
+    "messages": 4700,
+    "inventory_sha256": "67fe81604855f40c2504606aae6f58c958474e7688ccdfa55b71083ceae78c67",
+    "wire_B": 3329526904
+  },
+  "openloris-office": {
+    "topics": [
+      "/d400/color/image_raw"
+    ],
+    "kinds": [
+      "Camera"
+    ],
+    "ordered_sha256": "626b39b5e2743299bc40e237a47448bf10577c578a3804a03b3f61f071248596",
+    "inventory_cpu_s": 32.074056368,
+    "first_ns": 1560000083949195623,
+    "last_ns": 1560000110904277802,
+    "files": [
+      "d18e335a34dc25b6f26df911886bdefbeeeacd41620c0ea525fe0314ea9f7a65"
+    ],
+    "messages": 809,
+    "inventory_sha256": "e59c97aa6fde331007873f73455cb77bc784a764891792a33bc2a156de86f225",
+    "wire_B": 987927339
+  },
+  "euroc": {
+    "topics": [
+      "/cam0/image_raw",
+      "/cam1/image_raw"
+    ],
+    "kinds": [
+      "Camera",
+      "Camera"
+    ],
+    "ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+    "inventory_cpu_s": 1.7032544989999998,
+    "first_ns": 1403715273329137845,
+    "last_ns": 1403715418853316643,
+    "files": [
+      "6dc6192fac63dd0a05ba745548b41fe8cae14724168a98865a81d37e681bbc81"
+    ],
+    "messages": 5824,
+    "inventory_sha256": "227466d726a8c35a517fd33efc05ba9131f3502a182773a038db3dafff8a251f",
+    "wire_B": 2102498944
+  },
+  "minimal-circles": {
+    "topics": [
+      "/camera/color/image_raw"
+    ],
+    "kinds": [
+      "Camera"
+    ],
+    "ordered_sha256": "c0cefca2f2d0f2798717a83fea2951d6c66728587010de7e22f2919547bf0424",
+    "inventory_cpu_s": 256.509577296,
+    "first_ns": 1633714336099799303,
+    "last_ns": 1633714399946696720,
+    "files": [
+      "3a5b3b75306a2bb6b486a50b62bdd5a8712a167827db8843fb3114c3a515c168"
+    ],
+    "messages": 1915,
+    "inventory_sha256": "8cebac1d8eedfa7681ef7301392d4ed90d027b63c367a0a7282307daf090aee1",
+    "wire_B": 5294720305
+  }
+}

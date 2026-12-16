@@ -1,4 +1,4 @@
-"""Select the v17 streams, recorder interval and optional smoke excerpt."""
+"""Select the registered streams, recorder interval and optional smoke excerpt."""
 from collections import Counter
 from dream.message import NS
 

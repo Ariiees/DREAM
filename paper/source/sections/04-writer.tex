@@ -1,0 +1,67 @@
+% [Rewritten 2026-12-09 v2, trimmed for redundancy] The writer (Figure 3b). Subsections follow its steps: families, bind, fit,
+% correct, select, bound, verify. Former Sections 4 and 5 merged here.
+\section{Write Path: De-Rendering Each Recorded Stream}\label{sec:method}
+This section details the write path of Figure~\ref{fig:architecture}b, one subsection per step.
+
+\subsection{Renderer families}\label{sec:library}
+The projection in Figure~\ref{fig:architecture} is one \emph{renderer family}. A family consists of a measurement-state format, a deterministic rendering operation and parameters fitted from the recorded values. It describes a kind of computation that drivers share rather than a particular device: one projection family covers spinning LiDARs from different vendors, whose beam directions, range units and arithmetic it learns from the data. The library also covers depth lookup, colour conversion, demosaicing, reprojection and fields shared across messages, one family per host-rendered path of Table~\ref{tab:boundary} that can be undone. Families are pluggable: a family only proposes a state, an operation and parameters, and the writer prices, guards and verifies it like any other, so adding one changes no other step and no guarantee.
+
+\subsection{Binding roles}\label{sec:binding}
+The writer does not know which fields hold coordinates, ranges, clocks or beam indices, nor in what order the points were measured. Binding treats this as hypothesis testing. Each role implies an invariant that a rendering leaves in the values: points rendered from one beam share an elevation (Finding~3), a range equals the norm of its coordinates up to a unit, a clock is monotone within a scan, and a beam index repeats with the beam period. The binder enumerates the few assignments the message layout admits, namely which fields form the coordinates, which axis is vertical and in which order the points were measured, scores each by how well its invariants hold, and passes the best to fitting. Fields that satisfy no invariant are kept as side columns. Images offer analogous invariants: repeated channels suggest copies, few distinct words a lookup table, and chroma agreement among neighbours a pixel grouping (Figure~\ref{fig:observations}b). Binding only has to rank hypotheses, not to be right: a wrong one costs bytes, never correctness (Section~\ref{sec:bound}).
+
+\subsection{Fitting a finite-precision program}\label{sec:fitting}
+A binding fixes what the program reads and writes; fitting must find how it computes. The difficulty is finite precision. Two programs with the same mathematics can differ in the last bits of their output because of lookup tables, operation order, intermediate precision, rounding and the final cast. We call these choices the program's \emph{numeric implementation}; every bit they change costs a correction. Our approach separates the two. The geometry, such as directions, units and offsets, is continuous but can be estimated robustly from the values, whereas the implementation is discrete and small, because drivers draw on a handful of numeric idioms. The fitter therefore estimates the geometry first and then searches the implementation, scoring each candidate by the share of output words it reproduces exactly rather than by numerical error: a model that is closer in the least-squares sense can still miss more bits.
+
+For a spinning laser, let $r_{jt}$ be an integer range at beam $j$ and firing $t$, with unit $q$. Let $\alpha_t$ be the firing angle, $\boldsymbol{u}_j$ the beam direction, $\Delta_j$ a range offset and $\boldsymbol{o}_j$ the contribution of the beam origin. The program predicts a stored coordinate triple as
+\begin{equation}
+ \widehat{\boldsymbol{x}}_{jt}=\operatorname{cast}\!\left[
+ (q r_{jt}-\Delta_j)\boldsymbol{u}_j(\alpha_t)+\boldsymbol{o}_j(\alpha_t)\right].
+ \label{eq:lidar}\end{equation}
+Elevations, azimuth offsets and the range phases $\Delta_j$ follow from robust per-beam statistics of one scan, and $q$ is the coarsest unit consistent with the recorded ranges. The implementation space then covers the precision of trigonometry and products, how the firing angle is formed and whether beam-origin terms are present. The best models become candidate programs, whose state stores the integer ranges either directly or differenced along the beam, next to the unprojected fields.
+
+For colour, a sample combines luma and shared chroma, $v=(Y',U,V)^\top$. An integer matrix $A$, offset $\boldsymbol{\delta}$, scale exponent $s$ and rounding rule $h$ specify a candidate conversion:
+\begin{equation}
+ \widehat{\mathrm{RGB}}=\operatorname{clip}_{[0,255]}
+ \!\left(\operatorname{round}_{h}\!\left(A(v-\boldsymbol{\delta})/2^s\right)\right).
+ \label{eq:colour}\end{equation}
+A wrong chroma phase or rounding rule changes bytes even when the image looks right. Here the geometry is the chroma layout (subsampling, siting and channel order), and the implementation is the integer matrix with its scale and rounding. The fitter seeds $A$ from the standard conversions, refines each row by least squares and returns to integers by a closest-lattice-point search, because rounding each coefficient on its own often misses the integer matrix the driver used. Clipping also makes the input ambiguous, because every intermediate above the maximum maps to the same byte. Any state that reproduces the output is acceptable under Equation~\eqref{eq:restore}, but it helps only if it is cheap to store.
+
+Depth and demosaic follow the same pattern. A converted depth image draws its words from a small alphabet, so a depth family stores an index into the words that occur, keeps the low bits of wide words explicitly when the alphabet is too large, or stores an origin and a stride when the codes are evenly spaced. Every variant preserves invalid codes, signs and NaN payloads. A demosaic family tests mosaic phase, interpolation and channel mapping. It may reference a mosaic record already in the recording; otherwise it must pay for the inferred samples.
+
+\subsection{Computing the XOR correction}\label{sec:corrections}
+A fitted program rarely reproduces every bit, so the writer stores what it misses. The correction $c_i$ of Equation~\eqref{eq:restore} is the XOR of the predicted and the recorded array. Where the program is right, the correction is zero; where it misses a low-order bit, only that bit is set. A good fit therefore leaves a correction that is mostly zero runs, which any lossless coder removes cheaply, and a poor fit leaves a large correction that selection rejects.
+
+\subsection{Selecting fitted or direct}\label{sec:selection}\label{sec:keep}\label{sec:pays}
+\emph{When fitting pays.} Two quantities decide whether a fitted representation can beat direct coding. \emph{Expansion} $X$ is the ratio of nominal output bits to measurement-state bits for the modelled fields. \emph{Fidelity} $Y$ is the share of predicted output words that are already bit-exact before correction, where a word is a coordinate, a depth sample or a colour pixel.
+\begin{equation}
+ X=\frac{\mathrm{bits}(\text{modelled output})}{\mathrm{bits}(\text{state})},
+ \qquad Y=\frac{\#\,\text{exact predicted words}}{\#\,\text{predicted words}} .
+ \label{eq:xy}\end{equation}
+On RELLIS, $X=6$ for the coordinates (Figure~\ref{fig:first}b), and the fitted program reproduces \RellisFidelity{}\% of the $x$, $y$ and $z$ words exactly. Let $E$ denote lossless coding and $E_{\rm dir}$ the direct alternative for the same span, with the shared program amortized over its records. Fitting pays when the first line below holds; the second line approximates how $X$ and $Y$ enter:
+\begin{equation}
+ \begin{aligned}
+ |\theta|+\sum_i\big(|E(m_i)|+|E(c_i)|\big)&<\sum_i|E_{\rm dir}(b_i)|,\\
+ \frac{S_{\rm fit}}{S_{\rm dir}}&\approx\frac{\rho_m}{X}+\kappa(1-Y).
+ \end{aligned}\label{eq:saving}\end{equation}
+Here $\rho_m$ compares the coded cost of a state bit with that of an output bit, and $\kappa$ compares the cost of correcting a word with that of coding it directly. The approximation suggests a cue that can be read from the acquisition path: fitting is likely to win when the rendering expands its input ($X>1$) and corrections cost less than the bytes the expansion frees. It is a cue, not a condition: a state that codes more cheaply than its output can win without nominal expansion, so the writer decides every stream by pricing both sides of the first line, and Section~\ref{sec:principle} tests how often the cue agrees.
+
+\emph{Choosing a program.} A shared program must be chosen before the writer has seen every message. The writer chooses it on a \emph{fitting interval} $P$, the first messages of a stream, because searching every message would cost too much. Let $f_i(R)$ price the encoded state and correction of message $i$ under program $R$, and $\ell_i$ its literal array bytes, with the common envelope charged when the record is written. The writer minimizes a two-part description length~\cite{rissanen}:
+\begin{equation}
+ R^*=\arg\min_{R}\left[|\mathrm{serialize}(R,\theta)|+
+ \sum_{i\in P}\min\{f_i(R),\ell_i\}\right].
+ \label{eq:selection}\end{equation}
+A program that predicts a few records well must still repay its own description across the interval. In our implementation $P$ is the first two seconds of each stream. Every candidate is restored and checked against its digest on every message of $P$, so its price is measured rather than estimated, and a candidate that misses one message is discarded. The search is anytime: under a fixed CPU budget per stream, the writer keeps the cheapest verified candidate found so far. The artifact lists the search spaces and the budget.
+
+\subsection{Never worse than direct coding}\label{sec:bound}
+Later messages may not match the chosen program. Two guards let the writer commit to a program without committing every message to it. First, each scan or frame keeps its fitted record only if the record costs no more than the compressed complete message and passes verification (Section~\ref{sec:cert}). Otherwise the writer stores the literal. Second, within each topic and recorder-second, the writer compares the guarded fitted records with the group's direct encoding, chosen by complete-topic price among codecs that keep an independent entry point per scan or frame, including any new headers. The cheaper group wins.
+
+The guards bound the archive size. Let $z_i$ be the bytes of the literal compressed complete message. Within each group $g$, $F_g$ sums the fitted records, each capped at its literal alternative, and $D_g$ prices the group's direct records, or is infinite if none exists. With $H$ for framing, catalogs and programs and $C$ for small-message chunks,
+\begin{equation}
+ S=H+C+\sum_g\min(F_g,D_g)\ \leq\ H+C+\sum_i z_i .
+ \label{eq:bound}\end{equation}
+The bound holds because each fitted record is capped at its literal alternative, so $\min(F_g,D_g)\leq F_g\leq\sum_{i\in g}z_i$: within every topic and recorder-second, DREAM's records never exceed compressing each message on its own, and fitted records are also capped one by one. The archive adds only its framing, programs and catalog, which any indexed container also pays.
+
+Two consequences follow. A program can be worth keeping even when its correction is a sizeable share of the record, because the writer compares complete byte costs, not how often the program is right. And a wrong guess at any step, whether a role, a parameter or an arithmetic choice, costs bytes but never correctness, because the correction, the price comparison and the digest check catch it. The guards also handle drift. If later messages stop matching the program, their corrections grow, and the guards cap their cost at direct coding. For projection programs, which carry most rendered bytes, the writer also derives a refit threshold from the correction fraction on the fitting interval; once a recorder-second's correction fraction crosses it, the writer searches again and stores the new program separately. Other families keep their program, and refitting them would change neither the layout nor the reader. Drift therefore affects size, never correctness.
+
+\subsection{Verifying before keeping}\label{sec:cert}
+Before keeping a record, the writer decodes its chosen representation, restores every byte of the envelope and compares the SHA-256 digest (a cryptographic hash) of the complete message with that of the source. A mismatch on a fitted record sends the message to its literal; a mismatch on the literal stops the build. The archive check also compares the ordered message identities.

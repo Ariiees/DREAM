@@ -1,0 +1,40 @@
+{
+  "/zed2i/zed_node/left/image_rect_color": {
+    "plain_B": 591816987,
+    "payload_B": 462762154,
+    "messages": 287,
+    "records": {
+      "fitted image_state/lanes": 287
+    },
+    "coder_savings_B": {
+      "fitted image_state/lanes": 129054833
+    },
+    "med_saving_within_fitted_B": 150156507,
+    "MCAP_B": 592033483,
+    "DREAM_B": 462834606,
+    "MCAP_catalog_B": 24222,
+    "DREAM_catalog_B": 72452,
+    "layout_saving_B": 192274,
+    "catalog_saving_B": -48230,
+    "coding_saving_B": 129054833
+  },
+  "/zed2i/zed_node/right/image_rect_color": {
+    "plain_B": 602187922,
+    "payload_B": 455423599,
+    "messages": 287,
+    "records": {
+      "fitted image_state/lanes": 287
+    },
+    "coder_savings_B": {
+      "fitted image_state/lanes": 146764323
+    },
+    "med_saving_within_fitted_B": 150794353,
+    "MCAP_B": 602418380,
+    "DREAM_B": 455496050,
+    "MCAP_catalog_B": 24221,
+    "DREAM_catalog_B": 72451,
+    "layout_saving_B": 206237,
+    "catalog_saving_B": -48230,
+    "coding_saving_B": 146764323
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "euroc",
+    "key": "euroc/first/0",
+    "pattern": "first",
+    "arm": "DREAM",
+    "files": 3,
+    "opens": 3,
+    "directory_opens": 1,
+    "calls": 224,
+    "extents": 147,
+    "requested_B": 139777774,
+    "returned_B": 139777774,
+    "jump_B": 2580580,
+    "paths": [
+      "/archives/euroc/DREAM/0.bin",
+      "/archives/euroc/DREAM/1.bin",
+      "/archives/euroc/DREAM/catalog.sqlite"
+    ]
+  }
+]

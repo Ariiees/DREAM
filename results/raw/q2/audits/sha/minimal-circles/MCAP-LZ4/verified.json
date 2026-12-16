@@ -1,0 +1,10 @@
+{
+  "name": "minimal-circles",
+  "arm": "MCAP-LZ4",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/minimal-circles/MCAP-LZ4",
+  "deliveries.json": "92bd13545cda5aa23411068efe28cc79664b1abcb61cdc3e59d35f93a36925a5"
+}

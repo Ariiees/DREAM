@@ -1,0 +1,350 @@
+{
+  "recording": "rellis",
+  "arm": "default",
+  "status": "matched",
+  "messages": 96966,
+  "ordered_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585",
+  "published_ordered_sha256": "d5ff9c99be1790303f206dd82e5a2894c0b21d76b342e08c348f8c56e8327585",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 1168478762,
+        "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+      },
+      "rebuilt": {
+        "bytes": 1168478762,
+        "sha256": "906eaf1de511bd201779050c48c211ce066502c946ecf6842e94dc06b15bf5ec"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 127299363,
+        "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+      },
+      "rebuilt": {
+        "bytes": 127299363,
+        "sha256": "d8e986bfa5f46d1f48868d074c364be577e32573213fcc931a9598b70f7c62bc"
+      },
+      "match": true
+    },
+    "10.bin": {
+      "published": {
+        "bytes": 60733,
+        "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+      },
+      "rebuilt": {
+        "bytes": 60733,
+        "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+      },
+      "match": true
+    },
+    "11.bin": {
+      "published": {
+        "bytes": 6087174,
+        "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+      },
+      "rebuilt": {
+        "bytes": 6087174,
+        "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+      },
+      "match": true
+    },
+    "12.bin": {
+      "published": {
+        "bytes": 1009671,
+        "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+      },
+      "rebuilt": {
+        "bytes": 1009671,
+        "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+      },
+      "match": true
+    },
+    "13.bin": {
+      "published": {
+        "bytes": 58182,
+        "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+      },
+      "rebuilt": {
+        "bytes": 58182,
+        "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+      },
+      "match": true
+    },
+    "14.bin": {
+      "published": {
+        "bytes": 875934,
+        "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+      },
+      "rebuilt": {
+        "bytes": 875934,
+        "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+      },
+      "match": true
+    },
+    "15.bin": {
+      "published": {
+        "bytes": 745088,
+        "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+      },
+      "rebuilt": {
+        "bytes": 745088,
+        "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+      },
+      "match": true
+    },
+    "16.bin": {
+      "published": {
+        "bytes": 226897,
+        "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+      },
+      "rebuilt": {
+        "bytes": 226897,
+        "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 62660231,
+        "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+      },
+      "rebuilt": {
+        "bytes": 62660231,
+        "sha256": "11dd541ec06030f8e7e4eeb7d6870c98bf2868e10894bcc988132f2d52fb683e"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 67428899,
+        "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+      },
+      "rebuilt": {
+        "bytes": 67428899,
+        "sha256": "4489dbb3df44da829696ff5e22b10e1b36aa34ecc66894ccfab44d9d03625e66"
+      },
+      "match": true
+    },
+    "4.bin": {
+      "published": {
+        "bytes": 2314144276,
+        "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+      },
+      "rebuilt": {
+        "bytes": 2314144276,
+        "sha256": "e4a2bd2fd8274fced4ea631f07a8b464b78bee0f6198adfe8e199cd3a8f81810"
+      },
+      "match": true
+    },
+    "5.bin": {
+      "published": {
+        "bytes": 2300104052,
+        "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+      },
+      "rebuilt": {
+        "bytes": 2300104052,
+        "sha256": "a05a72b38e391b421dcc41682f8030cf11ad322fdc3ac8804aa69c43ae1ae931"
+      },
+      "match": true
+    },
+    "6.bin": {
+      "published": {
+        "bytes": 2950387987,
+        "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+      },
+      "rebuilt": {
+        "bytes": 2950387987,
+        "sha256": "99b202d1151f07a3d9d5ae4785e2db120a601a52727998802f3c365a6a6c49bb"
+      },
+      "match": true
+    },
+    "7.bin": {
+      "published": {
+        "bytes": 579994,
+        "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+      },
+      "rebuilt": {
+        "bytes": 579994,
+        "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+      },
+      "match": true
+    },
+    "8.bin": {
+      "published": {
+        "bytes": 326842,
+        "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+      },
+      "rebuilt": {
+        "bytes": 326842,
+        "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+      },
+      "match": true
+    },
+    "9.bin": {
+      "published": {
+        "bytes": 60731,
+        "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+      },
+      "rebuilt": {
+        "bytes": 60731,
+        "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 16007168,
+        "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+      },
+      "rebuilt": {
+        "bytes": 16007168,
+        "sha256": "ad40b18ab312a31e5781444a762aade90c0668ac3b245d7f5739105b46fe321b"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/os1_cloud_node/points": {
+      "storage_mode": "projection",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2061
+    },
+    "/img_node/intensity_image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2062
+    },
+    "/img_node/noise_image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2062
+    },
+    "/img_node/range_image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2062
+    },
+    "/nerian_left/image_color": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2231
+    },
+    "/nerian_right/image_color": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2231
+    },
+    "/pylon_camera_node/image_raw": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2060
+    },
+    "/imu/data": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 8589
+    },
+    "/imu/data_raw": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 8589
+    },
+    "/nerian_left/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2234
+    },
+    "/nerian_right/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2234
+    },
+    "/odometry/filtered": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 10258
+    },
+    "/os1_cloud_node/imu": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 20614
+    },
+    "/pylon_camera_node/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 2060
+    },
+    "/vectornav/IMU": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 11750
+    },
+    "/vectornav/Odom": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 11750
+    },
+    "/warthog_velocity_controller/odom": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 4119
+    }
+  },
+  "choices_sha256": "335f5d43299c07a56201b9e7010d1d837dca65d7815f6dd08904090050fa724d",
+  "write_verified": 96966,
+  "replay_verified": 96966,
+  "path": "rellis/equivalence/default"
+}

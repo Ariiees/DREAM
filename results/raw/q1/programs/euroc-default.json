@@ -1,0 +1,70 @@
+{
+  "programs": {
+    "1": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          480,
+          752,
+          1,
+          "|u1"
+        ],
+        "variant": "quantize",
+        "ops": [
+          "quantize",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image integer origin, step and index plane",
+        "state_plane_coders": [
+          "med"
+        ]
+      }
+    },
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          480,
+          752,
+          1,
+          "|u1"
+        ],
+        "variant": "quantize",
+        "ops": [
+          "quantize",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image integer origin, step and index plane",
+        "state_plane_coders": [
+          "med"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "1": 0.05,
+    "0": 0.05
+  },
+  "direct_formats": {
+    "0": "per-message Zstd19",
+    "1": "per-message Zstd19"
+  }
+}

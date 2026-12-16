@@ -1,0 +1,114 @@
+{
+  "/ouster/range_image": {
+    "plain_B": 85579073,
+    "payload_B": 71126315,
+    "messages": 1838,
+    "records": {
+      "fitted image_state/quantize": 1579,
+      "per-message Zstd19": 259
+    },
+    "coder_savings_B": {
+      "fitted image_state/quantize": 12605145,
+      "per-message Zstd19": 1847613
+    },
+    "med_saving_within_fitted_B": 13470173,
+    "MCAP_B": 82437538,
+    "DREAM_B": 71427663,
+    "MCAP_catalog_B": 123305,
+    "DREAM_catalog_B": 301348,
+    "layout_saving_B": -3264840,
+    "catalog_saving_B": -178043,
+    "coding_saving_B": 14452758
+  },
+  "/ouster/reflec_image": {
+    "plain_B": 64538306,
+    "payload_B": 59672337,
+    "messages": 1838,
+    "records": {
+      "per-message Zstd19": 1838
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 4865969
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 79075171,
+    "DREAM_B": 59973685,
+    "MCAP_catalog_B": 123305,
+    "DREAM_catalog_B": 301348,
+    "layout_saving_B": 14413560,
+    "catalog_saving_B": -178043,
+    "coding_saving_B": 4865969
+  },
+  "/ouster/imu": {
+    "plain_B": 955585,
+    "payload_B": 955585,
+    "messages": 18376,
+    "records": {
+      "Zstd3 chunks": 184
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 2708371,
+    "DREAM_B": 3968406,
+    "MCAP_catalog_B": 1232782,
+    "DREAM_catalog_B": 3012821,
+    "layout_saving_B": 520004,
+    "catalog_saving_B": -1780039,
+    "coding_saving_B": 0
+  },
+  "/left_camera/image/compressed": {
+    "plain_B": 249941531,
+    "payload_B": 249941531,
+    "messages": 1838,
+    "records": {
+      "literal Zstd3": 1838
+    },
+    "coder_savings_B": {
+      "literal Zstd3": 0
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 249126210,
+    "DREAM_B": 250242878,
+    "MCAP_catalog_B": 123305,
+    "DREAM_catalog_B": 301347,
+    "layout_saving_B": -938626,
+    "catalog_saving_B": -178042,
+    "coding_saving_B": 0
+  },
+  "/right_camera/image/compressed": {
+    "plain_B": 260657974,
+    "payload_B": 260657974,
+    "messages": 1838,
+    "records": {
+      "literal Zstd3": 1838
+    },
+    "coder_savings_B": {
+      "literal Zstd3": 0
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 260030160,
+    "DREAM_B": 260959321,
+    "MCAP_catalog_B": 123305,
+    "DREAM_catalog_B": 301347,
+    "layout_saving_B": -751119,
+    "catalog_saving_B": -178042,
+    "coding_saving_B": 0
+  },
+  "/imu/data": {
+    "plain_B": 1092033,
+    "payload_B": 1092033,
+    "messages": 18377,
+    "records": {
+      "Zstd3 chunks": 184
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 2859282,
+    "DREAM_B": 4105018,
+    "MCAP_catalog_B": 1232850,
+    "DREAM_catalog_B": 3012985,
+    "layout_saving_B": 534399,
+    "catalog_saving_B": -1780135,
+    "coding_saving_B": 0
+  }
+}

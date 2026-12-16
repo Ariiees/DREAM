@@ -1,0 +1,9 @@
+% [Rewritten 2026-12-09, tightened 2026-12-11] Each paragraph ends with how DREAM differs.
+\section{Related Work}\label{sec:related}
+\emph{Recording formats and vehicle data storage.} ROS recorders and MCAP keep messages in compressed, indexed chunks~\cite{ros2,mcap}; LASzip, Draco, JPEG XL and H.264 code points and images~\cite{laszip,h264}. Rivian's cloud archive and AVS place vehicle data across storage tiers~\cite{rivian,avs}, Vroom explores large sensor datasets~\cite{vroom}, and VSS, TASM and LightDB choose physical representations of video~\cite{vss,tasm,lightdb}. All of them store the bytes the recorder received; DREAM changes which bytes are stored.
+
+\emph{Numeric, columnar and semantic compression.} ALP, Chimp and Elf exploit floating-point structure~\cite{alp,chimp,elf}, LeCo and ModelarDB store models with residuals~\cite{leco,modelardb}, BtrBlocks and FastLanes cascade lightweight encodings~\cite{btrblocks,fastlanesfile}, and White-box Compression and DeepSqueeze learn operations or correlations across columns~\cite{whitebox,deepsqueeze}. They model the given values; DREAM recovers a computation applied before recording.
+
+\emph{Acquisition geometry.} ALICE-LRI infers beam geometry from spinning-LiDAR clouds to build lossless range images, G-PCC angular coding exploits acquisition geometry~\cite{alice,gpcc}, and Waymo's range images retain measured fields when the acquisition path supplies them~\cite{waymo}. DREAM treats geometry as one family among several and returns the original messages.
+
+\emph{Storing derivations instead of data.} Nectar regenerates derived datasets from their known programs and inputs~\cite{nectar}, and physical data independence separates what is stored from what is read~\cite{codd}; DREAM applies both where neither the program nor its inputs survive.

@@ -1,0 +1,160 @@
+{
+  "recording": "geode",
+  "arm": "default",
+  "status": "matched",
+  "messages": 45943,
+  "ordered_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633",
+  "published_ordered_sha256": "90fe1c70fd423ae952300454d13a16141c3a4e7f0e7295acf22b3c9d9d7b0633",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 916847944,
+        "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+      },
+      "rebuilt": {
+        "bytes": 916847944,
+        "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 71126315,
+        "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+      },
+      "rebuilt": {
+        "bytes": 71126315,
+        "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 59672337,
+        "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+      },
+      "rebuilt": {
+        "bytes": 59672337,
+        "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 955585,
+        "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+      },
+      "rebuilt": {
+        "bytes": 955585,
+        "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+      },
+      "match": true
+    },
+    "4.bin": {
+      "published": {
+        "bytes": 249941531,
+        "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+      },
+      "rebuilt": {
+        "bytes": 249941531,
+        "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+      },
+      "match": true
+    },
+    "5.bin": {
+      "published": {
+        "bytes": 260657974,
+        "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+      },
+      "rebuilt": {
+        "bytes": 260657974,
+        "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+      },
+      "match": true
+    },
+    "6.bin": {
+      "published": {
+        "bytes": 1092033,
+        "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+      },
+      "rebuilt": {
+        "bytes": 1092033,
+        "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 7532544,
+        "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+      },
+      "rebuilt": {
+        "bytes": 7532544,
+        "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/ouster/points": {
+      "storage_mode": "projection",
+      "prefix_threshold": 0.1829178094672286,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1838
+    },
+    "/ouster/range_image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1838
+    },
+    "/ouster/reflec_image": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1838
+    },
+    "/ouster/imu": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 18376
+    },
+    "/left_camera/image/compressed": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1838
+    },
+    "/right_camera/image/compressed": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 1838
+    },
+    "/imu/data": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 18377
+    }
+  },
+  "choices_sha256": "747a6f892f6eefe282b9f812099c9713d4a13ab3658981437c40e6cc42ff8ffc",
+  "write_verified": 45943,
+  "replay_verified": 45943,
+  "path": "geode/equivalence/default"
+}

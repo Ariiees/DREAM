@@ -1,0 +1,10 @@
+{
+  "name": "geode",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 29827,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/geode/DREAM",
+  "deliveries.json": "3c04d94f7b00f98a422ffdd27e5780560834bdd0922076b585bd3568d48a7640"
+}

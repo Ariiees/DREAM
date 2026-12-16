@@ -1,0 +1,3739 @@
+[
+  {
+    "name": "geode",
+    "key": "geode/W1/0",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 63,
+    "extents": 8,
+    "requested_B": 6803456,
+    "returned_B": 6798003,
+    "jump_B": 3570024971,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W1/1",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 138,
+    "extents": 33,
+    "requested_B": 41226240,
+    "returned_B": 41220787,
+    "jump_B": 3852097885,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W1/2",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 104,
+    "extents": 9,
+    "requested_B": 44118016,
+    "returned_B": 44112563,
+    "jump_B": 3550417127,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W1/3",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 388,
+    "extents": 33,
+    "requested_B": 269783040,
+    "returned_B": 269777587,
+    "jump_B": 3641633888,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W1/4",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 60,
+    "extents": 9,
+    "requested_B": 245760,
+    "returned_B": 240307,
+    "jump_B": 3598568036,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W1/5",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 110,
+    "extents": 33,
+    "requested_B": 450560,
+    "returned_B": 445107,
+    "jump_B": 3916234524,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W2/6",
+    "pattern": "W2",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 4721,
+    "extents": 1046,
+    "requested_B": 1192484964,
+    "returned_B": 1192479511,
+    "jump_B": 5408515217,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/7",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3522660,
+    "returned_B": 3517207,
+    "jump_B": 4678658147,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/8",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 68,
+    "extents": 17,
+    "requested_B": 3391588,
+    "returned_B": 3386135,
+    "jump_B": 3647657588,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/9",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3448932,
+    "returned_B": 3443479,
+    "jump_B": 2983134425,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/10",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3203172,
+    "returned_B": 3197719,
+    "jump_B": 3956103226,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/11",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3334244,
+    "returned_B": 3328791,
+    "jump_B": 4309188524,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/12",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3756132,
+    "returned_B": 3750679,
+    "jump_B": 2516073645,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/13",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3686500,
+    "returned_B": 3681047,
+    "jump_B": 4605087542,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/14",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3473508,
+    "returned_B": 3468055,
+    "jump_B": 3695648661,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/15",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3358820,
+    "returned_B": 3353367,
+    "jump_B": 3925376147,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/16",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3285092,
+    "returned_B": 3279639,
+    "jump_B": 2866946037,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/17",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3387492,
+    "returned_B": 3382039,
+    "jump_B": 2741414152,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/18",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 2510948,
+    "returned_B": 2505495,
+    "jump_B": 2594561066,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/19",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3297380,
+    "returned_B": 3291927,
+    "jump_B": 4309094316,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/20",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3317860,
+    "returned_B": 3312407,
+    "jump_B": 4210517494,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/21",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3313764,
+    "returned_B": 3308311,
+    "jump_B": 3106829527,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/22",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3829860,
+    "returned_B": 3824407,
+    "jump_B": 4659669529,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/23",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 16,
+    "requested_B": 3657828,
+    "returned_B": 3652375,
+    "jump_B": 4531798559,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/24",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3457124,
+    "returned_B": 3451671,
+    "jump_B": 3473376524,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/25",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3334244,
+    "returned_B": 3328791,
+    "jump_B": 4335762730,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/26",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3833956,
+    "returned_B": 3828503,
+    "jump_B": 4602984340,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/27",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3199076,
+    "returned_B": 3193623,
+    "jump_B": 4117253881,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/28",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3379300,
+    "returned_B": 3373847,
+    "jump_B": 3743378413,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/29",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3420260,
+    "returned_B": 3414807,
+    "jump_B": 3358379091,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/30",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3498084,
+    "returned_B": 3492631,
+    "jump_B": 3401269598,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/31",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3580004,
+    "returned_B": 3574551,
+    "jump_B": 4507309964,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/32",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3477604,
+    "returned_B": 3472151,
+    "jump_B": 2695607219,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/33",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3330148,
+    "returned_B": 3324695,
+    "jump_B": 3064898753,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/34",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3375204,
+    "returned_B": 3369751,
+    "jump_B": 3131683650,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/35",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3731556,
+    "returned_B": 3726103,
+    "jump_B": 4723724864,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/36",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 68,
+    "extents": 17,
+    "requested_B": 3362916,
+    "returned_B": 3357463,
+    "jump_B": 3157301181,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/37",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3498084,
+    "returned_B": 3492631,
+    "jump_B": 3271185283,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/38",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3391588,
+    "returned_B": 3386135,
+    "jump_B": 3117843446,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/39",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3489892,
+    "returned_B": 3484439,
+    "jump_B": 2702764702,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/40",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3272804,
+    "returned_B": 3267351,
+    "jump_B": 4092756871,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/41",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3387492,
+    "returned_B": 3382039,
+    "jump_B": 3148042978,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/42",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3354724,
+    "returned_B": 3349271,
+    "jump_B": 3583283605,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/43",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3661924,
+    "returned_B": 3656471,
+    "jump_B": 4717002099,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/44",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3211364,
+    "returned_B": 3205911,
+    "jump_B": 4113753533,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/45",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3330148,
+    "returned_B": 3324695,
+    "jump_B": 3451316698,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/46",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3420260,
+    "returned_B": 3414807,
+    "jump_B": 2904371389,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/47",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3461220,
+    "returned_B": 3455767,
+    "jump_B": 3709907235,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/48",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3592292,
+    "returned_B": 3586839,
+    "jump_B": 4580244239,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/49",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3522660,
+    "returned_B": 3517207,
+    "jump_B": 4678576227,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/50",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3481700,
+    "returned_B": 3476247,
+    "jump_B": 3275011227,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/51",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3407972,
+    "returned_B": 3402519,
+    "jump_B": 3593691661,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/52",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3686500,
+    "returned_B": 3681047,
+    "jump_B": 2549116006,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/53",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3367012,
+    "returned_B": 3361559,
+    "jump_B": 3442045993,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/54",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3723364,
+    "returned_B": 3717911,
+    "jump_B": 4739776826,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/55",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3330148,
+    "returned_B": 3324695,
+    "jump_B": 3451308506,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/56",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3244132,
+    "returned_B": 3238679,
+    "jump_B": 3044168124,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/57",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3461220,
+    "returned_B": 3455767,
+    "jump_B": 3308833580,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/58",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3154020,
+    "returned_B": 3148567,
+    "jump_B": 3973059653,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/59",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3412068,
+    "returned_B": 3406615,
+    "jump_B": 3260278604,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/60",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3821668,
+    "returned_B": 3816215,
+    "jump_B": 4692691168,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/61",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3293284,
+    "returned_B": 3287831,
+    "jump_B": 3165891038,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/62",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3354724,
+    "returned_B": 3349271,
+    "jump_B": 4148189239,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/63",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3485796,
+    "returned_B": 3480343,
+    "jump_B": 2699039114,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/64",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3481700,
+    "returned_B": 3476247,
+    "jump_B": 2625672816,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/65",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3510372,
+    "returned_B": 3504919,
+    "jump_B": 3207271490,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/66",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3567716,
+    "returned_B": 3562263,
+    "jump_B": 4622838946,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/67",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3358820,
+    "returned_B": 3353367,
+    "jump_B": 2826807729,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/68",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3534948,
+    "returned_B": 3529495,
+    "jump_B": 3828633468,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/69",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3342436,
+    "returned_B": 3336983,
+    "jump_B": 3500676817,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/70",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3911780,
+    "returned_B": 3906327,
+    "jump_B": 2413795693,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/71",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3428452,
+    "returned_B": 3422999,
+    "jump_B": 3597589571,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/72",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 68,
+    "extents": 17,
+    "requested_B": 3334244,
+    "returned_B": 3328791,
+    "jump_B": 4171500741,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/73",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3313764,
+    "returned_B": 3308311,
+    "jump_B": 3172319516,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/74",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3305572,
+    "returned_B": 3300119,
+    "jump_B": 3175857598,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/75",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3715172,
+    "returned_B": 3709719,
+    "jump_B": 4637249598,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/76",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3518564,
+    "returned_B": 3513111,
+    "jump_B": 4678580323,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/77",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3539044,
+    "returned_B": 3533591,
+    "jump_B": 2637141204,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/78",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3379300,
+    "returned_B": 3373847,
+    "jump_B": 3420931525,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/79",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3498084,
+    "returned_B": 3492631,
+    "jump_B": 2644405640,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/80",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3354724,
+    "returned_B": 3349271,
+    "jump_B": 2770701964,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/81",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3412068,
+    "returned_B": 3406615,
+    "jump_B": 3608249353,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/82",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3289188,
+    "returned_B": 3283735,
+    "jump_B": 3851062563,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/83",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3399780,
+    "returned_B": 3394327,
+    "jump_B": 3264171652,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/84",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3305572,
+    "returned_B": 3300119,
+    "jump_B": 3017294514,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/85",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3412068,
+    "returned_B": 3406615,
+    "jump_B": 2745016542,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/86",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3301476,
+    "returned_B": 3296023,
+    "jump_B": 4469370478,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/87",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 2482276,
+    "returned_B": 2476823,
+    "jump_B": 2840175103,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/88",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3473508,
+    "returned_B": 3468055,
+    "jump_B": 3695673237,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/89",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 15,
+    "requested_B": 3289188,
+    "returned_B": 3283735,
+    "jump_B": 2834840437,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/90",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3313764,
+    "returned_B": 3308311,
+    "jump_B": 3996998575,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/91",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3321956,
+    "returned_B": 3316503,
+    "jump_B": 3990006101,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/92",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3399780,
+    "returned_B": 3394327,
+    "jump_B": 3998877407,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/93",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 68,
+    "extents": 17,
+    "requested_B": 3326052,
+    "returned_B": 3320599,
+    "jump_B": 2872262831,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/94",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3706980,
+    "returned_B": 3701527,
+    "jump_B": 4706938621,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/95",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3448932,
+    "returned_B": 3443479,
+    "jump_B": 2983134425,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/96",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 65,
+    "extents": 15,
+    "requested_B": 3854436,
+    "returned_B": 3848983,
+    "jump_B": 2446924502,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/97",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3690596,
+    "returned_B": 3685143,
+    "jump_B": 4621476318,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/98",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3362916,
+    "returned_B": 3357463,
+    "jump_B": 4014495855,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/99",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 67,
+    "extents": 17,
+    "requested_B": 3301476,
+    "returned_B": 3296023,
+    "jump_B": 2858255841,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/100",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3354724,
+    "returned_B": 3349271,
+    "jump_B": 3863542754,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/101",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3420260,
+    "returned_B": 3414807,
+    "jump_B": 3192837971,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/102",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3457124,
+    "returned_B": 3451671,
+    "jump_B": 4372662235,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/103",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3342436,
+    "returned_B": 3336983,
+    "jump_B": 4158976563,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/104",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3817572,
+    "returned_B": 3812119,
+    "jump_B": 4700806796,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/105",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3477604,
+    "returned_B": 3472151,
+    "jump_B": 3292035273,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W3/106",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 66,
+    "extents": 16,
+    "requested_B": 3305572,
+    "returned_B": 3300119,
+    "jump_B": 3554695290,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/186",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5664868,
+    "returned_B": 5659415,
+    "jump_B": 2881577437,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/108",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5681252,
+    "returned_B": 5675799,
+    "jump_B": 3008020396,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/179",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 22,
+    "requested_B": 5771364,
+    "returned_B": 5765911,
+    "jump_B": 2981691419,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/109",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5509220,
+    "returned_B": 5503767,
+    "jump_B": 3895817362,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/110",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 22,
+    "requested_B": 5673060,
+    "returned_B": 5667607,
+    "jump_B": 3487642771,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/189",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 20,
+    "requested_B": 5701732,
+    "returned_B": 5696279,
+    "jump_B": 2970899913,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/173",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5640292,
+    "returned_B": 5634839,
+    "jump_B": 4432815932,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/197",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5460068,
+    "returned_B": 5454615,
+    "jump_B": 3982939664,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/134",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 4718692,
+    "returned_B": 4713239,
+    "jump_B": 3425397018,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/143",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 20,
+    "requested_B": 5570660,
+    "returned_B": 5565207,
+    "jump_B": 3896078206,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/135",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 6500452,
+    "returned_B": 6494999,
+    "jump_B": 4635271113,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/132",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5664868,
+    "returned_B": 5659415,
+    "jump_B": 3085904376,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/203",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 22,
+    "requested_B": 5779556,
+    "returned_B": 5774103,
+    "jump_B": 4057851264,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/166",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5578852,
+    "returned_B": 5573399,
+    "jump_B": 2799473321,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/198",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5562468,
+    "returned_B": 5557015,
+    "jump_B": 3949036574,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/161",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5918820,
+    "returned_B": 5913367,
+    "jump_B": 2572042830,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/192",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5623908,
+    "returned_B": 5618455,
+    "jump_B": 3233111304,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/168",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5750884,
+    "returned_B": 5745431,
+    "jump_B": 2685991667,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/182",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5611620,
+    "returned_B": 5606167,
+    "jump_B": 4033456946,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/136",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5640292,
+    "returned_B": 5634839,
+    "jump_B": 2970705707,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/138",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5496932,
+    "returned_B": 5491479,
+    "jump_B": 3897554650,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/163",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5714020,
+    "returned_B": 5708567,
+    "jump_B": 4382445107,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/139",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 20,
+    "requested_B": 5820516,
+    "returned_B": 5815063,
+    "jump_B": 3292491797,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/171",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5636196,
+    "returned_B": 5630743,
+    "jump_B": 3524733324,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/111",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 20,
+    "requested_B": 5664868,
+    "returned_B": 5659415,
+    "jump_B": 4243989768,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/112",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5533796,
+    "returned_B": 5528343,
+    "jump_B": 3657190578,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/200",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5546084,
+    "returned_B": 5540631,
+    "jump_B": 3984657410,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/119",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5521508,
+    "returned_B": 5516055,
+    "jump_B": 3633798549,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/185",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5570660,
+    "returned_B": 5565207,
+    "jump_B": 3959738190,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/140",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 19,
+    "requested_B": 5714020,
+    "returned_B": 5708567,
+    "jump_B": 2696400638,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/156",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5509220,
+    "returned_B": 5503767,
+    "jump_B": 3846846224,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/137",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 75,
+    "extents": 22,
+    "requested_B": 5537892,
+    "returned_B": 5532439,
+    "jump_B": 3571603276,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/162",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5656676,
+    "returned_B": 5651223,
+    "jump_B": 4290331712,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/194",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5611620,
+    "returned_B": 5606167,
+    "jump_B": 3206799781,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/164",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5656676,
+    "returned_B": 5651223,
+    "jump_B": 4023580516,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/125",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5595236,
+    "returned_B": 5589783,
+    "jump_B": 3046773823,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/126",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 6537316,
+    "returned_B": 6531863,
+    "jump_B": 4716709399,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/190",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5550180,
+    "returned_B": 5544727,
+    "jump_B": 2857164181,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/157",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5759076,
+    "returned_B": 5753623,
+    "jump_B": 3146403297,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/177",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5632100,
+    "returned_B": 5626647,
+    "jump_B": 2931034277,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/204",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5558372,
+    "returned_B": 5552919,
+    "jump_B": 3598212565,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/199",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 6500452,
+    "returned_B": 6494999,
+    "jump_B": 2516332427,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/116",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5562468,
+    "returned_B": 5557015,
+    "jump_B": 4202916298,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/206",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 18,
+    "requested_B": 5754980,
+    "returned_B": 5749527,
+    "jump_B": 3146391009,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/145",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 72,
+    "extents": 20,
+    "requested_B": 5521508,
+    "returned_B": 5516055,
+    "jump_B": 3959321148,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/180",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5693540,
+    "returned_B": 5688087,
+    "jump_B": 2660932142,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/155",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 4714596,
+    "returned_B": 4709143,
+    "jump_B": 3081777890,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/128",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 73,
+    "extents": 20,
+    "requested_B": 4825188,
+    "returned_B": 4819735,
+    "jump_B": 3826458856,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/202",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 74,
+    "extents": 21,
+    "requested_B": 5787748,
+    "returned_B": 5782295,
+    "jump_B": 3159495182,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/201",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 71,
+    "extents": 19,
+    "requested_B": 5562468,
+    "returned_B": 5557015,
+    "jump_B": 2811709059,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/276",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 10207332,
+    "returned_B": 10201879,
+    "jump_B": 2562293373,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/277",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 80,
+    "extents": 23,
+    "requested_B": 9371748,
+    "returned_B": 9366295,
+    "jump_B": 3382244968,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/267",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 8999012,
+    "returned_B": 8993559,
+    "jump_B": 4155054499,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/239",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 9314404,
+    "returned_B": 9308951,
+    "jump_B": 3187881045,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/209",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9113700,
+    "returned_B": 9108247,
+    "jump_B": 3647106357,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/222",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10788964,
+    "returned_B": 10783511,
+    "jump_B": 4045956767,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/242",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 9916516,
+    "returned_B": 9911063,
+    "jump_B": 4133209017,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/272",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 25,
+    "requested_B": 9302116,
+    "returned_B": 9296663,
+    "jump_B": 3389992235,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/305",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 11247716,
+    "returned_B": 11242263,
+    "jump_B": 2731886949,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/262",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10268772,
+    "returned_B": 10263319,
+    "jump_B": 3319863393,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/256",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10027108,
+    "returned_B": 10021655,
+    "jump_B": 4403129667,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/275",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 9932900,
+    "returned_B": 9927447,
+    "jump_B": 4131374387,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/253",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10059876,
+    "returned_B": 10054423,
+    "jump_B": 3087123842,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/274",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 25,
+    "requested_B": 10727524,
+    "returned_B": 10722071,
+    "jump_B": 4750054025,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/270",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 9973860,
+    "returned_B": 9968407,
+    "jump_B": 4125913782,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/210",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9130084,
+    "returned_B": 9124631,
+    "jump_B": 2897302009,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/290",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10895460,
+    "returned_B": 10890007,
+    "jump_B": 2893814139,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/264",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 9953380,
+    "returned_B": 9947927,
+    "jump_B": 3804617242,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/303",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9248868,
+    "returned_B": 9243415,
+    "jump_B": 3250380159,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/243",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10748004,
+    "returned_B": 10742551,
+    "jump_B": 4022069901,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/235",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 85,
+    "extents": 26,
+    "requested_B": 11272292,
+    "returned_B": 11266839,
+    "jump_B": 3188071337,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/248",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 85,
+    "extents": 26,
+    "requested_B": 10154084,
+    "returned_B": 10148631,
+    "jump_B": 3523791311,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/247",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 11731044,
+    "returned_B": 11725591,
+    "jump_B": 4742239848,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/255",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 25,
+    "requested_B": 9338980,
+    "returned_B": 9333527,
+    "jump_B": 3247793189,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/236",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 80,
+    "extents": 23,
+    "requested_B": 9187428,
+    "returned_B": 9181975,
+    "jump_B": 3698136779,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/225",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9089124,
+    "returned_B": 9083671,
+    "jump_B": 3624593239,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/228",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 85,
+    "extents": 25,
+    "requested_B": 10924132,
+    "returned_B": 10918679,
+    "jump_B": 3635564131,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/300",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 25,
+    "requested_B": 9175140,
+    "returned_B": 9169687,
+    "jump_B": 2922109425,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/278",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10928228,
+    "returned_B": 10922775,
+    "jump_B": 3759097481,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/214",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 10555492,
+    "returned_B": 10550039,
+    "jump_B": 4649310691,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/250",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 23,
+    "requested_B": 9973860,
+    "returned_B": 9968407,
+    "jump_B": 2853393536,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/211",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 82,
+    "extents": 23,
+    "requested_B": 10285156,
+    "returned_B": 10279703,
+    "jump_B": 3297271473,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/251",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10870884,
+    "returned_B": 10865431,
+    "jump_B": 2845150567,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/231",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10805348,
+    "returned_B": 10799895,
+    "jump_B": 3660715904,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/252",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 10575972,
+    "returned_B": 10570519,
+    "jump_B": 2546051049,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/289",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10182756,
+    "returned_B": 10177303,
+    "jump_B": 2752062721,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/298",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 80,
+    "extents": 23,
+    "requested_B": 9060452,
+    "returned_B": 9054999,
+    "jump_B": 3576775734,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/215",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10182756,
+    "returned_B": 10177303,
+    "jump_B": 2752058625,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/285",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9138276,
+    "returned_B": 9132823,
+    "jump_B": 3732495968,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/212",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 9154660,
+    "returned_B": 9149207,
+    "jump_B": 4390744834,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/234",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10297444,
+    "returned_B": 10291991,
+    "jump_B": 2680689126,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/302",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 9367652,
+    "returned_B": 9362199,
+    "jump_B": 2663029376,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/284",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 79,
+    "extents": 22,
+    "requested_B": 8990820,
+    "returned_B": 8985367,
+    "jump_B": 4146354969,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/291",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 24,
+    "requested_B": 10567780,
+    "returned_B": 10562327,
+    "jump_B": 4651281061,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/245",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 10883172,
+    "returned_B": 10877719,
+    "jump_B": 3603447457,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/221",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 11018340,
+    "returned_B": 11012887,
+    "jump_B": 4292150196,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/257",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 24,
+    "requested_B": 10899556,
+    "returned_B": 10894103,
+    "jump_B": 3610133287,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/297",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 83,
+    "extents": 24,
+    "requested_B": 11116644,
+    "returned_B": 11111191,
+    "jump_B": 4391006639,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/218",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10821732,
+    "returned_B": 10816279,
+    "jump_B": 3576882230,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/W4/261",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd3",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 84,
+    "extents": 25,
+    "requested_B": 10092644,
+    "returned_B": 10087191,
+    "jump_B": 3193164049,
+    "paths": [
+      "/archives/geode/DREAM/catalog.sqlite",
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  },
+  {
+    "name": "geode",
+    "key": "geode/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 51,
+    "extents": 4,
+    "requested_B": 2285568,
+    "returned_B": 2280115,
+    "jump_B": 4709122300,
+    "paths": [
+      "/archives/geode/MCAP-Zstd3/control.mcap"
+    ]
+  }
+]

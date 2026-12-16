@@ -1,0 +1,19 @@
+{
+  "recording": "euroc",
+  "arm": "MCAP-LZ4",
+  "files": {
+    "control.mcap": {
+      "bytes": 1928061681,
+      "sha256": "f2a6b92542ffa79fc7cf280cf4c8eb8bda7c7bedb4bf16f677e31069f1fb9df9"
+    },
+    "catalog.zst": {
+      "bytes": 413181,
+      "sha256": "36c8b6a3a83cee29d003528d5e29c7a2aad7c28e073b227f7c7c9218495908c8"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1928474862
+}

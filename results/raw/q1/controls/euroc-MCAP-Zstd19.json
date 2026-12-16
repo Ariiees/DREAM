@@ -1,0 +1,35 @@
+{
+  "bytes": 1340546624,
+  "payload_B": 1340133489,
+  "catalog_B": 413135,
+  "framing_B": 53148,
+  "native_B": {
+    "/cam1/image_raw": 668758986,
+    "/cam0/image_raw": 671321355
+  },
+  "encode_cpu_s": 1015.88845358,
+  "recording": "EuRoC",
+  "codec": "MCAP-Zstd19",
+  "topic_B": {
+    "/cam0/image_raw": 671554497,
+    "/cam1/image_raw": 668992127
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 1340133489,
+      "sha256": "919228ec4c2a43c880618056ca9f2a40272c124340d10bd50a98fb08a4d91f11"
+    },
+    "catalog.zst": {
+      "bytes": 413135,
+      "sha256": "6dd191f9166ecf056a830d8a49a868e76e98d39d0c89fe632cfb77b3fdc1cf14"
+    }
+  },
+  "verified_messages": 5824,
+  "equal_time_positions": 0,
+  "chunks": 582,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 12.365258880000056,
+  "file_directory": "euroc/MCAP-Zstd19"
+}

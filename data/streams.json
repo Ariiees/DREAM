@@ -1,0 +1,1288 @@
+{
+  "rellis": {
+    "name": "RELLIS",
+    "topics": [
+      "/os1_cloud_node/points",
+      "/img_node/intensity_image",
+      "/img_node/noise_image",
+      "/img_node/range_image",
+      "/nerian_left/image_color",
+      "/nerian_right/image_color",
+      "/pylon_camera_node/image_raw",
+      "/imu/data",
+      "/imu/data_raw",
+      "/nerian_left/camera_info",
+      "/nerian_right/camera_info",
+      "/odometry/filtered",
+      "/os1_cloud_node/imu",
+      "/pylon_camera_node/camera_info",
+      "/vectornav/IMU",
+      "/vectornav/Odom",
+      "/warthog_velocity_controller/odom"
+    ],
+    "roles": {
+      "cameras": [
+        4,
+        5,
+        6
+      ],
+      "clouds": [
+        0
+      ],
+      "infos": [
+        9,
+        10,
+        13
+      ],
+      "pose": [
+        11
+      ],
+      "sync": [
+        4,
+        5
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/os1_cloud_node/points",
+        "schema": "PointCloud2",
+        "kind": "LiDAR",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 1,
+        "name": "/img_node/intensity_image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": "mono8",
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 2,
+        "name": "/img_node/noise_image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": "mono8",
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 3,
+        "name": "/img_node/range_image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": "mono8",
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 4,
+        "name": "/nerian_left/image_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "rgb8",
+        "sensor": "nerian_left"
+      },
+      {
+        "sid": 5,
+        "name": "/nerian_right/image_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "rgb8",
+        "sensor": "nerian_right"
+      },
+      {
+        "sid": 6,
+        "name": "/pylon_camera_node/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bayer_rggb8",
+        "sensor": "pylon_camera_node"
+      },
+      {
+        "sid": 7,
+        "name": "/imu/data",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 8,
+        "name": "/imu/data_raw",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 9,
+        "name": "/nerian_left/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "nerian_left"
+      },
+      {
+        "sid": 10,
+        "name": "/nerian_right/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "nerian_right"
+      },
+      {
+        "sid": 11,
+        "name": "/odometry/filtered",
+        "schema": "Odometry",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 12,
+        "name": "/os1_cloud_node/imu",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 13,
+        "name": "/pylon_camera_node/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "pylon_camera_node"
+      },
+      {
+        "sid": 14,
+        "name": "/vectornav/IMU",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 15,
+        "name": "/vectornav/Odom",
+        "schema": "Odometry",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      },
+      {
+        "sid": 16,
+        "name": "/warthog_velocity_controller/odom",
+        "schema": "Odometry",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "geode": {
+    "name": "GEODE",
+    "topics": [
+      "/ouster/points",
+      "/ouster/range_image",
+      "/ouster/reflec_image",
+      "/ouster/imu",
+      "/left_camera/image/compressed",
+      "/right_camera/image/compressed",
+      "/imu/data"
+    ],
+    "roles": {
+      "cameras": [
+        4,
+        5
+      ],
+      "clouds": [
+        0
+      ],
+      "infos": [],
+      "pose": [
+        3
+      ],
+      "sync": [
+        4,
+        5
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/ouster/points",
+        "schema": "PointCloud2",
+        "kind": "LiDAR",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 1,
+        "name": "/ouster/range_image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": "mono16",
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 2,
+        "name": "/ouster/reflec_image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": "mono16",
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 3,
+        "name": "/ouster/imu",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 4,
+        "name": "/left_camera/image/compressed",
+        "schema": "CompressedImage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": null,
+        "sensor": "left_camera"
+      },
+      {
+        "sid": 5,
+        "name": "/right_camera/image/compressed",
+        "schema": "CompressedImage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": null,
+        "sensor": "right_camera"
+      },
+      {
+        "sid": 6,
+        "name": "/imu/data",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "openloris-office": {
+    "name": "OpenLORIS office",
+    "topics": [
+      "/d400/color/image_raw"
+    ],
+    "roles": {
+      "cameras": [
+        0
+      ],
+      "clouds": [],
+      "infos": [],
+      "pose": [],
+      "sync": [
+        0
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/d400/color/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "rgb8",
+        "sensor": "OpenLORIS-office1-1"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "urbannav": {
+    "name": "UrbanNav-HK-Tunnel",
+    "topics": [
+      "/imu/data",
+      "/left/lslidar_point_cloud",
+      "/novatel_data/inspvax",
+      "/right/velodyne_points",
+      "/time_reference",
+      "/velodyne_points",
+      "/zed2/camera/left/camera_info",
+      "/zed2/camera/left/image_raw",
+      "/zed2/camera/right/camera_info",
+      "/zed2/camera/right/image_raw"
+    ],
+    "roles": {
+      "cameras": [
+        7,
+        9
+      ],
+      "clouds": [
+        1,
+        3,
+        5
+      ],
+      "infos": [
+        6,
+        8
+      ],
+      "pose": [
+        0
+      ],
+      "sync": [
+        7,
+        9
+      ]
+    },
+    "adapter": "indexed",
+    "streams": [
+      {
+        "name": "/imu/data",
+        "sid": 0,
+        "schema": "Imu",
+        "kind": "Other"
+      },
+      {
+        "name": "/left/lslidar_point_cloud",
+        "sid": 1,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      },
+      {
+        "name": "/novatel_data/inspvax",
+        "sid": 2,
+        "schema": "INSPVAX",
+        "kind": "Other"
+      },
+      {
+        "name": "/right/velodyne_points",
+        "sid": 3,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      },
+      {
+        "name": "/time_reference",
+        "sid": 4,
+        "schema": "TimeReference",
+        "kind": "Other"
+      },
+      {
+        "name": "/velodyne_points",
+        "sid": 5,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      },
+      {
+        "name": "/zed2/camera/left/camera_info",
+        "sid": 6,
+        "schema": "CameraInfo",
+        "kind": "Other"
+      },
+      {
+        "name": "/zed2/camera/left/image_raw",
+        "sid": 7,
+        "schema": "Image",
+        "kind": "Camera"
+      },
+      {
+        "name": "/zed2/camera/right/camera_info",
+        "sid": 8,
+        "schema": "CameraInfo",
+        "kind": "Other"
+      },
+      {
+        "name": "/zed2/camera/right/image_raw",
+        "sid": 9,
+        "schema": "Image",
+        "kind": "Camera"
+      }
+    ]
+  },
+  "cmht": {
+    "name": "CMHT",
+    "topics": [
+      "/Cam_Image",
+      "/Gps",
+      "/IR_Image",
+      "/Imu",
+      "/PCL",
+      "/Radar"
+    ],
+    "roles": {
+      "cameras": [
+        0,
+        2
+      ],
+      "clouds": [
+        4
+      ],
+      "infos": [],
+      "pose": [
+        3
+      ],
+      "sync": [
+        0,
+        2
+      ]
+    },
+    "adapter": "sqlite",
+    "streams": [
+      {
+        "name": "/Cam_Image",
+        "sid": 0,
+        "schema": "Image",
+        "kind": "Camera"
+      },
+      {
+        "name": "/Gps",
+        "sid": 1,
+        "schema": "NavSatFix",
+        "kind": "Other"
+      },
+      {
+        "name": "/IR_Image",
+        "sid": 2,
+        "schema": "Image",
+        "kind": "Camera"
+      },
+      {
+        "name": "/Imu",
+        "sid": 3,
+        "schema": "Imu",
+        "kind": "Other"
+      },
+      {
+        "name": "/PCL",
+        "sid": 4,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      },
+      {
+        "name": "/Radar",
+        "sid": 5,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      }
+    ]
+  },
+  "citrusfarm": {
+    "name": "CitrusFarm",
+    "topics": [
+      "/zed2i/zed_node/confidence/confidence_map",
+      "/zed2i/zed_node/depth/depth_registered",
+      "/zed2i/zed_node/left/image_rect_color",
+      "/zed2i/zed_node/right/image_rect_color"
+    ],
+    "roles": {
+      "cameras": [
+        2,
+        3
+      ],
+      "clouds": [],
+      "infos": [],
+      "pose": [],
+      "sync": [
+        2,
+        3
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/zed2i/zed_node/confidence/confidence_map",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "depth",
+        "photographic": false,
+        "encoding": "32fc1",
+        "sensor": "CitrusFarm"
+      },
+      {
+        "sid": 1,
+        "name": "/zed2i/zed_node/depth/depth_registered",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "depth",
+        "photographic": false,
+        "encoding": "32fc1",
+        "sensor": "CitrusFarm"
+      },
+      {
+        "sid": 2,
+        "name": "/zed2i/zed_node/left/image_rect_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bgra8",
+        "sensor": "CitrusFarm"
+      },
+      {
+        "sid": 3,
+        "name": "/zed2i/zed_node/right/image_rect_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bgra8",
+        "sensor": "CitrusFarm"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "euroc": {
+    "name": "EuRoC",
+    "topics": [
+      "/cam0/image_raw",
+      "/cam1/image_raw"
+    ],
+    "roles": {
+      "cameras": [
+        0,
+        1
+      ],
+      "clouds": [],
+      "infos": [],
+      "pose": [],
+      "sync": [
+        0,
+        1
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/cam0/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": true,
+        "encoding": "mono8",
+        "sensor": "cam0"
+      },
+      {
+        "sid": 1,
+        "name": "/cam1/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": true,
+        "encoding": "mono8",
+        "sensor": "cam1"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "narrowwide": {
+    "name": "NarrowWide",
+    "topics": [
+      "/velodyne_points",
+      "/camera/color/image_raw/compressed",
+      "/camera/color/camera_info",
+      "/vectornav/IMU"
+    ],
+    "roles": {
+      "cameras": [
+        1
+      ],
+      "clouds": [
+        0
+      ],
+      "infos": [
+        2
+      ],
+      "pose": [
+        3
+      ],
+      "sync": [
+        1,
+        0
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/velodyne_points",
+        "schema": "PointCloud2",
+        "kind": "LiDAR",
+        "observed": true,
+        "sensor_class": "LiDAR",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "LiDAR"
+      },
+      {
+        "sid": 1,
+        "name": "/camera/color/image_raw/compressed",
+        "schema": "CompressedImage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": null,
+        "sensor": "camera"
+      },
+      {
+        "sid": 2,
+        "name": "/camera/color/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "camera"
+      },
+      {
+        "sid": 3,
+        "name": "/vectornav/IMU",
+        "schema": "Imu",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "support"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "tum-freiburg3-far": {
+    "name": "TUM Freiburg3-far",
+    "topics": [
+      "/camera/depth/camera_info",
+      "/camera/depth/image",
+      "/camera/rgb/camera_info",
+      "/camera/rgb/image_color",
+      "/tf"
+    ],
+    "roles": {
+      "cameras": [
+        3
+      ],
+      "clouds": [],
+      "infos": [
+        0,
+        2
+      ],
+      "pose": [],
+      "sync": [
+        3
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/camera/depth/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Freiburg3-far"
+      },
+      {
+        "sid": 1,
+        "name": "/camera/depth/image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "depth",
+        "photographic": false,
+        "encoding": "32fc1",
+        "sensor": "Freiburg3-far"
+      },
+      {
+        "sid": 2,
+        "name": "/camera/rgb/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Freiburg3-far"
+      },
+      {
+        "sid": 3,
+        "name": "/camera/rgb/image_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bgr8",
+        "sensor": "Freiburg3-far"
+      },
+      {
+        "sid": 4,
+        "name": "/tf",
+        "schema": "tfMessage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Freiburg3-far"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "minimal-circles": {
+    "name": "Minimal-circles",
+    "topics": [
+      "/camera/color/image_raw"
+    ],
+    "roles": {
+      "cameras": [
+        0
+      ],
+      "clouds": [],
+      "infos": [],
+      "pose": [],
+      "sync": [
+        0
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/camera/color/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "rgb8",
+        "sensor": "Minimal-circles-02"
+      }
+    ],
+    "adapter": "indexed"
+  },
+  "ced": {
+    "name": "CED",
+    "topics": [
+      "/dvs/events",
+      "/dvs/image_raw",
+      "/dvs/image_color"
+    ],
+    "roles": {
+      "cameras": [
+        1,
+        2
+      ],
+      "clouds": [],
+      "infos": [],
+      "pose": [],
+      "sync": [
+        1,
+        2
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/dvs/events",
+        "schema": "EventArray",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "CED"
+      },
+      {
+        "sid": 1,
+        "name": "/dvs/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": true,
+        "encoding": "mono8",
+        "sensor": "CED"
+      },
+      {
+        "sid": 2,
+        "name": "/dvs/image_color",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bgr8",
+        "sensor": "CED"
+      }
+    ],
+    "adapter": "connections",
+    "connections": [
+      {
+        "id": 0
+      },
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      }
+    ],
+    "file_specs": [
+      {}
+    ],
+    "membership": {}
+  },
+  "pramuka": {
+    "name": "Pramuka",
+    "topics": [
+      "/rectified/left/image/compressedDepth/parameter_descriptions",
+      "/rectified/left/image/compressedDepth/parameter_updates",
+      "/rectified/left/image/compressed/parameter_descriptions",
+      "/rectified/left/image/compressed/parameter_updates",
+      "/rectified/left/image/theora",
+      "/rectified/left/image/theora/parameter_descriptions",
+      "/rectified/left/image/theora/parameter_updates",
+      "/ar_track_alvar/parameter_descriptions",
+      "/ar_track_alvar/parameter_updates",
+      "/camera/camera_info",
+      "/rosout",
+      "/camera/image_raw",
+      "/rectified/left/image/compressed",
+      "/rectified/left/image",
+      "/rectified/left/camera_info",
+      "/tf",
+      "/ar_pose_marker",
+      "/visualization_marker"
+    ],
+    "roles": {
+      "cameras": [
+        11,
+        12,
+        13
+      ],
+      "clouds": [],
+      "infos": [
+        9,
+        14
+      ],
+      "pose": [],
+      "sync": [
+        11,
+        12
+      ]
+    },
+    "streams": [
+      {
+        "sid": 0,
+        "name": "/rectified/left/image/compressedDepth/parameter_descriptions",
+        "schema": "ConfigDescription",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 1,
+        "name": "/rectified/left/image/compressedDepth/parameter_updates",
+        "schema": "Config",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 2,
+        "name": "/rectified/left/image/compressed/parameter_descriptions",
+        "schema": "ConfigDescription",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 3,
+        "name": "/rectified/left/image/compressed/parameter_updates",
+        "schema": "Config",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 4,
+        "name": "/rectified/left/image/theora",
+        "schema": "Packet",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 5,
+        "name": "/rectified/left/image/theora/parameter_descriptions",
+        "schema": "ConfigDescription",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 6,
+        "name": "/rectified/left/image/theora/parameter_updates",
+        "schema": "Config",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 7,
+        "name": "/ar_track_alvar/parameter_descriptions",
+        "schema": "ConfigDescription",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 8,
+        "name": "/ar_track_alvar/parameter_updates",
+        "schema": "Config",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 9,
+        "name": "/camera/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 10,
+        "name": "/rosout",
+        "schema": "Log",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 11,
+        "name": "/camera/image_raw",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "rgb8",
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 12,
+        "name": "/rectified/left/image/compressed",
+        "schema": "CompressedImage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 13,
+        "name": "/rectified/left/image",
+        "schema": "Image",
+        "kind": "Camera",
+        "observed": true,
+        "sensor_class": "RGB",
+        "photographic": true,
+        "encoding": "bgr8",
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 14,
+        "name": "/rectified/left/camera_info",
+        "schema": "CameraInfo",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 15,
+        "name": "/tf",
+        "schema": "TFMessage",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 16,
+        "name": "/ar_pose_marker",
+        "schema": "AlvarMarkers",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      },
+      {
+        "sid": 17,
+        "name": "/visualization_marker",
+        "schema": "Marker",
+        "kind": "Other",
+        "observed": true,
+        "sensor_class": "other",
+        "photographic": false,
+        "encoding": null,
+        "sensor": "Pramuka"
+      }
+    ],
+    "adapter": "connections",
+    "connections": [
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      },
+      {
+        "id": 6
+      },
+      {
+        "id": 7
+      },
+      {
+        "id": 8
+      },
+      {
+        "id": 9
+      },
+      {
+        "id": 10
+      },
+      {
+        "id": 11
+      },
+      {
+        "id": 13
+      },
+      {
+        "id": 14
+      },
+      {
+        "id": 15
+      },
+      {
+        "id": 16
+      },
+      {
+        "id": 17
+      },
+      {
+        "id": 18
+      },
+      {
+        "id": 19
+      },
+      {
+        "id": 20
+      }
+    ],
+    "file_specs": [
+      {}
+    ],
+    "membership": {}
+  },
+  "livox": {
+    "name": "Livox",
+    "topics": [
+      "/livox/points"
+    ],
+    "roles": {
+      "cameras": [],
+      "clouds": [
+        0
+      ],
+      "infos": [],
+      "pose": [],
+      "sync": []
+    },
+    "adapter": "sqlite",
+    "streams": [
+      {
+        "name": "/livox/points",
+        "sid": 0,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      }
+    ],
+    "start_ns": 1678336966714452135,
+    "end_ns": 1678336982316596770,
+    "seconds": 30
+  },
+  "hesai": {
+    "name": "Hesai",
+    "topics": [
+      "/hesai/pandar"
+    ],
+    "roles": {
+      "cameras": [],
+      "clouds": [
+        0
+      ],
+      "infos": [],
+      "pose": [],
+      "sync": []
+    },
+    "adapter": "indexed",
+    "streams": [
+      {
+        "name": "/hesai/pandar",
+        "sid": 0,
+        "schema": "PointCloud2",
+        "kind": "LiDAR"
+      }
+    ],
+    "start_ns": 1741093707750499963,
+    "end_ns": 1741093737650106906,
+    "seconds": 30
+  },
+  "vehicle": {
+    "name": "Our drive",
+    "adapter": "ros2",
+    "topics": [
+      "/camera101/pylon_ros2_camera_node/camera_info",
+      "/camera101/pylon_ros2_camera_node/image_raw",
+      "/camera102/pylon_ros2_camera_node/camera_info",
+      "/camera102/pylon_ros2_camera_node/image_raw",
+      "/novatel/oem7/fix",
+      "/lidar_points",
+      "/vehicle/steering_report",
+      "/novatel/oem7/imu/data"
+    ]
+  }
+}

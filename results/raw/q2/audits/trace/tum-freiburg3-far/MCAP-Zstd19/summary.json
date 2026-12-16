@@ -1,0 +1,19 @@
+[
+  {
+    "name": "tum-freiburg3-far",
+    "key": "tum-freiburg3-far/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 14,
+    "extents": 4,
+    "requested_B": 57344,
+    "returned_B": 52118,
+    "jump_B": 518994587,
+    "paths": [
+      "/archives/tum-freiburg3-far/MCAP-Zstd19/control.mcap"
+    ]
+  }
+]

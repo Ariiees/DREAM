@@ -1,0 +1,19 @@
+{
+  "recording": "citrusfarm",
+  "arm": "MCAP-Zstd3",
+  "files": {
+    "control.mcap": {
+      "bytes": 2549126017,
+      "sha256": "00166a7f0137756196a93f846a48345177f6d11cfbf6aa1c5a317aedefdca0cd"
+    },
+    "catalog.zst": {
+      "bytes": 97224,
+      "sha256": "7783f298806d572f08f6ffbd842cd4d99e3d0aa8ac05ebea122d58e28c2c4a35"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 2549223241
+}

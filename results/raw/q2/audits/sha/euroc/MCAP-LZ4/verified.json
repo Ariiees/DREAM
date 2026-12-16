@@ -1,0 +1,10 @@
+{
+  "name": "euroc",
+  "arm": "MCAP-LZ4",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/euroc/MCAP-LZ4",
+  "deliveries.json": "6268017ad4cc82ee03ebde7c4209b35611f8ba3816cc49f617e6c5cdc72254bb"
+}

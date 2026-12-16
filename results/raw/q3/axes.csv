@@ -1,0 +1,41 @@
+recording,topic,sid,sensor_family,messages,production_X,X_lower,X_upper,production_Y,exact_words,modeled_words,fitted_B,direct_B,priced_groups,total_groups,fit_groups,direct_groups,selected_family,internal_outcome,p1_score,row_status
+RELLIS,/os1_cloud_node/points,0,LiDAR,2061,,5.646861759982852,5.647021353541742,0.8191955161676927,663890936,810418176,992362814,2516131613,207,207,207,0,projection,fitted,hit,final
+RELLIS,/img_node/intensity_image,1,LiDAR image,2062,,1.0,,,,,121989475,121938028,207,207,0,207,image_state/quantize,direct,excluded,provisional
+RELLIS,/img_node/noise_image,2,LiDAR image,2062,,1.0,,1.0,4456448,4456448,62259781,62195734,207,207,5,202,image_state/quantize,direct,excluded,provisional
+RELLIS,/img_node/range_image,3,LiDAR image,2062,,1.002848098188601,,,,,58617022,58565575,207,207,0,207,image_state/quantize,direct,excluded,provisional
+RELLIS,/nerian_left/image_color,4,camera,2231,1,1,1,,,,1726313270,1695458386,207,207,0,207,direct grid,direct,hit,final
+RELLIS,/nerian_right/image_color,5,camera,2231,1,1,1,,,,1681766601,1648869196,207,207,0,207,direct grid,direct,hit,final
+RELLIS,/pylon_camera_node/image_raw,6,camera,2060,,1.0,,1.0,195840000,195840000,2817300017,2817430888,207,207,11,196,image_state/quantize,fitted,excluded,provisional
+GEODE,/ouster/points,0,LiDAR,1838,5.907546933608107,5.907546933608107,5.907546933608107,0.488646514527297,176579994,361365504,798737075,978378012,184,184,184,0,projection,fitted,hit,final
+GEODE,/ouster/range_image,1,LiDAR image,1838,,1.015950705846322,,,,,47791803,47745956,184,184,0,184,image_state/quantize,direct,excluded,provisional
+GEODE,/ouster/reflec_image,2,LiDAR image,1838,,1.0,,,,,45286679,45241091,184,184,0,184,image_state/quantize,direct,excluded,provisional
+GEODE,/left_camera/image/compressed,4,camera,1838,1,1,1,,,,,,,184,184,0,literal,,excluded,provisional
+GEODE,/right_camera/image/compressed,5,camera,1838,1,1,1,,,,,,,184,184,0,literal,,excluded,provisional
+OpenLORIS-office1-1,/d400/color/image_raw,0,camera,809,1,1,1,,,,285548729,237077978,27,27,0,27,direct grid,direct,hit,final
+UrbanNav-HK-Tunnel,/left/lslidar_point_cloud,1,LiDAR,3986,5.333189688920998,5.333189688920998,5.333189688920998,0.010128075348937553,2397833,236751102,709219140,635290399,399,399,0,399,projection,direct,excluded,provisional
+UrbanNav-HK-Tunnel,/right/velodyne_points,3,LiDAR,3953,1.4545977609932004,1.4545977609932004,1.4545977609932004,0.15139696776005931,19990128,132037836,357515736,521679866,399,399,399,0,range_geometry,fitted,hit,final
+UrbanNav-HK-Tunnel,/velodyne_points,5,LiDAR,3982,1.4880171571690248,1.4880171571690248,1.4880171571690248,0.21149588554075238,156269147,738875589,1611393852,2503032670,399,399,399,0,range_geometry,fitted,hit,final
+UrbanNav-HK-Tunnel,/zed2/camera/left/image_raw,7,camera,5970,1.5,1.5,1.5,0.9892293070048118,4476614305,4525355520,663904139,937559210,399,399,399,0,image_state/color,fitted,hit,final
+UrbanNav-HK-Tunnel,/zed2/camera/right/image_raw,9,camera,5970,1.5,1.5,1.5,0.9913631123947583,4486270533,4525355520,651140401,936417236,399,399,399,0,image_state/color,fitted,hit,final
+CMHT,/Cam_Image,0,camera,672,1,1,1,,,,299658992,252308167,68,68,0,68,direct grid,direct,hit,final
+CMHT,/IR_Image,2,camera,669,1.0534064074589087,1.0534064074589087,1.0534064074589087,1.0,219217920,219217920,111176774,111181805,68,68,34,34,image_state/quantize,fitted,hit,final
+CMHT,/PCL,4,LiDAR,673,1,1,1,,,,390096290,390191366,68,68,40,28,permutation,fitted,miss,final
+CMHT,/Radar,5,other,1344,,,,,,,,,68,68,0,68,literal,,excluded,excluded
+CitrusFarm,/zed2i/zed_node/confidence/confidence_map,0,depth,290,,1.142699236841799,,1.0,267264000,267264000,670698356,696901870,29,29,29,0,image_state/split_lookup,fitted,hit,final
+CitrusFarm,/zed2i/zed_node/depth/depth_registered,1,depth,288,,1.2500951000002045,,1.0,265420800,265420800,277386589,377396840,29,29,29,0,image_state/split_lookup,fitted,hit,final
+CitrusFarm,/zed2i/zed_node/left/image_rect_color,2,camera,287,1.3333333333333333,1.3333333333333333,1.3333333333333333,,,,396084215,254664152,29,29,0,29,image_state/lanes,direct,excluded,provisional
+CitrusFarm,/zed2i/zed_node/right/image_rect_color,3,camera,287,1.3333333333333333,1.3333333333333333,1.3333333333333333,,,,388788240,254211800,29,29,0,29,image_state/lanes,direct,excluded,provisional
+EuRoC,/cam0/image_raw,0,camera,2912,,1.0021303318293526,,1.0,401026560,401026560,442979121,442971154,146,146,56,90,image_state/quantize,direct,excluded,provisional
+EuRoC,/cam1/image_raw,1,camera,2912,,1.0014164175545157,,1.0,386588160,386588160,439589385,439564976,146,146,54,92,image_state/quantize,direct,excluded,provisional
+NarrowWide,/velodyne_points,0,LiDAR,3995,,1.1999978050205724,1.4999965654537077,0.14656178253669486,33700784,229942509,534539177,852797475,403,403,403,0,range_geometry,fitted,hit,final
+NarrowWide,/camera/color/image_raw/compressed,1,camera,12080,1,1,1,,,,,,,403,403,0,literal,,excluded,provisional
+Freiburg3-far,/camera/depth/image,1,depth,459,,1.7554620814065214,,1.0,141004800,141004800,7096920,16899472,16,16,16,0,image_state/lookup,fitted,hit,final
+Freiburg3-far,/camera/rgb/image_color,3,camera,474,1,1,1,,,,128362029,123684294,16,16,0,16,direct grid,direct,hit,final
+Minimal-circles-02,/camera/color/image_raw,0,camera,1915,1,1,1,,,,953842481,929847645,64,64,26,38,direct grid,direct,hit,final
+CED,/dvs/image_raw,0,camera,286,,1.0,,1.0,25728560,25728560,,,,,,,image_state/quantize,,excluded,provisional
+CED,/dvs/image_color,1,camera,286,3.0,3.0,3.0,0.9989582912270774,77105275,77185680,,,,,,,image_pair,,excluded,provisional
+Pramuka,/camera/image_raw,11,camera,1079,1,1,1,,,,,,,,,,direct grid,,excluded,provisional
+Pramuka,/rectified/left/image/compressed,12,camera,1079,1,1,1,,,,,,,,,,literal,,excluded,provisional
+Pramuka,/rectified/left/image,13,camera,1079,1,1,1,,,,,,,,,,direct grid,,excluded,provisional
+Livox,/livox/points,0,LiDAR,157,1,1,1,,,,35605443,35589436,16,16,0,16,permutation,direct,hit,final
+Hesai,/hesai/pandar,0,LiDAR,300,,0.857139462288799,0.9999953767545118,,,,246829746,370439163,30,30,30,0,range_geometry,fitted,miss,final

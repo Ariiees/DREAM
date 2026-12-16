@@ -1,0 +1,13 @@
+{
+  "name": "narrowwide",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 65665,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/narrowwide/DREAM",
+  "deliveries.json": "e5e8c0a2e94c6f3251cec65e08eb55d8cffd4f8fa527b4dbdcbadd7e39c70ee5",
+  "syscalls": "d43e804c313015c4437e15fb197f49e2e0635e26dc718a1292ae8ec1877641cd",
+  "accesses.jsonl": "127002dafcc7e9260e47d50a5440e5d56be9829d98b28eacbed970fc8bba9f39",
+  "summary.json": "ede71e006492d4b55b607f965aa1e583658527ac24ef61fc3217cfe0b25df6b6"
+}

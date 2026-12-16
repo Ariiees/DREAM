@@ -1,0 +1,43 @@
+{
+  "recording": "geode",
+  "arm": "DREAM",
+  "files": {
+    "0.bin": {
+      "bytes": 916847944,
+      "sha256": "8957c9f050aafe42e4fe7e18ec781ed32a70f3df738ea381397de122b839a56c"
+    },
+    "1.bin": {
+      "bytes": 71126315,
+      "sha256": "736c90e875a36f8aa08c7debd703fa60b8f014663496b2a5cc98bd6ff44167c1"
+    },
+    "2.bin": {
+      "bytes": 59672337,
+      "sha256": "630c5c85298702cf9c2d0c1326de740d0bdc9c6956176539948b2b9aeed57cc6"
+    },
+    "3.bin": {
+      "bytes": 955585,
+      "sha256": "fb1b17d77bd673c6daef348a4263f8849bd3d4a0b93515fd760c603904edc585"
+    },
+    "4.bin": {
+      "bytes": 249941531,
+      "sha256": "c4b8cc95afb8e6aa28e1e6ad9d2db503d20dfe2fd2278662cec25cdc3e7a7636"
+    },
+    "5.bin": {
+      "bytes": 260657974,
+      "sha256": "3d59b2cb624924492f122926cff0642861b61598134b8b2fb01f87bdfae74038"
+    },
+    "6.bin": {
+      "bytes": 1092033,
+      "sha256": "7d32015351c53dae1cac495b135d2ebfb9b6a31add71f8c1c70f8f3e4fbd859f"
+    },
+    "catalog.sqlite": {
+      "bytes": 7532544,
+      "sha256": "fd9d87c6e6771f468154d2928b5d8abc320cf6edd69c3a1d0e9b53361de2de3c"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1567826263
+}

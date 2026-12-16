@@ -1,0 +1,13 @@
+{
+  "name": "citrusfarm",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/citrusfarm/MCAP-Zstd19",
+  "deliveries.json": "10ebf5038902c85bbf89015441cc95b8e85e0374b806edd0d08848aa970d118f",
+  "syscalls": "a746086e434c3bc0bd72baa489274a744286b638368a7f18c0b0d274a4cd4d82",
+  "accesses.jsonl": "98492dd39785e555a8744e83d346ab7a965d856a0c679e18b66c137aea2667d2",
+  "summary.json": "bbd1bba4552375470f32734cd908da52c11490bba8e2149214c5438fda888d4b"
+}

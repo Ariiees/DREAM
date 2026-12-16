@@ -1,0 +1,19 @@
+{
+  "recording": "minimal-circles",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 1231452185,
+      "sha256": "e38cf93db50990e2723ed921653950d2289da8be062eef3238e9e934694dcce3"
+    },
+    "catalog.zst": {
+      "bytes": 170431,
+      "sha256": "b64318c9cdbe5735e0620ebfbcd362b34bb5ef9c65d6d198ef46a706a8b17274"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1231622616
+}

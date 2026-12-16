@@ -1,0 +1,43 @@
+{
+  "bytes": 1890613953,
+  "payload_B": 1890259631,
+  "catalog_B": 354322,
+  "framing_B": 80273,
+  "native_B": {
+    "/PCL": 570846010,
+    "/Radar": 19297471,
+    "/Imu": 61999,
+    "/Gps": 36180,
+    "/Cam_Image": 1083748915,
+    "/IR_Image": 216188783
+  },
+  "encode_cpu_s": 22.864907730000596,
+  "recording": "CMHT",
+  "codec": "MCAP-LZ4",
+  "topic_B": {
+    "/Cam_Image": 1083811053,
+    "/Gps": 98225,
+    "/IR_Image": 216250644,
+    "/Imu": 124044,
+    "/PCL": 570908240,
+    "/Radar": 19421747
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 1890259631,
+      "sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d"
+    },
+    "catalog.zst": {
+      "bytes": 354322,
+      "sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65"
+    }
+  },
+  "verified_messages": 4700,
+  "equal_time_positions": 0,
+  "chunks": 888,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 10.359223997999834,
+  "file_directory": "cmht/MCAP-LZ4"
+}

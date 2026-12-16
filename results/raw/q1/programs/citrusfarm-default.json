@@ -1,0 +1,194 @@
+{
+  "programs": {
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          720,
+          1280,
+          1,
+          "<f4"
+        ],
+        "variant": "split_lookup",
+        "ops": [
+          "quantize",
+          "lookup",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "lookup"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image upper-word rank and exact low-bit plane",
+        "low_bits": 16,
+        "state_plane_coders": [
+          "med",
+          "zstd3"
+        ]
+      }
+    },
+    "1": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          720,
+          1280,
+          1,
+          "<f4"
+        ],
+        "variant": "split_lookup",
+        "ops": [
+          "quantize",
+          "lookup",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "quantize"
+          },
+          {
+            "op": "lookup"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image upper-word rank and exact low-bit plane",
+        "low_bits": 16,
+        "state_plane_coders": [
+          "med",
+          "zstd3"
+        ]
+      }
+    },
+    "2": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          720,
+          1280,
+          4,
+          "|u1"
+        ],
+        "variant": "lanes",
+        "ops": [
+          "copy",
+          "constant"
+        ],
+        "ir": [
+          {
+            "op": "copy"
+          },
+          {
+            "op": "constant"
+          }
+        ],
+        "desc": "copy repeated lanes and fill fitted constant lanes",
+        "stored_lanes": [
+          0,
+          1,
+          2
+        ],
+        "lanes": [
+          [
+            "copy",
+            0
+          ],
+          [
+            "copy",
+            1
+          ],
+          [
+            "copy",
+            2
+          ],
+          [
+            "constant",
+            255
+          ]
+        ],
+        "state_plane_coders": [
+          "med",
+          "med",
+          "med"
+        ]
+      }
+    },
+    "3": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          720,
+          1280,
+          4,
+          "|u1"
+        ],
+        "variant": "lanes",
+        "ops": [
+          "copy",
+          "constant"
+        ],
+        "ir": [
+          {
+            "op": "copy"
+          },
+          {
+            "op": "constant"
+          }
+        ],
+        "desc": "copy repeated lanes and fill fitted constant lanes",
+        "stored_lanes": [
+          0,
+          1,
+          2
+        ],
+        "lanes": [
+          [
+            "copy",
+            0
+          ],
+          [
+            "copy",
+            1
+          ],
+          [
+            "copy",
+            2
+          ],
+          [
+            "constant",
+            255
+          ]
+        ],
+        "state_plane_coders": [
+          "med",
+          "med",
+          "med"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "0": 0.05,
+    "1": 0.05,
+    "2": 0.05,
+    "3": 0.05
+  },
+  "direct_formats": {
+    "0": "per-message Zstd19",
+    "1": "per-message Zstd19",
+    "2": "per-message Zstd19",
+    "3": "per-message Zstd19"
+  }
+}

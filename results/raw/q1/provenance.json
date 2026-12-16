@@ -1,0 +1,507 @@
+{
+  "commit": "a1545109a6d5d8ea096e9052984379adf0d1d5d5",
+  "command": "make q1 RECORDING=<id>",
+  "host": {
+    "cpu": "Intel Core i7-13700F",
+    "ram_GB": 64,
+    "os": "Ubuntu 22.04",
+    "kernel": "6.8.0-149",
+    "governor": "powersave",
+    "read_cores": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "build_core": 17,
+    "workers": 4,
+    "mcap": "1.3.1",
+    "crcs": true,
+    "HDD": {
+      "model": "WDC WD10SPZX-00Z10T0",
+      "firmware": "0214",
+      "filesystem": "XFS",
+      "usb_Mbps": 5000
+    },
+    "NVMe": {
+      "model": "WDC PC SN810",
+      "firmware": "61912524",
+      "capacity_GB": 512,
+      "filesystem": "ext4"
+    }
+  },
+  "start": null,
+  "end": null,
+  "scope": "Imported receipts. Start and end are null where no campaign-level timestamp was recorded.",
+  "input_sha256": {
+    "rellis": [
+      "d7f5797e3f007625d844a5a9fbc25ad42aaad69f792ab6598d80d68a6b4598d1",
+      "fa5db784b77756cd7f1bad7e2ee6b30dabdf4e36b9bad2ca304d2bf696a8e77f",
+      "4ebb33d334ca524ee3cd47d396238861476b119e13f6fae3adb3a2758ceadc9f",
+      "c6d77c5ddab12a823e33273c0fb43a127bddd7877985f774dc0ce285aba24ddd"
+    ],
+    "geode": [
+      "b49a42088ebe1cb71be0f75cc2b70e84dd688406168dbc5c2b0f0f8c7671c43c"
+    ],
+    "openloris-office": [
+      "d18e335a34dc25b6f26df911886bdefbeeeacd41620c0ea525fe0314ea9f7a65"
+    ],
+    "urbannav": [
+      "ce09a8eff1fd60b3adcccce155e902c3bb5b3a8f8eb35e8ad9058a2862e1b04f"
+    ],
+    "cmht": [
+      "b17897098ddffe4ad7523ce0135efa23e6e0a7635b54e039d1a2cf5d346a2c4a"
+    ],
+    "citrusfarm": [
+      "4c8cf85bd0ccf17b0eea9895c3f60d2ec37f2f6286960290c6e45ba6bdf2323f"
+    ],
+    "euroc": [
+      "6dc6192fac63dd0a05ba745548b41fe8cae14724168a98865a81d37e681bbc81"
+    ],
+    "narrowwide": [
+      "a5b84f2023932f46bce8dd59392f22263d02966969ce76244936cfb6133a6616"
+    ],
+    "tum-freiburg3-far": [
+      "4b98c2985c4cdd6290baf91c32850582f6735f4b4d861807cf978530379bbe1e"
+    ],
+    "minimal-circles": [
+      "3a5b3b75306a2bb6b486a50b62bdd5a8712a167827db8843fb3114c3a515c168"
+    ],
+    "pramuka": [
+      "ff675707ed992c480c42aecf4ac769c5ecc15682f50570e25cd802274dd9cdc6"
+    ]
+  },
+  "files": {
+    "citrusfarm-streams.json": {
+      "sha256": "244920177d7efa10e4a194fb6e17f7ec260e4a339f0d70f4a94cbe42eb564805",
+      "upstream_sha256": [
+        "da18d93680ed13cfd17c400666ddfc82baeab1563d339817fdcbf2da3e12394a"
+      ]
+    },
+    "cmht-streams.json": {
+      "sha256": "32601a84b627bfe1c206c6ababca4365cf163328fd998c9a7493a23855fc21f7",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "complement/citrusfarm.json": {
+      "sha256": "4ddd879f1847cf3cb63bf131be416832fb2a7a885f2d6746443f5a468bb571b0"
+    },
+    "complement/cmht.json": {
+      "sha256": "6da2c5609c451ef685b8122668f810f783df6e7cae9eab3661e6bf3e1329ed6c"
+    },
+    "complement/euroc.json": {
+      "sha256": "e9667ba88b36983b73f3aa16cb90c36f7cd3cb82511fb5bc534cd8daf2d2d800"
+    },
+    "complement/geode.json": {
+      "sha256": "484225349cf95720fd4d3d499b2124bae7e40064e0f230337529b100c32b1d5d"
+    },
+    "complement/minimal-circles.json": {
+      "sha256": "a861fe738483d71cc020de71c873bb8746c8d3839d371495915886e61679ea9c"
+    },
+    "complement/narrowwide.json": {
+      "sha256": "10ff7442658f5dc33c11845238eb37661121b2da631f7781659addf3b6bd5283"
+    },
+    "complement/openloris-office.json": {
+      "sha256": "9ccb8f8af93f687d95a9b6df65285372d4709b5341114a8d441056910eea7ded"
+    },
+    "complement/rellis.json": {
+      "sha256": "626b4ad9766076e7240961548bbaaf29dab34fdcf2ffdf4c84a4b8388060ecb1"
+    },
+    "complement/tum-freiburg3-far.json": {
+      "sha256": "08912684e977d5c8bdc0c8fdf3ef7bac487b4ba00be0115ab7ca097ad71f4a32"
+    },
+    "complement/urbannav.json": {
+      "sha256": "01827482d61a032c4502237369abf2ea7bfa9af57aaaa0b2ab6b323e1a71a5d4"
+    },
+    "components.csv": {
+      "sha256": "0af8733c817eb83561b011283bf3ce6471adb3d9da7c0cb5ca418d4b0849e2e1",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "controls/citrusfarm-MCAP-LZ4.json": {
+      "sha256": "508ce34347b905f77fffe2c05662d175536e70644e512f926039cc871945e547"
+    },
+    "controls/citrusfarm-MCAP-Zstd19.json": {
+      "sha256": "e677c9c69c9571e222236d53ca133280604fad394239c9d171b29fd97f78c004"
+    },
+    "controls/citrusfarm-MCAP-Zstd3.json": {
+      "sha256": "b5f233abbe6aa62b53f93be59edd601875ca4f97aea3a9423de3909140768b1c"
+    },
+    "controls/cmht-MCAP-LZ4.json": {
+      "sha256": "340b7ed0ea28929f109b4a3191623c62ae3e36e954ff88792e5a4bfd26ccc5df"
+    },
+    "controls/cmht-MCAP-Zstd19.json": {
+      "sha256": "7eccdf68d462ed326681862a7f71e698850115c1cbb186d595fccad9d97c5ae5"
+    },
+    "controls/cmht-MCAP-Zstd3.json": {
+      "sha256": "c5193921520d76463e92daf6946fd006be1cc018647fd8fbae400ae773465930"
+    },
+    "controls/euroc-MCAP-LZ4.json": {
+      "sha256": "c4940f911d3f332d1a4579f3b8853e47b7a84b495cb3c44601ce3ee98e48c68d"
+    },
+    "controls/euroc-MCAP-Zstd19.json": {
+      "sha256": "ed03df8d1dc8e6b5e675e704d846c37ec03670836bd6dada8832b927b59d9b72"
+    },
+    "controls/euroc-MCAP-Zstd3.json": {
+      "sha256": "09311e3b81d6ea818caf5b617e8057d6d83ea99a0d5ab11978deb2ec0fa839b8"
+    },
+    "controls/geode-MCAP-LZ4.json": {
+      "sha256": "dbf9bdf3fe87022ffe7576860948d5e7e39b0953750393429c38da5ed587e607"
+    },
+    "controls/geode-MCAP-Zstd19.json": {
+      "sha256": "8a5783e0348775e5d8d4c588bcce27b40a41943be0231c666517e8ec08906556"
+    },
+    "controls/geode-MCAP-Zstd3.json": {
+      "sha256": "23ec22ed37b6ae7848531a1a3ee39c65e131bd4ee4db8251a60b7187d2fd04d4"
+    },
+    "controls/layout.csv": {
+      "sha256": "302edcf2164995819904df6508e1eb6b522413d24741d5463f0e6c8fe8e9c338"
+    },
+    "controls/minimal-circles-MCAP-LZ4.json": {
+      "sha256": "ed4813b98ada9b2c00f09018ffd1ed69ecdc234a7cad8bc7662e238ed0f988a4"
+    },
+    "controls/minimal-circles-MCAP-Zstd19.json": {
+      "sha256": "208cbe7916c8b0f9136ee6d0969a8ae6eb652d163737055e20f5314c43ec1e3e"
+    },
+    "controls/minimal-circles-MCAP-Zstd3.json": {
+      "sha256": "d6fea6c2f668eb769dc9ec289e622c28cdd9bdff47d6445931519c15beccf745"
+    },
+    "controls/narrowwide-MCAP-LZ4.json": {
+      "sha256": "468d5f2f09407f962a60425cb89198c1e4751c7ce8a553af6e299c7ec070992e"
+    },
+    "controls/narrowwide-MCAP-Zstd19.json": {
+      "sha256": "42beba10015749664f4ca305c59ba6fae636cac331084415b5fba16c8239e7c1"
+    },
+    "controls/narrowwide-MCAP-Zstd3.json": {
+      "sha256": "e99e93af8e9d06f072f569ed85ccd9e7062aee9c750ff1542f64df49ad3d14ae"
+    },
+    "controls/openloris-office-MCAP-LZ4.json": {
+      "sha256": "f34413eb6717dab205f08ceb4c97c6c61309bc27f3789f6c87522af2ad3597c6"
+    },
+    "controls/openloris-office-MCAP-Zstd19.json": {
+      "sha256": "2e066f23f47755e5ff34edd843abc3e12255779959ef1b17f8a511ef59e638ed"
+    },
+    "controls/openloris-office-MCAP-Zstd3.json": {
+      "sha256": "30eb0f6f6006a9f67211c6ddcc0e7252a7f7cb30a9e5d07241643ff30c61653c"
+    },
+    "controls/rellis-MCAP-LZ4.json": {
+      "sha256": "4ea8ef8e47fcb9a43ac88ac47e1e6c8e3646ffdb9ed3822f0c334e00eeefc124"
+    },
+    "controls/rellis-MCAP-Zstd19.json": {
+      "sha256": "de184bd80a28062c5b08b5ac7775e8f8c4e632f447bf1ba7a6fe90ea21c95c61"
+    },
+    "controls/rellis-MCAP-Zstd3.json": {
+      "sha256": "ee14ce71db66ecceed9e19eb39a00e46f127db66c9a2df2d40d079d079e117ec"
+    },
+    "controls/sealed-files.json": {
+      "sha256": "aace36e4c9f1896818b32d4a3861f69e75406e0eac1a1b6e6c5706e5bb717e92"
+    },
+    "controls/tum-freiburg3-far-MCAP-LZ4.json": {
+      "sha256": "220ae8cf7e8530093b5156057c9fe9b67ec8ec4785dba6edee0acbc1170dab35"
+    },
+    "controls/tum-freiburg3-far-MCAP-Zstd19.json": {
+      "sha256": "a6a2dad3f7442c80cee41cf7cdf94b0dafbad8248d0baf45e6e2983ae10692ba"
+    },
+    "controls/tum-freiburg3-far-MCAP-Zstd3.json": {
+      "sha256": "1e64c9eb8d3f61a26c91912854d2a2ac8f672fcea1bb02c71281ffd4d10750f8"
+    },
+    "controls/urbannav-MCAP-LZ4.json": {
+      "sha256": "818492739dd83a9bbda546bb9d86680e835a627a8fb0e612c5aa0af41067eb94"
+    },
+    "controls/urbannav-MCAP-Zstd19.json": {
+      "sha256": "f310e370a3479531055c727ff5f26ad94c08d922bca0c0fbca1bc1dfeedba445"
+    },
+    "controls/urbannav-MCAP-Zstd3.json": {
+      "sha256": "29f854a24873c82c4f20040fdca24e74a6de96457de194634b213c9e18fae48d"
+    },
+    "default.csv": {
+      "sha256": "63508a7d4d2d896231d1bc832ed21ecaa24b5d90e989f67d4425a70900f37578",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "euroc-streams.json": {
+      "sha256": "6c7bae51cbb84e845e0fc7332d60c54fa004752108a6e5ef455202829829b514",
+      "upstream_sha256": [
+        "d8750962a830a7a651341450bb28be9a5f21d4e6f947eab8cd660fa9b0d501e7"
+      ]
+    },
+    "findings/ambiguity-conversions.json": {
+      "sha256": "f343ecc8f47dec4ecb2d69c04b87b2c0d57581abd2075673af22e01aba78390b",
+      "upstream_sha256": [
+        "cb63bdb972e5cf4920c5f863f5fa3460f6812904a812d3fb7412efad6e73bd44"
+      ]
+    },
+    "findings/ambiguity.csv": {
+      "sha256": "883f657234f3446d083a895051ef9efdf4993830e6818ba356b261b17c3c2841",
+      "upstream_sha256": [
+        "90e878a8a5fbce34866ae494a1a1aa10e0a0f08095768075ea4186a0a87d22c6"
+      ]
+    },
+    "findings/elevations.json": {
+      "sha256": "8b6b132657cead6d0760ed37cddb461830148fab2c04fbc1f6cea162dbb69d29",
+      "upstream_sha256": [
+        "10b963a3703211eed440acbcea3a8f74907b38468ed4a727de52a232fed85edc"
+      ]
+    },
+    "findings/packets-false.json": {
+      "sha256": "cd9fa424c9561430c1286e6e14257734cdc8645a53409c33c258989841fe3e9d",
+      "upstream_sha256": [
+        "d40061b8450522d4e2d46886ae982d1231341033c33a81180a36750054571b06"
+      ]
+    },
+    "findings/packets-true.json": {
+      "sha256": "09531555a7d52a9890d74ba016a151bd45cbfedf6903932f18fe4b1b01558056",
+      "upstream_sha256": [
+        "00a693dc3d097289eccc219edda1cc6c57285697cea4330cd9c863fa6c656439"
+      ]
+    },
+    "findings/rendering.csv": {
+      "sha256": "27f475ee2d953b7b18a41fa44fe1211c9445e9218be69fd66189e89e5fe7cad9",
+      "upstream_sha256": [
+        "872d0470d99af4c55fe5632d2f7f3917c7a6873e9ec1d969aee7e3980fd6cf85"
+      ]
+    },
+    "findings/stream-types.csv": {
+      "sha256": "e0449ff7f540bb1aa86a060f39ad6e702f982b967b9a8186040e0455c87f6a61",
+      "upstream_sha256": [
+        "566792edbaf11880b317980c27789e750eec8b983cebe57f06a27ca52ad6171c"
+      ]
+    },
+    "findings/word-counts.csv": {
+      "sha256": "bb2283bd3c9c47d3d16977910b9d0de2e41cdbb584a48487c5b4cebade50121f",
+      "upstream_sha256": [
+        "c4e29e4395f6196dee9dcfdc35357d9b47600b418919bfdea87812e08f14e05e"
+      ]
+    },
+    "geode-streams.json": {
+      "sha256": "823447dc812e0c807a34ea7cb508045652b2161e6a27e687c130455e7db61e22",
+      "upstream_sha256": [
+        "e9277dddca9ca8c05a8787f99e24e3e00e17f27ed3e660fb13d1af8ec04e1aab"
+      ]
+    },
+    "mcap-zstd3-files.json": {
+      "sha256": "ba25f8d511943327f1466ea4fa16d05230a05d2ae072cb36a3dd7b17cd757bd0"
+    },
+    "minimal-circles-streams.json": {
+      "sha256": "64bb37aaa9e7bef2bb92a62d6707c9078cec855671149485dd9eb8d4db6d0e4b",
+      "upstream_sha256": [
+        "000e126f52a5cf502e2500fc5e1eb4c9cfc3c7204c5f64fb094f1703f8c8df90"
+      ]
+    },
+    "narrowwide-streams.json": {
+      "sha256": "4a6319305bba2bf532eb885ec36050e850da332dcf2841b3307829a8209a4e1c",
+      "upstream_sha256": [
+        "79b996d0b9e35a0522f1c13d72d14fccae7f303055c467f5612cb91ee9fafa45"
+      ]
+    },
+    "openloris-office-streams.json": {
+      "sha256": "b5320f2d4ae5fefec113ffbb34a7cf8928b59e42f6d884f360f399535f556a63",
+      "upstream_sha256": [
+        "050f811f9c01558fa097ed1fb208480e0564b181f7bc2edbd0b4bf357070d12d"
+      ]
+    },
+    "programs/citrusfarm-default.json": {
+      "sha256": "caef2fa724c76d55f19756e178c7dc7dcb25348509fe23e69bfb5d20ed46a9f5",
+      "upstream_sha256": [
+        "50af0ee48790571e4e52f683ab944078f85f7edaf725de8169fad593071b1be3",
+        "b9f5ff30b28f13034bdae1fd90bc02dbf13fc92ec9e96126a647edfefec7d98a"
+      ]
+    },
+    "programs/citrusfarm-max.json": {
+      "sha256": "d12a8cadc5a52c1ca8a0ec4a84cce28b05f6a74cd1ef3fe1d1926d7ebbdf33ed",
+      "upstream_sha256": [
+        "8f835c4f4771b02895f369298febca8fcf388bb567bcf4922a4698be5ec869a9",
+        "b9f5ff30b28f13034bdae1fd90bc02dbf13fc92ec9e96126a647edfefec7d98a"
+      ]
+    },
+    "programs/cmht-default.json": {
+      "sha256": "dc4eb0293c0a7f0875cea25458f399098e277a29b47531e1a8dd8ae0695f28b6",
+      "upstream_sha256": [
+        "38147d4817c6e009ef88aaca22493a349fc6a4aa5d1507c24582892ede0ce9cc",
+        "821dc60a272440947451fac0d68691487aa31b4b9e53099e7a9f524f1faa4e9e"
+      ]
+    },
+    "programs/cmht-max.json": {
+      "sha256": "c3f69b867a9d469f95c8f7c3d9529e48e5b12eec52924a19beca9c64010ae549",
+      "upstream_sha256": [
+        "3d4224e317ecdb2ceca7ba75821f021ffd538ca7e7a459b03c9d9810759d9e31",
+        "821dc60a272440947451fac0d68691487aa31b4b9e53099e7a9f524f1faa4e9e"
+      ]
+    },
+    "programs/euroc-default.json": {
+      "sha256": "0e89e7a183f4e19cbc3e6a2fff2cf3917f20cd522179077beb942e315857497f",
+      "upstream_sha256": [
+        "3fae9fe35cea47952cd38d0535e716302906839f30ef0adec74350cc9086a9a8",
+        "ea910eef01238ff9327fac06a1fd34b9b1155f84a1c68ca54bbc34fab853fb7d"
+      ]
+    },
+    "programs/euroc-max.json": {
+      "sha256": "40fbd197d80c7113f6d6fb8681b5b19876ceb66a88916c87a0a741e2c2284339",
+      "upstream_sha256": [
+        "3fae9fe35cea47952cd38d0535e716302906839f30ef0adec74350cc9086a9a8",
+        "98ecdbfe25a5a38960926e09c1ca83aa223c00f14996984ddd6f3b2944a860f0"
+      ]
+    },
+    "programs/geode-default.json": {
+      "sha256": "8cec3d22401eee96fe50f2b5d0857542cb0f3802d1a52ea38582d62983f3730f",
+      "upstream_sha256": [
+        "6679e5c3632dfd1bcfcb8c8b2acd4878d23ca42a92498b776f526a0d45d41bd9",
+        "821a486107a03e8a6c1bec8685ee534202cd26a5b3b8eddcab06e6028f51242a"
+      ]
+    },
+    "programs/geode-max.json": {
+      "sha256": "573c60a76a33da447e9502e2243f97a00c4c484fda13f18ca72b57a684a74677",
+      "upstream_sha256": [
+        "6679e5c3632dfd1bcfcb8c8b2acd4878d23ca42a92498b776f526a0d45d41bd9",
+        "a3805ff627c5efbe85ba50d3c633dce044f3ea129a9d19ee0507047173d179e8"
+      ]
+    },
+    "programs/minimal-circles-default.json": {
+      "sha256": "03058f7e9f64df1adccea1f2d5ee81eb26cd94c1b19f767b9d16c42685562cca",
+      "upstream_sha256": [
+        "314299a8644e3b280cf5c07ff029b988b9c625052da537b846f4083e7f348397",
+        "ef4fff859a9f50161cf5f1cdb687109e04a4d584b87ffaf65a703f15a575485b"
+      ]
+    },
+    "programs/minimal-circles-max.json": {
+      "sha256": "855f92920b6354fd9d20fba33fa9d9141c93d0bac52bda7c5e7b14a6c83c0175",
+      "upstream_sha256": [
+        "314299a8644e3b280cf5c07ff029b988b9c625052da537b846f4083e7f348397",
+        "6fc6a1d4c06c79619e6d9f8c3fd1cc73694fb8ea3cd5bedaa03002ded5373e24"
+      ]
+    },
+    "programs/narrowwide-default.json": {
+      "sha256": "c95b71818d6a51f6b1a70be1ab9926638efb46024517874e3bcee15670e85291",
+      "upstream_sha256": [
+        "131adb509869aa78187174fd1cb44c3e1b3c60c283a160c9f66f65fdbe609f95",
+        "b5fb062e34dc2a00da3bb4b71536d8a42f927df224b309b04a1121f0e8d7352a"
+      ]
+    },
+    "programs/narrowwide-max.json": {
+      "sha256": "dc88f600af795ec44c6a953f0d2ffccc4f223aaf74b1c98ce86b6d9b073d121c",
+      "upstream_sha256": [
+        "131adb509869aa78187174fd1cb44c3e1b3c60c283a160c9f66f65fdbe609f95",
+        "30356e75c0fb4fb63266b1eecea92f93bb72e502e9f2070de5517a96d913a029"
+      ]
+    },
+    "programs/openloris-office-default.json": {
+      "sha256": "146c4119ca7be73821f4b89988d8c6a2e1f4bdc35b770e5b02168a9428894b63",
+      "upstream_sha256": [
+        "01b3445e7be069c1d4c0b041d648121bc2cc84a1cb16f0de7cf90c32fdfb9100",
+        "640e6c3cab3c2efeed37ba85326b5cc0ea38db698360c6e33b741242085d8c48"
+      ]
+    },
+    "programs/openloris-office-max.json": {
+      "sha256": "214f29b65a121f45b233f6143d7f1edcd758c22cfdf30c451e83835b56a464eb",
+      "upstream_sha256": [
+        "01b3445e7be069c1d4c0b041d648121bc2cc84a1cb16f0de7cf90c32fdfb9100",
+        "3c3c39071ded38c8a1fcda8396300d0448062564ef67ca1f1eb3b8d09b5600a6"
+      ]
+    },
+    "programs/rellis-default.json": {
+      "sha256": "082e51b5ef540fdffbbeb3995cb26d9d47ff97379cc6414c3fbca631ad897607",
+      "upstream_sha256": [
+        "536c53b541ed9cbbf57cba548d62a5acf033564c38c3394a9df8bf232c97eef3",
+        "a00b9e0ef6152c7143c3f4d4f78c81a12d461dea985163ab12dbb58b46be54d5"
+      ]
+    },
+    "programs/rellis-max.json": {
+      "sha256": "38f93db0c4a08c4d490f095cd3ec515c666639b62e1c4e84a0461b0c79f673ea",
+      "upstream_sha256": [
+        "536c53b541ed9cbbf57cba548d62a5acf033564c38c3394a9df8bf232c97eef3",
+        "d4afcb8c06d1f74defcb4e17c06f71bb3f27e4387e6e605b34a31e53b514d8c2"
+      ]
+    },
+    "programs/tum-freiburg3-far-default.json": {
+      "sha256": "099a0f63730b31f15a7bc9e0cd0e00cfb03640b0b513b86bfdd22d41613e5954",
+      "upstream_sha256": [
+        "5cefbb719dca9c1494dc66d077b0dea929fb97a3587a6199edd89e8c3554ad26",
+        "feb53e7c412c52566bec0e9aa8d19036cb5b7fffa1f09d265310712c2db73b56"
+      ]
+    },
+    "programs/tum-freiburg3-far-max.json": {
+      "sha256": "9c07a934088d10167ad18661821972f87434539d662d0977cfacacb6ef335e92",
+      "upstream_sha256": [
+        "c57514738eff9488ca1aff21e78474b6d1bfeedb94c29c943e4a1d64b1bba7c0",
+        "feb53e7c412c52566bec0e9aa8d19036cb5b7fffa1f09d265310712c2db73b56"
+      ]
+    },
+    "programs/urbannav-default.json": {
+      "sha256": "acd356165d546b5d0e8522ddd4095ec3baa8ae59d1333d2842a457b8e4112830",
+      "upstream_sha256": [
+        "5c19a0a888342d7ce2d0a0821ec8f208cd6e24a0abe2685d021f6570c7e820ea",
+        "b84e5a8c9a70835257355aa47793b9498a3ab694681f4b499eabf55a36c9e0bb"
+      ]
+    },
+    "programs/urbannav-max.json": {
+      "sha256": "0be37f7e0dab5a10425148a588381adfa07f895ee21b21e97f53aee7c91d2d38",
+      "upstream_sha256": [
+        "0ce036c055bee9df3120fcec4b7adf540cf3823252a0c8d64023779588595a02",
+        "5c19a0a888342d7ce2d0a0821ec8f208cd6e24a0abe2685d021f6570c7e820ea"
+      ]
+    },
+    "programs/vehicle-default.json": {
+      "sha256": "454d289dd9601f9894f2657047e8d2507911e105a7ae32c2b99d043b213b5e15",
+      "upstream_sha256": [
+        "2150f47c21ade5a7d1539c6f132d578944640aef1896d1e80f3d816fa4612f90",
+        "43d9ce22a7edfef03e3f98e212d6808a6ab3bf49575eef1261cbbde238e3a9ae"
+      ]
+    },
+    "programs/vehicle-max.json": {
+      "sha256": "d5b4ed8b0b8124e9a7c4927bcfdb070c8fe0b8a8aa5d6f5717290ad27d53d63b",
+      "upstream_sha256": [
+        "43d9ce22a7edfef03e3f98e212d6808a6ab3bf49575eef1261cbbde238e3a9ae",
+        "5bdde97f28852d1c548409440abecbf14a6ed01794a8467791b94ded86bddd93"
+      ]
+    },
+    "recordings.csv": {
+      "sha256": "07024fbd1294afd437a7049494e335d03a73af04dc2931e400158865ac6e38d5",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "rellis-streams.json": {
+      "sha256": "a54f99e2a8abeeeca7d9b8d9dcfc7e5bd8d47783483565175335d706d5a36d7d",
+      "upstream_sha256": [
+        "cc51526b2eb5c1253311ce75725f5c32a6732b793e3d482b4675791629cb79b1"
+      ]
+    },
+    "source/intervals.json": {
+      "sha256": "f4ca77b0279a5f5e85d429aec0ca49d06d7eeb0e7aa36e944f88a36feaefd3fd"
+    },
+    "source/pricing.json": {
+      "sha256": "17c8e13541ee3d8a6f1c0e343129c49260a424d30c9f0068b659fa87e6fa64fe"
+    },
+    "source/public-build.json": {
+      "sha256": "43d581f4675e8b5c88cf9d86de30dd2e7975738d1e788ce8ef78468c99941123",
+      "before_sanitization_sha256": "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+    },
+    "source/recordings.json": {
+      "sha256": "1ed024cd2ae7caa9fb03f7c42714bdab7980c7ae695c8798844ae3313f8a0e70"
+    },
+    "topics.csv": {
+      "sha256": "b559f003267927b9b2e8d4a07ba185cbc8b2c9b56cecb105ce55448c0bd07ff7",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "topics.json": {
+      "sha256": "1897d178ad9e5f9abf16441006fd34cf8d9d42c2243efba535513c9e2e658a04"
+    },
+    "tum-freiburg3-far-streams.json": {
+      "sha256": "ffa4863bfb9ca2f5f45c291bf62c8f60242d307dd5c0c74d93bde993d52ae928",
+      "upstream_sha256": [
+        "c0631d5f36ba8682a3a19b1aeb053aaf5b29e0335a46107ba98d22f4371ca3b0"
+      ]
+    },
+    "urbannav-streams.json": {
+      "sha256": "9434c13986546210bbe4147850aab74cede8080f81e83bd38a0dd95d29bb29a8",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    }
+  }
+}

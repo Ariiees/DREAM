@@ -1,0 +1,19 @@
+{
+  "recording": "geode",
+  "arm": "MCAP-Zstd3",
+  "files": {
+    "control.mcap": {
+      "bytes": 2354469733,
+      "sha256": "5477ea02ebe3b34565dc73535a2968b58f6b2a4f89b407fc9254ed2f64122483"
+    },
+    "catalog.zst": {
+      "bytes": 3082157,
+      "sha256": "6ae119f4ba86b37a45d0f4deb7f5f82672ae8a42b0f9087021a502e22da28680"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 2357551890
+}

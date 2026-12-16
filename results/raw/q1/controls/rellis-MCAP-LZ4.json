@@ -1,0 +1,65 @@
+{
+  "bytes": 15653869904,
+  "payload_B": 15646760067,
+  "catalog_B": 7109837,
+  "framing_B": 659468,
+  "native_B": {
+    "/imu/data_raw": 769839,
+    "/imu/data": 1012098,
+    "/odometry/filtered": 6682977,
+    "/img_node/range_image": 105568102,
+    "/img_node/noise_image": 76879441,
+    "/img_node/intensity_image": 175392764,
+    "/os1_cloud_node/imu": 1753369,
+    "/nerian_left/camera_info": 150681,
+    "/nerian_right/camera_info": 150479,
+    "/os1_cloud_node/points": 5515152065,
+    "/vectornav/IMU": 1541896,
+    "/vectornav/Odom": 1508532,
+    "/pylon_camera_node/camera_info": 143377,
+    "/pylon_camera_node/image_raw": 3474540754,
+    "/warthog_velocity_controller/odom": 424845,
+    "/nerian_right/image_color": 3120400791,
+    "/nerian_left/image_color": 3164028589
+  },
+  "encode_cpu_s": 143.89705095,
+  "recording": "RELLIS",
+  "codec": "MCAP-LZ4",
+  "topic_B": {
+    "/os1_cloud_node/points": 5515317201,
+    "/img_node/intensity_image": 175557980,
+    "/img_node/noise_image": 77044657,
+    "/img_node/range_image": 105733318,
+    "/nerian_left/image_color": 3164207346,
+    "/nerian_right/image_color": 3120579548,
+    "/pylon_camera_node/image_raw": 3474705809,
+    "/imu/data": 1700283,
+    "/imu/data_raw": 1458024,
+    "/nerian_left/camera_info": 329678,
+    "/nerian_right/camera_info": 329476,
+    "/odometry/filtered": 7504889,
+    "/os1_cloud_node/imu": 3405045,
+    "/pylon_camera_node/camera_info": 308432,
+    "/vectornav/IMU": 2483353,
+    "/vectornav/Odom": 2449989,
+    "/warthog_velocity_controller/odom": 754876
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 15646760067,
+      "sha256": "de7422d256a40418415eafa1c6e34d131a0d8f57bad160640105924d7011fd7c"
+    },
+    "catalog.zst": {
+      "bytes": 7109837,
+      "sha256": "bedf150f9aacb85138696ffdbcced21aab67e59e0724b52aedf9bd61b1af61a1"
+    }
+  },
+  "verified_messages": 96966,
+  "equal_time_positions": 2,
+  "chunks": 7430,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 67.52525534899996,
+  "file_directory": "rellis/MCAP-LZ4"
+}

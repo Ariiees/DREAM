@@ -1,0 +1,43 @@
+{
+  "prices": {
+    "urbannav": {
+      "verified": 62,
+      "cpu_s": 37607.35659477701
+    },
+    "cmht": {
+      "verified": 44,
+      "cpu_s": 8740.449393952002
+    }
+  },
+  "supplemental": [
+    {
+      "recording": "urbannav",
+      "sid": 7,
+      "mode": "JPEG-XL/max",
+      "finished": false,
+      "registered": false
+    },
+    {
+      "recording": "urbannav",
+      "sid": 9,
+      "mode": "JPEG-XL/max",
+      "finished": false,
+      "registered": false
+    },
+    {
+      "recording": "cmht",
+      "sid": 0,
+      "mode": "JPEG-XL/max",
+      "finished": false,
+      "registered": false
+    },
+    {
+      "recording": "cmht",
+      "sid": 2,
+      "mode": "JPEG-XL/max",
+      "finished": true,
+      "registered": false
+    }
+  ],
+  "disposition": "All registered modes verified. Only unregistered supplemental trials remained. They do not enter the price book, time or choice. Retained all files."
+}

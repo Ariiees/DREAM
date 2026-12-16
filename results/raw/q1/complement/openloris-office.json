@@ -1,0 +1,21 @@
+{
+  "/d400/color/image_raw": {
+    "plain_B": 703189604,
+    "payload_B": 569723097,
+    "messages": 809,
+    "records": {
+      "per-message Zstd19": 809
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 133466507
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 703333457,
+    "DREAM_B": 569927897,
+    "MCAP_catalog_B": 74595,
+    "DREAM_catalog_B": 204800,
+    "layout_saving_B": 69258,
+    "catalog_saving_B": -130205,
+    "coding_saving_B": 133466507
+  }
+}

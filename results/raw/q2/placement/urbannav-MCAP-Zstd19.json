@@ -1,0 +1,19 @@
+{
+  "recording": "urbannav",
+  "arm": "MCAP-Zstd19",
+  "files": {
+    "control.mcap": {
+      "bytes": 7532416501,
+      "sha256": "e500019e7837988cbebbdae6e6381e0d4f2aa4f3f4aa7ec402da90ad2c3062f7"
+    },
+    "catalog.zst": {
+      "bytes": 13950112,
+      "sha256": "b4e23644d33b03aad84834f4a1bbe4795b969e720e3ce25ca0e29615d0fb9166"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 7546366613
+}

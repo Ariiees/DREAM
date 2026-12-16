@@ -1,0 +1,19 @@
+[
+  {
+    "name": "euroc",
+    "key": "euroc/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 18,
+    "extents": 4,
+    "requested_B": 2641920,
+    "returned_B": 2637702,
+    "jump_B": 2680315879,
+    "paths": [
+      "/archives/euroc/MCAP-Zstd19/control.mcap"
+    ]
+  }
+]

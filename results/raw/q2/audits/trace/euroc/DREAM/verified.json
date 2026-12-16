@@ -1,0 +1,13 @@
+{
+  "name": "euroc",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/euroc/DREAM",
+  "deliveries.json": "581983f469bc9f9efc6126e19fae0b735526cf7f938aafb901d495757d0ff7f7",
+  "syscalls": "fdd515e911dc1e94d59e30180d9d6bb3bf418f0c3de1305df4a52f68c51ac6bc",
+  "accesses.jsonl": "d1d785e080d70a53ef0550cdc4546e3e552214ee94f148605314e1747ceac98a",
+  "summary.json": "25f537806b304e2fac039df7fff61035728c7e9eeea2ce60a04cff5ae1e54e5a"
+}

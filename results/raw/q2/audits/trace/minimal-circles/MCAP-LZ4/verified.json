@@ -1,0 +1,13 @@
+{
+  "name": "minimal-circles",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/minimal-circles/MCAP-LZ4",
+  "deliveries.json": "92bd13545cda5aa23411068efe28cc79664b1abcb61cdc3e59d35f93a36925a5",
+  "syscalls": "b8193ff6bfd6a450145d3877c7740386a24a891b97221a82c6bc8593add54b80",
+  "accesses.jsonl": "1b2dde31745e52d5b63620ae5cbd33b0bce66b07f9a786c17ee12d3d87c794af",
+  "summary.json": "cee93096e766840c6131d00a01aacc4c908be668c7d01805dfefc355d9d1cece"
+}

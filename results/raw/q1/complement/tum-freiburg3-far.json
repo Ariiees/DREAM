@@ -1,0 +1,72 @@
+{
+  "/camera/depth/camera_info": {
+    "plain_B": 6884,
+    "payload_B": 6884,
+    "messages": 459,
+    "records": {
+      "Zstd3 chunks": 16
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 53779,
+    "DREAM_B": 84762,
+    "MCAP_catalog_B": 31045,
+    "DREAM_catalog_B": 77878,
+    "layout_saving_B": 15850,
+    "catalog_saving_B": -46833,
+    "coding_saving_B": 0
+  },
+  "/camera/rgb/camera_info": {
+    "plain_B": 6997,
+    "payload_B": 6997,
+    "messages": 475,
+    "records": {
+      "Zstd3 chunks": 16
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 55516,
+    "DREAM_B": 87589,
+    "MCAP_catalog_B": 32128,
+    "DREAM_catalog_B": 80592,
+    "layout_saving_B": 16391,
+    "catalog_saving_B": -48464,
+    "coding_saving_B": 0
+  },
+  "/camera/rgb/image_color": {
+    "plain_B": 291854623,
+    "payload_B": 255164271,
+    "messages": 474,
+    "records": {
+      "per-message Zstd19": 474
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 36690352
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 291968282,
+    "DREAM_B": 255244694,
+    "MCAP_catalog_B": 32060,
+    "DREAM_catalog_B": 80423,
+    "layout_saving_B": 81599,
+    "catalog_saving_B": -48363,
+    "coding_saving_B": 36690352
+  },
+  "/tf": {
+    "plain_B": 113244,
+    "payload_B": 113244,
+    "messages": 2237,
+    "records": {
+      "Zstd3 chunks": 17
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 340385,
+    "DREAM_B": 492793,
+    "MCAP_catalog_B": 151303,
+    "DREAM_catalog_B": 379549,
+    "layout_saving_B": 75838,
+    "catalog_saving_B": -228246,
+    "coding_saving_B": 0
+  }
+}

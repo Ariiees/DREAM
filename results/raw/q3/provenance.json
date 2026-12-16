@@ -1,0 +1,114 @@
+{
+  "commit": "a1545109a6d5d8ea096e9052984379adf0d1d5d5",
+  "command": "make q3 RECORDING=<id>",
+  "host": {
+    "cpu": "Intel Core i7-13700F",
+    "ram_GB": 64,
+    "os": "Ubuntu 22.04",
+    "kernel": "6.8.0-149",
+    "governor": "powersave",
+    "read_cores": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "build_core": 17,
+    "workers": 4,
+    "mcap": "1.3.1",
+    "crcs": true,
+    "HDD": {
+      "model": "WDC WD10SPZX-00Z10T0",
+      "firmware": "0214",
+      "filesystem": "XFS",
+      "usb_Mbps": 5000
+    },
+    "NVMe": {
+      "model": "WDC PC SN810",
+      "firmware": "61912524",
+      "capacity_GB": 512,
+      "filesystem": "ext4"
+    }
+  },
+  "start": null,
+  "end": null,
+  "scope": "Imported receipts. Start and end are null where no campaign-level timestamp was recorded.",
+  "input_sha256": {
+    "rellis": [
+      "d7f5797e3f007625d844a5a9fbc25ad42aaad69f792ab6598d80d68a6b4598d1",
+      "fa5db784b77756cd7f1bad7e2ee6b30dabdf4e36b9bad2ca304d2bf696a8e77f",
+      "4ebb33d334ca524ee3cd47d396238861476b119e13f6fae3adb3a2758ceadc9f",
+      "c6d77c5ddab12a823e33273c0fb43a127bddd7877985f774dc0ce285aba24ddd"
+    ],
+    "geode": [
+      "b49a42088ebe1cb71be0f75cc2b70e84dd688406168dbc5c2b0f0f8c7671c43c"
+    ],
+    "openloris-office": [
+      "d18e335a34dc25b6f26df911886bdefbeeeacd41620c0ea525fe0314ea9f7a65"
+    ],
+    "urbannav": [
+      "ce09a8eff1fd60b3adcccce155e902c3bb5b3a8f8eb35e8ad9058a2862e1b04f"
+    ],
+    "cmht": [
+      "b17897098ddffe4ad7523ce0135efa23e6e0a7635b54e039d1a2cf5d346a2c4a"
+    ],
+    "citrusfarm": [
+      "4c8cf85bd0ccf17b0eea9895c3f60d2ec37f2f6286960290c6e45ba6bdf2323f"
+    ],
+    "euroc": [
+      "6dc6192fac63dd0a05ba745548b41fe8cae14724168a98865a81d37e681bbc81"
+    ],
+    "narrowwide": [
+      "a5b84f2023932f46bce8dd59392f22263d02966969ce76244936cfb6133a6616"
+    ],
+    "tum-freiburg3-far": [
+      "4b98c2985c4cdd6290baf91c32850582f6735f4b4d861807cf978530379bbe1e"
+    ],
+    "minimal-circles": [
+      "3a5b3b75306a2bb6b486a50b62bdd5a8712a167827db8843fb3114c3a515c168"
+    ],
+    "ced": [
+      "086b427c4b8331f6b2d315c21a2203b26d2d73e6fbf66541e71ca0d242e13683"
+    ],
+    "livox": [
+      "3ba659a1defb95fcf9422103d75f6f3a286e2a2e8d51cb5eea684d8ccb9aef37"
+    ],
+    "hesai": [
+      "18b1d4a71bc6ac6ed0542ff60b2076c56e15b48f06cd84a2dccdca65434ea9db"
+    ]
+  },
+  "files": {
+    "axes.csv": {
+      "sha256": "d53dbed5263ed81a217caf851ce0bf9ce2f2c3583cf3bfd926cfc77292eb3965",
+      "upstream_sha256": [
+        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
+      ]
+    },
+    "ced-programs.json": {
+      "sha256": "97d88f1d40773614898b088da40503eec67fee0ac8dc80ac5499174add382c8f",
+      "upstream_sha256": [
+        "9ef30c766127ecf9257965d693c140ab52138f3ca3a3718f6b11746ee35c305e"
+      ]
+    },
+    "hesai-programs.json": {
+      "sha256": "5df8e4bc2d4be43a0a20722d66adb1b4625db6c9581ee6f3c0b3a02d9cf022a9",
+      "upstream_sha256": [
+        "b856b88e92f3e474c500280c8b00135b3f0b7a1fd6cff089cd51bdeab524860d",
+        "c285b4f0dce621236332af8ae15a5e47c65e729bc7b3fdf2d578fdd98f34c27b"
+      ]
+    },
+    "livox-programs.json": {
+      "sha256": "8e2c862e88eb6a6a1dda8b88863c88199a12954d11f338c4a6e6e5f651d3f4fd",
+      "upstream_sha256": [
+        "6205a6889df446a94c7d7c70cbd84e6cb90978dc3f0499efb5577d5257d6c358",
+        "fa15505b9d2752a0e9c020769f0e93f196893a1528f434e613f3d241bc95fe4c"
+      ]
+    },
+    "other-counts.json": {
+      "sha256": "e2c12fe72493180f060fc4f5245f643330dad716a855a8e65d38a258b2e133be",
+      "upstream_sha256": [
+        "afe0f97dec46f2a7e01681d34eb090b77d060aacf88212363f10501df211febf"
+      ]
+    }
+  }
+}

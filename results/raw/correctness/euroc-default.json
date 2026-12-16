@@ -1,0 +1,29 @@
+{
+  "ordered": {
+    "messages": 5824,
+    "returned_wire_B": 2102498944,
+    "ordered_sha256": "31261c2b05cd0fb7a867eff2312355ee7bf44f66571ffa324c0f69652667469d",
+    "source_intervals": 146,
+    "first_s": 0.3396383277140558,
+    "wall_s": 5.703161065001041,
+    "cpu_s": 21.803162782,
+    "read_B": 1064713171,
+    "physical_read_B": 0,
+    "rate": 25.516406978411972
+  },
+  "bytes": 1065855955,
+  "files": {
+    "0.bin": {
+      "bytes": 533778584,
+      "sha256": "d7b5cc989542b7dc2cbd2b3076c659b4455a53cf01efeb8d7b31b4c0bab7646b"
+    },
+    "1.bin": {
+      "bytes": 530934587,
+      "sha256": "829500fde78bcdb342a749b3dca03d6a00b4667a2f15795d9904d766fd0db7b4"
+    },
+    "catalog.sqlite": {
+      "bytes": 1142784,
+      "sha256": "67e8f370ae924ed750c1e2b7d6eb2c8944eb016d32e25cdb49c7f746e248763e"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "recording": "citrusfarm",
+  "arm": "default",
+  "status": "matched",
+  "messages": 1152,
+  "ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+  "published_ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 749751937,
+        "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+      },
+      "rebuilt": {
+        "bytes": 749751937,
+        "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 312975629,
+        "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+      },
+      "rebuilt": {
+        "bytes": 312975629,
+        "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 462762154,
+        "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+      },
+      "rebuilt": {
+        "bytes": 462762154,
+        "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 455423599,
+        "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+      },
+      "rebuilt": {
+        "bytes": 455423599,
+        "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 290816,
+        "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+      },
+      "rebuilt": {
+        "bytes": 290816,
+        "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/zed2i/zed_node/confidence/confidence_map": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 290
+    },
+    "/zed2i/zed_node/depth/depth_registered": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 288
+    },
+    "/zed2i/zed_node/left/image_rect_color": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 287
+    },
+    "/zed2i/zed_node/right/image_rect_color": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 287
+    }
+  },
+  "choices_sha256": "beba4d0e7f6ab8661a4bf57ac0a4947f9985feb7f61ea2b3712a68f1f233a126",
+  "write_verified": 1152,
+  "replay_verified": 1152,
+  "path": "citrusfarm/equivalence/default"
+}

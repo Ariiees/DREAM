@@ -1,0 +1,33 @@
+{
+  "bytes": 533854112,
+  "payload_B": 533779531,
+  "catalog_B": 74581,
+  "framing_B": 21297,
+  "native_B": {
+    "/d400/color/image_raw": 533758234
+  },
+  "encode_cpu_s": 442.526624908,
+  "recording": "OpenLORIS-office1-1",
+  "codec": "MCAP-Zstd19",
+  "topic_B": {
+    "/d400/color/image_raw": 533854112
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 533779531,
+      "sha256": "36e7e904656565a06ca7dfeefcdfd2dcc120108a5cf7ee9ea0e5ac0d67811de9"
+    },
+    "catalog.zst": {
+      "bytes": 74581,
+      "sha256": "40fcdd08588cec74ffbd0c156a8231d86f5ac3851b95b524f70085727daee0d1"
+    }
+  },
+  "verified_messages": 809,
+  "equal_time_positions": 0,
+  "chunks": 216,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 5.700091840000027,
+  "file_directory": "openloris-office/MCAP-Zstd19"
+}

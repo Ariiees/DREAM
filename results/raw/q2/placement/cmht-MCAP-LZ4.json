@@ -1,0 +1,19 @@
+{
+  "recording": "cmht",
+  "arm": "MCAP-LZ4",
+  "files": {
+    "control.mcap": {
+      "bytes": 1890259631,
+      "sha256": "087ce7a0294c59561f52463ae1e39811faab54256f85711904354a9eee2d8c5d"
+    },
+    "catalog.zst": {
+      "bytes": 354322,
+      "sha256": "aad0716ff67b8edac356ff13d9090156468f22c2ebc2d7ea28eadd6bebffcd65"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1890613953
+}

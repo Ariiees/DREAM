@@ -1,0 +1,43 @@
+{
+  "access_date": "2026-12-03",
+  "region": "US East (N. Virginia)",
+  "s3": {
+    "Standard": [
+      0.023,
+      0
+    ],
+    "Standard-IA": [
+      0.0125,
+      0.01
+    ],
+    "Glacier Instant": [
+      0.004,
+      0.03
+    ],
+    "units": [
+      "USD/GiB-month",
+      "USD/GiB retrieved"
+    ],
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "retrieval_url": "https://aws.amazon.com/blogs/storage/analyze-access-patterns-and-use-the-most-cost-effective-amazon-s3-storage-class/"
+  },
+  "hdd": {
+    "USD": 16364.07,
+    "raw_TB": 480,
+    "replicas": 3,
+    "lifetime_months": 60,
+    "source_year": 2016,
+    "description": "historical hardware bill for the whole pod; lifetime and replication are modeled assumptions; power, labor, network, spare capacity and replacement costs excluded",
+    "url": "https://www.backblaze.com/blog/open-source-data-storage-server/"
+  },
+  "ec2": {
+    "instance": "c5.large",
+    "vcpus": 2,
+    "physical_cores": 1,
+    "on_demand_USD_per_instance_hour": 0.085,
+    "spot_USD_per_instance_hour": 0.0243,
+    "spot_basis": "lowest posted AZ quote in DoiT's us-east-1 table as accessed; scenario, not an availability guarantee",
+    "url": "https://www.doit.com/compute/compute/aws/us-east-1/c5.large",
+    "cpu_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html"
+  }
+}

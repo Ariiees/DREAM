@@ -1,0 +1,37 @@
+{
+  "ordered": {
+    "messages": 1152,
+    "returned_wire_B": 4246817183,
+    "ordered_sha256": "53c849426f3fb984561029a58b22fc6d5cb08ab1bc75ae0a7bbd77d866676eac",
+    "source_intervals": 29,
+    "first_s": 0.05700493324548006,
+    "wall_s": 6.080721331294626,
+    "cpu_s": 21.878295516999998,
+    "read_B": 1980913319,
+    "physical_read_B": 1638400,
+    "rate": 4.74912914745456
+  },
+  "bytes": 1981204135,
+  "files": {
+    "0.bin": {
+      "bytes": 749751937,
+      "sha256": "b0602a2ec6b2fdf0978e6d33cd817da2fbf3fe32d5087d628f843edd4803befa"
+    },
+    "1.bin": {
+      "bytes": 312975629,
+      "sha256": "1c44640cd9843049b961783e52ae86c145efdf8be04fc139165c9d8a9f70baac"
+    },
+    "2.bin": {
+      "bytes": 462762154,
+      "sha256": "8680a0e0a444e9255301403fb04dc2ce9fa531657efd7bcc985b64b6b1ea4959"
+    },
+    "3.bin": {
+      "bytes": 455423599,
+      "sha256": "619f8e19a25a94d471b2ab9b22b033db6324402d34f545569b8d206222d9e7ab"
+    },
+    "catalog.sqlite": {
+      "bytes": 290816,
+      "sha256": "e74bbbcabf4319317d7e9942bb3bbaad5d48b0d909ce7ec74b7f9121a05f7948"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "cmht",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 4555,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/cmht/MCAP-LZ4",
+  "deliveries.json": "5a6a2bfd8a7101c0540d23c7c28ffd6d8074e3b011e4ed608fbbc013bce176c0",
+  "syscalls": "c9e092f6e999cf939f07f73a21ac34c9e70ad8fd094fc45b774d341bc544fd98",
+  "accesses.jsonl": "023cc4e0ceb2e7a839157692764bee9051a7ee2d964efd332a2741e35460013c",
+  "summary.json": "34e0c75bdb92ba9fc29e8ff0e11b8e29de5b7a114acf2be03b644fe50f35fff7"
+}

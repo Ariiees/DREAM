@@ -1,6 +1,6 @@
 """Exercise exact typed-array adapters on tiny image, depth and padded point records."""
 import numpy as np
-from baselines.codecs import sensor
+from baselines.best_per_topic.codecs import sensor
 
 def check(wire, layout):
     for mode in sensor.options(layout):

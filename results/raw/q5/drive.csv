@@ -1,0 +1,10 @@
+topic,messages,original_B,expected,F_chosen,F_fit_groups,F_total_groups,F_B,S_B,Best_B,MCAP_B,SHA_pass,exact_messages,F_fitted_scans,F_refits,duration_s,ordered_sha256
+/camera101/pylon_ros2_camera_node/camera_info,5984,2154240,Small-message chunks,chunk (5984),0,601,1031666,1031502,428097,770251,True,5984,,,,
+/camera101/pylon_ros2_camera_node/image_raw,5984,27574631040,Keep delivered values,packed YUV permutation (5984),601,601,12630505821,10362971177,10624958969,18062696891,True,5984,,,,
+/camera102/pylon_ros2_camera_node/camera_info,6000,2208000,Small-message chunks,chunk (6000),0,601,1034319,1034155,427311,773983,True,6000,,,,
+/camera102/pylon_ros2_camera_node/image_raw,6000,27648384000,Keep delivered values,packed YUV permutation (6000),601,601,13117049491,10842790661,11102030068,18713681655,True,6000,,,,
+/lidar_points,6001,35949590600,Fit projection,projection (6001),600,600,3005992826,2738443441,8064882467,8928818031,True,6001,6001,0,,
+/novatel/oem7/fix,30005,4080680,Small-message chunks,chunk (30005),0,601,5353482,5352663,1880964,3825580,True,30005,,,,
+/novatel/oem7/imu/data,60012,19443888,Small-message chunks,chunk (60012),0,601,13588184,13586545,6496752,10531184,True,60012,,,,
+/vehicle/steering_report,29956,1437888,Small-message chunks,chunk (29956),0,601,5082398,5081579,1597726,3553647,True,29956,,,,
+TOTAL,149942,91201930336,,,1802,4807,28779638187,23970291723,29802702354,45724651222,True,149942,,,600.088272263,dc5fccbece1724e64e7d26f60fb39dcf8c63567879561cc4f1340ed750d14023

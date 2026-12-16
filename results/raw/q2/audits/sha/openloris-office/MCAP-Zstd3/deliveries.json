@@ -1,0 +1,13 @@
+[
+  {
+    "key": "openloris-office/first/0",
+    "name": "openloris-office",
+    "pattern": "first",
+    "arm": "MCAP-Zstd3",
+    "messages": 1,
+    "returned_B": 1221171,
+    "tied_positions": 0,
+    "equal_time_changes": [],
+    "arrival_sha256": "fded2769f72f474ab6f4a0c71b46b318870c789f57a8673739f8929121a7fd0e"
+  }
+]

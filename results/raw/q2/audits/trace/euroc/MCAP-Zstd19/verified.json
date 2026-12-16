@@ -1,0 +1,13 @@
+{
+  "name": "euroc",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/euroc/MCAP-Zstd19",
+  "deliveries.json": "73c1868d9c5a1e009277fb51935ed38ada047b33e17d5201b33f2c21dd882f48",
+  "syscalls": "75dcd13ef08d9e8357ee2e671956c457e0a7abe04ca666640365436d370a6ee8",
+  "accesses.jsonl": "9455318e6ba667e7e57af3e1ddb86812ad66f4ed944a7c559acdee3312f2b241",
+  "summary.json": "a9b7d59899d70d95e2ad627a35c22152924397d941574e52429468b3fdf2d567"
+}

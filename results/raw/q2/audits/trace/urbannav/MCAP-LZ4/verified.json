@@ -1,0 +1,13 @@
+{
+  "name": "urbannav",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 115840,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/urbannav/MCAP-LZ4",
+  "deliveries.json": "7f03e71cfa2fcd18c446e29e1811c264ba276c5ab4e5e1d7a7d455f26111da9a",
+  "syscalls": "c7603c77d341b240d13a173c518e0ad95ace927e122cd63bb816d6bc73eed672",
+  "accesses.jsonl": "41344c3fc282c7596795679f61cd7cd7141e6e410bcea95f7ddc5f784fff58dc",
+  "summary.json": "6ea6ad57f477723dcd5381edaf1592ac50734f30de152aeacb04904b933a8677"
+}

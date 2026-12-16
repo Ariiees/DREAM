@@ -1,0 +1,78 @@
+{
+  "programs": {
+    "4": {
+      "mode": "zstd"
+    },
+    "2": {
+      "mode": "zstd"
+    },
+    "3": {
+      "mode": "renderer",
+      "program": {
+        "family": "grid",
+        "ir": [
+          {
+            "op": "cast",
+            "dtype": "|u1"
+          }
+        ],
+        "ops": [
+          "cast"
+        ],
+        "desc": "direct FFV1 image",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "direct": true,
+        "coders": [
+          "zstd3"
+        ]
+      }
+    },
+    "0": {
+      "mode": "zstd"
+    },
+    "1": {
+      "mode": "renderer",
+      "program": {
+        "family": "image_state",
+        "shape": [
+          480,
+          640,
+          1,
+          "<f4"
+        ],
+        "variant": "lookup",
+        "ops": [
+          "lookup",
+          "cast"
+        ],
+        "ir": [
+          {
+            "op": "lookup"
+          },
+          {
+            "op": "cast"
+          }
+        ],
+        "desc": "per-image bit-pattern table and rank plane",
+        "state_plane_coders": [
+          "med"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "4": 0.05,
+    "2": 0.05,
+    "3": 0.05,
+    "0": 0.05,
+    "1": 0.05
+  },
+  "direct_formats": {
+    "1": "per-message Zstd19",
+    "3": "per-message Zstd19"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "openloris-office",
+  "arm": "MCAP-Zstd3",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/openloris-office/MCAP-Zstd3",
+  "deliveries.json": "e1af67b96934abd152f3e615837b782b31c549cb98d0de7a2f071de78fdb2278",
+  "syscalls": "4b575dee90a9f1d338ba2e8878b6702bf8e4622287b58461286f066caf059c6d",
+  "accesses.jsonl": "1d8557cf4120588d7fdfc42fae5c824a7bf1d8bcf72564b4a0e43696e00f984c",
+  "summary.json": "f2b2f06182d061a552105293f0c994d766cbceb81d2caeb0125187c596faa1ad"
+}

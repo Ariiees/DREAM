@@ -1,0 +1,74 @@
+{
+  "0.bin": {
+    "bytes": 992362814,
+    "sha256": "9f03b91f8012c71fe562bc98aed9662a2b2cbcfc0e1efc5dcba0162f2efed29b"
+  },
+  "1.bin": {
+    "bytes": 121937925,
+    "sha256": "b7e2d49c80050a4b51924f6617f71e6bf4caf510062bb3cc9f67315e8e5f5c5d"
+  },
+  "10.bin": {
+    "bytes": 60733,
+    "sha256": "65aed6572c03f213ace96da5339a113e7c83b8f8042a4f18f1a0c3c4253d2902"
+  },
+  "11.bin": {
+    "bytes": 6087174,
+    "sha256": "ed99b8cf7af85a483c3f26ef9b142440a1dfb234996bc55044941d9d42134993"
+  },
+  "12.bin": {
+    "bytes": 1009671,
+    "sha256": "8afe1122d6b80f4884475dc2debbe704197995929f3a7c6f03c8af03c939b0e6"
+  },
+  "13.bin": {
+    "bytes": 58182,
+    "sha256": "fe45ea77dd646f27264226a1a66136117a20a2b5dca1eb9c94e4eb2a1b8f8b2b"
+  },
+  "14.bin": {
+    "bytes": 875934,
+    "sha256": "af7742460086f173014434c4b0632edaa7cd61ec79fa1162475a7f8813d06551"
+  },
+  "15.bin": {
+    "bytes": 745088,
+    "sha256": "22a654d1900d22c9e7b6c40c7f7cd732cca1e0ff9b028ced3ab510c50f119d4a"
+  },
+  "16.bin": {
+    "bytes": 226897,
+    "sha256": "f31ff1800239602b3257aedab6b59310798f029f9c81af4b4e4e484cc89c32f6"
+  },
+  "2.bin": {
+    "bytes": 62193433,
+    "sha256": "c32bd837d9618775d11508201d424e5f626d737e0104156c1c74908127f25983"
+  },
+  "3.bin": {
+    "bytes": 58565472,
+    "sha256": "2712432ffa55368f40ad2134956812346009d348a5732747f53b8834f3005273"
+  },
+  "4.bin": {
+    "bytes": 1695458283,
+    "sha256": "1ae79e1eeca26226062d823feafe1184e38dc7d8aa442f6a89d20ed5b322281a"
+  },
+  "5.bin": {
+    "bytes": 1648869092,
+    "sha256": "5855289afbb9a071f1730359d5887b8e1308d1fd07ed63a911c0c67e8c667aa9"
+  },
+  "6.bin": {
+    "bytes": 2817251217,
+    "sha256": "1c520fe154bd42fb708457ec5a10139921d3972421a4c8ebd3d7d39f50808a92"
+  },
+  "7.bin": {
+    "bytes": 579994,
+    "sha256": "fb4db8e65a01ee18910419250e5ea15df4d11f11dad14f7c481029e12897c03a"
+  },
+  "8.bin": {
+    "bytes": 326842,
+    "sha256": "9e249017676ab7b06d67b89f8f0842a1f6a03e0a92ebbd6a64cc27bfa28c452d"
+  },
+  "9.bin": {
+    "bytes": 60731,
+    "sha256": "7d371765a4d3822797168b08e53f4b46cf79c9dceb0124c88663e7080c47d7d7"
+  },
+  "catalog.sqlite": {
+    "bytes": 16003072,
+    "sha256": "ac28afcf261d3a471ff6184425479c946ea48222bd22ea9c94215f1670c2bcfa"
+  }
+}

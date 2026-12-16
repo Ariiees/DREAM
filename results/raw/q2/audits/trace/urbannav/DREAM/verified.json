@@ -1,0 +1,13 @@
+{
+  "name": "urbannav",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 115840,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/urbannav/DREAM",
+  "deliveries.json": "69b7338b55e289c8c96c21279129e6b852fb1da2e6c288fe3aa844f6841f7bf9",
+  "syscalls": "f2692ded6be1ff0f8beaba9b7f4faba57f08306ac6071edaa4d096912fc50432",
+  "accesses.jsonl": "b53a299c19d4743edc233890450d9e3cb578d2855a359ed9b32c247c8ee5241f",
+  "summary.json": "a79013ec5418052e931611aa603959f1c14ddba547cf722c9352c7addef15280"
+}

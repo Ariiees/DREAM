@@ -1,0 +1,19 @@
+{
+  "recording": "euroc",
+  "arm": "MCAP-Zstd3",
+  "files": {
+    "control.mcap": {
+      "bytes": 1650459036,
+      "sha256": "fc712a1652de0f0f14f3d02b300d8153dfe435fa0b6eb2a016ee967f35f211ba"
+    },
+    "catalog.zst": {
+      "bytes": 413203,
+      "sha256": "2a268b7787b979b122c153e17d1c03a49cd2b20901e7cc8737856635d3425479"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 1650872239
+}

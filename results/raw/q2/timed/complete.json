@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "label": "pilot",
+      "folder": "1797409851238019472-pilot-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 120,
+      "ratios": {
+        "MCAP-Zstd3": 0.987335253931138,
+        "DREAM": 1.0022677922166838
+      },
+      "start": "2026-12-16T08:30:59.924276+00:00",
+      "finish": "2026-12-16T08:35:02.568869+00:00",
+      "sha256": "988b6f0e03ef2ef3658d81c3cd1dfb9709fd1885ac202f5fc6f1fb12cdf94a13"
+    },
+    {
+      "label": "HDD",
+      "folder": "1797410104888871996-HDD-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 4260,
+      "ratios": null,
+      "start": "2026-12-16T08:35:13.697749+00:00",
+      "finish": "2026-12-16T11:22:47.249974+00:00",
+      "sha256": "32f968146bf7e484c09a981d2e2747183ba5f317d1480987f4c41972fc0d32fb"
+    },
+    {
+      "label": "HDD-agreement",
+      "folder": "1797420169602718165-HDD-agreement-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 426,
+      "ratios": null,
+      "start": "2026-12-16T11:22:58.333542+00:00",
+      "finish": "2026-12-16T11:40:36.090419+00:00",
+      "sha256": "066ec07dc98070e755848a24f96f586cb80c5abd2550dd440210431bfad80c2b"
+    },
+    {
+      "label": "NVMe",
+      "folder": "1797433462471025918-NVMe-0",
+      "size": 0,
+      "flagged": true,
+      "ratios": null,
+      "start": "2026-12-16T15:04:37.120945+00:00",
+      "finish": "2026-12-16T15:22:04.281324+00:00",
+      "trials": 4260,
+      "sha256": "d93af38ec15ad4b8876c9716b049f4ba5de87b3de57f8df32b78bdcfa409a355"
+    },
+    {
+      "label": "NVMe-agreement",
+      "folder": "1797434526710763440-NVMe-agreement-0",
+      "size": 0,
+      "flagged": true,
+      "ratios": null,
+      "start": "2026-12-16T15:22:21.330786+00:00",
+      "finish": "2026-12-16T15:24:29.240014+00:00",
+      "trials": 426,
+      "sha256": "684087562fda310f7743501a2e1894a3549ffd2fe032808595be10d4246760c4"
+    },
+    {
+      "label": "memory",
+      "folder": "1797435030562995402-memory-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:30:45.603900+00:00",
+      "finish": "2026-12-16T15:35:03.890421+00:00",
+      "trials": 40,
+      "sha256": "990ee05bf005b15d0789b6d9ff2ddd2ba25dad8fd0b6801587a7d968e826a859"
+    },
+    {
+      "label": "NVMe",
+      "folder": "1797435306235527349-NVMe-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:35:20.867157+00:00",
+      "finish": "2026-12-16T15:52:47.377584+00:00",
+      "trials": 4260,
+      "sha256": "2633a0aa3e9daf8b10322f1acf0a863fa0194e65e20daab58b376fd492478146"
+    },
+    {
+      "label": "NVMe-agreement",
+      "folder": "1797436369816633012-NVMe-agreement-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:53:04.496299+00:00",
+      "finish": "2026-12-16T15:55:12.875706+00:00",
+      "trials": 426,
+      "sha256": "c3836998c327decec2ef44cb60da6d4c268828d6916bec017029ddaf5f703def"
+    }
+  ],
+  "used": [
+    {
+      "label": "pilot",
+      "folder": "1797409851238019472-pilot-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 120,
+      "ratios": {
+        "MCAP-Zstd3": 0.987335253931138,
+        "DREAM": 1.0022677922166838
+      },
+      "start": "2026-12-16T08:30:59.924276+00:00",
+      "finish": "2026-12-16T08:35:02.568869+00:00",
+      "sha256": "988b6f0e03ef2ef3658d81c3cd1dfb9709fd1885ac202f5fc6f1fb12cdf94a13"
+    },
+    {
+      "label": "HDD",
+      "folder": "1797410104888871996-HDD-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 4260,
+      "ratios": null,
+      "start": "2026-12-16T08:35:13.697749+00:00",
+      "finish": "2026-12-16T11:22:47.249974+00:00",
+      "sha256": "32f968146bf7e484c09a981d2e2747183ba5f317d1480987f4c41972fc0d32fb"
+    },
+    {
+      "label": "HDD-agreement",
+      "folder": "1797420169602718165-HDD-agreement-192",
+      "size": 192,
+      "flagged": false,
+      "trials": 426,
+      "ratios": null,
+      "start": "2026-12-16T11:22:58.333542+00:00",
+      "finish": "2026-12-16T11:40:36.090419+00:00",
+      "sha256": "066ec07dc98070e755848a24f96f586cb80c5abd2550dd440210431bfad80c2b"
+    },
+    {
+      "label": "NVMe",
+      "folder": "1797435306235527349-NVMe-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:35:20.867157+00:00",
+      "finish": "2026-12-16T15:52:47.377584+00:00",
+      "trials": 4260,
+      "sha256": "2633a0aa3e9daf8b10322f1acf0a863fa0194e65e20daab58b376fd492478146"
+    },
+    {
+      "label": "NVMe-agreement",
+      "folder": "1797436369816633012-NVMe-agreement-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:53:04.496299+00:00",
+      "finish": "2026-12-16T15:55:12.875706+00:00",
+      "trials": 426,
+      "sha256": "c3836998c327decec2ef44cb60da6d4c268828d6916bec017029ddaf5f703def"
+    },
+    {
+      "label": "memory",
+      "folder": "1797435030562995402-memory-0",
+      "size": 0,
+      "flagged": false,
+      "ratios": null,
+      "start": "2026-12-16T15:30:45.603900+00:00",
+      "finish": "2026-12-16T15:35:03.890421+00:00",
+      "trials": 40,
+      "sha256": "990ee05bf005b15d0789b6d9ff2ddd2ba25dad8fd0b6801587a7d968e826a859"
+    }
+  ],
+  "purge_MiB": 192,
+  "dry": false
+}

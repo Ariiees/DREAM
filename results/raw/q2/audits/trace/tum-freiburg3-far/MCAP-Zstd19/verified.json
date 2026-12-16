@@ -1,0 +1,13 @@
+{
+  "name": "tum-freiburg3-far",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/tum-freiburg3-far/MCAP-Zstd19",
+  "deliveries.json": "de5c723e5768aecfb85722ed94eb62f44a559d9c6d210822f6977d6f45a0dc89",
+  "syscalls": "7a97e124ac179865fb3fd3d219fb8c359934b4941758036ce8d34f797e16a9f7",
+  "accesses.jsonl": "43529df7703693625cec2661a03bc16eb45f345bcd02b71164c6b3e712d7f9fd",
+  "summary.json": "1137f0e0177a744a44655872d7049e9ad34c505b60acfbc6efac49dda94ea5f8"
+}

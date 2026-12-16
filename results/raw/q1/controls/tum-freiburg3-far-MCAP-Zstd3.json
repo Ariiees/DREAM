@@ -1,0 +1,42 @@
+{
+  "bytes": 324118842,
+  "payload_B": 323841261,
+  "catalog_B": 277581,
+  "framing_B": 35756,
+  "native_B": {
+    "/tf": 169592,
+    "/camera/rgb/camera_info": 19250,
+    "/camera/rgb/image_color": 291932092,
+    "/camera/depth/camera_info": 18735,
+    "/camera/depth/image": 31665836
+  },
+  "encode_cpu_s": 39.592078239999864,
+  "recording": "Freiburg3-far",
+  "codec": "MCAP-Zstd3",
+  "topic_B": {
+    "/camera/depth/camera_info": 53779,
+    "/camera/depth/image": 31700880,
+    "/camera/rgb/camera_info": 55516,
+    "/camera/rgb/image_color": 291968282,
+    "/tf": 340385
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 323841261,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    "catalog.zst": {
+      "bytes": 277581,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    }
+  },
+  "sealed_match": true,
+  "verified_messages": 4104,
+  "equal_time_positions": 0,
+  "chunks": 267,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 3.4589914119997047,
+  "file_directory": "tum-freiburg3-far/MCAP-Zstd3"
+}

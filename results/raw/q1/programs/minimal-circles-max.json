@@ -1,0 +1,35 @@
+{
+  "programs": {
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "grid",
+        "ir": [
+          {
+            "op": "cast",
+            "dtype": "|u1"
+          }
+        ],
+        "ops": [
+          "cast"
+        ],
+        "desc": "direct FFV1 image",
+        "shape": [
+          720,
+          1280,
+          3
+        ],
+        "direct": true,
+        "coders": [
+          "ffv1"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "0": 0.05
+  },
+  "direct_formats": {
+    "0": "JPEG-XL/default"
+  }
+}

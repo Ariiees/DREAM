@@ -1,0 +1,13 @@
+[
+  {
+    "key": "minimal-circles/first/0",
+    "name": "minimal-circles",
+    "pattern": "first",
+    "arm": "MCAP-Zstd3",
+    "messages": 1,
+    "returned_B": 2764867,
+    "tied_positions": 0,
+    "equal_time_changes": [],
+    "arrival_sha256": "bab1322d46b9af7cb7d96e740ff003ac56e0f59e80588a64cca8c356ad5f439e"
+  }
+]

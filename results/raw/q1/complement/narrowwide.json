@@ -1,0 +1,55 @@
+{
+  "/camera/color/image_raw/compressed": {
+    "plain_B": 409168096,
+    "payload_B": 409168096,
+    "messages": 12080,
+    "records": {
+      "literal Zstd3": 12080
+    },
+    "coder_savings_B": {
+      "literal Zstd3": 0
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 404107371,
+    "DREAM_B": 411144189,
+    "MCAP_catalog_B": 851740,
+    "DREAM_catalog_B": 1976093,
+    "layout_saving_B": -5912465,
+    "catalog_saving_B": -1124353,
+    "coding_saving_B": 0
+  },
+  "/camera/color/camera_info": {
+    "plain_B": 148054,
+    "payload_B": 148054,
+    "messages": 12080,
+    "records": {
+      "Zstd3 chunks": 403
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 1328422,
+    "DREAM_B": 2124147,
+    "MCAP_catalog_B": 851739,
+    "DREAM_catalog_B": 1976093,
+    "layout_saving_B": 328629,
+    "catalog_saving_B": -1124354,
+    "coding_saving_B": 0
+  },
+  "/vectornav/IMU": {
+    "plain_B": 5490104,
+    "payload_B": 5490104,
+    "messages": 80590,
+    "records": {
+      "Zstd3 chunks": 403
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 13214610,
+    "DREAM_B": 18673328,
+    "MCAP_catalog_B": 5682259,
+    "DREAM_catalog_B": 13183224,
+    "layout_saving_B": 2042247,
+    "catalog_saving_B": -7500965,
+    "coding_saving_B": 0
+  }
+}

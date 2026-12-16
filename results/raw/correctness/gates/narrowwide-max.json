@@ -1,0 +1,105 @@
+{
+  "recording": "narrowwide",
+  "arm": "max",
+  "status": "matched",
+  "messages": 108745,
+  "ordered_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812",
+  "published_ordered_sha256": "4d01500063bf7182d27634d5481e1f061a71f9255d320af9557f91c0aa17d812",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 534539177,
+        "sha256": "7796974da96ce40d37fb0fcf0c1b0a5ea56785da6abcd123043cd99ccffcb57e"
+      },
+      "rebuilt": {
+        "bytes": 534539177,
+        "sha256": "7796974da96ce40d37fb0fcf0c1b0a5ea56785da6abcd123043cd99ccffcb57e"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 409168096,
+        "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+      },
+      "rebuilt": {
+        "bytes": 409168096,
+        "sha256": "7e2a7951f1d8e1a078be9ba9a318324363d7a18ce981eeb908d60f6cd994e8ae"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 148054,
+        "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+      },
+      "rebuilt": {
+        "bytes": 148054,
+        "sha256": "503204dc53576d4407b6b3ee6169b5506e2f8feefa1e904943dc3e227b5df843"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 5490104,
+        "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+      },
+      "rebuilt": {
+        "bytes": 5490104,
+        "sha256": "4546895245ae981c22ba5d0a9340d2c90541bf4195bd5cf9212882439aeeac97"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 17788928,
+        "sha256": "e65cf53f1c52337a2f128a934a6850b8748f4a25488947c004ac2df377b71dfc"
+      },
+      "rebuilt": {
+        "bytes": 17788928,
+        "sha256": "e65cf53f1c52337a2f128a934a6850b8748f4a25488947c004ac2df377b71dfc"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/velodyne_points": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [
+        0
+      ],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 3995
+    },
+    "/camera/color/image_raw/compressed": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 12080
+    },
+    "/camera/color/camera_info": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 12080
+    },
+    "/vectornav/IMU": {
+      "storage_mode": "zstd",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 80590
+    }
+  },
+  "choices_sha256": "7124a57bb8a2e9c95b72eba90affc8067d282024265feb56d8fa21c237d5d79f",
+  "write_verified": 108745,
+  "replay_verified": 108745,
+  "path": "narrowwide/equivalence/max"
+}

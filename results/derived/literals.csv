@@ -1,0 +1,444 @@
+section,line,quantity,printed,unrounded,expected,rule,source,status
+00-abstract,3,W3 HDD,1.68,1.6810946913519496,1.68,round,q2,match
+00-abstract,3,W3 NVMe,2.22,2.2196260285210077,2.22,round,q2,match
+01-introduction,32,W3 HDD,1.68,1.6810946913519496,1.68,round,q2,match
+01-introduction,32,W3 NVMe,2.22,2.2196260285210077,2.22,round,q2,match
+00-abstract,3,Approximate rendered share,half,0.5605676998899521,half,about half,q1,match
+01-introduction,24,Approximate rendered share,half,0.5605676998899521,half,about half,q1,match
+01-introduction,32,Approximate rendered share,half,0.5605676998899521,half,about half,q1,match
+09-conclusion,3,Approximate rendered share,half,0.5605676998899521,half,about half,q1,match
+06-evaluation,54,Approximate rendered share,half,0.5605676998899521,half,about half,q1,match
+01-introduction,24,Mean cloud MB,6.3,6.291671,6.3,round,q1,match
+01-introduction,24,Mean Max MB,0.48,0.48166082338670546,0.48,round,q1,match
+01-introduction,14,RELLIS messages,"2,061",2061,2061,round,q1,match
+01-introduction,28,RELLIS messages,"2,061",2061,2061,round,q1,match
+01-introduction,32,Drive scans,"6,001",6001,6001,round,q5,match
+06-evaluation,17,Public topics,57,57,57,round,q1,match
+06-evaluation,17,Public recordings,ten,True,ten,test,q1,match
+06-evaluation,24,UrbanNav clouds,2,2,2,round,q1,match
+06-evaluation,24,UrbanNav colour,2,2,2,round,q1,match
+06-evaluation,38,RAM GB,64,64,64,round,q2,match
+06-evaluation,38,USB Gbit/s,5,5.0,5,round,q2,match
+06-evaluation,38,NVMe GB,512,512,512,round,q2,match
+06-evaluation,38,Host i7-13700F,i7-13700F,True,i7-13700F,test,q2,match
+06-evaluation,38,Host 22.04,22.04,True,22.04,test,q2,match
+06-evaluation,38,Host 6.8,6.8,True,6.8,test,q2,match
+06-evaluation,38,Host SN810,SN810,True,SN810,test,q2,match
+06-evaluation,38,Host XFS,XFS,True,XFS,test,q2,match
+06-evaluation,38,Host ext4,ext4,True,ext4,test,q2,match
+06-evaluation,40,Purge MiB,192,192,192,round,q2,match
+06-evaluation,40,W3 anchors per recording,100,100,100,round,q2,match
+06-evaluation,40,W4 anchors per recording,100,100,100,round,q2,match
+06-evaluation,40,HDD agreement maximum median percent,13,12.994404534544918,13,round,q2,match
+06-evaluation,40,HDD strict agreement upper bound (%),13,12.994404534544918,<= 13,<=,q2,match
+06-evaluation,40,NVMe agreement maximum median percent,4,4.181776732736502,4,round,q2,match
+06-evaluation,40,NVMe strict agreement upper bound (%),4,4.181776732736502,<= 4,<=,q2,difference
+06-evaluation,40,Protocol four,four,True,four,test,q2,match
+06-evaluation,40,Protocol once,once,True,once,test,q2,match
+06-evaluation,40,Protocol tenth,tenth,True,tenth,test,q2,match
+06-evaluation,42,Zstd compression level,3,3,3,round,q1,match
+06-evaluation,42,Zstd compression level,19,19,19,round,q1,match
+06-evaluation,42,MCAP chunk target MiB,4,True,4,test,q1,match
+06-evaluation,46,Digest width,256,256,256,round,q5,match
+06-evaluation,42,MCAP-Zstd19 absolute layout change below 0.3%,0.3,0.2990989737041483,< 0.3,<,q1,match
+06-evaluation,42,"MCAP-Zstd19 signed layout change, appendix (%)",0.3,0.2990989737041483,0.3,round,q1,match
+06-evaluation,42,MCAP-LZ4 absolute layout change below 0.3%,0.3,0.043120648494388014,< 0.3,<,q1,match
+06-evaluation,42,"MCAP-LZ4 signed layout change, appendix (%)",-0.04,-0.043120648494388014,-0.04,round,q1,match
+06-evaluation,42,DREAM catalogs MB,76,75.608064,76,round,q2,match
+06-evaluation,46,Drive exact messages,"149,942",149942,149942,round,q5,match
+06-evaluation,50,Complement topics,47,47,47,round,q1,match
+06-evaluation,55,MCAP,16.8,16.833022097,16.8,round,q1,match
+06-evaluation,55,Fast,7.8,7.755808189,7.8,round,q1,match
+06-evaluation,55,ZstdNineteen,14.1,14.069659857,14.1,round,q1,match
+06-evaluation,55,Best,10.3,10.33586513,10.3,round,q1,match
+06-evaluation,55,Size,6.6,6.56942382,6.6,round,q1,match
+06-evaluation,55,"Fitting off, relative difference (%)",0.1,0.012859436373080513,<= 0.1,<=,q3,match
+06-evaluation,55,Fitted/direct minimum,0.39,0.3944002010359066,0.39,round,q3,match
+06-evaluation,55,Fitted/direct maximum,0.96,0.9623999947080067,0.96,round,q3,match
+06-evaluation,55,Default/Zstd3 without RELLIS,0.52,0.5198042520825387,0.52,round,q1,match
+06-evaluation,55,Max/Best without RELLIS,0.71,0.7131612578858912,0.71,round,q1,match
+06-evaluation,57,Freiburg3/Zstd19,1.03,1.0323587400720886,1.03,round,q1,match
+06-evaluation,57,Other minimum,0.34,0.33737000744888057,0.34,round,q1,match
+06-evaluation,57,Other maximum,0.80,0.8017062083926373,0.80,round,q1,match
+06-evaluation,57,Cloud planes minimum,0.15,0.1510365052463805,0.15,round,q1,match
+06-evaluation,57,Cloud planes maximum,0.56,0.5568197663695551,0.56,round,q1,match
+06-evaluation,57,Map bytes minimum,0.75,0.7515438101659128,0.75,round,q1,match
+06-evaluation,57,Map bytes maximum,0.80,0.799190322650313,0.80,round,q1,match
+06-evaluation,57,Map X lower bound,1.14,1.142699236841799,>= 1.14,>=,q3,match
+06-evaluation,57,GEODE points exact words (%),49,48.8646514527297,49,round,q3,match
+06-evaluation,57,GEODE points Max/Best,0.82,0.8166882071498697,0.82,round,q1,match
+06-evaluation,57,RELLIS points exact words (%),82,81.91955161676927,82,round,q3,match
+06-evaluation,57,RELLIS points Max/Best,0.39,0.3945331590411027,0.39,round,q1,match
+06-evaluation,57,UrbanNav right exact words (%),15,15.139696776005932,15,round,q3,match
+06-evaluation,57,UrbanNav right Max/Best,0.69,0.6870755333942301,0.69,round,q1,match
+06-evaluation,57,UrbanNav main exact words (%),21,21.149588554075237,21,round,q3,match
+06-evaluation,57,UrbanNav main Max/Best,0.64,0.6440783088205458,0.64,round,q1,match
+06-evaluation,57,Coded XOR GB,2.1,2.134175963,2.1,round,q1,match
+06-evaluation,65,Direct records,400,400,400,round,q1,match
+06-evaluation,65,Frames,459,459,459,round,q1,match
+06-evaluation,73,Selective count,"2,070",2070,2070,round,q2,match
+06-evaluation,73,Pooled paired median,2.15,2.1507606871972755,2.15,round,q2,match
+06-evaluation,73,DREAM no slower,"1,868",1868,1868,round,q2,match
+06-evaluation,73,W3 MCAP-Zstd3 HDD,1.68,1.6810946913519496,1.68,round,q2,match
+06-evaluation,73,W3 MCAP-Zstd3 NVMe,2.22,2.2196260285210077,2.22,round,q2,match
+06-evaluation,73,W3 MCAP-Zstd19 HDD,1.49,1.4926772433053217,1.49,round,q2,match
+06-evaluation,73,W3 MCAP-Zstd19 NVMe,2.28,2.2827693434128555,2.28,round,q2,match
+06-evaluation,73,W4 MCAP-Zstd3 HDD,1.92,1.9165126209666674,1.92,round,q2,match
+06-evaluation,73,W4 MCAP-Zstd3 NVMe,2.42,2.4163885497191195,2.42,round,q2,match
+06-evaluation,73,W1 MCAP-Zstd3 HDD,1.81,1.8128903675349228,1.81,round,q2,match
+06-evaluation,73,W1 MCAP-Zstd3 NVMe,1.89,1.8851233536621341,1.89,round,q2,match
+06-evaluation,73,W2 MCAP-Zstd3 HDD,1.53,1.5274979855448687,1.53,round,q2,match
+06-evaluation,73,W2 MCAP-Zstd3 NVMe,2.60,2.5950259588647486,2.60,round,q2,match
+06-evaluation,73,HDD W3 first ms DREAM,23,23.16802150744479,23,round,q2,match
+06-evaluation,73,HDD W3 first ms MCAP-Zstd3,71,70.9578380046878,71,round,q2,match
+06-evaluation,73,NVMe W3 first ms DREAM,1.1,1.1220334999961779,1.1,round,q2,match
+06-evaluation,73,NVMe W3 first ms MCAP-Zstd3,10.7,10.697790494305082,10.7,round,q2,match
+06-evaluation,73,HDD W3 physical MB DREAM,1.5,1.533952,1.5,round,q2,match
+06-evaluation,73,HDD W3 physical MB MCAP-Zstd3,6.0,6.017024,6.0,round,q2,match
+06-evaluation,73,R squared HDD,0.96,0.9642389574652842,0.96,round,q2,match
+06-evaluation,73,R squared NVMe,0.90,0.9029847895830262,0.90,round,q2,match
+06-evaluation,73,UrbanNav HDD W3,0.96,0.9571919900672515,0.96,round,q2,match
+06-evaluation,73,UrbanNav HDD W4,0.83,0.8342728485046937,0.83,round,q2,match
+06-evaluation,73,UrbanNav NVMe W3,1.14,1.1409500756727873,1.14,round,q2,match
+06-evaluation,73,UrbanNav NVMe W4,2.13,2.1250680013047334,2.13,round,q2,match
+06-evaluation,73,UrbanNav W4 extents DREAM,78,78.0,78,round,q2,match
+06-evaluation,73,UrbanNav W4 extents MCAP-Zstd3,26,25.5,26,round,q2,match
+06-evaluation,75,HDD first DREAM,1.16,1.1586543255107244,1.16,round,q2,match
+06-evaluation,75,HDD first MCAP-Zstd3,0.10,0.09693293301097583,0.10,round,q2,match
+06-evaluation,75,NVMe first DREAM,108,107.77466550644021,108,round,q2,match
+06-evaluation,75,NVMe first MCAP-Zstd3,13,12.679599502007477,13,round,q2,match
+06-evaluation,75,First requested MB DREAM,111,111.1886565,111,round,q2,match
+06-evaluation,75,First requested MB MCAP-Zstd3,1.8,1.800192,1.8,round,q2,match
+06-evaluation,75,HDD pooled whole rate DREAM,5.7,5.734973289022047,5.7,round,q2,match
+06-evaluation,75,HDD pooled whole rate MCAP-Zstd3,3.6,3.589548437222251,3.6,round,q2,match
+06-evaluation,75,HDD pooled whole rate MCAP-Zstd19,4.0,4.023453843761607,4.0,round,q2,match
+06-evaluation,75,HDD pooled whole rate MCAP-LZ4,2.9,2.963171190472925,3.0,round,q2,difference
+06-evaluation,75,NVMe pooled whole rate DREAM,35,35.255777910816334,35,round,q2,match
+06-evaluation,75,NVMe pooled whole rate MCAP-Zstd3,15,14.694453700440459,15,round,q2,match
+06-evaluation,75,NVMe pooled whole rate MCAP-Zstd19,13,13.085629024995834,13,round,q2,match
+06-evaluation,75,NVMe pooled whole rate MCAP-LZ4,19,18.655939619485334,19,round,q2,match
+06-evaluation,77,Topic geometric mean HDD,2.51,2.5063582323052427,2.51,round,q2,match
+06-evaluation,77,Topic geometric mean NVMe,2.43,2.4263833079749104,2.43,round,q2,match
+06-evaluation,77,HDD bytes geometric mean,0.46,0.46436135008879487,0.46,round,q2,match
+06-evaluation,77,RELLIS bytes,0.27,0.2735483065349974,0.27,round,q2,match
+06-evaluation,77,Citrus min bytes,0.71,0.712520961430967,0.71,round,q2,match
+06-evaluation,77,Citrus max bytes,0.78,0.7811473521657893,0.78,round,q2,match
+06-evaluation,77,RELLIS speed,3.8,3.8029522713671438,3.8,round,q2,match
+06-evaluation,77,Resident rate fraction min,0.93,0.9287725834506685,0.93,round,q2,match
+06-evaluation,77,Resident rate fraction max,1.00,0.995710520166057,1.00,round,q2,match
+06-evaluation,77,W ratio min above one,1.25,1.2463656132613399,1.25,round,q2,match
+06-evaluation,77,W ratio max,3.25,3.254657536145012,3.25,round,q2,match
+06-evaluation,77,Topics with larger W,nine,True,nine,test,q2,match
+06-evaluation,157,Resident rate fraction min,0.93,0.9287725834506685,0.93,round,q2,match
+06-evaluation,157,Resident rate fraction max,1.00,0.995710520166057,1.00,round,q2,match
+06-evaluation,157,W ratio min above one,1.25,1.2463656132613399,1.25,round,q2,match
+06-evaluation,157,W ratio max,3.25,3.254657536145012,3.25,round,q2,match
+06-evaluation,157,Topics with larger W,nine,True,nine,test,q2,match
+06-evaluation,77,Pooled W DREAM,0.040,0.03979997759733539,0.040,round,q2,match
+06-evaluation,77,Pooled W MCAP-Zstd3,0.019,0.019352728697086246,0.019,round,q2,match
+06-evaluation,77,Freiburg W ratio,0.70,0.7046655986203616,0.70,round,q2,match
+06-evaluation,77,Minimum topic rate HDD,3.2,3.2177099417236446,3.2,round,q2,match
+06-evaluation,77,Minimum topic rate NVMe,39,39.26788007356164,39,round,q2,match
+06-evaluation,88,Table 5 HDD W1 DREAM to_first_s,156,155.58039001189172,156,round,q2,match
+06-evaluation,88,Table 5 HDD W1 DREAM tail_s,82,81.58579000155441,82,round,q2,match
+06-evaluation,88,Table 5 HDD W1 DREAM physical_read_B,18.9,18.876416,18.9,round,q2,match
+06-evaluation,88,Table 5 HDD W1 DREAM extents,71,71.0,71,round,q2,match
+06-evaluation,88,Table 5 HDD W1 MCAP-Zstd3 to_first_s,95,94.58649500447791,95,round,q2,match
+06-evaluation,88,Table 5 HDD W1 MCAP-Zstd3 tail_s,401,400.8100454957457,401,round,q2,match
+06-evaluation,88,Table 5 HDD W1 MCAP-Zstd3 physical_read_B,35.8,35.805184,35.8,round,q2,match
+06-evaluation,88,Table 5 HDD W1 MCAP-Zstd3 extents,21,21.0,21,round,q2,match
+06-evaluation,89,Table 5 HDD W2 DREAM to_first_s,"1,016",1015.8879899827298,1016,round,q2,match
+06-evaluation,89,Table 5 HDD W2 DREAM tail_s,"11,417",11417.190136009594,11417,round,q2,match
+06-evaluation,89,Table 5 HDD W2 DREAM physical_read_B,792,792.281088,792,round,q2,match
+06-evaluation,89,Table 5 HDD W2 DREAM extents,"2,092",2092.0,2092,round,q2,match
+06-evaluation,89,Table 5 HDD W2 MCAP-Zstd3 to_first_s,153,152.968733018497,153,round,q2,match
+06-evaluation,89,Table 5 HDD W2 MCAP-Zstd3 tail_s,"18,910",18909.815307997633,18910,round,q2,match
+06-evaluation,89,Table 5 HDD W2 MCAP-Zstd3 physical_read_B,"1,190",1189.86752,1190,round,q2,match
+06-evaluation,89,Table 5 HDD W2 MCAP-Zstd3 extents,"1,979",1979.0,1979,round,q2,match
+06-evaluation,90,Table 5 HDD W3 DREAM to_first_s,23,23.16802150744479,23,round,q2,match
+06-evaluation,90,Table 5 HDD W3 DREAM tail_s,33,32.53918451082427,33,round,q2,match
+06-evaluation,90,Table 5 HDD W3 DREAM physical_read_B,1.5,1.533952,1.5,round,q2,match
+06-evaluation,90,Table 5 HDD W3 DREAM extents,25,25.0,25,round,q2,match
+06-evaluation,90,Table 5 HDD W3 MCAP-Zstd3 to_first_s,71,70.9578380046878,71,round,q2,match
+06-evaluation,90,Table 5 HDD W3 MCAP-Zstd3 tail_s,85,85.42828650388401,85,round,q2,match
+06-evaluation,90,Table 5 HDD W3 MCAP-Zstd3 physical_read_B,6.0,6.017024,6.0,round,q2,match
+06-evaluation,90,Table 5 HDD W3 MCAP-Zstd3 extents,17,17.0,17,round,q2,match
+06-evaluation,91,Table 5 HDD W4 DREAM to_first_s,24,23.635943507542834,24,round,q2,match
+06-evaluation,91,Table 5 HDD W4 DREAM tail_s,51,50.58738650404848,51,round,q2,match
+06-evaluation,91,Table 5 HDD W4 DREAM physical_read_B,3.1,3.067904,3.1,round,q2,match
+06-evaluation,91,Table 5 HDD W4 DREAM extents,26,26.0,26,round,q2,match
+06-evaluation,91,Table 5 HDD W4 MCAP-Zstd3 to_first_s,69,68.57386999763548,69,round,q2,match
+06-evaluation,91,Table 5 HDD W4 MCAP-Zstd3 tail_s,111,110.52558549272362,111,round,q2,match
+06-evaluation,91,Table 5 HDD W4 MCAP-Zstd3 physical_read_B,7.3,7.309311999999999,7.3,round,q2,match
+06-evaluation,91,Table 5 HDD W4 MCAP-Zstd3 extents,22,22.0,22,round,q2,match
+06-evaluation,92,Table 5 HDD first DREAM to_first_s,"1,138",1137.9288600001018,1138,round,q2,match
+06-evaluation,92,Table 5 HDD first DREAM tail_s,--,True,--,test,q2,match
+06-evaluation,92,Table 5 HDD first DREAM physical_read_B,56.8,56.770559999999996,56.8,round,q2,match
+06-evaluation,92,Table 5 HDD first DREAM extents,135,134.5,135,round,q2,match
+06-evaluation,92,Table 5 HDD first MCAP-Zstd3 to_first_s,88,87.73811449646018,88,round,q2,match
+06-evaluation,92,Table 5 HDD first MCAP-Zstd3 tail_s,--,True,--,test,q2,match
+06-evaluation,92,Table 5 HDD first MCAP-Zstd3 physical_read_B,2.5,2.4637439999999997,2.5,round,q2,match
+06-evaluation,92,Table 5 HDD first MCAP-Zstd3 extents,4,4.0,4,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 DREAM to_first_s,21,21.08129099360667,21,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 DREAM tail_s,29,28.865690997918136,29,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 DREAM physical_read_B,18.8,18.796544,18.8,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 DREAM extents,71,71.0,71,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 MCAP-Zstd3 to_first_s,18,18.04950350197032,18,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 MCAP-Zstd3 tail_s,72,71.82601149543189,72,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 MCAP-Zstd3 physical_read_B,29.4,29.3888,29.4,round,q2,match
+06-evaluation,94,Table 5 NVMe W1 MCAP-Zstd3 extents,21,21.0,21,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 DREAM to_first_s,321,320.62392399529926,321,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 DREAM tail_s,"1,531",1530.990967003163,1531,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 DREAM physical_read_B,792,792.2687999999999,792,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 DREAM extents,"2,092",2092.0,2092,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 MCAP-Zstd3 to_first_s,29,29.337744985241443,29,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 MCAP-Zstd3 tail_s,"4,393",4392.964970989851,4393,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 MCAP-Zstd3 physical_read_B,"1,190",1189.855232,1190,round,q2,match
+06-evaluation,95,Table 5 NVMe W2 MCAP-Zstd3 extents,"1,979",1979.0,1979,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 DREAM to_first_s,1.1,1.1220334999961779,1.1,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 DREAM tail_s,6.8,6.817912493715994,6.8,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 DREAM physical_read_B,1.6,1.60768,1.6,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 DREAM extents,25,25.0,25,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 MCAP-Zstd3 to_first_s,10.7,10.697790494305082,10.7,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 MCAP-Zstd3 tail_s,14.0,13.972020999062806,14.0,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 MCAP-Zstd3 physical_read_B,5.0,4.964352,5.0,round,q2,match
+06-evaluation,96,Table 5 NVMe W3 MCAP-Zstd3 extents,17,17.0,17,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 DREAM to_first_s,1.2,1.1711815022863448,1.2,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 DREAM tail_s,8.1,8.069271018030122,8.1,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 DREAM physical_read_B,3.0,3.035136,3.0,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 DREAM extents,26,26.0,26,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 MCAP-Zstd3 to_first_s,10.7,10.736879499745555,10.7,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 MCAP-Zstd3 tail_s,22.4,22.439648004365154,22.4,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 MCAP-Zstd3 physical_read_B,6.5,6.46144,6.5,round,q2,match
+06-evaluation,97,Table 5 NVMe W4 MCAP-Zstd3 extents,22,22.0,22,round,q2,match
+06-evaluation,98,Table 5 NVMe first DREAM to_first_s,105,105.32787899137475,105,round,q2,match
+06-evaluation,98,Table 5 NVMe first DREAM tail_s,--,True,--,test,q2,match
+06-evaluation,98,Table 5 NVMe first DREAM physical_read_B,95.0,95.0272,95.0,round,q2,match
+06-evaluation,98,Table 5 NVMe first DREAM extents,135,134.5,135,round,q2,match
+06-evaluation,98,Table 5 NVMe first MCAP-Zstd3 to_first_s,12.5,12.51731050433591,12.5,round,q2,match
+06-evaluation,98,Table 5 NVMe first MCAP-Zstd3 tail_s,--,True,--,test,q2,match
+06-evaluation,98,Table 5 NVMe first MCAP-Zstd3 physical_read_B,2.0,2.03776,2.0,round,q2,match
+06-evaluation,98,Table 5 NVMe first MCAP-Zstd3 extents,4,4.0,4,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points read_B,0.27,0.2735483065349974,0.27,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points W,1.37,1.3689462628186995,1.37,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD DREAM,16.5,16.509011106639836,16.5,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-Zstd3,4.34,4.341103944674257,4.34,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-Zstd19,4.96,4.963436480238948,4.96,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-LZ4,4.38,4.381093862002861,4.38,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe DREAM,39.3,39.26788007356164,39.3,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-Zstd3,12.7,12.733439413861802,12.7,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-Zstd19,11.0,11.038919448398312,11.0,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-LZ4,16.5,16.504384873594077,16.5,round,q2,match
+data/topic-reads-final,2,Table 6 RELLIS points NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points read_B,0.51,0.5079155732207403,0.51,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points W,1.56,1.5552721862068437,1.56,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD DREAM,15.6,15.567999690483104,15.6,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-Zstd3,7.03,7.03046647583641,7.03,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-Zstd19,11.0,10.967808635812887,11.0,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-LZ4,8.08,8.08498496223259,8.08,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe DREAM,69.5,69.48226052030539,69.5,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-Zstd3,26.1,26.09440234302707,26.1,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-Zstd19,24.3,24.312130805177944,24.3,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-LZ4,34.0,34.00146613366531,34.0,round,q2,match
+data/topic-reads-final,3,Table 6 GEODE points NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right read_B,0.43,0.4254938454380102,0.43,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right W,2.49,2.49143604292797,2.49,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD DREAM,107,107.00296420778429,107,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-Zstd3,30.5,30.47223003194398,30.5,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-Zstd19,30.5,30.465618933597774,30.5,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-LZ4,21.5,21.47788346051386,21.5,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe DREAM,404,404.16768434417736,404,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-Zstd3,211,210.6008607473438,211,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-Zstd19,191,190.87765788816165,191,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-LZ4,269,269.3894772071705,269,round,q2,match
+data/topic-reads-final,4,Table 6 UrbanNav right NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main read_B,0.45,0.45006497180410227,0.45,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main W,2.26,2.261971116068367,2.26,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD DREAM,25.6,25.64540179049021,25.6,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-Zstd3,10.9,10.915541995593962,10.9,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-Zstd19,11.7,11.71043670677093,11.7,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-LZ4,5.85,5.848958692461545,5.85,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe DREAM,89.3,89.25749673565258,89.3,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-Zstd3,44.4,44.38073672471816,44.4,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-Zstd19,36.5,36.55045122147383,36.6,round,q2,difference
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-LZ4,60.9,60.908867470909264,60.9,round,q2,match
+data/topic-reads-final,5,Table 6 UrbanNav main NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points read_B,0.39,0.3891994032273989,0.39,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points W,2.29,2.2925841636937694,2.29,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD DREAM,79.6,79.57600882291042,79.6,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-Zstd3,18.6,18.56173949282226,18.6,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-Zstd19,26.6,26.547384260787858,26.5,round,q2,difference
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-LZ4,20.0,20.00792826638546,20.0,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe DREAM,269,269.19878072268995,269,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-Zstd3,139,138.86077857643295,139,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-Zstd19,114,113.75221164995331,114,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-LZ4,186,186.01129684847214,186,round,q2,match
+data/topic-reads-final,6,Table 6 NarrowWide points NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence read_B,0.78,0.7811473521657893,0.78,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence W,1.25,1.2463656132613399,1.25,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD DREAM,3.22,3.2177099417236446,3.22,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-Zstd3,2.71,2.7113354152497036,2.71,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-Zstd19,2.74,2.7423728840401695,2.74,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-LZ4,3.16,3.1625451246298257,3.16,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe DREAM,61.4,61.423220990540074,61.4,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-Zstd3,18.0,18.036334229823904,18.0,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-Zstd19,15.2,15.149207914257596,15.1,round,q2,difference
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-LZ4,24.2,24.227097707415762,24.2,round,q2,match
+data/topic-reads-final,7,Table 6 CitrusFarm confidence NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth read_B,0.71,0.712520961430967,0.71,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth W,1.32,1.3191674945095062,1.32,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD DREAM,6.52,6.517104188902694,6.52,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-Zstd3,5.75,5.750646372871804,5.75,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-Zstd19,5.97,5.97462478581039,5.97,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-LZ4,6.18,6.182719071954611,6.18,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe DREAM,73.9,73.87435034500058,73.9,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-Zstd3,22.7,22.701802014554097,22.7,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-Zstd19,20.4,20.415977979572702,20.4,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-LZ4,27.3,27.306035325372232,27.3,round,q2,match
+data/topic-reads-final,8,Table 6 CitrusFarm depth NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth read_B,0.47,0.4674730304020922,0.47,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth W,0.70,0.7046655986203616,0.70,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD DREAM,64.8,64.79245318909442,64.8,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-Zstd3,18.5,18.478768204350526,18.5,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-Zstd19,23.4,23.40045792238206,23.4,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-LZ4,18.6,18.58016167304912,18.6,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe DREAM,138,138.1794309309392,138,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-Zstd3,25.2,25.18431102172393,25.2,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-Zstd19,32.9,32.86615689301973,32.9,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-LZ4,29.1,29.053956117355114,29.1,round,q2,match
+data/topic-reads-final,9,Table 6 Freiburg3 depth NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour read_B,0.42,0.41757462401179246,0.42,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour W,3.22,3.219620267643485,3.22,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD DREAM,45.1,45.06393848292708,45.1,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-Zstd3,17.2,17.217992340663418,17.2,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-Zstd19,20.0,19.981495465402983,20.0,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-LZ4,9.00,9.00103279073163,9.00,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe DREAM,82.7,82.7232465904357,82.7,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-Zstd3,59.6,59.64081158188452,59.6,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-Zstd19,51.8,51.81590957280009,51.8,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-LZ4,72.0,72.01897662466574,72.0,round,q2,match
+data/topic-reads-final,10,Table 6 ZED left colour NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour read_B,0.41,0.41435555096589904,0.41,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour W,3.25,3.254657536145012,3.25,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD DREAM,45.8,45.75617443514145,45.8,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-Zstd3,17.2,17.195180960026473,17.2,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-Zstd19,20.2,20.19866345102182,20.2,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-LZ4,8.76,8.759622044475028,8.76,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour HDD MCAP-LZ4 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe DREAM,81.3,81.26360904974709,81.3,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe DREAM bold,yes,yes,yes,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-Zstd3,59.5,59.53611111811602,59.5,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-Zstd3 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-Zstd19,51.9,51.900102420438415,51.9,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-Zstd19 bold,no,no,no,format,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-LZ4,72.6,72.58767798018287,72.6,round,q2,match
+data/topic-reads-final,11,Table 6 ZED right colour NVMe MCAP-LZ4 bold,no,no,no,format,q2,match
+06-evaluation,119,Hesai fitted MB,246.8,246.829746,246.8,round,q3,match
+06-evaluation,119,Hesai direct MB,370.4,370.439163,370.4,round,q3,match
+06-evaluation,119,Drive predictions,eight,True,eight,test,q5,match
+06-evaluation,123,Hesai X low,0.86,0.857139462288799,0.86,round,q3,match
+06-evaluation,123,Hesai X high,1,0.9999953767545118,1,round,q3,match
+06-evaluation,123,Hesai fitted/direct,0.67,0.6663165524969076,0.67,round,q3,match
+06-evaluation,123,CMHT permutation saving (%),0.02,0.024366505331641086,0.02,round,q3,match
+06-evaluation,123,Registered topics,60,60,60,round,q3,match
+06-evaluation,123,Minimum fidelity,0.15,0.14656178253669486,0.15,round,q3,match
+06-evaluation,123,Maximum fidelity,1,1.0,1,round,q3,match
+06-evaluation,134,MCAP CPU,0.11,0.11494607316000346,0.11,round,q4,match
+06-evaluation,134,Ten-second interval,ten,True,ten,test,q4,match
+06-evaluation,140,Core hour USD,0.085,0.085,0.085,round,q4,match
+06-evaluation,140,Owned disk months,12.6,12.6,12.6,round,q4,match
+06-evaluation,140,S3 payback upper bound,six,True,six,test,q4,match
+06-evaluation,140,Server TB,480,480,480,round,q4,match
+06-evaluation,140,Server replicas,three,True,three,test,q4,match
+06-evaluation,144,Duration s,600,600.088272263,600,round,q5,match
+06-evaluation,144,Wire GB,91.2,91.201930336,91.2,round,q5,match
+06-evaluation,144,Drive messages,"149,942",149942,149942,round,q5,match
+06-evaluation,146,Scans,"6,001",6001,6001,round,q5,match
+06-evaluation,146,Original MB,5.99,5.9906,5.99,round,q5,match
+06-evaluation,146,Zstd3 MB,1.50,1.496783,1.50,round,q5,match
+06-evaluation,146,DREAM MB,0.49,0.492141,0.49,round,q5,match
+06-evaluation,146,Correction MB,0.21,0.210986,0.21,round,q5,match
+06-evaluation,146,Drive ratio,0.63,0.6294118690434742,0.63,round,q5,match
+06-evaluation,146,LiDAR ratio,0.34,0.3366618980881323,0.34,round,q5,match
+06-evaluation,159,Maximum excess over Zstd19 (%),7,6.757236516331266,<= 7,<=,q6,match
+06-evaluation,159,Recordings above Zstd19,three,True,three,test,q6,match
+06-evaluation,159,Fitted min,0.71,0.7135968321117822,0.71,round,q6,match
+06-evaluation,159,Fitted max,0.94,0.9374371104571849,0.94,round,q6,match
+06-evaluation,159,Other min,0.97,0.9698551178114722,0.97,round,q6,match
+06-evaluation,159,Other max,1.002,1.0022291422132275,1.002,round,q6,match
+06-evaluation,159,Rendered Zstd3 share,half,0.49794517933378735,half,about half,q6,match
+06-evaluation,159,Zstd3 fitted GB saved,9.1,9.077213908,9.1,round,q6,match
+06-evaluation,159,Zstd3 whole GB saved,11.2,11.176919678,11.2,round,q6,match
+06-evaluation,159,Zstd19 fitted GB saved,6.3,6.313851668,6.3,round,q6,match
+06-evaluation,159,Zstd19 whole GB saved,6.5,6.483999552,6.5,round,q6,match
+06-evaluation,159,Max smaller than Best,seven,True,seven,test,q6,match
+06-evaluation,159,Maximum excess over Best (%),0.3,0.2229142213227453,<= 0.3,<=,q6,match
+06-evaluation,129,All wins have X above one,1,True,1,test,q3,match
+06-evaluation,140,S3 prices Year,2026,2026,2026,round,q4,match
+06-evaluation,140,S3 prices Day,3,3,3,round,q4,match

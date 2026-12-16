@@ -1,0 +1,19 @@
+[
+  {
+    "name": "citrusfarm",
+    "key": "citrusfarm/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 18,
+    "extents": 4,
+    "requested_B": 6479872,
+    "returned_B": 6475640,
+    "jump_B": 4698919653,
+    "paths": [
+      "/archives/citrusfarm/MCAP-Zstd19/control.mcap"
+    ]
+  }
+]

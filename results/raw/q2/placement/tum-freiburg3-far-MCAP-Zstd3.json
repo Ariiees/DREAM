@@ -1,0 +1,19 @@
+{
+  "recording": "tum-freiburg3-far",
+  "arm": "MCAP-Zstd3",
+  "files": {
+    "control.mcap": {
+      "bytes": 323841261,
+      "sha256": "319a75d2fc22019cd3beaf9037d4ebd34e1b425687a42b6477448e81e3755af0"
+    },
+    "catalog.zst": {
+      "bytes": 277581,
+      "sha256": "4e6c96eba47f264b81339f905de9f5bc5abd44f3f1f4e04f951dc724f471f445"
+    }
+  },
+  "verified": [
+    "HDD",
+    "NVMe"
+  ],
+  "bytes": 324118842
+}

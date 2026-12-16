@@ -1,0 +1,20 @@
+[
+  {
+    "name": "openloris-office",
+    "key": "openloris-office/first/0",
+    "pattern": "first",
+    "arm": "DREAM",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 1,
+    "calls": 50,
+    "extents": 25,
+    "requested_B": 167385511,
+    "returned_B": 167385511,
+    "jump_B": 479332,
+    "paths": [
+      "/archives/openloris-office/DREAM/0.bin",
+      "/archives/openloris-office/DREAM/catalog.sqlite"
+    ]
+  }
+]

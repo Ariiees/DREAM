@@ -1,0 +1,10 @@
+{
+  "name": "narrowwide",
+  "arm": "MCAP-Zstd3",
+  "trace": false,
+  "deliveries": 65665,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/narrowwide/MCAP-Zstd3",
+  "deliveries.json": "21f56c57da303ad1d26be27ec628b07687a52734523fa782e36460ca78a7b595"
+}

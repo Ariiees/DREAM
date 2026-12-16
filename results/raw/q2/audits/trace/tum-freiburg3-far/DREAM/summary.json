@@ -1,0 +1,24 @@
+[
+  {
+    "name": "tum-freiburg3-far",
+    "key": "tum-freiburg3-far/first/0",
+    "pattern": "first",
+    "arm": "DREAM",
+    "files": 6,
+    "opens": 6,
+    "directory_opens": 1,
+    "calls": 140,
+    "extents": 71,
+    "requested_B": 73646402,
+    "returned_B": 73646402,
+    "jump_B": 1695844,
+    "paths": [
+      "/archives/tum-freiburg3-far/DREAM/0.bin",
+      "/archives/tum-freiburg3-far/DREAM/1.bin",
+      "/archives/tum-freiburg3-far/DREAM/2.bin",
+      "/archives/tum-freiburg3-far/DREAM/3.bin",
+      "/archives/tum-freiburg3-far/DREAM/4.bin",
+      "/archives/tum-freiburg3-far/DREAM/catalog.sqlite"
+    ]
+  }
+]

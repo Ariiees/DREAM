@@ -1,0 +1,10 @@
+{
+  "name": "rellis",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 53809,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/rellis/DREAM",
+  "deliveries.json": "f527179c75bc19728c94aa3828ac5412b755794107c58dbe0d4b2d8501846bd3"
+}

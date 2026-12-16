@@ -1,0 +1,13 @@
+[
+  {
+    "key": "euroc/first/0",
+    "name": "euroc",
+    "pattern": "first",
+    "arm": "MCAP-Zstd3",
+    "messages": 1,
+    "returned_B": 361006,
+    "tied_positions": 0,
+    "equal_time_changes": [],
+    "arrival_sha256": "824ff39d5ad75b3b6b767374d4b8b8c0487b4b4733163dbb71880f3a8e7aa719"
+  }
+]

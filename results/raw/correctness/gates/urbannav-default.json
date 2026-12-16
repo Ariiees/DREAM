@@ -1,0 +1,134 @@
+{
+  "recording": "urbannav",
+  "arm": "default",
+  "reference": "full selection, independent fixed-choice rebuild",
+  "status": "matched",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 10449051,
+        "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+      },
+      "rebuilt": {
+        "bytes": 10449051,
+        "sha256": "057cb0a01ab2c937d10ffe73e0fc4edd030b4330ce852ea61a689b3721a4bf54"
+      },
+      "match": true
+    },
+    "1.bin": {
+      "published": {
+        "bytes": 718755421,
+        "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+      },
+      "rebuilt": {
+        "bytes": 718755421,
+        "sha256": "308ca8b852e3c830b6302d4c926d387124d2a620e42ead8070186105f02bb381"
+      },
+      "match": true
+    },
+    "2.bin": {
+      "published": {
+        "bytes": 43372,
+        "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+      },
+      "rebuilt": {
+        "bytes": 43372,
+        "sha256": "4eb16eab811723e8163fd4ddbaf155fb0f44503980b3ea622eb3e38933f38d40"
+      },
+      "match": true
+    },
+    "3.bin": {
+      "published": {
+        "bytes": 381653834,
+        "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+      },
+      "rebuilt": {
+        "bytes": 381653834,
+        "sha256": "64407cd69a33884aacbc2a28df2474fa1fa0bc5195ec7194688330611606a810"
+      },
+      "match": true
+    },
+    "4.bin": {
+      "published": {
+        "bytes": 16598,
+        "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+      },
+      "rebuilt": {
+        "bytes": 16598,
+        "sha256": "17e3d53a603f8134346a9a50aa6a621ec8c3c4afaf66c914580eaa85e793d3aa"
+      },
+      "match": true
+    },
+    "5.bin": {
+      "published": {
+        "bytes": 1748524067,
+        "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+      },
+      "rebuilt": {
+        "bytes": 1748524067,
+        "sha256": "5736b0acd9475431fadaa69e91648830188c67853b86d5e8689adc7faab00d74"
+      },
+      "match": true
+    },
+    "6.bin": {
+      "published": {
+        "bytes": 134756,
+        "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+      },
+      "rebuilt": {
+        "bytes": 134756,
+        "sha256": "4f8e03d3184d756404b228af17aeff68d2e26ed73c2edf42d24a2460924668c4"
+      },
+      "match": true
+    },
+    "7.bin": {
+      "published": {
+        "bytes": 953379386,
+        "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+      },
+      "rebuilt": {
+        "bytes": 953379386,
+        "sha256": "5a0c2129ffd30b25890f3cbeabced3809f00e636f40a7f6c93b6a16434243c3c"
+      },
+      "match": true
+    },
+    "8.bin": {
+      "published": {
+        "bytes": 137545,
+        "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+      },
+      "rebuilt": {
+        "bytes": 137545,
+        "sha256": "1e7a716c5e0a3aeea3dc5e8662731ab8fb9ce3afc463099380e94485ba659700"
+      },
+      "match": true
+    },
+    "9.bin": {
+      "published": {
+        "bytes": 939170682,
+        "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+      },
+      "rebuilt": {
+        "bytes": 939170682,
+        "sha256": "1e69ae8bacea2630c21d46181baec9ca7424fcaba940365b12e2627136083716"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 30629888,
+        "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+      },
+      "rebuilt": {
+        "bytes": 30629888,
+        "sha256": "c0ed469fcf64ea7318017ea7aed62f27d81c3cbb190bcb22ecad2c22a195afcb"
+      },
+      "match": true
+    }
+  },
+  "messages": 196057,
+  "ordered_sha256": "2a21a17314272134d9f88c10d4e7c14b739fa251b7b93e254360dc31e0b4fb5d",
+  "write_verified": 196057,
+  "replay_verified": 196057,
+  "path": "urbannav/equivalence/default"
+}

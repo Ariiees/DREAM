@@ -1,0 +1,54 @@
+{
+  "/PCL": {
+    "payload_B": 389851096,
+    "raw_B": 1223286692,
+    "correction_B": 0,
+    "envelope_B": 65764,
+    "state_B": 230087678,
+    "literal_B": 159697654,
+    "record_fallbacks": 0,
+    "messages": 673
+  },
+  "/Radar": {
+    "payload_B": 16039882,
+    "raw_B": 28714400,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 16039882,
+    "record_fallbacks": 0,
+    "messages": 1344
+  },
+  "/Cam_Image": {
+    "payload_B": 587327572,
+    "raw_B": 1857977856,
+    "correction_B": 0,
+    "envelope_B": 0,
+    "state_B": 0,
+    "literal_B": 587327572,
+    "record_fallbacks": 0,
+    "messages": 672
+  },
+  "/IR_Image": {
+    "payload_B": 124679674,
+    "raw_B": 219250032,
+    "correction_B": 0,
+    "envelope_B": 32112,
+    "state_B": 124647562,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 669
+  },
+  "/Imu": {
+    "raw_B": 212036,
+    "payload_B": 32216,
+    "literal_B": 32216,
+    "messages": 671
+  },
+  "/Gps": {
+    "raw_B": 85888,
+    "payload_B": 9055,
+    "literal_B": 9055,
+    "messages": 671
+  }
+}

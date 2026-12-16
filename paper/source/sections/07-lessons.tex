@@ -1,0 +1,8 @@
+% [Rewritten 2026-12-09 v7, kept in v8] Replaces the former Limits section: a way for readers to judge their own data,
+% the limits stated as conditions, and lessons for robotics/AV and for data management.
+\section{Lessons: When De-Rendering Pays}\label{sec:lessons}\label{sec:limits}
+Archiving the measurement pays when the data is rendered on the host in a way that can be undone, read selectively or from capacity storage, and kept long enough to repay the build (Section~\ref{sec:boundaries}); otherwise the guards keep it no larger than direct coding.
+
+\emph{Lessons for robotics and autonomous driving.} Recording can be separated from rendering: a recorder can keep the measurement and render at read time, as range-image formats do for new data~\cite{waymo}, and drivers can publish their computation with the recording, which turns de-rendering into lookup.
+
+\emph{Lessons for data management.} Like derived telemetry or materialized features, sensor recordings keep a deterministic program's output without its definition. DREAM suggests a recipe: recover a state and a program from the stored values, keep an exact correction, and fall back when recovery does not pay.

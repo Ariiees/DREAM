@@ -1,0 +1,3739 @@
+[
+  {
+    "name": "rellis",
+    "key": "rellis/W1/0",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 211,
+    "extents": 9,
+    "requested_B": 80261120,
+    "returned_B": 80257014,
+    "jump_B": 23872991037,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W1/1",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 437,
+    "extents": 35,
+    "requested_B": 466808832,
+    "returned_B": 466804726,
+    "jump_B": 25514097561,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W1/2",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 269,
+    "extents": 9,
+    "requested_B": 143855616,
+    "returned_B": 143851510,
+    "jump_B": 23843585548,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W1/3",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 800,
+    "extents": 39,
+    "requested_B": 893296640,
+    "returned_B": 893292534,
+    "jump_B": 25121310912,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W1/4",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 181,
+    "extents": 9,
+    "requested_B": 868352,
+    "returned_B": 864246,
+    "jump_B": 24020750081,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W1/5",
+    "pattern": "W1",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 255,
+    "extents": 33,
+    "requested_B": 1687552,
+    "returned_B": 1683446,
+    "jump_B": 26045975225,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W2/6",
+    "pattern": "W2",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 12822,
+    "extents": 4816,
+    "requested_B": 7986286692,
+    "returned_B": 7986282586,
+    "jump_B": 75890276488,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/7",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 281,
+    "extents": 114,
+    "requested_B": 7995492,
+    "returned_B": 7991386,
+    "jump_B": 30807007151,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/8",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1949,
+    "extents": 1763,
+    "requested_B": 14860388,
+    "returned_B": 14856282,
+    "jump_B": 18480607151,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/9",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1409,
+    "extents": 1229,
+    "requested_B": 12988516,
+    "returned_B": 12984410,
+    "jump_B": 22384513165,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/10",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 837,
+    "extents": 664,
+    "requested_B": 10195044,
+    "returned_B": 10190938,
+    "jump_B": 26723785169,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/11",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 371,
+    "extents": 204,
+    "requested_B": 8269924,
+    "returned_B": 8265818,
+    "jump_B": 30129494255,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/12",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1821,
+    "extents": 1636,
+    "requested_B": 14270564,
+    "returned_B": 14266458,
+    "jump_B": 19287927051,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/13",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1454,
+    "extents": 1273,
+    "requested_B": 13181028,
+    "returned_B": 13176922,
+    "jump_B": 22099732541,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/14",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 844,
+    "extents": 671,
+    "requested_B": 10227812,
+    "returned_B": 10223706,
+    "jump_B": 26679983564,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/15",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 991,
+    "extents": 817,
+    "requested_B": 10854500,
+    "returned_B": 10850394,
+    "jump_B": 25618006008,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/16",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 296,
+    "extents": 129,
+    "requested_B": 8052836,
+    "returned_B": 8048730,
+    "jump_B": 30755116393,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/17",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 509,
+    "extents": 340,
+    "requested_B": 8867940,
+    "returned_B": 8863834,
+    "jump_B": 29050694674,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/18",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2184,
+    "extents": 1998,
+    "requested_B": 15986788,
+    "returned_B": 15982682,
+    "jump_B": 16650001144,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/19",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 789,
+    "extents": 618,
+    "requested_B": 9994340,
+    "returned_B": 9990234,
+    "jump_B": 27145223400,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/20",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 405,
+    "extents": 238,
+    "requested_B": 7061604,
+    "returned_B": 7057498,
+    "jump_B": 29923206667,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/21",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1175,
+    "extents": 998,
+    "requested_B": 11747428,
+    "returned_B": 11743322,
+    "jump_B": 24275298091,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/22",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1751,
+    "extents": 1567,
+    "requested_B": 12607588,
+    "returned_B": 12603482,
+    "jump_B": 19792696991,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/23",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 548,
+    "extents": 379,
+    "requested_B": 9027684,
+    "returned_B": 9023578,
+    "jump_B": 28865514158,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/24",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1946,
+    "extents": 1762,
+    "requested_B": 14831716,
+    "returned_B": 14827610,
+    "jump_B": 18374475257,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/25",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 206,
+    "extents": 40,
+    "requested_B": 7684196,
+    "returned_B": 7680090,
+    "jump_B": 31416178743,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/26",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 404,
+    "extents": 237,
+    "requested_B": 8474724,
+    "returned_B": 8470618,
+    "jump_B": 29983552281,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/27",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1185,
+    "extents": 1008,
+    "requested_B": 10399844,
+    "returned_B": 10395738,
+    "jump_B": 24149536378,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/28",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2008,
+    "extents": 1823,
+    "requested_B": 15143012,
+    "returned_B": 15138906,
+    "jump_B": 17943959136,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/29",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 211,
+    "extents": 45,
+    "requested_B": 7712868,
+    "returned_B": 7708762,
+    "jump_B": 31298831409,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/30",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1170,
+    "extents": 993,
+    "requested_B": 11718756,
+    "returned_B": 11714650,
+    "jump_B": 24213139937,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/31",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2222,
+    "extents": 2034,
+    "requested_B": 16142436,
+    "returned_B": 16138330,
+    "jump_B": 16322705250,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/32",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1805,
+    "extents": 1621,
+    "requested_B": 14205028,
+    "returned_B": 14200922,
+    "jump_B": 19403373960,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/33",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 421,
+    "extents": 254,
+    "requested_B": 8544356,
+    "returned_B": 8540250,
+    "jump_B": 29725036727,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/34",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 280,
+    "extents": 113,
+    "requested_B": 7995492,
+    "returned_B": 7991386,
+    "jump_B": 30732059776,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/35",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1993,
+    "extents": 1808,
+    "requested_B": 15065188,
+    "returned_B": 15061082,
+    "jump_B": 18155571752,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/36",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2263,
+    "extents": 2074,
+    "requested_B": 16388196,
+    "returned_B": 16384090,
+    "jump_B": 15993422081,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/37",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 188,
+    "extents": 22,
+    "requested_B": 7569508,
+    "returned_B": 7565402,
+    "jump_B": 31444662879,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/38",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2219,
+    "extents": 2031,
+    "requested_B": 16126052,
+    "returned_B": 16121946,
+    "jump_B": 16327797260,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/39",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1391,
+    "extents": 1211,
+    "requested_B": 12935268,
+    "returned_B": 12931162,
+    "jump_B": 22535750818,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/40",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 256,
+    "extents": 89,
+    "requested_B": 6471780,
+    "returned_B": 6467674,
+    "jump_B": 31025215221,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/41",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1088,
+    "extents": 913,
+    "requested_B": 11280484,
+    "returned_B": 11276378,
+    "jump_B": 24860371022,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/42",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 357,
+    "extents": 190,
+    "requested_B": 8269924,
+    "returned_B": 8265818,
+    "jump_B": 30208427650,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/43",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1623,
+    "extents": 1440,
+    "requested_B": 13725796,
+    "returned_B": 13721690,
+    "jump_B": 20744808681,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/44",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2150,
+    "extents": 1964,
+    "requested_B": 15655012,
+    "returned_B": 15650906,
+    "jump_B": 16866249289,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/45",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1983,
+    "extents": 1798,
+    "requested_B": 13594724,
+    "returned_B": 13590618,
+    "jump_B": 18137003886,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/46",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1098,
+    "extents": 924,
+    "requested_B": 11321444,
+    "returned_B": 11317338,
+    "jump_B": 24778882386,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/47",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 341,
+    "extents": 174,
+    "requested_B": 8200292,
+    "returned_B": 8196186,
+    "jump_B": 30410034522,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/48",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 282,
+    "extents": 115,
+    "requested_B": 8003684,
+    "returned_B": 7999578,
+    "jump_B": 30774823526,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/49",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 846,
+    "extents": 673,
+    "requested_B": 10227812,
+    "returned_B": 10223706,
+    "jump_B": 26680257996,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/50",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1971,
+    "extents": 1787,
+    "requested_B": 14934116,
+    "returned_B": 14930010,
+    "jump_B": 18158859301,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/51",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1573,
+    "extents": 1390,
+    "requested_B": 13701220,
+    "returned_B": 13697114,
+    "jump_B": 21153880709,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/52",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 574,
+    "extents": 404,
+    "requested_B": 9150564,
+    "returned_B": 9146458,
+    "jump_B": 28633514081,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/53",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1820,
+    "extents": 1636,
+    "requested_B": 11419748,
+    "returned_B": 11415642,
+    "jump_B": 19326445281,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/54",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1340,
+    "extents": 1163,
+    "requested_B": 12775524,
+    "returned_B": 12771418,
+    "jump_B": 22941109134,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/55",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1346,
+    "extents": 1168,
+    "requested_B": 11366500,
+    "returned_B": 11362394,
+    "jump_B": 22938728903,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/56",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1333,
+    "extents": 1156,
+    "requested_B": 12759140,
+    "returned_B": 12755034,
+    "jump_B": 23030410150,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/57",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 236,
+    "extents": 70,
+    "requested_B": 7811172,
+    "returned_B": 7807066,
+    "jump_B": 31122698071,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/58",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 388,
+    "extents": 221,
+    "requested_B": 8327268,
+    "returned_B": 8323162,
+    "jump_B": 30038415934,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/59",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1314,
+    "extents": 1137,
+    "requested_B": 12632164,
+    "returned_B": 12628058,
+    "jump_B": 23181080415,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/60",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1556,
+    "extents": 1374,
+    "requested_B": 13639780,
+    "returned_B": 13635674,
+    "jump_B": 21221218145,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/61",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 746,
+    "extents": 575,
+    "requested_B": 9826404,
+    "returned_B": 9822298,
+    "jump_B": 27421092081,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/62",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1080,
+    "extents": 906,
+    "requested_B": 11260004,
+    "returned_B": 11255898,
+    "jump_B": 24988297736,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/63",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 262,
+    "extents": 95,
+    "requested_B": 7913572,
+    "returned_B": 7909466,
+    "jump_B": 30866171775,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/64",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2056,
+    "extents": 1871,
+    "requested_B": 15401060,
+    "returned_B": 15396954,
+    "jump_B": 17533192895,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/65",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1508,
+    "extents": 1326,
+    "requested_B": 12038244,
+    "returned_B": 12034138,
+    "jump_B": 21605358770,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/66",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2226,
+    "extents": 2038,
+    "requested_B": 16154724,
+    "returned_B": 16150618,
+    "jump_B": 16301349983,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/67",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 941,
+    "extents": 768,
+    "requested_B": 10649700,
+    "returned_B": 10645594,
+    "jump_B": 25984612069,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/68",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1945,
+    "extents": 1761,
+    "requested_B": 14819428,
+    "returned_B": 14815322,
+    "jump_B": 18433616297,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/69",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1055,
+    "extents": 881,
+    "requested_B": 11120740,
+    "returned_B": 11116634,
+    "jump_B": 25088915124,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/70",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2110,
+    "extents": 1924,
+    "requested_B": 15667300,
+    "returned_B": 15663194,
+    "jump_B": 17176303023,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/71",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1114,
+    "extents": 940,
+    "requested_B": 11423844,
+    "returned_B": 11419738,
+    "jump_B": 24683747934,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/72",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1007,
+    "extents": 833,
+    "requested_B": 10911844,
+    "returned_B": 10907738,
+    "jump_B": 25508568274,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/73",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1441,
+    "extents": 1260,
+    "requested_B": 13152356,
+    "returned_B": 13148250,
+    "jump_B": 22132257357,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/74",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 695,
+    "extents": 524,
+    "requested_B": 9633892,
+    "returned_B": 9629786,
+    "jump_B": 27752741413,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/75",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1931,
+    "extents": 1747,
+    "requested_B": 14753892,
+    "returned_B": 14749786,
+    "jump_B": 18492289438,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/76",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1233,
+    "extents": 1056,
+    "requested_B": 12116068,
+    "returned_B": 12111962,
+    "jump_B": 23850561303,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/77",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1046,
+    "extents": 872,
+    "requested_B": 11075684,
+    "returned_B": 11071578,
+    "jump_B": 25244863716,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/78",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 49,
+    "requested_B": 6312036,
+    "returned_B": 6307930,
+    "jump_B": 31317546615,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/79",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 928,
+    "extents": 755,
+    "requested_B": 10588260,
+    "returned_B": 10584154,
+    "jump_B": 26054469971,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/80",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1643,
+    "extents": 1460,
+    "requested_B": 13717604,
+    "returned_B": 13713498,
+    "jump_B": 20541157536,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/81",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1116,
+    "extents": 942,
+    "requested_B": 11444324,
+    "returned_B": 11440218,
+    "jump_B": 24736778470,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/82",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1184,
+    "extents": 1007,
+    "requested_B": 11817060,
+    "returned_B": 11812954,
+    "jump_B": 24166958388,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/83",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 336,
+    "extents": 169,
+    "requested_B": 6783076,
+    "returned_B": 6778970,
+    "jump_B": 30445172983,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/84",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2084,
+    "extents": 1898,
+    "requested_B": 14147684,
+    "returned_B": 14143578,
+    "jump_B": 17365891849,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/85",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1503,
+    "extents": 1320,
+    "requested_B": 13439076,
+    "returned_B": 13434970,
+    "jump_B": 21635684623,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/86",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1559,
+    "extents": 1376,
+    "requested_B": 10801252,
+    "returned_B": 10797146,
+    "jump_B": 21238827630,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/87",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 958,
+    "extents": 785,
+    "requested_B": 10727524,
+    "returned_B": 10723418,
+    "jump_B": 25837715286,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/88",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1407,
+    "extents": 1227,
+    "requested_B": 10158180,
+    "returned_B": 10154074,
+    "jump_B": 22513135735,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/89",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 291,
+    "extents": 124,
+    "requested_B": 8036452,
+    "returned_B": 8032346,
+    "jump_B": 30717056299,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/90",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1707,
+    "extents": 1524,
+    "requested_B": 13910116,
+    "returned_B": 13906010,
+    "jump_B": 20097071597,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/91",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2203,
+    "extents": 2017,
+    "requested_B": 16048228,
+    "returned_B": 16044122,
+    "jump_B": 16474952850,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/92",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1836,
+    "extents": 1652,
+    "requested_B": 14323812,
+    "returned_B": 14319706,
+    "jump_B": 19182827306,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/93",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2258,
+    "extents": 2069,
+    "requested_B": 16367716,
+    "returned_B": 16363610,
+    "jump_B": 15999637954,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/94",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1503,
+    "extents": 1318,
+    "requested_B": 13463652,
+    "returned_B": 13459546,
+    "jump_B": 21733767394,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/95",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 971,
+    "extents": 798,
+    "requested_B": 10768484,
+    "returned_B": 10764378,
+    "jump_B": 25810215208,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/96",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1591,
+    "extents": 1408,
+    "requested_B": 13742180,
+    "returned_B": 13738074,
+    "jump_B": 20992660067,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/97",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1442,
+    "extents": 1261,
+    "requested_B": 13156452,
+    "returned_B": 13152346,
+    "jump_B": 22132326989,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/98",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 915,
+    "extents": 742,
+    "requested_B": 9113700,
+    "returned_B": 9109594,
+    "jump_B": 26254492259,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/99",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 716,
+    "extents": 545,
+    "requested_B": 9707620,
+    "returned_B": 9703514,
+    "jump_B": 27610028441,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/100",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1303,
+    "extents": 1125,
+    "requested_B": 12562532,
+    "returned_B": 12558426,
+    "jump_B": 23261769082,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/101",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1837,
+    "extents": 1653,
+    "requested_B": 14332004,
+    "returned_B": 14327898,
+    "jump_B": 19180343847,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/102",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 857,
+    "extents": 684,
+    "requested_B": 10281060,
+    "returned_B": 10276954,
+    "jump_B": 26555779437,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/103",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1961,
+    "extents": 1777,
+    "requested_B": 14905444,
+    "returned_B": 14901338,
+    "jump_B": 18261388292,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/104",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 2166,
+    "extents": 1980,
+    "requested_B": 14467172,
+    "returned_B": 14463066,
+    "jump_B": 16790578818,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/105",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1794,
+    "extents": 1610,
+    "requested_B": 14164068,
+    "returned_B": 14159962,
+    "jump_B": 19470904677,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W3/106",
+    "pattern": "W3",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 666,
+    "extents": 496,
+    "requested_B": 9519204,
+    "returned_B": 9515098,
+    "jump_B": 28015246844,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/160",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 14676068,
+    "returned_B": 14671962,
+    "jump_B": 16906559996,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/166",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13852772,
+    "returned_B": 13848666,
+    "jump_B": 31422880192,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/138",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13721700,
+    "returned_B": 13717594,
+    "jump_B": 18227884845,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/187",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13426788,
+    "returned_B": 13422682,
+    "jump_B": 28190163378,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/192",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 197,
+    "extents": 23,
+    "requested_B": 13561956,
+    "returned_B": 13557850,
+    "jump_B": 19254496708,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/171",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 197,
+    "extents": 23,
+    "requested_B": 13312100,
+    "returned_B": 13307994,
+    "jump_B": 27311793561,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/128",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 14504036,
+    "returned_B": 14499930,
+    "jump_B": 17443456869,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/200",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13729892,
+    "returned_B": 13725786,
+    "jump_B": 18540748009,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/112",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 21,
+    "requested_B": 14667876,
+    "returned_B": 14663770,
+    "jump_B": 16914870827,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/149",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13742180,
+    "returned_B": 13738074,
+    "jump_B": 24552351823,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/161",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13869156,
+    "returned_B": 13865050,
+    "jump_B": 24594518352,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/177",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13631588,
+    "returned_B": 13627482,
+    "jump_B": 19497311693,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/183",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13693028,
+    "returned_B": 13688922,
+    "jump_B": 30598279143,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/202",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13701220,
+    "returned_B": 13697114,
+    "jump_B": 19533862672,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/144",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 197,
+    "extents": 23,
+    "requested_B": 13410404,
+    "returned_B": 13406298,
+    "jump_B": 26601790497,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/186",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13561956,
+    "returned_B": 13557850,
+    "jump_B": 29713165180,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/198",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13750372,
+    "returned_B": 13746266,
+    "jump_B": 30534959307,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/158",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 197,
+    "extents": 23,
+    "requested_B": 13733988,
+    "returned_B": 13729882,
+    "jump_B": 30452246841,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/142",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13578340,
+    "returned_B": 13574234,
+    "jump_B": 25755228321,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/108",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13623396,
+    "returned_B": 13619290,
+    "jump_B": 30014283885,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/163",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 197,
+    "extents": 23,
+    "requested_B": 14917732,
+    "returned_B": 14913626,
+    "jump_B": 23814767513,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/111",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 15609956,
+    "returned_B": 15605850,
+    "jump_B": 21894406103,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/191",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13385828,
+    "returned_B": 13381722,
+    "jump_B": 27691531892,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/175",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13762660,
+    "returned_B": 13758554,
+    "jump_B": 30299304254,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/147",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13750372,
+    "returned_B": 13746266,
+    "jump_B": 31328304688,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/156",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13774948,
+    "returned_B": 13770842,
+    "jump_B": 30943988596,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/141",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13537380,
+    "returned_B": 13533274,
+    "jump_B": 18736213745,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/170",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 14561380,
+    "returned_B": 14557274,
+    "jump_B": 17129993552,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/167",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 14413924,
+    "returned_B": 14409818,
+    "jump_B": 24212340630,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/127",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13291620,
+    "returned_B": 13287514,
+    "jump_B": 27141490749,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/164",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 21,
+    "requested_B": 13975652,
+    "returned_B": 13971546,
+    "jump_B": 24302194192,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/119",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 21,
+    "requested_B": 14299236,
+    "returned_B": 14295130,
+    "jump_B": 17485019632,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/154",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 199,
+    "extents": 25,
+    "requested_B": 13324388,
+    "returned_B": 13320282,
+    "jump_B": 27270231403,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/121",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 22,
+    "requested_B": 15863908,
+    "returned_B": 15859802,
+    "jump_B": 21382899873,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/194",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 15847524,
+    "returned_B": 15843418,
+    "jump_B": 21313110152,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/180",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 196,
+    "extents": 22,
+    "requested_B": 13402212,
+    "returned_B": 13398106,
+    "jump_B": 27616357748,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/205",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 14336100,
+    "returned_B": 14331994,
+    "jump_B": 20210977308,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/184",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13893732,
+    "returned_B": 13889626,
+    "jump_B": 31292646241,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/133",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 15442020,
+    "returned_B": 15437914,
+    "jump_B": 23509131296,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/146",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 22,
+    "requested_B": 15925348,
+    "returned_B": 15921242,
+    "jump_B": 22733488347,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/176",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 193,
+    "extents": 20,
+    "requested_B": 13500516,
+    "returned_B": 13496410,
+    "jump_B": 25618270445,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/199",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 14635108,
+    "returned_B": 14631002,
+    "jump_B": 16193485496,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/110",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 24,
+    "requested_B": 13590628,
+    "returned_B": 13586522,
+    "jump_B": 19432195859,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/172",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13889636,
+    "returned_B": 13885530,
+    "jump_B": 24329832865,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/123",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13271140,
+    "returned_B": 13267034,
+    "jump_B": 27180748170,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/162",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 195,
+    "extents": 23,
+    "requested_B": 13365348,
+    "returned_B": 13361242,
+    "jump_B": 27798355518,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/140",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 14286948,
+    "returned_B": 14282842,
+    "jump_B": 17487671533,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/152",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 198,
+    "extents": 23,
+    "requested_B": 14884964,
+    "returned_B": 14880858,
+    "jump_B": 16131849828,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/134",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 196,
+    "extents": 24,
+    "requested_B": 13955172,
+    "returned_B": 13951066,
+    "jump_B": 17902511898,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/153",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 194,
+    "extents": 22,
+    "requested_B": 13959268,
+    "returned_B": 13955162,
+    "jump_B": 17904692658,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/290",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 26636388,
+    "returned_B": 26632282,
+    "jump_B": 30601010397,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/232",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26509412,
+    "returned_B": 26505306,
+    "jump_B": 19537986900,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/237",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 29,
+    "requested_B": 26914916,
+    "returned_B": 26910810,
+    "jump_B": 24663656869,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/264",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 27029604,
+    "returned_B": 27025498,
+    "jump_B": 18272278867,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/277",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 216,
+    "extents": 32,
+    "requested_B": 26062948,
+    "returned_B": 26058842,
+    "jump_B": 26783144248,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/291",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 29,
+    "requested_B": 27127908,
+    "returned_B": 27123802,
+    "jump_B": 18120842854,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/210",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 27435108,
+    "returned_B": 27431002,
+    "jump_B": 24421835833,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/262",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 26353764,
+    "returned_B": 26349658,
+    "jump_B": 30234427452,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/293",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 29,
+    "requested_B": 26873956,
+    "returned_B": 26869850,
+    "jump_B": 30719885449,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/243",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 26370148,
+    "returned_B": 26366042,
+    "jump_B": 25331200459,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/285",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 30593124,
+    "returned_B": 30589018,
+    "jump_B": 22512160953,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/261",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 29,
+    "requested_B": 27480164,
+    "returned_B": 27476058,
+    "jump_B": 20178456679,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/281",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 25985124,
+    "returned_B": 25981018,
+    "jump_B": 27056792995,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/304",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 26460260,
+    "returned_B": 26456154,
+    "jump_B": 26007817908,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/259",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26308708,
+    "returned_B": 26304602,
+    "jump_B": 19078983782,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/245",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 31043684,
+    "returned_B": 31039578,
+    "jump_B": 21520464776,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/272",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 216,
+    "extents": 31,
+    "requested_B": 26370148,
+    "returned_B": 26366042,
+    "jump_B": 25932459924,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/227",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26906724,
+    "returned_B": 26902618,
+    "jump_B": 31162140164,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/219",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 216,
+    "extents": 32,
+    "requested_B": 28024932,
+    "returned_B": 28020826,
+    "jump_B": 24223775232,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/211",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 28262500,
+    "returned_B": 28258394,
+    "jump_B": 16866648174,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/207",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 29196388,
+    "returned_B": 29192282,
+    "jump_B": 16163498118,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/294",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 212,
+    "extents": 28,
+    "requested_B": 26513508,
+    "returned_B": 26509402,
+    "jump_B": 25016754418,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/255",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 29720676,
+    "returned_B": 29716570,
+    "jump_B": 23639173575,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/265",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 211,
+    "extents": 29,
+    "requested_B": 26108004,
+    "returned_B": 26103898,
+    "jump_B": 28247501527,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/252",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 29,
+    "requested_B": 26710116,
+    "returned_B": 26706010,
+    "jump_B": 24826383801,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/297",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 29,
+    "requested_B": 27144292,
+    "returned_B": 27140186,
+    "jump_B": 18103066721,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/258",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26857572,
+    "returned_B": 26853466,
+    "jump_B": 31444281218,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/217",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 27963492,
+    "returned_B": 27959386,
+    "jump_B": 24114352146,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/220",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26796132,
+    "returned_B": 26792026,
+    "jump_B": 30722669454,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/216",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26165348,
+    "returned_B": 26161242,
+    "jump_B": 29260298734,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/214",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 26280036,
+    "returned_B": 26275930,
+    "jump_B": 29561735513,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/213",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 25845860,
+    "returned_B": 25841754,
+    "jump_B": 27293622969,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/270",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 31051876,
+    "returned_B": 31047770,
+    "jump_B": 21664997865,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/246",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 30617700,
+    "returned_B": 30613594,
+    "jump_B": 22409978257,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/284",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 27877476,
+    "returned_B": 27873370,
+    "jump_B": 17632913884,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/215",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 27,
+    "requested_B": 26128484,
+    "returned_B": 26124378,
+    "jump_B": 29285239526,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/225",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 30,
+    "requested_B": 26386532,
+    "returned_B": 26382426,
+    "jump_B": 25935019876,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/209",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 216,
+    "extents": 28,
+    "requested_B": 27013220,
+    "returned_B": 27009114,
+    "jump_B": 31298013465,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/238",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26300516,
+    "returned_B": 26296410,
+    "jump_B": 29647679822,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/235",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 25890916,
+    "returned_B": 25886810,
+    "jump_B": 27199664103,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/282",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 212,
+    "extents": 28,
+    "requested_B": 27471972,
+    "returned_B": 27467866,
+    "jump_B": 20175780375,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/299",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 29638756,
+    "returned_B": 29634650,
+    "jump_B": 23651166251,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/256",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 26513508,
+    "returned_B": 26509402,
+    "jump_B": 19535493144,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/305",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 28541028,
+    "returned_B": 28536922,
+    "jump_B": 17233962559,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/251",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 212,
+    "extents": 27,
+    "requested_B": 31060068,
+    "returned_B": 31055962,
+    "jump_B": 22892086989,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/247",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 216,
+    "extents": 32,
+    "requested_B": 26247268,
+    "returned_B": 26243162,
+    "jump_B": 28032354557,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/236",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 215,
+    "extents": 31,
+    "requested_B": 26935396,
+    "returned_B": 26931290,
+    "jump_B": 30934819866,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/267",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 213,
+    "extents": 29,
+    "requested_B": 26542180,
+    "returned_B": 26538074,
+    "jump_B": 19722817395,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/229",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 26038372,
+    "returned_B": 26034266,
+    "jump_B": 27897887916,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/W4/302",
+    "pattern": "W4",
+    "arm": "MCAP-LZ4",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 214,
+    "extents": 30,
+    "requested_B": 28414052,
+    "returned_B": 28409946,
+    "jump_B": 17314847937,
+    "paths": [
+      "/archives/rellis/DREAM/catalog.sqlite",
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  },
+  {
+    "name": "rellis",
+    "key": "rellis/first/0",
+    "pattern": "first",
+    "arm": "MCAP-LZ4",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 166,
+    "extents": 4,
+    "requested_B": 679936,
+    "returned_B": 675830,
+    "jump_B": 31294175355,
+    "paths": [
+      "/archives/rellis/MCAP-LZ4/control.mcap"
+    ]
+  }
+]

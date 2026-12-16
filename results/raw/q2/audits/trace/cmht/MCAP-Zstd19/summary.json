@@ -1,0 +1,3739 @@
+[
+  {
+    "name": "cmht",
+    "key": "cmht/W1/0",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 81,
+    "extents": 10,
+    "requested_B": 33665024,
+    "returned_B": 33660147,
+    "jump_B": 1740452459,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W1/1",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 364,
+    "extents": 37,
+    "requested_B": 248811520,
+    "returned_B": 248806643,
+    "jump_B": 1961194614,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W1/2",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 70,
+    "extents": 9,
+    "requested_B": 34123776,
+    "returned_B": 34118899,
+    "jump_B": 1765482303,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W1/3",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 296,
+    "extents": 35,
+    "requested_B": 189390848,
+    "returned_B": 189385971,
+    "jump_B": 2028039133,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W1/4",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 28,
+    "extents": 9,
+    "requested_B": 114688,
+    "returned_B": 109811,
+    "jump_B": 1789120053,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W1/5",
+    "pattern": "W1",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 53,
+    "extents": 34,
+    "requested_B": 217088,
+    "returned_B": 212211,
+    "jump_B": 2200510089,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W2/6",
+    "pattern": "W2",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 1182,
+    "extents": 361,
+    "requested_B": 578744420,
+    "returned_B": 578739543,
+    "jump_B": 3775250764,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/7",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3612772,
+    "returned_B": 3607895,
+    "jump_B": 2298096477,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/8",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3661924,
+    "returned_B": 3657047,
+    "jump_B": 2973614065,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/9",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3469412,
+    "returned_B": 3464535,
+    "jump_B": 2779879617,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/10",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 1532004,
+    "returned_B": 1527127,
+    "jump_B": 2535390802,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/11",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3502180,
+    "returned_B": 3497303,
+    "jump_B": 2333143393,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/12",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3387492,
+    "returned_B": 3382615,
+    "jump_B": 2925979439,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/13",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3571812,
+    "returned_B": 3566935,
+    "jump_B": 2798233942,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/14",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3457124,
+    "returned_B": 3452247,
+    "jump_B": 2533473189,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/15",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3989604,
+    "returned_B": 3984727,
+    "jump_B": 2591303304,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/16",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3018852,
+    "returned_B": 3013975,
+    "jump_B": 3328274114,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/17",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3686500,
+    "returned_B": 3681623,
+    "jump_B": 2301608561,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/18",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2654308,
+    "returned_B": 2649431,
+    "jump_B": 2390451743,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/19",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3653732,
+    "returned_B": 3648855,
+    "jump_B": 3072146229,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/20",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3461220,
+    "returned_B": 3456343,
+    "jump_B": 2505444987,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/21",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3522660,
+    "returned_B": 3517783,
+    "jump_B": 2347856412,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/22",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3584100,
+    "returned_B": 3579223,
+    "jump_B": 2690711219,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/23",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3399780,
+    "returned_B": 3394903,
+    "jump_B": 2905240679,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/24",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3715172,
+    "returned_B": 3710295,
+    "jump_B": 3153258865,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/25",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3571812,
+    "returned_B": 3566935,
+    "jump_B": 3124468160,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/26",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3752036,
+    "returned_B": 3747159,
+    "jump_B": 2413224974,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/27",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2531428,
+    "returned_B": 2526551,
+    "jump_B": 3390497390,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/28",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4317284,
+    "returned_B": 4312407,
+    "jump_B": 3307191533,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/29",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 36,
+    "extents": 13,
+    "requested_B": 3289188,
+    "returned_B": 3284311,
+    "jump_B": 2273652628,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/30",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3113060,
+    "returned_B": 3108183,
+    "jump_B": 3308395757,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/31",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3760228,
+    "returned_B": 3755351,
+    "jump_B": 3209175992,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/32",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4251748,
+    "returned_B": 4246871,
+    "jump_B": 3320210482,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/33",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4206692,
+    "returned_B": 4201815,
+    "jump_B": 3364121714,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/34",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3547236,
+    "returned_B": 3542359,
+    "jump_B": 2692828282,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/35",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4329572,
+    "returned_B": 4324695,
+    "jump_B": 3299986493,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/36",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3641444,
+    "returned_B": 3636567,
+    "jump_B": 3005674774,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/37",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 36,
+    "extents": 13,
+    "requested_B": 3301476,
+    "returned_B": 3296599,
+    "jump_B": 2271733943,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/38",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3608676,
+    "returned_B": 3603799,
+    "jump_B": 2688601806,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/39",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3375204,
+    "returned_B": 3370327,
+    "jump_B": 3088815565,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/40",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 1499236,
+    "returned_B": 1494359,
+    "jump_B": 2922304407,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/41",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3555428,
+    "returned_B": 3550551,
+    "jump_B": 2351494391,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/42",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2531428,
+    "returned_B": 2526551,
+    "jump_B": 3394067264,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/43",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3760228,
+    "returned_B": 3755351,
+    "jump_B": 3209192376,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/44",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3657828,
+    "returned_B": 3652951,
+    "jump_B": 2993963067,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/45",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3514468,
+    "returned_B": 3509591,
+    "jump_B": 3104886328,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/46",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 35,
+    "extents": 12,
+    "requested_B": 3276900,
+    "returned_B": 3272023,
+    "jump_B": 2274100425,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/47",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4264036,
+    "returned_B": 4259159,
+    "jump_B": 3376990440,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/48",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3596388,
+    "returned_B": 3591511,
+    "jump_B": 3187082601,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/49",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3387492,
+    "returned_B": 3382615,
+    "jump_B": 2766928910,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/50",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3850340,
+    "returned_B": 3845463,
+    "jump_B": 3223163956,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/51",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3485796,
+    "returned_B": 3480919,
+    "jump_B": 2299072425,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/52",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4210788,
+    "returned_B": 4205911,
+    "jump_B": 3282314474,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/53",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3772516,
+    "returned_B": 3767639,
+    "jump_B": 2640916563,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/54",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4182116,
+    "returned_B": 4177239,
+    "jump_B": 3247704677,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/55",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3506276,
+    "returned_B": 3501399,
+    "jump_B": 2329618561,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/56",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3387492,
+    "returned_B": 3382615,
+    "jump_B": 2860959123,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/57",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3399780,
+    "returned_B": 3394903,
+    "jump_B": 3057526739,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/58",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3694692,
+    "returned_B": 3689815,
+    "jump_B": 2990555700,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/59",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3809380,
+    "returned_B": 3804503,
+    "jump_B": 2642688072,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/60",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4165732,
+    "returned_B": 4160855,
+    "jump_B": 3280088530,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/61",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4141156,
+    "returned_B": 4136279,
+    "jump_B": 3277908711,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/62",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3539044,
+    "returned_B": 3534167,
+    "jump_B": 2331413818,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/63",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3620964,
+    "returned_B": 3616087,
+    "jump_B": 2298088285,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/64",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3547236,
+    "returned_B": 3542359,
+    "jump_B": 3107986939,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/65",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4268132,
+    "returned_B": 4263255,
+    "jump_B": 3379386566,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/66",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3666020,
+    "returned_B": 3661143,
+    "jump_B": 2988893986,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/67",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3403876,
+    "returned_B": 3398999,
+    "jump_B": 2839127357,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/68",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4210788,
+    "returned_B": 4205911,
+    "jump_B": 3357198377,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/69",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3747940,
+    "returned_B": 3743063,
+    "jump_B": 2419542325,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/70",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4272228,
+    "returned_B": 4267351,
+    "jump_B": 3381816919,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/71",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3248228,
+    "returned_B": 3243351,
+    "jump_B": 2750168340,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/72",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3256420,
+    "returned_B": 3251543,
+    "jump_B": 2752692304,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/73",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3256420,
+    "returned_B": 3251543,
+    "jump_B": 2747653771,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/74",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3375204,
+    "returned_B": 3370327,
+    "jump_B": 2295308044,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/75",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3514468,
+    "returned_B": 3509591,
+    "jump_B": 2336699974,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/76",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3240036,
+    "returned_B": 3235159,
+    "jump_B": 2736459556,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/77",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3424356,
+    "returned_B": 3419479,
+    "jump_B": 2820936295,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/78",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3526756,
+    "returned_B": 3521879,
+    "jump_B": 2499507866,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/79",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 1654884,
+    "returned_B": 1650007,
+    "jump_B": 2641010022,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/80",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3518564,
+    "returned_B": 3513687,
+    "jump_B": 2297517004,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/81",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3604580,
+    "returned_B": 3599703,
+    "jump_B": 3190309019,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/82",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3608676,
+    "returned_B": 3603799,
+    "jump_B": 3022240963,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/83",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3518564,
+    "returned_B": 3513687,
+    "jump_B": 2804892773,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/84",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3375204,
+    "returned_B": 3370327,
+    "jump_B": 3088815565,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/85",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3846244,
+    "returned_B": 3841367,
+    "jump_B": 2570973217,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/86",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3653732,
+    "returned_B": 3648855,
+    "jump_B": 2971949615,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/87",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3788900,
+    "returned_B": 3784023,
+    "jump_B": 2640096111,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/88",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3457124,
+    "returned_B": 3452247,
+    "jump_B": 3054778188,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/89",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3805284,
+    "returned_B": 3800407,
+    "jump_B": 2646274450,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/90",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3833956,
+    "returned_B": 3829079,
+    "jump_B": 2603750438,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/91",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2310244,
+    "returned_B": 2305367,
+    "jump_B": 2775872978,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/92",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3555428,
+    "returned_B": 3550551,
+    "jump_B": 2468858298,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/93",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3657828,
+    "returned_B": 3652951,
+    "jump_B": 2970310994,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/94",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3457124,
+    "returned_B": 3452247,
+    "jump_B": 2694995337,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/95",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3862628,
+    "returned_B": 3857751,
+    "jump_B": 2638223815,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/96",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3305572,
+    "returned_B": 3300695,
+    "jump_B": 2272344247,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/97",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3784804,
+    "returned_B": 3779927,
+    "jump_B": 2567379291,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/98",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2035812,
+    "returned_B": 2030935,
+    "jump_B": 2855162518,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/99",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2723940,
+    "returned_B": 2719063,
+    "jump_B": 3230137293,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/100",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3555428,
+    "returned_B": 3550551,
+    "jump_B": 2689116756,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/101",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4210788,
+    "returned_B": 4205911,
+    "jump_B": 3282314474,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/102",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3518564,
+    "returned_B": 3513687,
+    "jump_B": 2333095442,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/103",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2793572,
+    "returned_B": 2788695,
+    "jump_B": 3028786883,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/104",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3539044,
+    "returned_B": 3534167,
+    "jump_B": 2803365906,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/105",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3731556,
+    "returned_B": 3726679,
+    "jump_B": 3203847176,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W3/106",
+    "pattern": "W3",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2728036,
+    "returned_B": 2723159,
+    "jump_B": 2822344881,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/206",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3657828,
+    "returned_B": 3652951,
+    "jump_B": 2499778336,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/110",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 4018276,
+    "returned_B": 4013399,
+    "jump_B": 2882317220,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/137",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4415588,
+    "returned_B": 4410711,
+    "jump_B": 3049176265,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/178",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3866724,
+    "returned_B": 3861847,
+    "jump_B": 3004367870,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/133",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3870820,
+    "returned_B": 3865943,
+    "jump_B": 2724715740,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/138",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 39,
+    "extents": 14,
+    "requested_B": 5668964,
+    "returned_B": 5664087,
+    "jump_B": 3253062603,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/203",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 4030564,
+    "returned_B": 4025687,
+    "jump_B": 2910365940,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/107",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4477028,
+    "returned_B": 4472151,
+    "jump_B": 2581812962,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/149",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 39,
+    "extents": 14,
+    "requested_B": 4284516,
+    "returned_B": 4279639,
+    "jump_B": 3354006488,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/188",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4190308,
+    "returned_B": 4185431,
+    "jump_B": 2286705653,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/165",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3694692,
+    "returned_B": 3689815,
+    "jump_B": 3352604204,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/131",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3625060,
+    "returned_B": 3620183,
+    "jump_B": 2491584020,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/145",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 39,
+    "extents": 14,
+    "requested_B": 5775460,
+    "returned_B": 5770583,
+    "jump_B": 2770945131,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/198",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 5775460,
+    "returned_B": 5770583,
+    "jump_B": 2636293497,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/164",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3887204,
+    "returned_B": 3882327,
+    "jump_B": 2985714267,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/141",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 5759076,
+    "returned_B": 5754199,
+    "jump_B": 2703145161,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/185",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4448356,
+    "returned_B": 4443479,
+    "jump_B": 3231946526,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/183",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4415588,
+    "returned_B": 4410711,
+    "jump_B": 3097883843,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/184",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3784804,
+    "returned_B": 3779927,
+    "jump_B": 3275227520,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/175",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4456548,
+    "returned_B": 4451671,
+    "jump_B": 2684627335,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/109",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3666020,
+    "returned_B": 3661143,
+    "jump_B": 2294833806,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/195",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3592292,
+    "returned_B": 3587415,
+    "jump_B": 2462921886,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/160",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3797092,
+    "returned_B": 3792215,
+    "jump_B": 3044970315,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/158",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4431972,
+    "returned_B": 4427095,
+    "jump_B": 3021002335,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/172",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4468836,
+    "returned_B": 4463959,
+    "jump_B": 2579949282,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/168",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3915876,
+    "returned_B": 3910999,
+    "jump_B": 2967081368,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/116",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 3608676,
+    "returned_B": 3603799,
+    "jump_B": 3389438364,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/136",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4440164,
+    "returned_B": 4435287,
+    "jump_B": 3215816323,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/196",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4489316,
+    "returned_B": 4484439,
+    "jump_B": 2700650697,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/117",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 5722212,
+    "returned_B": 5717335,
+    "jump_B": 2582439650,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/118",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4612196,
+    "returned_B": 4607319,
+    "jump_B": 2847585646,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/182",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3792996,
+    "returned_B": 3788119,
+    "jump_B": 3069206266,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/153",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4255844,
+    "returned_B": 4250967,
+    "jump_B": 2497394519,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/122",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4431972,
+    "returned_B": 4427095,
+    "jump_B": 2562136021,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/173",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 2949220,
+    "returned_B": 2944343,
+    "jump_B": 2266777592,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/204",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4350052,
+    "returned_B": 4345175,
+    "jump_B": 3330357950,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/134",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4694116,
+    "returned_B": 4689239,
+    "jump_B": 2918580207,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/189",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4694116,
+    "returned_B": 4689239,
+    "jump_B": 2918580207,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/139",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3821668,
+    "returned_B": 3816791,
+    "jump_B": 3253062603,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/162",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4505700,
+    "returned_B": 4500823,
+    "jump_B": 2737100482,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/132",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3317860,
+    "returned_B": 3312983,
+    "jump_B": 2344718931,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/128",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4395108,
+    "returned_B": 4390231,
+    "jump_B": 3064922527,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/199",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4464740,
+    "returned_B": 4459863,
+    "jump_B": 3147799697,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/197",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4493412,
+    "returned_B": 4488535,
+    "jump_B": 2676034731,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/194",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 38,
+    "extents": 15,
+    "requested_B": 3874916,
+    "returned_B": 3870039,
+    "jump_B": 2655172283,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/114",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3801188,
+    "returned_B": 3796311,
+    "jump_B": 3100177603,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/119",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 39,
+    "extents": 14,
+    "requested_B": 4378724,
+    "returned_B": 4373847,
+    "jump_B": 3294313247,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/174",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 41,
+    "extents": 16,
+    "requested_B": 4309092,
+    "returned_B": 4304215,
+    "jump_B": 2544944887,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/167",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 37,
+    "extents": 14,
+    "requested_B": 3879012,
+    "returned_B": 3874135,
+    "jump_B": 2983819509,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/205",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 40,
+    "extents": 15,
+    "requested_B": 4419684,
+    "returned_B": 4414807,
+    "jump_B": 3042457487,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/271",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 5902436,
+    "returned_B": 5897559,
+    "jump_B": 2462950558,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/241",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8343652,
+    "returned_B": 8338775,
+    "jump_B": 2828457779,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/213",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8216676,
+    "returned_B": 8211799,
+    "jump_B": 2594706062,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/209",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8581220,
+    "returned_B": 8576343,
+    "jump_B": 2928070164,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/261",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 7151716,
+    "returned_B": 7146839,
+    "jump_B": 2382372816,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/220",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8101988,
+    "returned_B": 8097111,
+    "jump_B": 3038816143,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/219",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7663716,
+    "returned_B": 7658839,
+    "jump_B": 2487551637,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/306",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8433764,
+    "returned_B": 8428887,
+    "jump_B": 2845689198,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/211",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6201444,
+    "returned_B": 6196567,
+    "jump_B": 3288518681,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/284",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7757924,
+    "returned_B": 7753047,
+    "jump_B": 2516798023,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/272",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8511588,
+    "returned_B": 8506711,
+    "jump_B": 2860581007,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/283",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6365284,
+    "returned_B": 6360407,
+    "jump_B": 3002500604,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/278",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8159332,
+    "returned_B": 8154455,
+    "jump_B": 3250867147,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/237",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8581220,
+    "returned_B": 8576343,
+    "jump_B": 2928070164,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/267",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7655524,
+    "returned_B": 7650647,
+    "jump_B": 2316313759,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/262",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7344228,
+    "returned_B": 7339351,
+    "jump_B": 2398776482,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/301",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6242404,
+    "returned_B": 6237527,
+    "jump_B": 3066855839,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/225",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6434916,
+    "returned_B": 6430039,
+    "jump_B": 2286523713,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/215",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 47,
+    "extents": 18,
+    "requested_B": 8605796,
+    "returned_B": 8600919,
+    "jump_B": 2916650991,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/287",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7094372,
+    "returned_B": 7089495,
+    "jump_B": 2380767184,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/247",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8073316,
+    "returned_B": 8068439,
+    "jump_B": 3272757632,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/264",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8167524,
+    "returned_B": 8162647,
+    "jump_B": 2682788231,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/227",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 7037028,
+    "returned_B": 7032151,
+    "jump_B": 2364815675,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/218",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8056932,
+    "returned_B": 8052055,
+    "jump_B": 3063214495,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/239",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 44,
+    "extents": 17,
+    "requested_B": 6447204,
+    "returned_B": 6442327,
+    "jump_B": 2810381289,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/207",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 47,
+    "extents": 18,
+    "requested_B": 7958628,
+    "returned_B": 7953751,
+    "jump_B": 3328584382,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/231",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 44,
+    "extents": 17,
+    "requested_B": 6148196,
+    "returned_B": 6143319,
+    "jump_B": 3330394814,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/228",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 7561316,
+    "returned_B": 7556439,
+    "jump_B": 2452604676,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/242",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 5431396,
+    "returned_B": 5426519,
+    "jump_B": 2342603986,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/288",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 5730404,
+    "returned_B": 5725527,
+    "jump_B": 2411240535,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/260",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6021220,
+    "returned_B": 6016343,
+    "jump_B": 2497414999,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/246",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 42,
+    "extents": 15,
+    "requested_B": 6447204,
+    "returned_B": 6442327,
+    "jump_B": 2796887719,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/274",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 44,
+    "extents": 17,
+    "requested_B": 6312036,
+    "returned_B": 6307159,
+    "jump_B": 3016647771,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/297",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8278116,
+    "returned_B": 8273239,
+    "jump_B": 2768450667,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/304",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8294500,
+    "returned_B": 8289623,
+    "jump_B": 2648880200,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/263",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 7303268,
+    "returned_B": 7298391,
+    "jump_B": 2397150370,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/256",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8122468,
+    "returned_B": 8117591,
+    "jump_B": 2288212817,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/269",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8249444,
+    "returned_B": 8244567,
+    "jump_B": 2764715115,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/244",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 42,
+    "extents": 15,
+    "requested_B": 6234212,
+    "returned_B": 6229335,
+    "jump_B": 3084312208,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/221",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 44,
+    "extents": 17,
+    "requested_B": 5722212,
+    "returned_B": 5717335,
+    "jump_B": 2409512023,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/285",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 7762020,
+    "returned_B": 7757143,
+    "jump_B": 2290743376,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/259",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8056932,
+    "returned_B": 8052055,
+    "jump_B": 3061350815,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/232",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 44,
+    "extents": 17,
+    "requested_B": 5828708,
+    "returned_B": 5823831,
+    "jump_B": 2450884356,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/273",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8200292,
+    "returned_B": 8195415,
+    "jump_B": 2579969762,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/252",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 47,
+    "extents": 18,
+    "requested_B": 7958628,
+    "returned_B": 7953751,
+    "jump_B": 3328584382,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/275",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 5894244,
+    "returned_B": 5889367,
+    "jump_B": 2285008975,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/282",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 6406244,
+    "returned_B": 6401367,
+    "jump_B": 2739640002,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/249",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 45,
+    "extents": 16,
+    "requested_B": 8564836,
+    "returned_B": 8559959,
+    "jump_B": 2877780409,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/243",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 43,
+    "extents": 16,
+    "requested_B": 5967972,
+    "returned_B": 5963095,
+    "jump_B": 2316313759,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/W4/279",
+    "pattern": "W4",
+    "arm": "MCAP-Zstd19",
+    "files": 2,
+    "opens": 2,
+    "directory_opens": 0,
+    "calls": 46,
+    "extents": 17,
+    "requested_B": 8085604,
+    "returned_B": 8080727,
+    "jump_B": 3045465289,
+    "paths": [
+      "/archives/cmht/DREAM/catalog.sqlite",
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  },
+  {
+    "name": "cmht",
+    "key": "cmht/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd19",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 25,
+    "extents": 4,
+    "requested_B": 1785856,
+    "returned_B": 1780979,
+    "jump_B": 2268765500,
+    "paths": [
+      "/archives/cmht/MCAP-Zstd19/control.mcap"
+    ]
+  }
+]

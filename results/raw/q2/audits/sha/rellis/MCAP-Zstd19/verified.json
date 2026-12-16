@@ -1,0 +1,10 @@
+{
+  "name": "rellis",
+  "arm": "MCAP-Zstd19",
+  "trace": false,
+  "deliveries": 53809,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/rellis/MCAP-Zstd19",
+  "deliveries.json": "594a02b8004e7d54dbb1e9d1ef9950128f6c274d027f64e343b80a82721d26b4"
+}

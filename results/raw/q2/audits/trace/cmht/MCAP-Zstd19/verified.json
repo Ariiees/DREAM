@@ -1,0 +1,13 @@
+{
+  "name": "cmht",
+  "arm": "MCAP-Zstd19",
+  "trace": true,
+  "deliveries": 4555,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "trace/cmht/MCAP-Zstd19",
+  "deliveries.json": "3ee37b834b9e0badece32c4a5fba550aeeea5e9b3940e7c0a8c88f092e9f3551",
+  "syscalls": "55fee0c683a1cc583366e17f2289c46d3e186a99e77428582779be510b30e9ab",
+  "accesses.jsonl": "83ead3e7bf918fdc0c87b2a380e27bc1da5bab6c300734d24ae4f2e3b414d321",
+  "summary.json": "c11b9b6dd82e4b1296dca6fba98a8a9a3da5db9eab81f7c8e7d6fce40bc38f26"
+}

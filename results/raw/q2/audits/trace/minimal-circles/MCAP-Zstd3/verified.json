@@ -1,0 +1,13 @@
+{
+  "name": "minimal-circles",
+  "arm": "MCAP-Zstd3",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/minimal-circles/MCAP-Zstd3",
+  "deliveries.json": "089b8ff00613a01a2d31d732efabc058466ac5d514bc65ec49de0e5d3504bdab",
+  "syscalls": "45c1ae2f3a51954b1254fd11b5325a03bfb1a85f75d86dd92656db502fab5fae",
+  "accesses.jsonl": "9a58d66e2a9ea53b938c5906c066fa337b0ba034763f401c8fd61758397be573",
+  "summary.json": "b98455bf046e844c8f7836dde63a2b9c6e13880f1b1c3de3e0ea0f3f65e862db"
+}

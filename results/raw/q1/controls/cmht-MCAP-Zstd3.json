@@ -1,0 +1,43 @@
+{
+  "bytes": 1386796154,
+  "payload_B": 1386441882,
+  "catalog_B": 354272,
+  "framing_B": 81161,
+  "native_B": {
+    "/PCL": 438402771,
+    "/Radar": 13585919,
+    "/Imu": 53236,
+    "/Gps": 30350,
+    "/Cam_Image": 767499504,
+    "/IR_Image": 166788941
+  },
+  "encode_cpu_s": 38.2367271600001,
+  "recording": "CMHT",
+  "codec": "MCAP-Zstd3",
+  "topic_B": {
+    "/Cam_Image": 767561762,
+    "/Gps": 92515,
+    "/IR_Image": 166850921,
+    "/Imu": 115401,
+    "/PCL": 438465121,
+    "/Radar": 13710434
+  },
+  "files": {
+    "control.mcap": {
+      "bytes": 1386441882,
+      "sha256": "d5b624ef8bdfc3a48709e59cafec2121e20c146a9f340d66ddece6d744036274"
+    },
+    "catalog.zst": {
+      "bytes": 354272,
+      "sha256": "4e307012b2d6e15bba08fd828a846e43adea3cae71c277a7bd7d3e54d8513170"
+    }
+  },
+  "verified_messages": 4700,
+  "equal_time_positions": 0,
+  "chunks": 888,
+  "mcap": "1.3.1",
+  "validate_crcs": true,
+  "log_time_order": true,
+  "verification_cpu_s": 13.16821979999986,
+  "file_directory": "cmht/MCAP-Zstd3"
+}

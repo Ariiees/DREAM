@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "source": "Ouster SDK default OS1-64 geometry",
+    "mode": "2048x10",
+    "observed_period_ns": 99822396.0
+  },
+  "metadata_sha256": "aceaec69b1a5e016181e461c47df8b9c572e633748685571c71221c96e8788a8",
+  "stats": {
+    "packets_published": 263876,
+    "regenerated": 2061,
+    "paired_by_ordinal": 2061,
+    "matching_header_stamp": 2024,
+    "matching_except_ros1_sequence": 0
+  },
+  "per_field": {
+    "ambient": {
+      "pairs": 2061,
+      "missing_recorded": 2061
+    },
+    "intensity": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 262437037,
+      "unpaired_points": 0
+    },
+    "noise": {
+      "pairs": 2061,
+      "missing_output": 2061
+    },
+    "range": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 207650737,
+      "unpaired_points": 0
+    },
+    "reflectivity": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 207401069,
+      "unpaired_points": 0
+    },
+    "ring": {
+      "pairs": 2061,
+      "different_type": 2061
+    },
+    "t": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 270009718,
+      "unpaired_points": 0
+    },
+    "x": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 270139391,
+      "unpaired_points": 0
+    },
+    "y": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 270139390,
+      "unpaired_points": 0
+    },
+    "z": {
+      "pairs": 2061,
+      "comparable_points": 270139392,
+      "different_points": 270139388,
+      "unpaired_points": 0
+    }
+  },
+  "recorded": 2061,
+  "exact": 0
+}

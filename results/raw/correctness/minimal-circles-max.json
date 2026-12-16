@@ -1,0 +1,10 @@
+{
+  "0.bin": {
+    "bytes": 901435431,
+    "sha256": "b0cefb9d936daea7ea2a3a3e92e9c2bfc1838317d9fd23b48ede4a100b23e79d"
+  },
+  "catalog.sqlite": {
+    "bytes": 442368,
+    "sha256": "ccc7fdbf9f5c9decb1065fe78769dd9cbe5ae5da69571a508946ca6618f93a5a"
+  }
+}

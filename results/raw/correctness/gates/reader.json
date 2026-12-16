@@ -1,0 +1,230 @@
+{
+  "comparison_read_plan_sha256": {
+    "e7ff160": "133362d17000f13a332d3a3f733e29029ced5da4a31b0028de99e50a71ab0ba3"
+  },
+  "read_plan_sha256": "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873",
+  "source_sha256": "9e7e21a89bd4245d94b1f71a7694b543aef9a8c153d493f5255b0127312dd6d8",
+  "files": {
+    "dream/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dream/bag.py": "b457cf13dedfedfe26171cb765233527d9309f4779a70ffdd1c23bc41bc1bfa9",
+    "dream/binding.py": "9f385a8f75f596e218257e6334d0de337fc9c7168d905d6a9d9399149b072d84",
+    "dream/build.py": "a5dd844c5818f47d53dae25b7847a6add656e70b0d0f829e06f3a99d1e50e365",
+    "dream/catalog.py": "4e36262e8523cd093a52a5a425eda63207ef9176f7e05a9eb236d67484d8ab72",
+    "dream/certify.py": "03bb6a605971f38ad326a8c1008b4bda2556df71bccb6f351fd39f1637fb582a",
+    "dream/cli.py": "388baad49a3b818d247c328df3465ea4722f6bce6df4d5b910a8288e35b9a06c",
+    "dream/coders.py": "72ec78b971885be6238cdab541370e21c618f0648676fff1f9457460318f8e21",
+    "dream/correction.py": "bd099d0f9d076ca44bd3c5616f1bbc4d83423e911ccf3637b4e613158216d4d0",
+    "dream/direct.py": "b0bcf2adb1ac8b2eb4ee6551b4ffbfc9f440a03b2ccbb850b19b972c9bfbfe15",
+    "dream/entropy.py": "4df5f78197099d2699c886aca488fefd408bb3bc57902e0e30197cadc1cf2fa6",
+    "dream/equations.py": "25a83949ffc06bdb6587aa27931d5f3f05236b84db55d792944004ca11eb1eb2",
+    "dream/families/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dream/families/base.py": "46d55d2e27f185ec1418f3047573d8ca9c2501b44b5555e6752d7f2cfc062137",
+    "dream/families/beams.py": "bb698f5c9822888f75e80fabad3cf062d521fd5ee0eb9dd7c1333d938194cdac",
+    "dream/families/chroma_grid.py": "4c97997c153dc0fd267cd6a55a848fbd2bb025d8f03b1c9f821e863c59e849ac",
+    "dream/families/coefficients.py": "414dccc8289c46aba5aef037061fd1e82664296a11f2a5ee7d95f4fd0a7fa625",
+    "dream/families/colour.py": "a72b019dd26de07ecf60a16ee4276653ab4b430695c19b97ed3bdf33032a2e7c",
+    "dream/families/corrections.py": "7f41d5fa8d45635d1eead988cdd3ebfe2f0f34c2c2c21db386d3f1439fedf1b8",
+    "dream/families/demosaic.py": "72023475d25f523689c6238cf27015d77a12d6be0d4410d004009849217ff59e",
+    "dream/families/depth_lookup.py": "922cf14f30ab64f1b92203e2d54a9e95421f0f25bf60b831e39650b9900c7e27",
+    "dream/families/firing_groups.py": "fd4ec7fb99efeb4d4ca04c13adebd23f95814f62937afbfc0355175232fcc2a6",
+    "dream/families/grid.py": "e4d52eafd9a6fe0234f000bdf85283f5c5e9d0f0cde346abfd80e3f9e69f721f",
+    "dream/families/grouped_decode.py": "c936768364efe62ab4bbf784bcdb3e82f39a5932b58c7a8f2d788cdac00cef92",
+    "dream/families/image_geometry.py": "5c4dd0a442b02bfc5895df355d23581ed4137d91ff944ee9f15ab07667f991b4",
+    "dream/families/inverse.py": "64e22213aa8c557ee4fb1b8cf7bf14b589ca08a5e2f23c847e6e10db315a3e91",
+    "dream/families/mosaic.py": "f5629e7f4c06f4bf1af2bc7c8f037e5d151e94b04f0185879c232b2526220480",
+    "dream/families/origin.py": "0a54b6024030dadcc935d9514aa7e1d59688ca11660f117e3548f0fc04db36d6",
+    "dream/families/packed.py": "2f951f05af2961ebb06e4a88ac39aae027cd3d705ec54ff2482fabbe6e59cdc3",
+    "dream/families/pixel_planes.py": "41b109c109486244e2fad30e7cd6ffe3532eabd7e82c3699b8f3f514c36a0ae8",
+    "dream/families/planes.py": "666c298a58dca71093060af8acc57d0488a915bc88e57f82b43399ea90fc839b",
+    "dream/families/projection.py": "8375e5aaed9c59486dc814d2f4a93588e6ed8e0b76acf7ab1edfd45663eb6892",
+    "dream/families/range_geometry.py": "2be9232b7f9d5565e6c83376a3e6a58f62291b595c196379fe922af243842447",
+    "dream/families/reprojection.py": "08cbf859b73ac6a9bc80edb837ae40ecac7e0fef15ad6ee816ddbeadfbc80f17",
+    "dream/families/shared_fields.py": "e2f5e44256a64ffc10900ecfc669e7e61fe5d018552e0696d98595a4a6501629",
+    "dream/files.py": "7e62da6a2cb933a96249f7e53ef254be7831c8006bd65263aa1ca5920b495877",
+    "dream/fit.py": "0ccfd5da7ee516ba5a03ed5d2177f65162c3bef2c4e21414c8d69695cbfa2f13",
+    "dream/guards.py": "7326710e20cbb91980df93bab807031b50014c622bb12919e61836a654f648b3",
+    "dream/inputs.py": "7da9a18b16c311e199d8e395c1634d58692d364b972ef1c42cc92369c450d62f",
+    "dream/layout.py": "62afd9b26c3a00d64aeaaddaebb2fb243dc07e9cd3a838935d2ee443156a59a5",
+    "dream/mcap_index.py": "8af7120c4f5d469373e7eaf453a9051ff9880c124f3e04d267cfbafc8794c097",
+    "dream/message.py": "c0ba07e8d60401d053eabddc8d8f4138207547f436815106bb7d5a290ea54670",
+    "dream/native/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dream/native/ambiguity.cpp": "68aa5d0cef5fb5a0422500a8a95b6e426f021be44e21dd4127b2bae1fdf2aa06",
+    "dream/native/camera_med.cpp": "9c07e0efa7dd8c5d46d07baa3ecc4aff083439ce472f4d5679d0db9f4d15b752",
+    "dream/native/camera_model.cpp": "0980c1e0d5b77aa9281f0e3c2591f317177f66ed7b196e17726915d0e7fe0463",
+    "dream/native/fixedcolor.cpp": "b5bcba9360ea6d16bb9b95a218213e30aacc2c1413ac82e4782e48be32a26eb2",
+    "dream/native/lidar_correction.cpp": "722691dd086a7f974af9e4220741a306f20b384b33aa6c7a6ac9f4396ccdcca9",
+    "dream/native/lidar_model.cpp": "baa534919b4aebf16f7b44e9010444c34ba1ae6517e6110d46d118cd7d53ed9c",
+    "dream/native/read_geometry.hpp": "4c28ebb5d7ecb2d01be9426d37205d7dedb270be1acff66245ee9825cc243c89",
+    "dream/native/read_image.hpp": "68be28e277dc675c29995a964761b11a7adcdc46552dfde3a6d0881621790417",
+    "dream/native/read_packed.hpp": "c9ed1affc184ecbe36b09def40cddd66f01f074e03ed2cb51c134c3c3e323c0d",
+    "dream/native/read_planes.hpp": "d30cafa2ddb6bf11c0dac8d729fe0222cb3595436b68b365d8792e3b26614765",
+    "dream/native/read_wire.cpp": "b60181f87627ca68a5f55fe3de06226387d90e21d8cdc88a2b30e9382eed6602",
+    "dream/native/rvl.cpp": "471100fa4decf7bd5348c59047555c769d13b474e5296eac9b1df6d51914e740",
+    "dream/native/stamp_sync.cpp": "fb4000756a385053905795928cb89092e084f4cf6522f79b1ebcce00985b3eee",
+    "dream/native/warp.cpp": "08c18755c390e78d9597ff78a0759699c2e1969fb48ebceeda8c62db42b582fa",
+    "dream/native/whole_scan.cpp": "8ff8779b91c5f6238ee4b1c65eb9e832883a4e089e6e20572d730e72330791f1",
+    "dream/parameters.py": "9ba75bc3ba8a27f97474c23b52c8c155cb4ba7ca261cba18750e5d36460db6a1",
+    "dream/program.py": "15f4155fb8a6c0fb9d9a3129475f0b9a2e7069e14c8e1f54d043128c3c37019b",
+    "dream/read_plan.py": "261f2109716114bd62b3f71ae0db185d11dbcd56b005b497d840679e89c0a873",
+    "dream/reader.py": "1c9796f32944861152b917599ba4be25b1ee2bdaa0e9bc2b3244cf2cf96a3167",
+    "dream/record.py": "d887442c2c5107736d92810892588b2483e0c7cbaaca39223b3a0cf47fd82462",
+    "dream/restore.py": "ef3e70e619d94e7e6e5f81be71451d6b47177e5d54dd5940e4c7b80ab105716f",
+    "dream/ros1.py": "2e60207633c7481bf6074ea58f1cadba31ae4646429d2feab1a073985e09ca72",
+    "dream/ros2.py": "644591d53be74aea1192c520ba0349c01ba060c459355323b5e5ab296ad85bb9",
+    "dream/select.py": "556943f4e4f41a08675aeb4c9f3a5b2840cf06cfbcd2c04fe97da07737070e12",
+    "dream/sqlite_source.py": "7860f66019abea41457ed6c91b0926418cd5bf0e429a66f8b4a0ad2e4a5b4d96",
+    "dream/state_planes.py": "f95e9876c3d35cca7ca59690d5b23513daaed5afff60b73d9e70a792e470a560",
+    "dream/verify.py": "f7b80edc6089a3c0521438fa80c2ff1058c0b9c270d86bd60eb07ccdca0235b7",
+    "dream/workloads.py": "73b860bb382ec5651471ae3156e57593d9dfd3d9b729e42516bdf045606c65aa"
+  },
+  "comparisons": {
+    "W1": 20,
+    "W2": 20,
+    "W3": 20,
+    "W4": 20
+  },
+  "warm_W2": "four deliveries of each of five registered requests",
+  "WRE": {
+    "rellis/default": {
+      "status": "matched",
+      "matched_files": 18,
+      "expected_files": 18,
+      "messages": 96966,
+      "receipt": "<source-receipts>/gates/rellis-default.json"
+    },
+    "rellis/max": {
+      "status": "matched",
+      "matched_files": 18,
+      "expected_files": 18,
+      "messages": 96966,
+      "receipt": "<source-receipts>/gates/rellis-max.json"
+    },
+    "geode/default": {
+      "status": "matched",
+      "matched_files": 8,
+      "expected_files": 8,
+      "messages": 45943,
+      "receipt": "<source-receipts>/gates/geode-default.json"
+    },
+    "geode/max": {
+      "status": "matched",
+      "matched_files": 8,
+      "expected_files": 8,
+      "messages": 45943,
+      "receipt": "<source-receipts>/gates/geode-max.json"
+    },
+    "narrowwide/default": {
+      "status": "matched",
+      "matched_files": 5,
+      "expected_files": 5,
+      "messages": 108745,
+      "receipt": "<source-receipts>/gates/narrowwide-default.json"
+    },
+    "narrowwide/max": {
+      "status": "matched",
+      "matched_files": 5,
+      "expected_files": 5,
+      "messages": 108745,
+      "receipt": "<source-receipts>/gates/narrowwide-max.json"
+    },
+    "urbannav/default": {
+      "status": "matched",
+      "matched_files": 11,
+      "expected_files": 11,
+      "messages": 196057,
+      "receipt": "<source-receipts>/gates/urbannav-default.json"
+    },
+    "urbannav/max": {
+      "status": "matched",
+      "matched_files": 11,
+      "expected_files": 11,
+      "messages": 196057,
+      "receipt": "<source-receipts>/gates/urbannav-max.json"
+    },
+    "citrusfarm/default": {
+      "status": "matched",
+      "matched_files": 5,
+      "expected_files": 5,
+      "messages": 1152,
+      "receipt": "<source-receipts>/gates/citrusfarm-default.json"
+    },
+    "citrusfarm/max": {
+      "status": "matched",
+      "matched_files": 5,
+      "expected_files": 5,
+      "messages": 1152,
+      "receipt": "<source-receipts>/gates/citrusfarm-max.json"
+    },
+    "tum-freiburg3-far/default": {
+      "status": "matched",
+      "matched_files": 6,
+      "expected_files": 6,
+      "messages": 4104,
+      "receipt": "<source-receipts>/gates/tum-freiburg3-far-default.json"
+    },
+    "tum-freiburg3-far/max": {
+      "status": "matched",
+      "matched_files": 6,
+      "expected_files": 6,
+      "messages": 4104,
+      "receipt": "<source-receipts>/gates/tum-freiburg3-far-max.json"
+    },
+    "cmht/default": {
+      "status": "matched",
+      "matched_files": 7,
+      "expected_files": 7,
+      "messages": 4700,
+      "receipt": "<source-receipts>/gates/cmht-default.json"
+    },
+    "cmht/max": {
+      "status": "matched",
+      "matched_files": 7,
+      "expected_files": 7,
+      "messages": 4700,
+      "receipt": "<source-receipts>/gates/cmht-max.json"
+    },
+    "openloris-office/default": {
+      "status": "matched",
+      "matched_files": 2,
+      "expected_files": 2,
+      "messages": 809,
+      "receipt": "<source-receipts>/gates/openloris-office-default.json"
+    },
+    "openloris-office/max": {
+      "status": "matched",
+      "matched_files": 2,
+      "expected_files": 2,
+      "messages": 809,
+      "receipt": "<source-receipts>/gates/openloris-office-max.json"
+    },
+    "euroc/default": {
+      "status": "matched",
+      "matched_files": 3,
+      "expected_files": 3,
+      "messages": 5824,
+      "receipt": "<source-receipts>/gates/euroc-default.json"
+    },
+    "euroc/max": {
+      "status": "matched",
+      "matched_files": 3,
+      "expected_files": 3,
+      "messages": 5824,
+      "receipt": "<source-receipts>/gates/euroc-max.json"
+    },
+    "minimal-circles/default": {
+      "status": "matched",
+      "matched_files": 2,
+      "expected_files": 2,
+      "messages": 1915,
+      "receipt": "<source-receipts>/gates/minimal-circles-default.json"
+    },
+    "minimal-circles/max": {
+      "status": "matched",
+      "matched_files": 2,
+      "expected_files": 2,
+      "messages": 1915,
+      "receipt": "<source-receipts>/gates/minimal-circles-max.json"
+    }
+  },
+  "registrations": 1535
+}

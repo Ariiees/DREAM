@@ -1,0 +1,46 @@
+{
+  "recording": "openloris-office",
+  "arm": "default",
+  "status": "matched",
+  "messages": 809,
+  "ordered_sha256": "626b39b5e2743299bc40e237a47448bf10577c578a3804a03b3f61f071248596",
+  "published_ordered_sha256": "626b39b5e2743299bc40e237a47448bf10577c578a3804a03b3f61f071248596",
+  "files": {
+    "0.bin": {
+      "published": {
+        "bytes": 569723097,
+        "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+      },
+      "rebuilt": {
+        "bytes": 569723097,
+        "sha256": "7ba4a634eb8fbc74978991964c07a0658a6ed3880c7da53b8d2019cc9396081a"
+      },
+      "match": true
+    },
+    "catalog.sqlite": {
+      "published": {
+        "bytes": 204800,
+        "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+      },
+      "rebuilt": {
+        "bytes": 204800,
+        "sha256": "d31b40cf9b938f0ee0b8c261bfe64c74080b55451fccf27f29ad4db544676dbd"
+      },
+      "match": true
+    }
+  },
+  "topics": {
+    "/d400/color/image_raw": {
+      "storage_mode": "renderer",
+      "prefix_threshold": 0.05,
+      "crossing_seconds": [],
+      "refits": 0,
+      "program_changes": 0,
+      "messages": 809
+    }
+  },
+  "choices_sha256": "674a81a560b2f3233975aff9c1f9df732d3ff00ee0860c8903f8d663d2d8caba",
+  "write_verified": 809,
+  "replay_verified": 809,
+  "path": "openloris-office/equivalence/default"
+}

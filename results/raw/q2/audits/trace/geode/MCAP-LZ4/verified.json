@@ -1,0 +1,13 @@
+{
+  "name": "geode",
+  "arm": "MCAP-LZ4",
+  "trace": true,
+  "deliveries": 29827,
+  "units": 208,
+  "tied_positions": 21,
+  "path": "trace/geode/MCAP-LZ4",
+  "deliveries.json": "7324b6506258b979a119fe3831f9380cc15443a1b0803c3e38373f7082938454",
+  "syscalls": "c217f042ea66ea3fce28c701cf7af20054c58975f65edf5f464e2354827fac73",
+  "accesses.jsonl": "01f312003fca682f2fb342ac96fd0faf2ec69465cc0491dd573e5313444fd26a",
+  "summary.json": "8896e50db3cda2fd3c712726c3be36ae4093919306c4c1cc5283adae22adcf27"
+}

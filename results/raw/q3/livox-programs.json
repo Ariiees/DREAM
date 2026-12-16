@@ -1,0 +1,26 @@
+{
+  "programs": {
+    "0": {
+      "mode": "renderer",
+      "program": {
+        "family": "permutation",
+        "ops": [
+          "permute"
+        ],
+        "ir": [
+          {
+            "op": "permute",
+            "stride": 22
+          }
+        ],
+        "desc": "permute within records of 22 bytes into byte planes"
+      }
+    }
+  },
+  "thresholds": {
+    "0": 0.05
+  },
+  "direct_formats": {
+    "0": "transpose+Zstd3"
+  }
+}

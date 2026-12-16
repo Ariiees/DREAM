@@ -1,0 +1,50 @@
+{
+  "/zed2i/zed_node/confidence/confidence_map": {
+    "independent_frames": 290,
+    "frames_above_literal": 0,
+    "payload_B": 749751937,
+    "raw_B": 1069077170,
+    "correction_B": 0,
+    "envelope_B": 21170,
+    "state_B": 749730767,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 290
+  },
+  "/zed2i/zed_node/depth/depth_registered": {
+    "independent_frames": 288,
+    "frames_above_literal": 0,
+    "payload_B": 312975629,
+    "raw_B": 1061704224,
+    "correction_B": 0,
+    "envelope_B": 21024,
+    "state_B": 312954605,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 288
+  },
+  "/zed2i/zed_node/left/image_rect_color": {
+    "independent_frames": 287,
+    "frames_above_literal": 0,
+    "payload_B": 462762154,
+    "raw_B": 1058017751,
+    "correction_B": 0,
+    "envelope_B": 20951,
+    "state_B": 462741203,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 287
+  },
+  "/zed2i/zed_node/right/image_rect_color": {
+    "independent_frames": 287,
+    "frames_above_literal": 0,
+    "payload_B": 455423599,
+    "raw_B": 1058018038,
+    "correction_B": 0,
+    "envelope_B": 21238,
+    "state_B": 455402361,
+    "literal_B": 0,
+    "record_fallbacks": 0,
+    "messages": 287
+  }
+}

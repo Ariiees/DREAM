@@ -1,0 +1,10 @@
+{
+  "name": "openloris-office",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/openloris-office/DREAM",
+  "deliveries.json": "579ade84ef3895715930af9ab049742f6666c417f73002cd8666c49362ff67a5"
+}

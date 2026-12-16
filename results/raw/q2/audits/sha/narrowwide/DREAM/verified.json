@@ -1,0 +1,10 @@
+{
+  "name": "narrowwide",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 65665,
+  "units": 208,
+  "tied_positions": 0,
+  "path": "sha/narrowwide/DREAM",
+  "deliveries.json": "e5e8c0a2e94c6f3251cec65e08eb55d8cffd4f8fa527b4dbdcbadd7e39c70ee5"
+}

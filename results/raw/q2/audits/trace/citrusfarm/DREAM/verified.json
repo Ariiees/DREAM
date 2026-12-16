@@ -1,0 +1,13 @@
+{
+  "name": "citrusfarm",
+  "arm": "DREAM",
+  "trace": true,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "trace/citrusfarm/DREAM",
+  "deliveries.json": "618b5a3f6e1fbede828e471cb93748fbe692bd0c99d6327bb7ab04a1d62cbc9d",
+  "syscalls": "df9a4745568247a65f7c6d179dafdc3d73f347a6bb36a3baed6b41432091b48c",
+  "accesses.jsonl": "3e4cc0d3a61d32cc9e1f7322a0696d71f4e2d5807aff41c5149f00dcb0cb786f",
+  "summary.json": "9cf007781484eb8bd68763395111cb5464cba3b32954d5c69d407a5a3aaab9cd"
+}

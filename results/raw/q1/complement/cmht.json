@@ -1,0 +1,114 @@
+{
+  "/Cam_Image": {
+    "plain_B": 767738940,
+    "payload_B": 587327572,
+    "messages": 672,
+    "records": {
+      "per-message Zstd19": 672
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 180411368
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 767561762,
+    "DREAM_B": 587452899,
+    "MCAP_catalog_B": 50653,
+    "DREAM_catalog_B": 125327,
+    "layout_saving_B": -227831,
+    "catalog_saving_B": -74674,
+    "coding_saving_B": 180411368
+  },
+  "/Gps": {
+    "plain_B": 9055,
+    "payload_B": 9055,
+    "messages": 671,
+    "records": {
+      "Zstd3 chunks": 68
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 92515,
+    "DREAM_B": 134196,
+    "MCAP_catalog_B": 50578,
+    "DREAM_catalog_B": 125141,
+    "layout_saving_B": 32882,
+    "catalog_saving_B": -74563,
+    "coding_saving_B": 0
+  },
+  "/IR_Image": {
+    "plain_B": 164172007,
+    "payload_B": 124679674,
+    "messages": 669,
+    "records": {
+      "fitted image_state/quantize": 669
+    },
+    "coder_savings_B": {
+      "fitted image_state/quantize": 39492333
+    },
+    "med_saving_within_fitted_B": 39427792,
+    "MCAP_B": 166850921,
+    "DREAM_B": 124804442,
+    "MCAP_catalog_B": 50427,
+    "DREAM_catalog_B": 124768,
+    "layout_saving_B": 2628487,
+    "catalog_saving_B": -74341,
+    "coding_saving_B": 39492333
+  },
+  "/Imu": {
+    "plain_B": 32216,
+    "payload_B": 32216,
+    "messages": 671,
+    "records": {
+      "Zstd3 chunks": 68
+    },
+    "coder_savings_B": {},
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 115401,
+    "DREAM_B": 157357,
+    "MCAP_catalog_B": 50578,
+    "DREAM_catalog_B": 125141,
+    "layout_saving_B": 32607,
+    "catalog_saving_B": -74563,
+    "coding_saving_B": 0
+  },
+  "/PCL": {
+    "plain_B": 437648063,
+    "payload_B": 389851096,
+    "messages": 673,
+    "records": {
+      "fitted permutation": 401,
+      "transpose+Zstd3": 272
+    },
+    "coder_savings_B": {
+      "fitted permutation": 28027834,
+      "transpose+Zstd3": 19769133
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 438465121,
+    "DREAM_B": 389976609,
+    "MCAP_catalog_B": 50729,
+    "DREAM_catalog_B": 125513,
+    "layout_saving_B": 766329,
+    "catalog_saving_B": -74784,
+    "coding_saving_B": 47796967
+  },
+  "/Radar": {
+    "plain_B": 16409528,
+    "payload_B": 16039882,
+    "messages": 1344,
+    "records": {
+      "per-message Zstd19": 1344
+    },
+    "coder_savings_B": {
+      "per-message Zstd19": 369646
+    },
+    "med_saving_within_fitted_B": 0,
+    "MCAP_B": 13710434,
+    "DREAM_B": 16290536,
+    "MCAP_catalog_B": 101307,
+    "DREAM_catalog_B": 250654,
+    "layout_saving_B": -2800401,
+    "catalog_saving_B": -149347,
+    "coding_saving_B": 369646
+  }
+}

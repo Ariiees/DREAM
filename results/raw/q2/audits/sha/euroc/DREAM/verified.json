@@ -1,0 +1,10 @@
+{
+  "name": "euroc",
+  "arm": "DREAM",
+  "trace": false,
+  "deliveries": 1,
+  "units": 1,
+  "tied_positions": 0,
+  "path": "sha/euroc/DREAM",
+  "deliveries.json": "581983f469bc9f9efc6126e19fae0b735526cf7f938aafb901d495757d0ff7f7"
+}

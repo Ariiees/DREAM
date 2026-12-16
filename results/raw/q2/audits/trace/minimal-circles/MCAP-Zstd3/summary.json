@@ -1,0 +1,19 @@
+[
+  {
+    "name": "minimal-circles",
+    "key": "minimal-circles/first/0",
+    "pattern": "first",
+    "arm": "MCAP-Zstd3",
+    "files": 1,
+    "opens": 1,
+    "directory_opens": 0,
+    "calls": 27,
+    "extents": 4,
+    "requested_B": 1683456,
+    "returned_B": 1675829,
+    "jump_B": 3242249984,
+    "paths": [
+      "/archives/minimal-circles/MCAP-Zstd3/control.mcap"
+    ]
+  }
+]
