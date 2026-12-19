@@ -1,0 +1,12 @@
+{
+  "scans": 2061,
+  "beams": 64,
+  "columns": 2048.0,
+  "point_bytes": 48,
+  "range_unit_mm": 1.0,
+  "program_bytes_once": 3841,
+  "recorded_scan_bytes": 6291671.0,
+  "envelope_bytes": 215.0,
+  "mean_record_bytes": 481496,
+  "record_fraction_percent": 7.65
+}

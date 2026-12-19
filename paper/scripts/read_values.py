@@ -211,7 +211,7 @@ def reads(m,series,facts):
 
 
 def topic_table(replay):
-    """Table 6 uses cold physical HDD bytes and resident CPU time relative to Zstd3."""
+    """The replay data file uses cold physical HDD bytes and resident CPU time relative to Zstd3."""
     index={(r["name"],r["topic"],r["device"],r["arm"]):r for r in replay if r["pattern"]=="topic"}
     rows=[]
     def fmt(value):

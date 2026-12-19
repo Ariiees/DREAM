@@ -1,0 +1,6 @@
+subject,prediction,selected
+Hesai,,Fitted projection
+Livox,,Direct records
+projection,Fit projection,Fitted projection
+packed YUV permutation,Keep values,"Values kept, reordered into planes"
+chunk,Chunk by topic,Per-topic chunks

@@ -10,5 +10,5 @@ if [ -n "${DREAM_HDD:-}" ]; then set -- --mount "type=bind,src=$DREAM_HDD,dst=/h
 if [ -n "${DREAM_NVME:-}" ]; then set -- --mount "type=bind,src=$DREAM_NVME,dst=/nvme" "$@"; fi
 exec docker run --rm --init --network none --read-only --user "$(id -u):$(id -g)" \
     -e HOME=/work -e TMPDIR=/work -e MPLCONFIGDIR=/work/matplotlib \
-    -e ARGS -e RECORDING -e DEVICE -e OUT -e ARCHIVES -e JOBS -e DREAM_DEDICATED \
+    -e RAW -e ARGS -e RECORDING -e DEVICE -e OUT -e ARCHIVES -e JOBS -e DREAM_DEDICATED \
     --mount "type=bind,src=$data,dst=/data,readonly" --mount "type=bind,src=$work,dst=/work" "$@"

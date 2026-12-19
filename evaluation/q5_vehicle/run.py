@@ -1,4 +1,4 @@
-"""§6.6. Reopen every stored scan, verify its active program and emit Figure 8's timeline."""
+"""§6.3. Reopen every stored scan, verify its active program and emit Figure 8's timeline."""
 import csv
 import gzip
 import json
@@ -17,7 +17,7 @@ def options(p):
 
 def measure(src,name,folder,args,dest):
     if "default" not in args.profiles:
-        raise ValueError("Q5 requires the default archive")
+        raise ValueError("Q4 requires the default archive")
     sid=src.names.index("/lidar_points")
     timeline=[(i,r) for i,r in enumerate(src.refs) if r.sid==sid]
     scan_index={(r.shard,r.key):(k,i) for k,(i,r) in enumerate(timeline)}

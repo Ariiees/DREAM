@@ -14,9 +14,9 @@ if not __package__:
 from evaluation.common.recordings import CASES
 
 RAW = ROOT / "results/raw"
-WORK = Path(os.environ.get("DREAM_OUTPUT",Path.home()/".cache/dream/work/reproduction")).resolve()
-if WORK==ROOT or ROOT in WORK.parents:
-    raise ValueError("DREAM_OUTPUT must be outside the repository")
+WORK = Path(os.environ.get("DREAM_OUTPUT",ROOT/".build/review")).resolve()
+if WORK==ROOT or (ROOT in WORK.parents and ROOT/".build" not in WORK.parents):
+    raise ValueError("DREAM_OUTPUT must be under .build or outside the repository")
 OUT = WORK / "results/derived"
 NAMES = {"UrbanNav-HK-Tunnel":"UrbanNav tunnel","CMHT":"McMaster CMHT",
          "Minimal-circles-02":"Minimal-circles","OpenLORIS-office1-1":"OpenLORIS office"}

@@ -1,39 +1,8 @@
-"""Join the three projected change ledgers to the integrated source and recalculated tables."""
+"""Join pinned LaTeX identifiers and occurrences to the regenerated numerical ledgers."""
 from collections import defaultdict
-import csv
-import json
-from pathlib import Path
 import re
-
-from measurements import ROOT, OUT, WORK
-
-SOURCE = ROOT/"paper/source"
-LEDGER = json.loads(Path(__file__).with_name("ledger.json").read_bytes())
-EVAL = "06-evaluation"
-CODES = {
-    "q1": ("q1/topics.csv, recordings.csv, default.csv, components.csv", "measurements.sizes", "make q1"),
-    "q2": ("q2/timed/*/trials.jsonl.gz, q2/audits/trace/*/*/summary.json", "read_analysis.analyze → read_values.reads", "make q2 DEVICE=HDD ARCHIVES=/hdd ARGS=--measure (also NVMe)"),
-    "q3": ("q3/axes.csv, other-counts.json", "measurements.sensors", "make q3"),
-    "q4": ("q4/topics.csv, whole-build.csv, prices.json, q1/topics.csv", "measurements.costs", "make q4"),
-    "q5": ("q5/drive.csv, scans.csv.gz, drive-zstd19.json", "make_values.drive", "make q5"),
-    "q6": ("q1/topics.csv, q2/timed/*/trials.jsonl.gz", "measurements.sizes + read_analysis.replay", "make q6"),
-    "findings": ("q1/findings/{rendering.csv,word-counts.csv,elevations.json}", "measurements.findings", "make findings"),
-}
-MARK = chr(96)
-HEADER = """# Paper map
-
-Locations use the integrated [paper](paper/source/main.tex). Line numbers start at 1 in [sections](paper/source/sections) or [data](paper/source/data). A definition without a use location is retained by the source but has no direct invocation in the prose. Table bodies show their TeX cells. A dash in a command means the source defines no observation for it.
-
-Paths in the next three columns start at [derived](results/derived), [raw](results/raw) and [scripts](paper/scripts), respectively. A bare filename inherits the preceding directory. Each command runs the corresponding [evaluation](evaluation) entry point. See [REPRODUCE](REPRODUCE.md) for input setup, both device commands and the separate untimed trace and SHA passes. The vehicle command checks the released evidence. The recording is private.
-
-The [ledger projection](paper/scripts/ledger.json) keeps section keys, command names, figure coordinates grouped by series and input hashes. The generator joins these keys to the current source, discovers additional definitions and recomputes locations and values. Figure numbers follow the order of appearance in the compiled paper. The filenames for Figures 6 and 7 are reversed.
-
-- The [search spaces and budget](README.md#search-spaces-and-budget) list candidate sets and source lines. The writer uses [binding](dream/binding.py), [selection](dream/select.py), [parameters](dream/parameters.py) and [families](dream/families). The [reader](dream/reader.py) uses the [native kernels](dream/native).
-- Q1 and Q4 call the [MCAP writer](baselines/mcap/writer.py) and [Best selection](baselines/best_per_topic). Q2 calls the [delivery harness](evaluation/q2_reads/delivery.py) and the official MCAP library. Q3 uses [predictions](evaluation/q3_sensors/prediction.py). Q5 uses the [drive evidence](results/raw/q5). Q6 combines the Q1 and Q2 outputs.
-- [Literal checks](results/derived/literals.csv) keep the printed value, unrounded recomputation, rounding rule, expected answer and status. [Command values](results/derived/commands.csv) include the full generated cell text. The [figure series](results/derived/series.json) retain plotting precision.
-
-| Paper location and element | Printed value | Derived file and column | Raw files | Script and function | Evaluation command |
-|---|---|---|---|---|---|"""
+from displays import FIG, DEST, OUT, SOURCE, WORK, floats, table, write_csv
+from numbering import pinned
 
 
 def commands(directory):
@@ -53,102 +22,235 @@ def commands(directory):
             yield match[1],p.stem,text[:match.start()].count('\n')+1,text[match.end():pos-1].strip()
 
 
-def question(name):
-    if name.startswith(("Qtwo","TopicReads")):return "q2"
-    if name.startswith("Deploy"):return "q5"
-    if name.startswith("Build") or name=="MainPayback":return "q4"
-    if name in ("DecidableTopics","CueAgreements"):return "q3"
-    if name=="RellisFidelity":return "findings"
-    return "q1"
+
+RAW_FILES = {
+    'q1':'q1/{topics,recordings,default,components}.csv',
+    'types':'q1/topics.csv + q1/findings/stream-types.csv',
+    'components':'q1/*-streams.json + q1/components.csv',
+    'layout':'q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py',
+    'rellis':'q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv',
+    'widths':'fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions',
+    'citation':'references.bib (hot), external estimate',
+    'article':'Author definition at the cited source line',
+    'elevation':'q1/findings/elevations.json',
+    'colour':'q1/findings/rendering.csv',
+    'ambiguity':'q1/findings/ambiguity.csv',
+    'q3':'q3/{axes.csv,other-counts.json}',
+    'control':'q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B)',
+    'parameters':'dream/parameters.py, dream/select.py',
+    'q5':'q5/drive.csv + q5/scans.csv.gz',
+    'scans':'q5/scans.csv.gz + dream/parameters.py',
+    'q4':'q4/topics.csv',
+    'payback':'q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv',
+    'host':'q2/{host.json,timed/complete.json}',
+    'units':'q2/{design/units.json.gz,timed/complete.json}',
+    'placement':'q2/placement/sn810-placement.json',
+    'trace':'q2/audits/trace/*/*/summary.json',
+}
+TIMED='q2/timed/{complete.json,*/trials.jsonl.gz}'
+for k in ('agreement','paired','absolute','replay','stages','least'):
+    RAW_FILES[k]=TIMED
+for k in ('least','stages'):
+    RAW_FILES[k]+=' + '+RAW_FILES['trace']
+SOURCES={
+    'paired':'by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv',
+    'absolute':'absolute.csv p50, p95',
+    'stages':'explanation.csv to_first_s, tail_s, physical_read_B, extents',
+    'replay':'replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio',
+    'agreement':'agreement.csv median_abs_log',
+    'trace':'trace.csv requested_B, extents',
+    'least':'least-squares.csv R_squared, seconds_per_MB, seconds_per_extent',
+    'scans':'fig8-correction.csv correction_B, original_B + measurements.json q5',
+    'q5':'measurements.json q5',
+    'q1':'measurements.json q1',
+    'q3':'measurements.json q3',
+    'q4':'series.json build + measurements.json q4',
+    'payback':'series.json payback + measurements.json q4',
+    'control':'measurements.json q3.direct_bytes + q1.bytes.Fit',
+    'components':'series.json topics',
+    'elevation':'series.json patterns.lidar',
+    'colour':'series.json patterns.pramuka_*',
+    'ambiguity':'measurements.json findings.ambiguous_share',
+}
 
 
-def write_csv(filename,rows):
-    with (OUT/filename).open("w",newline="") as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+def macro_source(name,body):
+    if body==r'\textemdash{}':
+        return 'No observation','inventory.json / unmeasured','read_values.reads (missing value)'
+    if name.startswith('Deploy'):
+        return RAW_FILES['q5']+(' + q5/drive-zstd19.json' if 'ZstdNineteen' in name else ''),'measurements.json q5','make_values.drive'
+    if name in ('PricedTopics','FittedWins','ResolvedWins','ExpansionWins','ExpansionLosses'):
+        return 'q3/axes.csv','priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper','make_values.expansion_counts'
+    if name in ('DecidableTopics','CueAgreements'):
+        return RAW_FILES['q3'],'measurements.json q3','measurements.sensors'
+    if name=='RellisFidelity':
+        return 'q1/findings/word-counts.csv','bit_exact / count by field','measurements.findings'
+    if name.startswith('Build') or name=='MainPayback':
+        k='q4' if name in ('BuildBestMed','BuildExtractShort','BuildTotalMed','BuildMCAPPerSecond') else 'payback'
+        return RAW_FILES[k],SOURCES[k],'measurements.costs'
+    if name=='ReadStages':
+        return RAW_FILES['stages'],SOURCES['stages'],'read_values.times → displays.derive + prepare-summary.py'
+    if name=='QtwoPlacement':
+        return RAW_FILES['placement']+' + q2/host.json','NVMe model and capacity_GB','read_values.reads'
+    if name.startswith(('TopicReads','TopicMean','Fraction','QtwoCpu','QtwoTopic','QtwoWhole','QtwoReplay','QtwoAllTopic')):
+        fn='topic_table' if name=='TopicReadsFinal' else 'add_replays'
+        return TIMED,SOURCES['replay'],'read_analysis.analyze → read_values.'+fn+(' → prepare-summary.py' if name.startswith(('TopicMean','Fraction')) else '')
+    if name=='QtwoStageRows':
+        return TIMED,'measurements.json q2.selective, readers','read_values.selective'
+    if name.startswith(('Qtwo','ScanSpeed','HistorySpeed','ReadMedian')):
+        if 'Explanation' in name:
+            return RAW_FILES['stages'],SOURCES['stages'],'read_values.reads'
+        k='paired' if any(x in name for x in ('Paired','Speedup','Faster','NoSlower','ReadMedian','Ratio','Speed')) else 'absolute'
+        col=SOURCES[k] if k=='paired' else 'absolute.csv + measurements.json q2.selective (reader, metric)'
+        return TIMED,col,'read_values.selective → q2.add'+(' → prepare-summary.py' if not name.startswith('Qtwo') else '')
+    return RAW_FILES['q1']+(' + q1/findings/stream-types.csv' if name=='SmallWireShare' else ''),'measurements.json q1 + series.json topics','measurements.sizes'+(' → prepare-summary.py' if name=='ArchivePairs' else '')
+
+
+def macro_rows():
+    defs={k:(f+'.tex',n,v) for k,f,n,v in commands(FIG/'data')}
+    generated={k:v for k,_,_,v in commands(DEST)}
+    sites=defaultdict(list)
+    for file in sorted((SOURCE/'sections').glob('*.tex')):
+        for n,line in enumerate(file.read_text().splitlines(),1):
+            for name in re.findall(r'\\([A-Za-z]+)',line):
+                if name in defs:
+                    sites[name].append(f'{file.stem} L{n}')
+    rows=[]
+    for name,(f,n,value) in defs.items():
+        current=generated.get(name,'[missing calculation]')
+        raw,col,fn=macro_source(name,value)
+        status='match' if current==value else 'mismatch'
+        if value==current==r'\textemdash{}':
+            status='no observation'
+        rows.append(dict(command=name,file=f,line=n,uses=', '.join(sites[name]),printed=value,value=current,
+                         inputs=col,raw=raw,calculation=fn,status=status))
+    if generated.keys()-defs.keys():
+        raise ValueError('Unmapped generated commands '+str(generated.keys()-defs.keys()))
+    write_csv(OUT/'commands.csv',rows)
+    return rows
+
+
+INFO={
+ 'figure1':('Nominal range and pixel widths','opening/fig1-{flow,widths}.tex + assets/fig1-widths.csv','widths','opening'),
+ 'figure2':('Elevation and chroma','series.json patterns + opening/fig2-patterns.tex','elevation colour','opening'),
+ 'figure3':('RELLIS geometry and layout','fig3.json + opening/fig3-architecture.tex + assets/fig3-rellis.json and PNGs','rellis','opening'),
+ 'figure4':('Storage by comparison, topic, recording','fig4-topics.csv + artwork.json components_MB, recording_Max_over_Best, controlled_saving_percent','q1 components control','storage'),
+ 'figure5':('Paired completion and replay','fig5-speedups.csv DREAM_speedup + matched-reads.csv median_ms + replay-rates.csv','paired','reads'),
+ 'figure6':('Replay against 4/W','replay-rates.csv DREAM_over_estimate, CPU_estimate_4_over_W','replay','replay'),
+ 'figure7':('Expansion and exact matches','artwork.json expansion + commands.csv PricedTopics through ExpansionLosses','q3','expansion'),
+ 'figure8':('Bytes and correction share','vehicle-series.json panel_a_sha256 + fig8-vertices.json + fig8-correction.csv correction_ratio','scans','drive'),
+ 'figure9':('Verified build and payback','fig9-build.csv *_cpu_s + fig9-model.csv modelled_months','payback','cost_comparison'),
+ 'table1':('Acquisition and nominal expansion','literals.csv nominal widths + author categories','widths',''),
+ 'table2':('W1–W4 definitions','dream/workloads.py + dream/read_plan.py','article',''),
+ 'table3':('Recordings','literals.csv seconds, messages, GB, counts + data/manifest.csv','q1 types',''),
+ 'table4':('Comparisons by question','literals.csv comparison assignment + author protocol','article',''),
+ 'table5':('Storage and codecs','commands.csv ArchivePairs + TopicSizesSlim','q1',''),
+ 'table6':('Stages, physical bytes, extents','commands.csv ReadStages + '+SOURCES['stages'],'stages',''),
+ 'table7':('Predictions and decisions','table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q5/drive.csv expected, F_chosen','q3 q5',''),
+}
+
+HEAD="""# From the paper to DREAM
+
+[Snapshot](paper/source/main.tex) · [SHA-256 manifest](paper/author.sha256) · [LaTeX counters](paper/numbering.json) · [Audit and exceptions](paper/CHECK_PAPER.md) · [Reproduction](REPRODUCE.md)
+
+Run `make check-paper` for an offline recomputation from the sealed measurements. `make displays` uses just the released derived files and the paper's drawing sources. Use `RAW=1` with an individual display target to rebuild its inputs from measurements. Neither path runs a benchmark.
+
+| Paper question | Subject | Evaluation module | Receipt directory under results/raw | Entry point |
+|---|---|---|---|---|
+| Q1 | Storage | evaluation/q1_size | q1 | `make q1` |
+| Q2 | Reads | evaluation/q2_reads | q2 | `make q2` |
+| Q3 | Generalisation to new sensors | evaluation/q3_sensors | q3 | `make q3` |
+| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (private recording, aggregate checks) |
+| Q5 | Build cost and payback | evaluation/q4_cost | q4 | `make q5` |
+| Q6 | Limits | evaluation/q6_boundaries | q1, q2, q5 | `make q6` |
+
+Internal q4 corresponds to paper Q5. Internal q5 corresponds to paper Q4. The commands in sealed provenance retain their original directory numbering. See the [runner arguments and hardware](REPRODUCE.md) before any full run. [Sections 3–5](README.md#from-paper-to-code) describe the implementation and [search spaces](README.md#search-spaces-and-budget).
+
+## How to read the map
+
+Section files live in [paper/source/sections](paper/source/sections). Lines and columns start at 1. Display and definition paths below refer to [fig/raw](paper/source/fig/raw). Derived columns use [results/derived](results/derived), receipts use [results/raw](results/raw), and calculations use [paper/scripts](paper/scripts). The generated plot CSVs also appear in the working directory under `fig/raw/data`. Source line numbers in the command index identify definitions even where the paper never invokes a macro. Multiline values show TeX cells in reading order. A dash (`\\textemdash{}`) denotes no observation.
+
+For W3, divide MCAP-Zstd3 elapsed seconds by DREAM seconds at the **same request key and device**, then take the median. [by-request.csv](results/derived/by-request.csv) holds `value` and [paired.csv](results/derived/paired.csv) holds `p50`. The result is 1.68× on HDD and 2.22× on NVMe. Dividing the two marginal latency medians answers a different question.
+
+The abstract compares DREAM-Max to Best-per-topic. Section 1, Figure 4a, §6.2 and §9 compare to direct prices with fitting disabled. These denominators differ even though both savings round to 36%. The five counts under Figure 7 use whole-topic prices. A strict lower bound above one resolves expansion, an upper bound at most one resolves non-expansion, and a lower bound of one with no upper endpoint leaves the test unresolved.
+
+For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The prefix pools bytes over seconds 0 and 1. The plotted reference is max(5%, twice that fraction). The drive example in Equation (6) uses approximate weights and omits the small-message terms from its illustration. The full-drive calculation includes every topic.
+
+## Worked lookups
+
+| Paper location | Calculation from the released files | Command |
+|---|---|---|
+| Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L70 and §9 L4 replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
+| §6 L157–162, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
+| §6 L171–176, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the caption. | `make fig8 RAW=1` |
+| §6 L184–201, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
+| §6 L211, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
+
+## Numbered displays
+"""
+
+def compact(x):
+    return ' '.join(str(x).split()).replace('|',r'\|')
+
+
+def grid(header, records):
+    return ['| '+' | '.join(map(compact,row))+' |' for row in [header,['---']*len(header),*records]]+['']
 
 
 def make():
-    sections={p.stem:p.read_text().splitlines() for p in sorted((SOURCE/"sections").glob("*.tex"))}
-    defs={k:(f,n,v) for k,f,n,v in commands(WORK/"paper/source/data")}
-    if not set(LEDGER["commands"])<=defs.keys():
-        raise ValueError("A ledger command has no generated definition")
-    found=defaultdict(list)
-    for sec in dict.fromkeys([*LEDGER["sections"],*sections]):
-        for n,line in enumerate(sections[sec],1):
-            for name in dict.fromkeys(re.findall(r'\\([a-zA-Z]+)',line)):
-                if name in defs:found[name].append(f"{sec} L{n}")
+    labels=pinned()
+    macros=table(OUT/'commands.csv')
+    literals=table(OUT/'literals.csv')
+    displays=floats()
+    if set(displays)!=set(INFO):
+        raise ValueError('Review float coverage')
+    lines=[HEAD]
+    rows=[]
+    for name in INFO:
+        info=displays[name]
+        desc,cols,src,method=INFO[name]
+        call='displays.table_body → claims.collect' if not method else (
+            'displays.figure → build.check, compile_tex' if method=='opening' else
+            'displays.populate → evaluation/make_eval_figures.'+method)
+        location=f"{info['section']} L{info['line']}–{info['end']}"
+        target=name.replace('figure','fig')
+        files=', '.join(f+'.pdf' for f in info['files']) or name+'.tex'
+        rows.append([name.capitalize().replace('Figure','Figure ').replace('Table','Table ')+' · '+location,
+                     desc+' · '+files,cols,' + '.join(RAW_FILES[k] for k in src.split()),call,f'`make {target}`'])
+    lines+=grid(['Item and source','Printed display','Derived values or source','Raw files or definitions','Script and function','Command'],rows)
+    lines+=['[Display cells and coordinates](results/derived/display-values.csv) record the plot data and drawing checks. [Table 7](results/derived/table7.csv) records the selected modes. The literal and command ledgers carry the other table cells. The audit compares the numbers in both the PDF and the plot files. Tables 1, 2 and 4 use author definitions. Tables 3 and 7 combine author labels with measured values. Tables 5 and 6 expand generated commands.','',
+            '## Sections, equations and algorithm','']
+    numbers=[]
+    for p in sorted((SOURCE/'sections').glob('*.tex')):
+        for n,line in enumerate(p.read_text().splitlines(),1):
+            for label in re.findall(r'\\label\{((?:sec|eq|alg):[^}]+)\}',line):
+                numbers.append([label,labels[label],f'{p.stem} L{n}'])
+    lines+=grid(['LaTeX label','Number in main.aux','Source'],numbers)
+    lines+=['## Printed literals','',
+            'Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv) contains the unrounded values, printed precision, comparison rule and status. The ledger includes repeated occurrences, captions, accessibility descriptions, examples and configuration names. Cross-references use the counters above.','']
     records=[]
-    def append(where,value,column,q,fn=None,raw=None,run=None):
-        files,script,command=CODES[q]
-        def fmt(x):
-            return " ".join(str(x).split()).replace("|",r"\|")
-        records.append("| "+" | ".join(map(fmt,(where,MARK+str(value)+MARK,column,raw or files,fn or script,run or command)))+" |")
-    series=json.loads((OUT/"series.json").read_bytes())
-    for number,filename,q,what,fn,more in [
-        (4,"fig4","q1","Storage, by cohort, recording and topic","make_eval_figures",[]),
-        (5,"fig5","q2","Completion times and full-topic replay","plot_reads.draw",[]),
-        (6,"fig7","q3","Expansion X and fidelity Y","make_eval_figures",["xy_depth"]),
-        (7,"fig6","q4","Build cost and payback","make_eval_figures",["build"]),
-        (8,"fig8","q5","Bytes, fitted fractions and refits","plot_vehicle.figure",[]),
-        (2,"fig_patterns","findings","Rendering patterns","make_fig_patterns",["patterns"])]:
-        keys=[*LEDGER["series"].get(filename,{}),*more]
-        if not set(keys)<=series.keys():raise ValueError(filename)
-        sec,n=next((s,i) for s,lines in sections.items() for i,l in enumerate(lines,1)
-                   if "includegraphics" in l and "figures/"+filename+"." in l)
-        col="series.json / "+", ".join(keys) if keys else "vehicle-series.json / panel_a_sha256, panel_b_sha256"
-        append(f"{sec} L{n} Figure {number} ({filename}.pdf)",what,col,q,CODES[q][1]+" → "+fn)
-    for num,a,b,q,desc,col,fn in [
-        (3,19,36,"q1","Recordings and topics","measurements.json / q1, q3, q5","claims.collect"),
-        (4,64,70,"q1","Topic charges (MB)","commands.csv / TopicSizesSlim.value","measurements.sizes"),
-        (5,79,101,"q2","First, tail, physical MB and extents","explanation.csv / to_first_s, tail_s, physical_read_B, extents","claims.collect"),
-        (6,103,115,"q2","Bytes, W and eight replay rates","replay.csv / rate → TopicReadsFinal","read_values.topic_table")]:
-        append(f"{EVAL} L{a}–{b} Table {num}",desc,col,q,fn,
-               "q1/topics.csv, q3/axes.csv, q5/drive.csv" if num==3 else None,
-               "make q1, make q3, make q5" if num==3 else None)
-    checks=list(csv.DictReader((OUT/"literals.csv").open()))
-    for i,r in enumerate(checks,2):
-        sec,n,q=r["section"],int(r["line"]),r["source"]
-        raw=None
-        if sec==EVAL:
-            if n==38:raw="q2/host.json"
-            if n==40:raw="q2/design/units.json.gz, q2/timed/complete.json, q2/timed/*/trials.jsonl.gz"
-            if n==42:raw="q1/controls/*.json, layout.csv" if q=="q1" else "q2/placement/sn810-placement.json"
-            if n==46 and q=="q1":raw="q1/default.csv, correctness/gates/*.json"
-        append(f"{sec} L{n} {r['quantity']}",r["printed"],f"literals.csv L{i} / printed, unrounded, status",q,"claims.collect",raw)
-    literal_index=[]
-    for sec in (EVAL,"00-abstract","01-introduction","09-conclusion"):
-        for n,line in enumerate(sections[sec],1):
-            if line.lstrip().startswith(("%",r"\fontsize",r"{\fontsize",r"\label",r"\cmidrule",r"\includegraphics")):continue
-            if sec==EVAL and (n in (84,85,86,87,108,109,110) or 88<=n<=98):continue
-            line=re.sub(r"\\(?:ref|cite|eqref|label|input)\{[^}]+\}","",line)
-            for m in re.finditer(r"(?<![a-zA-Z0-9.])\d+(?:,\d{3})*(?:\.\d+)?(?![a-zA-Z0-9])",line):
-                word=m[0]
-                if any(r["section"]==sec and int(r["line"])==n and word==r["printed"] for r in checks):continue
-                if sec!=EVAL:continue
-                q="q1" if n<59 else "q2" if n<117 else "q3" if n<132 else "q4" if n<142 else "q5" if n<153 else "q6"
-                item=dict(section=sec,line=n,number=word,context=line[max(0,m.start()-22):m.end()+20])
-                literal_index.append(item)
-                append(f"{sec} L{n} {item['context']}",word,f"inline.csv L{len(literal_index)+1} / number",q,"make_map.make (source index)")
-    if literal_index:write_csv("inline.csv",literal_index)
-    macro_index=[]
-    retired=set(json.loads(Path(__file__).with_name("inventory.json").read_bytes())["unmeasured"])
-    for name in dict.fromkeys([*LEDGER["commands"],*sorted(defs)]):
-        file,n,value=defs[name]
-        use=", ".join(found[name])
-        where=f"data/{file} L{n} "+MARK+"\\"+name+MARK+(" · "+use if use else "")
-        q=question(name)
-        macro_index.append(dict(command=name,file=file,line=n,uses=use,value=value,question=q))
-        fn=raw=run=None
-        if name in retired:
-            fn,raw,run="read_values.reads / inventory.json","No measurement","make paper-values"
-        elif name=="TopicReadsFinal":fn="read_values.topic_table"
-        append(where,value,f"commands.csv L{len(macro_index)+1} / value",q,fn,raw,run)
-    write_csv("commands.csv",macro_index)
-    (WORK/"PAPER_MAP.md").write_text(HEADER+"\n"+"\n".join(records)+"\n")
-    print(len(records),"paper elements,",len(defs),"command definitions,",len(checks),"checks")
-
-
-if __name__=="__main__":
-    make()
+    inline=[]
+    for r in literals:
+        code=r['source']
+        location=f"{r['section']} L{r['line']} C{r['column']}"
+        where=f"{location} · {r['quantity']}"
+        value=r['printed']
+        records.append([where,'`'+value+'`',f"literals.csv / unrounded ({r['status']}) "+SOURCES.get(code,''),
+                        RAW_FILES[code],'claims.collect' if code!='article' else 'claims.positions','`make check-paper`'])
+        inline.append(dict(location=location,element=r['quantity'],printed=value,status=r['status']))
+    lines+=grid(['Source and quantity','Printed','Derived file and column','Raw files or definition','Calculation','Command'],records)
+    lines+=['## Macro definitions and uses','',
+            'Each row links to [commands.csv](results/derived/commands.csv) by command name. The `value` column is the regenerated body. `printed` preserves the source body. Names with no section line have no direct invocation in the prose.','']
+    lines+=['For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2/timed/*/trials.jsonl.gz`. **Paired** selects `by-request.csv / value`, `paired.csv / p50, p95, no_slower` and `by-recording.csv`. **Reader** selects `absolute.csv` and `measurements.json / q2.selective` for the device, pattern, reader and metric in the command. **Replay** selects `replay.csv / rate, W, read_B, recorded_s` and `geomeans.csv / rate_ratio`. All rows use `commands.csv / value` keyed by the macro.','']
+    short={SOURCES['paired']:'Paired',SOURCES['replay']:'Replay',
+           'absolute.csv + measurements.json q2.selective (reader, metric)':'Reader'}
+    records=[]
+    for r in macros:
+        where=f"fig/raw/data/{r['file']} L{r['line']} `\\{r['command']}` "+r['uses']
+        records.append([where,'`'+r['printed']+'`','value ← '+short.get(r['inputs'],r['inputs']),r['raw'].replace(TIMED,'timed'),r['calculation'],'`make check-paper`'])
+        for loc in r['uses'].split(', '):
+            if loc:
+                inline.append(dict(location=loc,element=r['command'],printed=r['printed'],status=r['status']))
+    lines+=grid(['Definition and use','Printed value or TeX cells','Derived file and column','Raw files','Script and function','Command'],records)
+    write_csv(OUT/'inline.csv',inline)
+    (WORK/'PAPER_MAP.md').write_text('\n'.join(lines).rstrip()+'\n')

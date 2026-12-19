@@ -1,4 +1,4 @@
-"""§6.5. One-core CPU for a fixed-choice build on the first ten seconds of each fitted topic."""
+"""§6.4. One-core CPU for a fixed-choice build on the first ten seconds of each fitted topic."""
 from base64 import b64decode
 from collections import Counter
 from contextlib import ExitStack
