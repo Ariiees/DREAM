@@ -44,7 +44,7 @@ Let $\mathcal A$ be the set of archives satisfying this requirement. If $S(A)$ c
 \end{aligned}
 \label{eq:objective}
 \end{equation}
-A program too costly for one scan may pay for itself over thousands. Within a fixed search budget, DREAM compares programs on an initial sample, then decides which scans should use the selected program. Section~\ref{sec:method} bounds the resulting storage cost.
+A program too costly for one scan may pay for itself over thousands. Section~\ref{sec:method} describes how DREAM pursues this objective within a fixed search budget and bounds the resulting storage cost.
 
 \subsection{System Architecture}\label{sec:parts}
 \noindent\textbf{The writer} processes an existing recording one topic at a time. From the first messages of each topic, it identifies candidate computations and fits their parameters, for example a projection from range codes to coordinates, a colour conversion or a mapping from depth codes to floating-point values.

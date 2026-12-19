@@ -51,8 +51,8 @@ location,element,printed,status
 02-background L6 C205,Public topics,57,match
 02-background L6 C225,Public recordings,ten,match
 02-background L8 C52,"Workload, product or configuration name",RELLIS-3D,identifier
-02-background L10 C198,Timestamp example,once,definition
-02-background L10 C240,Coordinate fields,three,match
+02-background L10 C125,Timestamp example,once,definition
+02-background L10 C166,Coordinate fields,three,match
 02-background L13 C10,Finding number,1,match
 02-background L13 C13,De-rendered topics,Ten,match
 02-background L13 C67,Rendered wire share,half,match

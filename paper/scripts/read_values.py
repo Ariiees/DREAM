@@ -188,8 +188,13 @@ def reads(m,series,facts):
     series['requests'] = {dev:{p:selective_stats[dev][p] for p in SELECTIVE} for dev in DEVICES}
     series['replay'] = add_replays(m,data,tables['replay'])
     m['TopicReadsFinal'] = topic_table(tables["replay"])
-    m['QtwoFigureDevices'] = 'HDD and NVMe'
-    m['QtwoPlacement'] = r'(all ten recordings on the WDC PC SN810, 512\,GB)'
+    m['QtwoFigureDevices'] = ' and '.join(DEVICES)
+    disk = json.loads((DESIGN/'host.json').read_text())['NVMe']
+    placement = json.loads((DESIGN/'placement/sn810-placement.json').read_text())['files']
+    recordings = {r['file'].split('/')[0] for r in placement}
+    if len(recordings)!=10 or recordings!=set(CASES.values()):
+        raise ValueError('Check the placement description against the recorded files')
+    m['QtwoPlacement'] = rf"(all ten recordings on the {disk['model']}, {disk['capacity_GB']}\,GB)"
     stages = []
     for r in tables['explanation']:
         nums = [float(r[k])*1000 for k in ('open_s','resolve_s','to_first_s','tail_s','cpu_s')]

@@ -90,6 +90,8 @@ def macro_source(name,body):
         return RAW_FILES[k],SOURCES[k],'measurements.costs'
     if name=='ReadStages':
         return RAW_FILES['stages'],SOURCES['stages'],'read_values.times → displays.derive + prepare-summary.py'
+    if name=='QtwoFigureDevices':
+        return 'q2/host.json + q2/timed/complete.json','paired.csv device','read_analysis.DEVICES → read_values.reads'
     if name=='QtwoPlacement':
         return RAW_FILES['placement']+' + q2/host.json','NVMe model and capacity_GB','read_values.reads'
     if name.startswith(('TopicReads','TopicMean','Fraction','QtwoCpu','QtwoTopic','QtwoWhole','QtwoReplay','QtwoAllTopic')):

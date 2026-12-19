@@ -7,13 +7,13 @@ A single device can have several acquisition paths. A camera driver, for instanc
 
 The host's role varies even within a recording. In RELLIS-3D (RELLIS), the host projects LiDAR ranges into coordinates but copies stereo images unchanged. Other cameras leave more work to the host. In the UrbanNav tunnel recording, for example, the ZED driver computes RGB values for pairs of pixels that share chroma.
 
-Table~\ref{tab:boundary} reports the nominal expansion of each operation before compression. A field's contribution to storage, however, also depends on how often it occurs: a timestamp may appear once per scan, whereas each point carries three coordinates. We therefore measured each topic's share of the recording by summing the sizes of its complete serialized messages.
+Table~\ref{tab:boundary} reports the nominal expansion of each operation before compression. Because a timestamp may appear once per scan whereas each point carries three coordinates, we measured each topic's share of the recording from the sizes of its complete serialized messages.
 
 \subsection{Opportunities and Limits of De-Rendering}
 \finding{1}{Ten topics with rendered arrays account for more than half the recorded bytes}
 De-rendering pays on ten of the 57 topics. On these topics, the fitted program does more than reorder bytes, and the fitted representation costs less than direct encoding in a strict majority of one-second groups (Section~\ref{sec:setup}). Five carry point clouds, two carry depth maps, one carries confidence maps and two carry colour images. Their messages total \FitOriginalGB{} of \RawTopicsGB{}\,GB (\FitWireShare{}\%).
 
-These totals count every byte that replay needs. An image message, for instance, holds dimensions, a timestamp, a frame identifier and sometimes row padding alongside its pixels, and replay must also preserve each message's position in the recording.
+These totals include every byte that replay needs, such as an image's dimensions, timestamp, frame identifier and row padding.
 
 In RELLIS, the three projected coordinates occupy 12 of 48 bytes per point, or 3.24\,GB across 2,061 scans of $64\times 2{,}048$ point slots each. The driver also stores each range in 32 bits although 16 suffice (Figure~\ref{fig:first}b). The archive can thus predict coordinates from a field that replay must preserve anyway. Could it instead regenerate the point clouds from the original sensor packets?
 
@@ -38,4 +38,4 @@ Operations later on the path can erase these traces. In Pramuka, rectification b
 
 Some operations also discard information. Even with a known colour conversion, clipping can map several inputs to one pixel. Under the conversion we tested, 20.85\% of 73,728 sampled OpenLORIS pixels admitted multiple inputs.
 
-The archive need not resolve this ambiguity. Any measurement state and program suffice if their prediction and an exact correction together reproduce the recorded bytes. Sharing the program lowers its cost per scan, but the reader must still locate it and each scan's state and correction.
+The archive need not resolve this ambiguity. Any measurement state and program suffice if their prediction and an exact correction together reproduce the recorded bytes.

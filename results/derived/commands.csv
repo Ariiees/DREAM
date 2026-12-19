@@ -499,7 +499,7 @@ first & NVMe & DREAM & 1.01 & 0.00063 & 105.3 & 0.00088 & 232.2 & 95.03 & 5.5 & 
 first & NVMe & Zstd3 & 0.147 & 0.00084 & 12.52 & 0.00044 & 11.74 & 2.04 & 1 & 26 & 4 & 1.80 & 3,285.8 & 1,099.5\\
 first & NVMe & Zstd19 & 0.124 & 0.00079 & 12.68 & 0.00036 & 11.66 & 1.76 & 1 & 26 & 4 & 1.54 & 2,837.2 & 1,043.7\\
 first & NVMe & LZ4 & 0.127 & 0.00084 & 11.33 & 0.00057 & 10.37 & 2.89 & 1 & 25.5 & 4 & 2.67 & 4,767.2 & 1,041.4\\","explanation.csv to_first_s, tail_s, physical_read_B, extents","q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json",read_values.reads,match
-QtwoFigureDevices,q2-values.tex,322,,HDD and NVMe,HDD and NVMe,"absolute.csv + measurements.json q2.selective (reader, metric)","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
+QtwoFigureDevices,q2-values.tex,322,,HDD and NVMe,HDD and NVMe,paired.csv device,q2/host.json + q2/timed/complete.json,read_analysis.DEVICES → read_values.reads,match
 QtwoFirstHDDBestMaxMS,q2-values.tex,323,,\textemdash{},\textemdash{},inventory.json / unmeasured,No observation,read_values.reads (missing value),no observation
 QtwoFirstHDDBestMaxRSSMiB,q2-values.tex,324,,\textemdash{},\textemdash{},inventory.json / unmeasured,No observation,read_values.reads (missing value),no observation
 QtwoFirstHDDBestMedianRSSMiB,q2-values.tex,325,,\textemdash{},\textemdash{},inventory.json / unmeasured,No observation,read_values.reads (missing value),no observation

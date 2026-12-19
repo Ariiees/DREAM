@@ -2,7 +2,7 @@
 
 Run `make check-paper` from the repository root. [Map](../PAPER_MAP.md) · [Reproduction](../REPRODUCE.md) · [Literal ledger](../results/derived/literals.csv) · [Commands](../results/derived/commands.csv) · [Display cells](../results/derived/display-values.csv)
 
-Snapshot manifest SHA-256 `4dba266ce94ad24b9e10782d180090b44de7be77f0b2599fe2a1bc683d5e2944`. The check verified 76 snapshot files, 569 sealed result files and 21,992 receipt consistency checks. No benchmark is executed.
+Snapshot manifest SHA-256 `7b614384bcc0f0ca0bd22ac36ed92ff6ab0b00d31eb13956ef3c9183ac7dd1d5`. The check verified 76 snapshot files, 569 sealed result files and 21,992 receipt consistency checks. No benchmark is executed.
 
 ## Coverage
 
@@ -53,7 +53,8 @@ The differences on lines 86, 88 and 90 can be recovered by subtraction after rou
 | 06-evaluation L133 C210 | 16 | Livox one-second groups (duration proxy) | 16 |
 
 - §6.3 L133 gives 30 s and 16 s. The Hesai and Livox rows verify 30 and 16 one-second groups. The independent elapsed spans are absent from the release.
-- Figure 3b supplies 395,672 state and side bytes and 85,609 XOR bytes in `fig/raw/opening/assets/fig3-rellis.json`. Their sum plus the 215-byte envelope matches 481,496 bytes. The independent DREAM-Max split is unavailable. The released stream breakdown is for DREAM. The original 16-bit range width and table expansions are nominal inputs.
+- §6.3 L162 gives four near ties within 2% of unity. Their lower bounds meet that test, but all four X_upper fields are blank. The upper limit on effective expansion cannot be verified independently.
+- Figure 3b supplies 395,672 state and side bytes and 85,609 XOR bytes in `fig/raw/opening/assets/fig3-rellis.json`. Their sum plus the 215-byte envelope matches 481,496 bytes. The independent DREAM-Max split is unavailable. The released stream breakdown is for DREAM. The original 16-bit range width and table expansions are nominal inputs. The §5.2 L25 example pairing RELLIS scan 123 and image 113 (9.3 and 17.6 ms) requires the recording or its message catalog. The supplied figure assets do not give both timestamps.
 - §6.4 L186 gives 9.3 CPU-s/s on direct Freiburg3 frames. The receipt gives the entire coder stage. It does not itemize that cost by frame or codec.
 - Figure 4a and §6.2 use the sum of the ten direct prices from `q3/axes.csv` as the fitting-disabled comparator. This checks the reported percentage. A separately sealed fitting-disabled archive size is unavailable. Figure 4b “Direct” includes the shared and residual bytes after subtracting displayed state and XOR.
 - Table 7 decisions can be checked against `q3/axes.csv` and `q5/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.
@@ -77,7 +78,7 @@ Figure 7 draws both UrbanNav LiDARs with the same 1.2–1.5 interval as NarrowWi
 
 ### PDF comparison
 
-Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 dpi. The pixel count is diagnostic because glyph positioning depends on the TeX and Poppler builds. Figure 3 has spacing differences on the reference host. The changed marks in Figure 7 are described above.
+Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 dpi. The pixel count is diagnostic because glyph positioning depends on the TeX and Poppler builds. The host build showed spacing differences in Figure 3. The Docker rendering matched Figure 3 and differed by 81 pixels in Figure 8 with the same numerical labels. The Figure 7 marks differ on both systems.
 
 | PDF | Source numbers | Rebuilt numbers | Numbers | Changed pixels | Text ignoring spaces |
 | --- | --- | --- | --- | --- | --- |
