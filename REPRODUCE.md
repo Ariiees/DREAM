@@ -1,6 +1,6 @@
 # Reproduce the DREAM evaluation
 
-Run commands at the repository root on Linux x86-64. The first two levels are offline. They do not fetch recordings or start timed trials.
+Run commands at the repository root on Linux x86-64. The first two levels are offline. Read [the paper](paper/DREAM.pdf), [the map](PAPER_MAP.md) or the [verification log](paper/VERIFICATION.md) without installing anything. They do not fetch recordings or start timed trials.
 
 | Level | Inputs and command | Time and hardware estimates |
 |---|---|---|
@@ -12,7 +12,7 @@ Run commands at the repository root on Linux x86-64. The first two levels are of
 
 The ten-minute drive contains 149,942 messages (91.2 GB), too much data to bundle with the repository. We do not host it during single-blind review because a download service could reveal reviewer identities. Upon acceptance we will release it on Google Drive and link it from this repository.
 
-Run `make q4` after the Docker setup below. [The reducer](evaluation/q5_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q5/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. Use `make fig8 RAW=1` and `make table7 RAW=1` to render them. Checking the serialized messages independently requires the original drive.
+Run `make q4` after the Docker setup below. [The reducer](evaluation/q4_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q4/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. The default `make q4` also renders Figure 8 from the receipts. Use `make table7 RAW=1` for the full table, including the separate Hesai and Livox tests. Checking the serialized messages independently requires the original drive.
 
 ## Level 1 · Released results
 
@@ -30,7 +30,7 @@ make paper
 
 `make paper` writes `typeset/main.pdf`, checks references and citations and verifies the 62 LaTeX labels in `main.aux` against [the counters](paper/numbering.json). The source compiled to 13 pages on the reference build. Page breaks can vary by TeX installation.
 
-The first command reads the sealed receipts and checks every literal and macro. The display targets use released derived tables by default. The two loops demonstrate individual commands, so omit them if `make displays` has already produced everything you need. See [the map](PAPER_MAP.md) for the inputs to each output. The author manifest defines the snapshot. Additional files in the repository outside that list are excluded from the map.
+A passing run prints `PASS typeset measurements, figures and tables`. The first command reads the sealed receipts and checks every literal and macro. The display targets use released derived tables by default. The two loops demonstrate individual commands, so omit them if `make displays` has already produced everything you need. See [the map](PAPER_MAP.md) for the inputs to each output. The author manifest defines the snapshot. Additional files in the repository outside that list are excluded from the map.
 
 ## Level 2 · Raw measurement receipts
 
@@ -40,15 +40,22 @@ make check
 make check-strict  # expected to exit nonzero on the documented paper differences
 ~~~
 
-`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. The comparison covers all 27 derived files, including the regression output. If a local BLAS implementation changes the last digits, use the supplied image to compare in a common environment. `make check-strict` also fails on disagreements or untraceable claims in the article. This last check is expected to report the documented differences.
+`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. The comparison covers all 27 derived files, including the regression output. If a local BLAS implementation changes the last digits, use the supplied image to compare in a common environment. `make check-strict` also fails on disagreements or untraceable claims in the article. The measured values in the typeset paper match. The strict audit exits with status 2 because it also checks unused inputs and citation-only quantities. See [the three unused macro bodies and external references](paper/CHECK_PAPER.md).
 
 Add `RAW=1` to any display target to regenerate inputs from receipts first. The [result notes](results/README.md) explain which attempts enter the estimates. For one inventory, run `(cd results/raw/q2 && sha256sum -c checksums.sha256)`.
+
+The receipt directories follow the paper. [Q4](results/raw/q4/) holds the drive data and [Q5](results/raw/q5/) holds the build costs. The [command index](results/provenance.csv) maps the sealed measurement records to the current runners. Their embedded command strings identify how the authors first recorded them. Run `sha256sum -c results/receipts.sha256` from the root to verify every path, including the six per-directory manifests.
 
 ### Updating the snapshot in a separate review branch
 
 For maintainers only, `python3 -B paper/scripts/snapshot.py "$PAPER_ROOT"` takes an input-only path to the author project. It preserves unlisted files, refreshes the [manifest](paper/author.sha256) and marks imported copies read-only. Git does not preserve a read-only permission bit. The hash check protects a fresh checkout. Only paths on the manifest participate in this snapshot. Use `paper/source/fig/raw/data/` for the measurement inputs.
 
-Compile with `make paper`. When the manifest changes, the label check asks for a refresh after compilation. Inspect the resulting counters and run `python3 -B paper/scripts/numbering.py .build/review/typeset/main.aux --write`. Review the literal locations in `paper/scripts/claims.py` and display adapters in `paper/scripts/displays.py` if a section or figure changed. Run `make paper check-paper` again. Compare the outputs before copying the regenerated map, report and ledgers to their release locations. No reviewer target updates tracked files.
+Compile with `make paper`. When the manifest changes, the label check asks for a refresh after compilation. Inspect the resulting counters and run `python3 -B paper/scripts/numbering.py .build/review/typeset/main.aux --write`. Review the literal locations in `paper/scripts/claims.py` and display adapters in `paper/scripts/displays.py` if a section or figure changed. Run `make paper check-paper` again. Compare the outputs before copying the regenerated map, report and ledgers to their release locations. No reviewer target updates tracked files. After reviewing a changed manuscript, refresh the [paper PDF](paper/DREAM.pdf) and Figure 3 preview from the verified build.
+
+~~~sh
+cp .build/review/typeset/main.pdf paper/DREAM.pdf
+pdftoppm -r 288 -singlefile -png paper/source/figures/fig3-architecture.pdf docs/img/architecture
+~~~
 
 ## Docker environment
 
@@ -93,7 +100,7 @@ done
 make review-smoke
 ~~~
 
-See the [completed checks](paper/VERIFICATION.md) for expected bytes and ordered digests. Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags and 12 GB for work files. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
+See the [completed checks](paper/VERIFICATION.md) for expected bytes and ordered digests. Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags, 12 GB for work files and roughly 15–30 minutes after building the image. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
 
 ### Inspect a single recording
 
@@ -195,3 +202,18 @@ make q6 ARGS="--replays /work/reads/derived/replay.csv"
 ```
 
 The measurement harness uses the recorded 192 MiB setting and stops on a failed pilot. Keep all attempts and investigate interference before using results. The [Q2 protocol](evaluation/q2_reads/) specifies the counts, separate 10% repeat and paired statistics. Compare the access patterns, the direction and range of per-request ratios, and the fit of the extent, physical-byte and CPU model. Wall times, agreement spreads, CPU charges and the regression coefficients depend on hardware. No uniform tolerance in milliseconds applies.
+
+## Search spaces and budget
+
+| Choice | Candidates and limits | Source |
+|---|---|---|
+| Fit | First two recorder seconds. 600 CPU seconds per stream. | [parameters.py](dream/parameters.py#L3-L11), [select.py](dream/select.py#L208-L244) |
+| Order | Transpose, packed chroma, projection, grid, shared, reprojection, image pair, image geometry, range geometry, image state, fixed-point colour. | [select.py](dream/select.py#L57-L83) |
+| Binding | Valid field extents and types, at least two shortest periods, more than eight varying samples and 16 valid triples. Integer axes require score ≤ 0.5. Range agreement must exceed 99% within max(0.51, scale × 0.0001). Clock signs use a 97% cutoff. | [binding.py](dream/binding.py#L13-L125) |
+| Beams | Periods 8, 16, 32, 40, 64, 80, 128. Range steps 1, 2, 4, 5, 10, 20 mm. Azimuth ticks 0.01, 0.005, 0.001 degrees or continuous. Fit angles and ring offsets from the sample. | [beams.py](dream/families/beams.py#L10-L136) |
+| Projection | Float32 or float64 distance, trig and products, degrees or radians, direct or angle addition. Origin variants also admit table trig on a grid and test differencing. | [beams.py](dream/families/beams.py#L121-L148), [projection.py](dream/families/projection.py#L88-L167) |
+| Colour | Red/blue weights (0.299, 0.114) or (0.2126, 0.0722), full and limited ranges. Horizontal factor 2, vertical 1 or 2, all phases. Point, centred or cosited interpolation. Integer lattice search, shifts 6–16 and half-up, floor, half-even or add-then-shift rounding. | [coefficients.py](dream/families/coefficients.py#L10-L82), [candidate scoring](dream/families/coefficients.py#L99-L158) |
+| Depth | Up to 65,536 dictionary entries, 8- or 16-bit low planes for split lookup, integer origin/step, repeated and constant lanes. | [depth_lookup.py](dream/families/depth_lookup.py#L177-L215) |
+| Refit | The prefix sets max(5%, twice correction bytes divided by raw bytes). The crossing flag starts unset. A second above the threshold queues a refit if the preceding flag was clear. Only stored projection mode consumes the queue. | [parameters.py](dream/parameters.py#L6-L7), [select.py](dream/select.py#L222-L244), [layout.py](dream/layout.py#L140-L169) |
+
+See the [data manifest](data/manifest.csv), [host description](environment/hardware.md), [dependency notices](environment/third-party.md), [license](LICENSE) and [citation](CITATION.cff).
