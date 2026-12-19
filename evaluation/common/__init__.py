@@ -134,7 +134,7 @@ def execute(script,measure,add=None,aggregate=None,reduce_receipts=None):
                 print(name,len(src.refs),"messages",flush=True)
         finally:
             src.close()
-    if cfg["question"] in ("q1","q3","q4","correctness") and not args.per_topic:
+    if cfg["question"] in ("q1","q3","q5","correctness") and not args.per_topic:
         from .normalize import emit
         emit(cfg["question"],outputs,dest)
     if aggregate:

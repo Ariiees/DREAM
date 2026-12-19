@@ -60,7 +60,7 @@ def fetch(dataset, directory, verify_only=False):
     if folder.resolve().is_relative_to(repo) or folder.is_symlink():
         raise ValueError("Use a data directory outside the checkout")
     if dataset=="vehicle" and not folder.is_dir():
-        raise FileNotFoundError("Vehicle files are not publicly released. Use the shipped Q5 results.")
+        raise FileNotFoundError("Vehicle files are not publicly released. Use make q4 for the released drive aggregates.")
     folder.mkdir(parents=True, exist_ok=True)
     items = zip(*(row[k] for k in ("files","source_url","sha256","file_bytes","members")), strict=True)
     for name, url, digest, size, member in items:

@@ -14,7 +14,7 @@ def emit(question, outputs, dest):
                 write(dest/f"{name}-{arm}.json",{f:z["actual"] for f,z in a["reference_files"].items()})
         return
     bycase={v["case"]:v for v in outputs.values()}
-    files={"q1":["topics","recordings","default"],"q3":["axes"],"q4":["topics"]}[question]
+    files={"q1":["topics","recordings","default"],"q3":["axes"],"q5":["topics"]}[question]
     for key in files:
         source=list(rows(f"{question}/{key}.csv"))
         with (dest/f"{key}.csv").open("x",newline="") as stream:

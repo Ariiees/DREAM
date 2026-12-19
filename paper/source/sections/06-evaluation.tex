@@ -27,7 +27,7 @@ EuRoC~\cite{euroc} & Grey stereo & 145.5 & 5,824 & 2.10 & None\\\midrule
 \multicolumn{6}{@{}l}{Drive on a real autonomous vehicle: predictions, stability (Q3--Q4)}\\
 \bottomrule\end{tabularx}\end{table}
 
-\noindent\textbf{Configurations.}\enspace DREAM tries Zstd levels~3 and~19, optionally with median-edge prediction on image planes. DREAM-Max adds FF Video~1 (FFV1) and JPEG~XL, which also keep per-scan or per-frame access. Both fit on the first two seconds $P$ of each topic, share programs, record boundaries and indexes, and use independent Zstd level~3 encoding for $\operatorname{dir}$.
+\noindent\textbf{Configurations.}\enspace DREAM tries Zstd levels~3 and~19, optionally with median-edge prediction on image planes. DREAM-Max adds FF Video~1 (FFV1), JPEG~XL and every Best-per-topic codec below that keeps per-record access. Both fit on the first two seconds $P$ of each topic, share programs, record boundaries and indexes, and use independent Zstd level~3 encoding for $\operatorname{dir}$.
 
 Before measuring any baseline, we classify a topic as de-rendered if fitting in DREAM-Max does more than reorder bytes and beats direct coding in a strict majority of one-second groups. Ten topics in six recordings qualify. The other four recordings show where DREAM finds nothing to undo: EuRoC copies pixels unchanged, clipping defeats fitting on the RealSense cameras of Minimal-circles and OpenLORIS, and missing CMHT beams leave only a reordering that saves 0.02\% (Section~\ref{sec:background}). All totals include them.
 

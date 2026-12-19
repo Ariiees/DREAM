@@ -20,7 +20,7 @@ from evaluation.common.archives import dream_build,programs
 from evaluation.common import execute,rows
 from evaluation.correctness.writer import reference
 from evaluation.common.host import affinity
-from evaluation.q4_cost.estimate import refit
+from evaluation.q5_cost.estimate import refit
 
 def timed(fn,key,times):
     def call(*a,**kw):
@@ -134,7 +134,7 @@ def measure(src,name,folder,args,dest):
     data={}
     with affinity(1) as cpus:
         recipe=programs(name,"default")
-        for row in rows("q4/topics.csv"):
+        for row in rows("q5/topics.csv"):
             if row["recording"]!=src.drive or (args.topic and row["topic"] not in args.topic):
                 continue
             sid=src.names.index(row["topic"])
@@ -155,7 +155,7 @@ def summary(outputs):
     series,facts={},{}
     costs({},series,facts)
     return dict(measured_topics=sum(len(v["topics"]) for v in outputs.values()),
-                published_price_scenario=facts["q4"],published_payback_months=series["payback"])
+                published_price_scenario=facts["q5"],published_payback_months=series["payback"])
 
 if __name__=="__main__":
     def options(parser):

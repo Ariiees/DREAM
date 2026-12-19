@@ -1,6 +1,6 @@
 {
   "source": "latexmk main.tex \u2192 main.aux",
-  "manifest_sha256": "917aa19c39092705459e7dd3e417afaf826c1740060447b869d8b3fecba439e0",
+  "manifest_sha256": "f8784c023a61a967e019dc3b09ef078b54a99781bc646f4d5a2fd6ef8cff6dec",
   "labels": {
     "sec:intro": "1",
     "fig:first": "1",

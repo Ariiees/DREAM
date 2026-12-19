@@ -29,7 +29,7 @@ def measure(src,name,folder,args,dest):
     result=outputs["default"]
     refits={v["i"]:v["p"] for v in result["refits"] if v["sid"]==sid}
     active=programs(name,"default")["programs"][str(sid)] if not args.refit else None
-    reference={int(r["scan"]):r for r in rows("q5/scans.csv.gz")}
+    reference={int(r["scan"]):r for r in rows("q4/scans.csv.gz")}
     scans=[]
     with Reader(folder/"default") as rd:
         if active is None:
@@ -85,17 +85,17 @@ def reduce_receipts(dest,args):
     from evaluation.common import RAW,read,write
     if args.refit or args.scans or args.per_topic or args.keep:
         raise ValueError("The published tables cover the complete drive")
-    root=RAW/"q5"
+    root=RAW/"q4"
     for line in (root/"checksums.sha256").read_text().splitlines():
         expected,path=line.split("  ",1)
         if sha256((root/path).read_bytes()).hexdigest()!=expected:
             raise ValueError(f"Vehicle evidence differs for {path}")
-    detail=list(rows("q5/drive.csv"))
+    detail=list(rows("q4/drive.csv"))
     total=detail.pop()
     for key in ("messages","original_B","F_B","S_B","Best_B","MCAP_B","exact_messages"):
         if sum(int(r[key]) for r in detail)!=int(total[key]):
             raise ValueError(key)
-    scans=list(rows("q5/scans.csv.gz"))
+    scans=list(rows("q4/scans.csv.gz"))
     lidar=next(r for r in detail if r["F_fitted_scans"])
     if ([int(r["scan"]) for r in scans]!=list(range(int(lidar["messages"]))) or
         sum(int(r["original_B"]) for r in scans)!=int(lidar["original_B"]) or

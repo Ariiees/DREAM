@@ -4373,7 +4373,7 @@ Table 6,NVMe W1 DREAM,to_first_s,21.1,21.08129099360667,match
 Table 6,NVMe W1 DREAM,tail_s,29,28.865690997918136,match
 Table 6,NVMe W1 DREAM,physical_read_B,18.8,18.796544,match
 Table 6,NVMe W1 DREAM,extents,71,71.0,match
-Table 6,NVMe W1 MCAP-Zstd3,to_first_s,18.1,18.04950350197032,mismatch
+Table 6,NVMe W1 MCAP-Zstd3,to_first_s,18.0,18.04950350197032,match
 Table 6,NVMe W1 MCAP-Zstd3,tail_s,72,71.82601149543189,match
 Table 6,NVMe W1 MCAP-Zstd3,physical_read_B,29.4,29.3888,match
 Table 6,NVMe W1 MCAP-Zstd3,extents,21,21.0,match
@@ -4407,83 +4407,83 @@ Table 6,NVMe first DREAM,extents,135,134.5,match
 Table 6,NVMe first MCAP-Zstd3,to_first_s,12.5,12.51731050433591,match
 Table 6,NVMe first MCAP-Zstd3,physical_read_B,2.0,2.03776,match
 Table 6,NVMe first MCAP-Zstd3,extents,4,4.0,match
-topic-reads-final.tex,RELLIS points,HDD DREAM,16.5,16.509011106639836,match
-topic-reads-final.tex,RELLIS points,HDD MCAP-Zstd3,4.34,4.341103944674257,match
-topic-reads-final.tex,RELLIS points,HDD MCAP-Zstd19,4.96,4.963436480238948,match
-topic-reads-final.tex,RELLIS points,HDD MCAP-LZ4,4.38,4.381093862002861,match
-topic-reads-final.tex,RELLIS points,NVMe DREAM,39.3,39.26788007356164,match
-topic-reads-final.tex,RELLIS points,NVMe MCAP-Zstd3,12.7,12.733439413861802,match
-topic-reads-final.tex,RELLIS points,NVMe MCAP-Zstd19,11.0,11.038919448398312,match
-topic-reads-final.tex,RELLIS points,NVMe MCAP-LZ4,16.5,16.504384873594077,match
-topic-reads-final.tex,GEODE points,HDD DREAM,15.6,15.567999690483104,match
-topic-reads-final.tex,GEODE points,HDD MCAP-Zstd3,7.03,7.03046647583641,match
-topic-reads-final.tex,GEODE points,HDD MCAP-Zstd19,11.0,10.967808635812887,match
-topic-reads-final.tex,GEODE points,HDD MCAP-LZ4,8.08,8.08498496223259,match
-topic-reads-final.tex,GEODE points,NVMe DREAM,69.5,69.48226052030539,match
-topic-reads-final.tex,GEODE points,NVMe MCAP-Zstd3,26.1,26.09440234302707,match
-topic-reads-final.tex,GEODE points,NVMe MCAP-Zstd19,24.3,24.312130805177944,match
-topic-reads-final.tex,GEODE points,NVMe MCAP-LZ4,34.0,34.00146613366531,match
-topic-reads-final.tex,UrbanNav right,HDD DREAM,107,107.00296420778429,match
-topic-reads-final.tex,UrbanNav right,HDD MCAP-Zstd3,30.5,30.47223003194398,match
-topic-reads-final.tex,UrbanNav right,HDD MCAP-Zstd19,30.5,30.465618933597774,match
-topic-reads-final.tex,UrbanNav right,HDD MCAP-LZ4,21.5,21.47788346051386,match
-topic-reads-final.tex,UrbanNav right,NVMe DREAM,404,404.16768434417736,match
-topic-reads-final.tex,UrbanNav right,NVMe MCAP-Zstd3,211,210.6008607473438,match
-topic-reads-final.tex,UrbanNav right,NVMe MCAP-Zstd19,191,190.87765788816165,match
-topic-reads-final.tex,UrbanNav right,NVMe MCAP-LZ4,269,269.3894772071705,match
-topic-reads-final.tex,UrbanNav main,HDD DREAM,25.6,25.64540179049021,match
-topic-reads-final.tex,UrbanNav main,HDD MCAP-Zstd3,10.9,10.915541995593962,match
-topic-reads-final.tex,UrbanNav main,HDD MCAP-Zstd19,11.7,11.71043670677093,match
-topic-reads-final.tex,UrbanNav main,HDD MCAP-LZ4,5.85,5.848958692461545,match
-topic-reads-final.tex,UrbanNav main,NVMe DREAM,89.3,89.25749673565258,match
-topic-reads-final.tex,UrbanNav main,NVMe MCAP-Zstd3,44.4,44.38073672471816,match
-topic-reads-final.tex,UrbanNav main,NVMe MCAP-Zstd19,36.5,36.55045122147383,mismatch
-topic-reads-final.tex,UrbanNav main,NVMe MCAP-LZ4,60.9,60.908867470909264,match
-topic-reads-final.tex,NarrowWide points,HDD DREAM,79.6,79.57600882291042,match
-topic-reads-final.tex,NarrowWide points,HDD MCAP-Zstd3,18.6,18.56173949282226,match
-topic-reads-final.tex,NarrowWide points,HDD MCAP-Zstd19,26.6,26.547384260787858,mismatch
-topic-reads-final.tex,NarrowWide points,HDD MCAP-LZ4,20.0,20.00792826638546,match
-topic-reads-final.tex,NarrowWide points,NVMe DREAM,269,269.19878072268995,match
-topic-reads-final.tex,NarrowWide points,NVMe MCAP-Zstd3,139,138.86077857643295,match
-topic-reads-final.tex,NarrowWide points,NVMe MCAP-Zstd19,114,113.75221164995331,match
-topic-reads-final.tex,NarrowWide points,NVMe MCAP-LZ4,186,186.01129684847214,match
-topic-reads-final.tex,CitrusFarm confidence,HDD DREAM,3.22,3.2177099417236446,match
-topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-Zstd3,2.71,2.7113354152497036,match
-topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-Zstd19,2.74,2.7423728840401695,match
-topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-LZ4,3.16,3.1625451246298257,match
-topic-reads-final.tex,CitrusFarm confidence,NVMe DREAM,61.4,61.423220990540074,match
-topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-Zstd3,18.0,18.036334229823904,match
-topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-Zstd19,15.2,15.149207914257596,mismatch
-topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-LZ4,24.2,24.227097707415762,match
-topic-reads-final.tex,CitrusFarm depth,HDD DREAM,6.52,6.517104188902694,match
-topic-reads-final.tex,CitrusFarm depth,HDD MCAP-Zstd3,5.75,5.750646372871804,match
-topic-reads-final.tex,CitrusFarm depth,HDD MCAP-Zstd19,5.97,5.97462478581039,match
-topic-reads-final.tex,CitrusFarm depth,HDD MCAP-LZ4,6.18,6.182719071954611,match
-topic-reads-final.tex,CitrusFarm depth,NVMe DREAM,73.9,73.87435034500058,match
-topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-Zstd3,22.7,22.701802014554097,match
-topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-Zstd19,20.4,20.415977979572702,match
-topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-LZ4,27.3,27.306035325372232,match
-topic-reads-final.tex,Freiburg3 depth,HDD DREAM,64.8,64.79245318909442,match
-topic-reads-final.tex,Freiburg3 depth,HDD MCAP-Zstd3,18.5,18.478768204350526,match
-topic-reads-final.tex,Freiburg3 depth,HDD MCAP-Zstd19,23.4,23.40045792238206,match
-topic-reads-final.tex,Freiburg3 depth,HDD MCAP-LZ4,18.6,18.58016167304912,match
-topic-reads-final.tex,Freiburg3 depth,NVMe DREAM,138,138.1794309309392,match
-topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-Zstd3,25.2,25.18431102172393,match
-topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-Zstd19,32.9,32.86615689301973,match
-topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-LZ4,29.1,29.053956117355114,match
-topic-reads-final.tex,ZED left colour,HDD DREAM,45.1,45.06393848292708,match
-topic-reads-final.tex,ZED left colour,HDD MCAP-Zstd3,17.2,17.217992340663418,match
-topic-reads-final.tex,ZED left colour,HDD MCAP-Zstd19,20.0,19.981495465402983,match
-topic-reads-final.tex,ZED left colour,HDD MCAP-LZ4,9.00,9.00103279073163,match
-topic-reads-final.tex,ZED left colour,NVMe DREAM,82.7,82.7232465904357,match
-topic-reads-final.tex,ZED left colour,NVMe MCAP-Zstd3,59.6,59.64081158188452,match
-topic-reads-final.tex,ZED left colour,NVMe MCAP-Zstd19,51.8,51.81590957280009,match
-topic-reads-final.tex,ZED left colour,NVMe MCAP-LZ4,72.0,72.01897662466574,match
-topic-reads-final.tex,ZED right colour,HDD DREAM,45.8,45.75617443514145,match
-topic-reads-final.tex,ZED right colour,HDD MCAP-Zstd3,17.2,17.195180960026473,match
-topic-reads-final.tex,ZED right colour,HDD MCAP-Zstd19,20.2,20.19866345102182,match
-topic-reads-final.tex,ZED right colour,HDD MCAP-LZ4,8.76,8.759622044475028,match
-topic-reads-final.tex,ZED right colour,NVMe DREAM,81.3,81.26360904974709,match
-topic-reads-final.tex,ZED right colour,NVMe MCAP-Zstd3,59.5,59.53611111811602,match
-topic-reads-final.tex,ZED right colour,NVMe MCAP-Zstd19,51.9,51.900102420438415,match
-topic-reads-final.tex,ZED right colour,NVMe MCAP-LZ4,72.6,72.58767798018287,match
+topic-reads-final.tex,RELLIS points,HDD DREAM,16.5,16.5,match
+topic-reads-final.tex,RELLIS points,HDD MCAP-Zstd3,4.34,4.34,match
+topic-reads-final.tex,RELLIS points,HDD MCAP-Zstd19,4.96,4.96,match
+topic-reads-final.tex,RELLIS points,HDD MCAP-LZ4,4.38,4.38,match
+topic-reads-final.tex,RELLIS points,NVMe DREAM,39.3,39.3,match
+topic-reads-final.tex,RELLIS points,NVMe MCAP-Zstd3,12.7,12.7,match
+topic-reads-final.tex,RELLIS points,NVMe MCAP-Zstd19,11.0,11.0,match
+topic-reads-final.tex,RELLIS points,NVMe MCAP-LZ4,16.5,16.5,match
+topic-reads-final.tex,GEODE points,HDD DREAM,15.6,15.6,match
+topic-reads-final.tex,GEODE points,HDD MCAP-Zstd3,7.03,7.03,match
+topic-reads-final.tex,GEODE points,HDD MCAP-Zstd19,11.0,11.0,match
+topic-reads-final.tex,GEODE points,HDD MCAP-LZ4,8.08,8.08,match
+topic-reads-final.tex,GEODE points,NVMe DREAM,69.5,69.5,match
+topic-reads-final.tex,GEODE points,NVMe MCAP-Zstd3,26.1,26.1,match
+topic-reads-final.tex,GEODE points,NVMe MCAP-Zstd19,24.3,24.3,match
+topic-reads-final.tex,GEODE points,NVMe MCAP-LZ4,34.0,34.0,match
+topic-reads-final.tex,UrbanNav right,HDD DREAM,107,107,match
+topic-reads-final.tex,UrbanNav right,HDD MCAP-Zstd3,30.5,30.5,match
+topic-reads-final.tex,UrbanNav right,HDD MCAP-Zstd19,30.5,30.5,match
+topic-reads-final.tex,UrbanNav right,HDD MCAP-LZ4,21.5,21.5,match
+topic-reads-final.tex,UrbanNav right,NVMe DREAM,404,404,match
+topic-reads-final.tex,UrbanNav right,NVMe MCAP-Zstd3,211,211,match
+topic-reads-final.tex,UrbanNav right,NVMe MCAP-Zstd19,191,191,match
+topic-reads-final.tex,UrbanNav right,NVMe MCAP-LZ4,269,269,match
+topic-reads-final.tex,UrbanNav main,HDD DREAM,25.6,25.6,match
+topic-reads-final.tex,UrbanNav main,HDD MCAP-Zstd3,10.9,10.9,match
+topic-reads-final.tex,UrbanNav main,HDD MCAP-Zstd19,11.7,11.7,match
+topic-reads-final.tex,UrbanNav main,HDD MCAP-LZ4,5.85,5.85,match
+topic-reads-final.tex,UrbanNav main,NVMe DREAM,89.3,89.3,match
+topic-reads-final.tex,UrbanNav main,NVMe MCAP-Zstd3,44.4,44.4,match
+topic-reads-final.tex,UrbanNav main,NVMe MCAP-Zstd19,36.5,36.6,mismatch
+topic-reads-final.tex,UrbanNav main,NVMe MCAP-LZ4,60.9,60.9,match
+topic-reads-final.tex,NarrowWide points,HDD DREAM,79.6,79.6,match
+topic-reads-final.tex,NarrowWide points,HDD MCAP-Zstd3,18.6,18.6,match
+topic-reads-final.tex,NarrowWide points,HDD MCAP-Zstd19,26.6,26.5,mismatch
+topic-reads-final.tex,NarrowWide points,HDD MCAP-LZ4,20.0,20.0,match
+topic-reads-final.tex,NarrowWide points,NVMe DREAM,269,269,match
+topic-reads-final.tex,NarrowWide points,NVMe MCAP-Zstd3,139,139,match
+topic-reads-final.tex,NarrowWide points,NVMe MCAP-Zstd19,114,114,match
+topic-reads-final.tex,NarrowWide points,NVMe MCAP-LZ4,186,186,match
+topic-reads-final.tex,CitrusFarm confidence,HDD DREAM,3.22,3.22,match
+topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-Zstd3,2.71,2.71,match
+topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-Zstd19,2.74,2.74,match
+topic-reads-final.tex,CitrusFarm confidence,HDD MCAP-LZ4,3.16,3.16,match
+topic-reads-final.tex,CitrusFarm confidence,NVMe DREAM,61.4,61.4,match
+topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-Zstd3,18.0,18.0,match
+topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-Zstd19,15.2,15.1,mismatch
+topic-reads-final.tex,CitrusFarm confidence,NVMe MCAP-LZ4,24.2,24.2,match
+topic-reads-final.tex,CitrusFarm depth,HDD DREAM,6.52,6.52,match
+topic-reads-final.tex,CitrusFarm depth,HDD MCAP-Zstd3,5.75,5.75,match
+topic-reads-final.tex,CitrusFarm depth,HDD MCAP-Zstd19,5.97,5.97,match
+topic-reads-final.tex,CitrusFarm depth,HDD MCAP-LZ4,6.18,6.18,match
+topic-reads-final.tex,CitrusFarm depth,NVMe DREAM,73.9,73.9,match
+topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-Zstd3,22.7,22.7,match
+topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-Zstd19,20.4,20.4,match
+topic-reads-final.tex,CitrusFarm depth,NVMe MCAP-LZ4,27.3,27.3,match
+topic-reads-final.tex,Freiburg3 depth,HDD DREAM,64.8,64.8,match
+topic-reads-final.tex,Freiburg3 depth,HDD MCAP-Zstd3,18.5,18.5,match
+topic-reads-final.tex,Freiburg3 depth,HDD MCAP-Zstd19,23.4,23.4,match
+topic-reads-final.tex,Freiburg3 depth,HDD MCAP-LZ4,18.6,18.6,match
+topic-reads-final.tex,Freiburg3 depth,NVMe DREAM,138,138,match
+topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-Zstd3,25.2,25.2,match
+topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-Zstd19,32.9,32.9,match
+topic-reads-final.tex,Freiburg3 depth,NVMe MCAP-LZ4,29.1,29.1,match
+topic-reads-final.tex,ZED left colour,HDD DREAM,45.1,45.1,match
+topic-reads-final.tex,ZED left colour,HDD MCAP-Zstd3,17.2,17.2,match
+topic-reads-final.tex,ZED left colour,HDD MCAP-Zstd19,20.0,20.0,match
+topic-reads-final.tex,ZED left colour,HDD MCAP-LZ4,9.00,9.00,match
+topic-reads-final.tex,ZED left colour,NVMe DREAM,82.7,82.7,match
+topic-reads-final.tex,ZED left colour,NVMe MCAP-Zstd3,59.6,59.6,match
+topic-reads-final.tex,ZED left colour,NVMe MCAP-Zstd19,51.8,51.8,match
+topic-reads-final.tex,ZED left colour,NVMe MCAP-LZ4,72.0,72.0,match
+topic-reads-final.tex,ZED right colour,HDD DREAM,45.8,45.8,match
+topic-reads-final.tex,ZED right colour,HDD MCAP-Zstd3,17.2,17.2,match
+topic-reads-final.tex,ZED right colour,HDD MCAP-Zstd19,20.2,20.2,match
+topic-reads-final.tex,ZED right colour,HDD MCAP-LZ4,8.76,8.76,match
+topic-reads-final.tex,ZED right colour,NVMe DREAM,81.3,81.3,match
+topic-reads-final.tex,ZED right colour,NVMe MCAP-Zstd3,59.5,59.5,match
+topic-reads-final.tex,ZED right colour,NVMe MCAP-Zstd19,51.9,51.9,match
+topic-reads-final.tex,ZED right colour,NVMe MCAP-LZ4,72.6,72.6,match

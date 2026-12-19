@@ -7,7 +7,7 @@ DEST = WORK / 'fig/raw/data'
 
 
 def drive():
-    records = rows('q5/drive.csv')
+    records = rows('q4/drive.csv')
     total = records[-1]
     lidar = next(r for r in records if r['F_fitted_scans'])
     values = dict(Duration=f"{float(total['duration_s']):.1f}", Messages=total['messages'],
@@ -23,7 +23,7 @@ def drive():
         values[k] = f"{100*int(x)/int(y):.2f}\\%"
     # These eight independently verified candidates include individual indexes.
     # No whole-drive MCAP-Zstd19 file exists in the measurement receipts.
-    candidates = json.loads((ROOT / 'results/raw/q5/drive-zstd19.json').read_text())['topics']
+    candidates = json.loads((ROOT / 'results/raw/q4/drive-zstd19.json').read_text())['topics']
     by_topic = {r['topic']: r for r in candidates}
     if len(by_topic) != len(candidates) or set(by_topic) != {r['topic'] for r in records[:-1]}:
         raise ValueError('Incomplete drive candidates')
@@ -80,7 +80,7 @@ def inputs(include_reads=True):
     outputs = {DEST / file: ''.join(commands) for file, commands in files.items()}
     for name, content in [('series', series), ('measurements', facts)]:
         outputs[OUT / (name + '.json')] = json.dumps(content, indent=2, allow_nan=False) + '\n'
-    timeline = trace_digest(ROOT / "results/raw/q5/scans.csv.gz")
+    timeline = trace_digest(ROOT / "results/raw/q4/scans.csv.gz")
     outputs[OUT / "vehicle-series.json"] = json.dumps(timeline, indent=2) + "\n"
     return outputs
 

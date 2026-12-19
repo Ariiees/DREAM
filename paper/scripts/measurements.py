@@ -165,16 +165,16 @@ def sensors(m,series,facts):
 
 
 def costs(m,series,facts):
-    build=rows("q4/topics.csv");idx={key(r):r for r in build};series["build"]=[];full=[];best=[]
+    build=rows("q5/topics.csv");idx={key(r):r for r in build};series["build"]=[];full=[];best=[]
     for case,t,label,_ in TOPICS:
         r=idx[case,t];f=sum(float(r[k]) for k in r if k.endswith("_cpu_s_per_recorded_s"))
         b=float(r["Best_encode_cpu_per_recorded_s"])+float(r["Best_verify_cpu_per_recorded_s"])
         full.append(f);best.append(b);series["build"].append([label,round(f,3),round(b,3),round(float(r["MCAP_Zstd3_encode_cpu_per_recorded_s"]),3)])
     m.update(BuildExtractShort=f"{float(build[-1]['derender_cpu_s_per_recorded_s']):.2f}",BuildTotalMed=f"{median(full):.2f}",BuildBestMed=f"{median(best):.2f}")
-    base=rows("q4/whole-build.csv");d=rows("q1/default.csv");price=data("q4/prices.json");h=price["hdd"]
+    base=rows("q5/whole-build.csv");d=rows("q1/default.csv");price=data("q5/prices.json");h=price["hdd"]
     native=sum(sum(float(r[k]) for k in ("inventory_cpu_s","fit_cpu_s","encode_cpu_s","verification_cpu_s")) for r in base if r["arm"]=="MCAP-Zstd3")
     search=sum(float(r["selection_cpu_s"]) for r in base if r["arm"]=="Max")
-    verification = json.loads((ROOT/"results/raw/q4/build-verification.json").read_text())["recordings"]
+    verification = json.loads((ROOT/"results/raw/q5/build-verification.json").read_text())["recordings"]
     fixed=sum(float(r["encoder_and_hash_pass_cpu_s"])+verification[r["recording"]]["cpu_s"] for r in d)-native
     gib=sum(int(r["MCAP_Zstd3_B"])-int(r["fast_B"]) for r in d)/2**30
     prices=[price["s3"][t][0] for t in ("Standard","Standard-IA","Glacier Instant")]+[h["USD"]*h["replicas"]/(h["raw_TB"]*1e12/2**30*h["lifetime_months"])]
@@ -190,7 +190,7 @@ def costs(m,series,facts):
              BuildSearchUSD=f"{search*hourly/3600:.2f}", BuildSearchPerSecond=f"{search/duration:.0f}",
              BuildMCAPPerSecond=f"{pooled:.2f}", BuildFullPayback=f"{full_months:.1f}",
              BuildSharedPayback=str(series["payback"][0][2]))
-    facts["q4"]=dict(recorded_s=duration, full_months=full_months, pooled_mcap_cpu=pooled, extra_fixed_cpu_s=fixed,recorded_search_cpu_s=search,saved_GiB=gib,build_comparisons=sum(x<y for x,y in zip(full,best)))
+    facts["q5"]=dict(recorded_s=duration, full_months=full_months, pooled_mcap_cpu=pooled, extra_fixed_cpu_s=fixed,recorded_search_cpu_s=search,saved_GiB=gib,build_comparisons=sum(x<y for x,y in zip(full,best)))
 
 
 def findings(m,series,facts):
@@ -201,11 +201,11 @@ def findings(m,series,facts):
         r=next(r for r in rend if r["recording"]=="Pramuka" and r["topic"]==topic)
         patterns["pramuka_"+name+"_even_odd"]=json.loads(r["chroma_equal_and_eligible_counts"])[0][0][:2]
     series["patterns"]=patterns
-    timeline=rows("q5/scans.csv.gz"); drive=rows("q5/drive.csv");total=drive[-1]
+    timeline=rows("q4/scans.csv.gz"); drive=rows("q4/drive.csv");total=drive[-1]
     if any(r["program_sha256"]!=r["stored_program_sha256"] for r in timeline) or any(r["SHA_pass"]!="True" for r in drive):
         raise ValueError("Vehicle digest or program differs")
     lidar=next(r for r in drive if r["F_fitted_scans"] and int(r["F_fitted_scans"]))
-    facts["q5"]=dict(scans=len(timeline),messages=int(total["messages"]),duration=float(total["duration_s"]),raw_B=int(total["original_B"]),
+    facts["q4"]=dict(scans=len(timeline),messages=int(total["messages"]),duration=float(total["duration_s"]),raw_B=int(total["original_B"]),
         refits=sumint(timeline,"refit"),programs=len({r["program_sha256"] for r in timeline}),ratio=int(total["F_B"])/int(total["MCAP_B"]),
         lidar_ratio=int(lidar["F_B"])/int(lidar["MCAP_B"]),scan_medians={k:median(int(r[k]) for r in timeline) for k in ("original_B","F_record_B","Zstd3_alone_B","correction_B")})
     amb=rows("q1/findings/ambiguity.csv")[0];pair=patterns["pramuka_colour_even_odd"][0]

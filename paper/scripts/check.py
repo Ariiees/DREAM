@@ -23,6 +23,8 @@ from read_analysis import READERS, DEVICES, read_receipts
 
 def integrity():
     snapshot.verify()
+    from tests.receipt_inventory import check as check_inventory
+    check_inventory()
     index=ROOT/'paper/evidence/checksums.sha256'
     if index.read_text().strip()!=snapshot.digest(index.parent/'rellis-clocks.csv')+'  paper/evidence/rellis-clocks.csv':
         raise ValueError('RELLIS clock extract hash differs')
@@ -163,14 +165,20 @@ def values(base):
         if line['command']=='TopicReadsFinal':
             # Independently round the full rates once to three significant digits.
             rr=table(base/'replay.csv')
-            for (case,topic,label,_),row in zip(TOPICS,line['printed'].splitlines(),strict=True):
+            for (case,topic,label,_),row,rebuilt in zip(TOPICS,line['printed'].splitlines(),
+                                                         line['value'].splitlines(),strict=True):
+                rates=rebuilt.rstrip('\\').split(' & ')[3:]
                 cells=row.rstrip('\\').split(' & ')[3:]
                 for i,dev in enumerate(DEVICES):
                     for j,arm in enumerate(READERS):
                         rate,=[float(r['rate']) for r in rr if (r['name'],r['topic'],r['device'],r['arm'])==
                                (CASES[case],topic,dev,arm)]
                         shown=re.search(r'[\d.]+',cells[4*i+j])[0]
-                        cell('topic-reads-final.tex',label,dev+' '+arm,shown,rate,claims.rounded(rate,shown)==shown)
+                        generated=re.search(r'[\d.]+',rates[4*i+j])[0]
+                        expected=claims.rounded(rate,shown)
+                        if generated!=expected:
+                            raise ValueError(('Single rounding differs',label,dev,arm,expected,generated))
+                        cell('topic-reads-final.tex',label,dev+' '+arm,shown,generated)
     return records
 
 
@@ -232,24 +240,33 @@ def report(seals, pdf, tab, cells, repeat):
     gaps=[r for r in literal if r['status']=='untraceable']
     fail=[r for r in macros if r['status']=='mismatch']
     differences=[r for r in cells if r['status']=='mismatch']
+    # Keep the strict audit of every input. Separately report comparisons
+    # that affect the article or its displayed tables, figures and plot data.
+    cited=[r for r in gaps if r['source'] in ('alp','citation')]
+    active_errors=(miss or [r for r in gaps if r not in cited] or [r for r in fail if r['uses']]
+                   or [r for r in differences if r['location']!='topic-reads-final.tex']
+                   or any(r[3]!='match' for r in pdf) or any(r[1]!='match' for r in tab))
     counts=Counter(r['status'] for r in literal)
     status=Counter(r['status'] for r in macros)
     lines=['# DREAM paper audit','',
            'Run `make check-paper` from the repository root. [Map](../PAPER_MAP.md) · [Reproduction](../REPRODUCE.md) · [Literal ledger](../results/derived/literals.csv) · [Commands](../results/derived/commands.csv) · [Display cells](../results/derived/display-values.csv)','',
-           f'Snapshot manifest SHA-256 `{snapshot.digest(snapshot.INDEX)}`. The check verified {len(snapshot.entries())} snapshot files, {seals[0]:,} sealed result files and {seals[1]:,} receipt consistency checks. No benchmark is executed.','',
+           f'Snapshot manifest SHA-256 `{snapshot.digest(snapshot.INDEX)}`. The check verified {len(snapshot.entries())} snapshot files, 575 receipt files ({seals[0]:,} results and six inventories) and {seals[1]:,} receipt consistency checks. No benchmark is executed.','',
            '## Coverage','',
+           ('**Typeset comparisons differ.**' if active_errors else '**All measured quantities in the typeset paper match.**'),
+           'The strict audit also covers unused macro bodies and numbers attributed to external sources. The explicit dashes are reserved fields with no measurements.','',
            f'- {len(literal)} literal occurrences, including captions and descriptions. {counts["match"]} numeric matches, {len(miss)} mismatches, {len(gaps)} untraceable occurrences, {counts["definition"]} definitions and {counts["identifier"]} names or identifiers.',
-           f'- {len(macros):,} macro bodies. {status["match"]:,} calculated matches, {status["no observation"]} explicit dashes and {len(fail)} mismatches. The dashes are reserved fields, with no measurements. The command ledger lists each by name. {sum(bool(r["uses"]) for r in macros)} macros have direct section uses.',
+           f'- {len(macros):,} macro bodies. {status["match"]:,} calculated matches, {status["no observation"]} explicit dashes and {len(fail)} mismatches. The command ledger lists each by name. {sum(bool(r["uses"]) for r in macros)} macros have direct section uses.',
            f'- {len(cells):,} data and drawing checks, including every plot CSV cell. {len(differences)} differences are listed below.',
            f'- {sum(x[3]=="match" for x in pdf)} of {len(pdf)} PDF number sequences and {sum(x[1]=="match" for x in tab)} of {len(tab)} complete table bodies match. Figure 1 has two PDFs.','',
            '### Numerical conventions','',
            'For literal values, round decimal inputs once to the printed places, half up. Apply strict inequalities before rounding. “About half” uses 0.4–0.6 and the other “about” comparisons use 10% relative tolerance. These are audit conventions. The ledger shows each exact rule. Spelled-out counts have integer precision. A third denotes 1/3. Configuration names, mathematical constants and design examples are indexed separately from observations.','',
-           'Macro bodies are compared exactly after trimming outer whitespace. The generators use their published formatting, including five significant figures for Q2 floating-point fields and decimal half-up for the summary. Table 6 rounds median trace extents half up. CSV numbers are compared as decimals and categorical cells as strings. Drawing coordinates use the indicated displayed precision, with 1e−12 tolerance for binary conversion. Figure 8a retains the author’s vector simplification. Each vertex is checked against the nearest scan time and the logarithmic byte scale to 0.00005 of each axis.','',
+           'Macro bodies are compared exactly after trimming outer whitespace. The generators use their published formatting, normally five significant figures for Q2, six for the four W1 NVMe MCAP-Zstd3 first-delivery fields, and decimal half-up for the summary. Table 6 rounds median trace extents half up. CSV numbers are compared as decimals and categorical cells as strings. Drawing coordinates use the indicated displayed precision, with 1e−12 tolerance for binary conversion. Figure 8a retains the author’s vector simplification. Each vertex is checked against the nearest scan time and the logarithmic byte scale to 0.00005 of each axis.','',
            '## Differences in the text','']
     def loc(r):
         return f"{r['section']} L{r['line']} C{r['column']}"
-    lines+=grid(['Location','Quantity','Printed','Unrounded','Expected or bound'],
-                [[loc(r),r['quantity'],r['printed'],r['unrounded'],r['expected']] for r in miss])
+    if miss:
+        lines+=grid(['Location','Quantity','Printed','Unrounded','Expected or bound'],
+                    [[loc(r),r['quantity'],r['printed'],r['unrounded'],r['expected']] for r in miss])
     if not miss:
         lines+=['Every measured text literal agrees at the stated precision.','']
     lines+=['### Measurement definitions and scope','',
@@ -260,7 +277,7 @@ def report(seals, pdf, tab, cells, repeat):
             '2. **§6.1 L5 and L48, order.** The registered MCAP controls allow permutations of messages tied in recorder time. Each of the three MCAP readers on each device changes 71 positions in three primary requests, RELLIS whole (2), GEODE W2 (21) and GEODE whole (48). DREAM changes none. The audit verifies identities and payload hashes. The qualification in L48 agrees with [the order ledger](../results/derived/order.csv). See `evaluation/q2_reads/delivery.py`.',
             '3. **§6.1 L34, chunk size and layout.** The writer passes a 4 MiB chunk target and flushes at topic/second boundaries. One RELLIS message is 6,291,671 bytes, so 4 MiB cannot be a hard maximum. [Layout measurements](../results/raw/q1/controls/layout.csv) cover eight recordings for MCAP-Zstd19 and MCAP-LZ4. The pooled comparison is within 0.3%. The file does not establish this for all recordings individually or MCAP-Zstd3. GEODE alone exceeds 0.3% with Zstd19.',
             '4. **§4.4 L97 and §6.3 L150, refitting.** The sector encoder sums compressed correction lengths in `dream/families/firing_groups.py`. `dream/layout.py` accumulates a topic total per recorder second and tracks a single crossing flag per topic. Only stored `projection` mode consumes the queued refit. The scan series verifies the plotted aggregate. No drive scan triggered a refit, so the drive does not test recovery from drift.',
-            '5. **Code cross-references.** Some module docstrings retain different equation and section numbers, including `dream/select.py`, `dream/guards.py` and `dream/equations.py`. Follow [main.aux counters](numbering.json) and the [implementation map](../README.md#from-paper-to-code). Internal q4 is cost and q5 is the drive. Sealed provenance retains those command names.','',
+            '5. **Code cross-references.** Some module docstrings retain different equation and section numbers, including `dream/select.py`, `dream/guards.py` and `dream/equations.py`. Follow [main.aux counters](numbering.json) and the [implementation map](../README.md#paper-terms--code). The [provenance index](../results/provenance.csv) pairs sealed measurement commands with current targets.','',
             '## Untraceable and partially supported quantities','']
     lines+=grid(['Location','Printed','Quantity','Available evidence'],[[loc(r),r['printed'],r['quantity'],r['unrounded']] for r in gaps])
     lines+=['- The cited 14 TB per vehicle per day in §1 and the ALP vector length in §8 are external citations. They have no independent measurement in this release.',
@@ -268,25 +285,32 @@ def report(seals, pdf, tab, cells, repeat):
             '- §5.2 L25 uses global ordinals. [The clock extract](evidence/rellis-clocks.csv) comes from the hashed RELLIS catalog. All 2,231 left-camera stamps identify image 113 as the nearest to scan 123. It leads by 9.279128 ms in sensor time and 17.628630 ms in recorder time.',
             '- The Freiburg3 coder stage costs 9.3 CPU-s/s in §6.4 L156. The timings do not split the stage further by frame.',
             '- Figure 4a and §6.2 use the sum of the ten direct prices from `q3/axes.csv` as the fitting-disabled comparator. This checks the reported percentage. A separately sealed fitting-disabled archive size is unavailable. Figure 4b “Direct” includes the shared and residual bytes after subtracting displayed state and XOR.',
-            '- Table 7 decisions can be checked against `q3/axes.csv` and `q5/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.','',
+            '- Table 7 decisions can be checked against `q3/axes.csv` and `q4/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.','',
             '## Macro and display differences','']
+    first=next(r for r in cells if r['location']=='Table 6' and r['key']=='NVMe W1 MCAP-Zstd3'
+               and r['field']=='to_first_s')
+    lines+=[f"**Table 6, §6.2** · `fig/raw/data/evaluation-summary.tex` L16 reports {first['printed']} ms for NVMe W1 MCAP-Zstd3 First. The median measured from resolution is {float(first['calculated']):.10f} ms. The two `AfterResolveMS` macros retain six significant digits before the table rounds to a tenth of a millisecond.",'']
     if fail:
-        lines+=grid(['Macro','Source','Recomputed'],[[r['command'],r['printed'],r['value']] for r in fail])
-    lines+=grid(['File or figure','Series','Field','Source','Recomputed'],
-                [[r[k] for k in ('location','key','field','printed','calculated')] for r in differences])
-    lines+=['**Table 6, §6.2** · `fig/raw/data/evaluation-summary.tex` L16, NVMe W1 MCAP-Zstd3 First. The released generator formats 18.0495035 ms to five significant digits (18.050), then rounds half up to 18.1. Rounding once gives 18.0. The proposed change is to pass the full `explanation.csv` median `to_first_s` into `prepare-summary.py`, multiply by 1,000 and round once to the display precision. The snapshot and generator remain unchanged.','',
-            '**Auxiliary rates** · `fig/raw/data/topic-reads-final.tex` L5–7. Formatting the intermediate replay rates to two decimals before converting to three significant digits affects UrbanNav main, NarrowWide and CitrusFarm confidence. Full-precision formatting gives 36.6, 26.5 and 15.1 respectively. The macro body is reproduced exactly and these cells are absent from the typeset paper.','',
+        lines+=['### Macro comparisons','',
+                'The two `ToFirstMS` macros measure from the end of opening (`t_first − t_open`), including resolution. The source gives them the `AfterResolveMS` value (`t_first − t_resolve`). Table 6 uses `AfterResolveMS`. Neither `ToFirstMS` alias nor `TopicReadsFinal` contributes to the typeset results.','']
+        lines+=grid(['Source','Macro','Direct section uses','Snapshot','Recomputed'],
+                    [[r['file']+' L'+r['line'],r['command'],r['uses'] or 'None',
+                      r['printed'] if '\n' not in r['printed'] else 'See cells below',
+                      r['value'] if '\n' not in r['value'] else 'See cells below'] for r in fail])
+    if differences:
+        lines+=grid(['File or figure','Series','Field','Snapshot','Recomputed'],
+                    [[r[k] for k in ('location','key','field','printed','calculated')] for r in differences])
+    lines+=['**Auxiliary rates** · `fig/raw/data/topic-reads-final.tex` L5–7. The snapshot formats replay rates to two decimal places before applying display precision. The artifact now formats all 80 rates directly from `replay.csv`. The source remains pinned. The independent check recomputes every rate at the printed precision.','',
             '### PDF comparison','',
-            'Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 dpi. The pixel count is diagnostic because glyph positioning depends on the TeX and Poppler builds. The host build showed spacing differences in Figure 3. The Docker rendering matched Figure 3 and differed by 81 pixels in Figure 8 with the same numerical labels. The Figure 7 marks differ on both systems.','']
+            'Numeric tokens follow Poppler reading order. The raster check compares RGB pixels at 144 dpi. TeX and Poppler versions can change glyph placement. See [verification](VERIFICATION.md) for the host and container comparison.','']
     lines+=grid(['PDF','Source numbers','Rebuilt numbers','Numbers','Changed pixels','Text ignoring spaces'],pdf)
-    lines+=['The reference Figure 3 uses pdfTeX 1.40.29. With host pdfTeX 1.40.22, small shifts in label positions affect 3,107 pixels at 144 dpi. Page dimensions, extracted text and all 29 numeric tokens agree. Figures 4 and 7 use the unmodified drawing generator and the recomputed artwork values.','']
     lines+=grid(['Table','Expanded body'],tab)
     csvs=sorted((FIG/'data').glob('*.csv'))
     lines+=grid(['Plot data','Cells checked','Differences','Byte identical'],
                 [[p.name,sum(x['location']==p.name for x in cells),sum(x['location']==p.name for x in differences),
                   'yes' if p.read_bytes()==(DEST/p.name).read_bytes() else 'no'] for p in csvs])
     lines+=['## Key recalculations','',
-            'The checks below come from the raw receipts via `claims.collect`, `make_values.expansion_counts` and `read_values.selective`. W3 uses the median of matched time ratios per device. Startup has a separate population. The model uses CPU and storage prices in `q4/prices.json`.','']
+            'The checks below come from the raw receipts via `claims.collect`, `make_values.expansion_counts` and `read_values.selective`. W3 uses the median of matched time ratios per device. Startup has a separate population. The model uses CPU and storage prices in `q5/prices.json`.','']
     wanted={'PricedTopics','FittedWins','ResolvedWins','ExpansionWins','ExpansionLosses','ScanSpeedDisk','ScanSpeedFlash',
             'BuildSearchCPU','BuildSearchPerSecond','BuildExtractShort','BuildMCAPPerSecond',
             'MainPayback','BuildFullPayback','BuildSharedPayback'}
@@ -297,6 +321,8 @@ def report(seals, pdf, tab, cells, repeat):
     lines+=['[Figure 8b](../results/derived/fig8-correction.csv) covers all 600 seconds and 6,001 scans. Twice the unrounded ratio on the first two seconds gives 6.467053%, displayed as 6.47% in the figure notes and 6.5% in the paper.','']
     (WORK/'CHECK_PAPER.md').write_text('\n'.join(lines))
     print('Report',WORK/'CHECK_PAPER.md')
+    print(('FAIL' if active_errors else 'PASS'), 'typeset measurements, figures and tables')
+    print('Audit includes',len(fail),'macro differences and',len(cited),'external citation literals')
     print('Occurrences',dict(counts),'Macros',dict(status),'Display differences',len(differences))
     return bool(miss or gaps or fail or differences or any(p[3]!='match' for p in pdf) or any(t[1]!='match' for t in tab))
 

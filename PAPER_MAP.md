@@ -9,11 +9,13 @@ Run `make check-paper` for an offline recomputation from the sealed measurements
 | Q1 | Storage | evaluation/q1_size | q1 | `make q1` |
 | Q2 | Reads | evaluation/q2_reads | q2 | `make q2` |
 | Q3 | Generalisation to new sensors | evaluation/q3_sensors | q3 | `make q3` |
-| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (released drive aggregates) |
-| Q5 | Build cost and payback | evaluation/q4_cost | q4 | `make q5` |
-| Q6 | Limits | evaluation/q6_boundaries | q1, q2, q5 | `make q6` |
+| Q4 | Stability on the real drive | evaluation/q4_vehicle | q4 | `make q4` (released drive aggregates) |
+| Q5 | Build cost and payback | evaluation/q5_cost | q5 | `make q5` |
+| Q6 | Limits | evaluation/q6_boundaries | q1, q2, q4 | `make q6` |
 
-Internal q4 corresponds to paper Q5. Internal q5 corresponds to paper Q4. The commands in sealed provenance retain their original directory numbering. See the [runner arguments and hardware](REPRODUCE.md) before any full run. [Sections 3–5](README.md#from-paper-to-code) describe the implementation and [search spaces](README.md#search-spaces-and-budget).
+The [provenance index](results/provenance.csv) associates each receipt with its current question and command. See the [runner arguments and hardware](REPRODUCE.md) before any full run. [Sections 3–5](README.md#paper-terms--code) describe the implementation and [search spaces](REPRODUCE.md#search-spaces-and-budget).
+
+The two sealed provenance records preserve their command strings. For Figure 8, the scan file named in the pinned drawing notes and generator comment now lives at [results/raw/q4/scans.csv.gz](results/raw/q4/scans.csv.gz). Use the commands above for this checkout.
 
 ## How to read the map
 
@@ -25,6 +27,8 @@ The abstract and Figure 4a compare DREAM-Max to Best-per-topic. Section 1 and th
 
 For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The prefix pools bytes over seconds 0 and 1. The plotted reference is max(5%, twice that fraction). The drive example in Equation (6) uses approximate weights and omits the small-message terms from its illustration. The full-drive calculation includes every topic.
 
+The four NVMe W1 MCAP-Zstd3 first-delivery definitions carry six significant digits. Table 6 uses the median of `t_first − t_resolve`. The two unused `ToFirstMS` definitions include resolution in the artifact calculation. [The audit](paper/CHECK_PAPER.md) distinguishes these time origins and lists the auxiliary replay rates that differ when rounded once.
+
 ## Worked lookups
 
 | Paper location | Calculation from the released files | Command |
@@ -32,9 +36,9 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 | §5.2 L25 | Global source ordinal 123 on RELLIS. [clock_example.delays](paper/scripts/clock_example.py) selects image 113 from the [clock extract](paper/evidence/rellis-clocks.csv) by nearest sensor time. Subtracting stamp and ts gives 9.279128 and 17.628630 ms. Pass the rebuilt RELLIS DREAM catalog path to verify this extract against its placement hash. | `python3 paper/scripts/clock_example.py` |
 | Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L68 (controlled comparison) replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
 | §6 L137–140, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
-| §6 L147–150, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
-| §6 L156–167, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
-| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
+| §6 L147–150, Figure 8 | `displays.vehicle` reduces q4/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
+| §6 L156–167, Figure 9 | `measurements.costs` uses q5/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q5/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
+| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q4/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
 
 ## Numbered displays
 
@@ -47,15 +51,15 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 | Figure 5 · 06-evaluation L71–74 | Paired completion and replay · fig5.pdf | fig5-speedups.csv DREAM_speedup + matched-reads.csv median_ms + replay-rates.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.reads | `make fig5` |
 | Figure 6 · 06-evaluation L108–111 | Replay against 4/W · fig6.pdf | replay-rates.csv DREAM_over_estimate, CPU_estimate_4_over_W | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.replay | `make fig6` |
 | Figure 7 · 06-evaluation L135–138 | Expansion and exact matches · fig7.pdf | artwork.json expansion + commands.csv PricedTopics through ExpansionLosses | q3/{axes.csv,other-counts.json} | displays.populate → evaluation/make_eval_figures.expansion | `make fig7` |
-| Figure 8 · 06-evaluation L145–148 | Bytes and correction share · fig8.pdf | vehicle-series.json panel_a_sha256 + fig8-vertices.json + fig8-correction.csv correction_ratio | q5/scans.csv.gz + dream/parameters.py | displays.populate → evaluation/make_eval_figures.drive | `make fig8` |
-| Figure 9 · 06-evaluation L158–161 | Verified build and payback · fig9.pdf | fig9-build.csv *_cpu_s + fig9-model.csv modelled_months | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | displays.populate → evaluation/make_eval_figures.cost_comparison | `make fig9` |
+| Figure 8 · 06-evaluation L145–148 | Bytes and correction share · fig8.pdf | vehicle-series.json panel_a_sha256 + fig8-vertices.json + fig8-correction.csv correction_ratio | q4/scans.csv.gz + dream/parameters.py | displays.populate → evaluation/make_eval_figures.drive | `make fig8` |
+| Figure 9 · 06-evaluation L158–161 | Verified build and payback · fig9.pdf | fig9-build.csv *_cpu_s + fig9-model.csv modelled_months | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | displays.populate → evaluation/make_eval_figures.cost_comparison | `make fig9` |
 | Table 1 · 01-introduction L16–32 | Acquisition and nominal expansion · table1.tex | literals.csv nominal widths + author categories | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | displays.table_body → claims.collect | `make table1` |
 | Table 2 · 05-access L4–13 | W1–W4 definitions · table2.tex | dream/workloads.py + dream/read_plan.py | Author definition at the cited source line | displays.table_body → claims.collect | `make table2` |
 | Table 3 · 06-evaluation L7–28 | Recordings · table3.tex | literals.csv seconds, messages, GB, counts + data/manifest.csv | q1/{topics,recordings,default,components}.csv + q1/topics.csv + q1/findings/stream-types.csv | displays.table_body → claims.collect | `make table3` |
 | Table 4 · 06-evaluation L38–46 | Comparisons by question · table4.tex | literals.csv comparison assignment + author protocol | Author definition at the cited source line | displays.table_body → claims.collect | `make table4` |
 | Table 5 · 06-evaluation L75–82 | Storage and codecs · table5.tex | commands.csv ArchivePairs + TopicSizesSlim | q1/{topics,recordings,default,components}.csv | displays.table_body → claims.collect | `make table5` |
 | Table 6 · 06-evaluation L95–102 | Stages, physical bytes, extents · table6.tex | commands.csv ReadStages + explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | displays.table_body → claims.collect | `make table6` |
-| Table 7 · 06-evaluation L119–131 | Predictions and decisions · table7.tex | table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q5/drive.csv expected, F_chosen | q3/{axes.csv,other-counts.json} + q5/drive.csv + q5/scans.csv.gz | displays.table_body → claims.collect | `make table7` |
+| Table 7 · 06-evaluation L119–131 | Predictions and decisions · table7.tex | table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q4/drive.csv expected, F_chosen | q3/{axes.csv,other-counts.json} + q4/drive.csv + q4/scans.csv.gz | displays.table_body → claims.collect | `make table7` |
 
 [Display cells and coordinates](results/derived/display-values.csv) record the plot data and drawing checks. [Table 7](results/derived/table7.csv) records the selected modes. The literal and command ledgers carry the other table cells. The audit compares the numbers in both the PDF and the plot files. Tables 1, 2 and 4 use author definitions. Tables 3 and 7 combine author labels with measured values. Tables 5 and 6 expand generated commands.
 
@@ -102,7 +106,7 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 | sec:boundaries | 6.4 | 06-evaluation L152 | main.aux → numbering.counters | `make paper` |
 | sec:exactcost | 6.4 | 06-evaluation L152 | main.aux → numbering.counters | `make paper` |
 | sec:whole | 6.4 | 06-evaluation L169 | main.aux → numbering.counters | `make paper` |
-| eq:mix | 6 | 06-evaluation L175 | dream/equations.py mix + claims.collect, q5/drive.csv F_B, MCAP_B | `make check-paper` |
+| eq:mix | 6 | 06-evaluation L175 | dream/equations.py mix + claims.collect, q4/drive.csv F_B, MCAP_B | `make check-paper` |
 | sec:lessons | 7 | 07-lessons L1 | main.aux → numbering.counters | `make paper` |
 | sec:limits | 7 | 07-lessons L1 | main.aux → numbering.counters | `make paper` |
 | sec:related | 8 | 08-related-work L1 | main.aux → numbering.counters | `make paper` |
@@ -162,7 +166,7 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 01-introduction L46 C141 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L46 C157 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 01-introduction L46 C449 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 01-introduction L46 C478 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 01-introduction L46 C478 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 02-background L6 C3 · Driver example | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 02-background L6 C205 · Driver example | `57` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 02-background L6 C225 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
@@ -261,8 +265,8 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 04-writer L67 C333 · Candidate costs | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 04-writer L72 C27 · Direct description | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 04-writer L74 C85 · Candidate choice | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 04-writer L79 C158 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 04-writer L79 C193 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 04-writer L79 C158 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 04-writer L79 C193 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 04-writer L81 C332 · Recorder-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 04-writer L81 C345 · Recorder-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 04-writer L83 C22 · Scans | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -316,7 +320,7 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 05-access L30 C79 · Reader paths | `Two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 05-access L30 C107 · Reader paths | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 05-access L32 C315 · Catalog lookup | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 05-access L34 C136 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 05-access L34 C136 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 05-access L37 C26 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 05-access L37 C117 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 05-access L37 C330 · Topic file | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -324,15 +328,15 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L2 C88 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L2 C136 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L2 C153 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C159 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L2 C159 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L2 C204 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L2 C221 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L5 C43 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L5 C163 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L5 C240 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C291 · Drive messages | `149,942` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C312 · Drive GB | `91.2` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C391 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C240 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C291 · Drive messages | `149,942` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C312 · Drive GB | `91.2` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C391 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L5 C536 · Public minutes | `25.7` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L5 C577 · One fit and one-second group | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L5 C591 · One fit and one-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -384,8 +388,8 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L30 C73 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
 | 06-evaluation L30 C157 · FFV1 name | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L30 C160 · Workload, product or configuration name | `FFV1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L30 C247 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 06-evaluation L30 C356 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L30 C264 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 06-evaluation L30 C373 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
 | 06-evaluation L32 C168 · Group in recorder seconds | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L32 C187 · De-rendered topics | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L32 C201 · Recordings with de-rendered topics | `six` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
@@ -632,14 +636,14 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L117 C414 · Hesai saved (%) | `33` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 06-evaluation L117 C423 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 06-evaluation L117 C440 · Livox groups | `16` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L117 C490 · Vehicle predictions | `eight` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L117 C490 · Vehicle predictions | `eight` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L125 C7 · Workload, product or configuration name | `Pandar64` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L125 C17 · Hesai scans | `300` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 06-evaluation L126 C13 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L127 C41 · Duration s | `600` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L128 C14 · Hesai scans | `6,001` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L129 C1 · Cameras | `Two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L130 C1 · Chunked | `Five` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L127 C41 · Duration s | `600` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L128 C14 · Hesai scans | `6,001` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L129 C1 · Cameras | `Two` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L130 C1 · Chunked | `Five` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L133 C327 · Expansion boundary or leading bits | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L133 C498 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L133 C574 · RELLIS Y (%) | `82` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
@@ -671,87 +675,87 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L140 C590 · Expansion boundary | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L140 C793 · Maximum extra program | `one` | literals.csv / unrounded (definition) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 06-evaluation L142 C65 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L143 C185 · Initial projection | `one` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L143 C205 · Vehicle minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L147 C10 · Programs | `One` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L147 C29 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L143 C185 · Initial projection | `one` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L143 C205 · Vehicle minutes | `ten` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L147 C10 · Programs | `One` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L147 C29 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
 | 06-evaluation L147 C95 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C16 · Programs | `single` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C38 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C75 · Median record MB | `half` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C169 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C177 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L148 C200 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C16 · Programs | `single` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C38 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C75 · Median record MB | `half` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C169 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C177 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C200 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
 | 06-evaluation L150 C36 · Fitting interval | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C59 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C167 · Median scan vs recorded (%) | `8` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C195 · Median scan vs per-scan Zstd3 | `third` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C59 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C167 · Median scan vs recorded (%) | `8` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C195 · Median scan vs per-scan Zstd3 | `third` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
 | 06-evaluation L150 C229 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C393 · Correction on P (%) | `3.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C428 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C433 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C503 · First minute (%) | `3.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C513 · Last minute (%) | `3.4` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C542 · Multiplier | `twice` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C570 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C585 · Threshold relative to Zstd3 | `quarter` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L150 C612 · Per-scan median Zstd3 share (%) | `25` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C393 · Correction on P (%) | `3.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C428 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C433 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C503 · First minute (%) | `3.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C513 · Last minute (%) | `3.4` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C542 · Multiplier | `twice` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C570 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C585 · Threshold relative to Zstd3 | `quarter` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C612 · Per-scan median Zstd3 share (%) | `25` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q4 | q4/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
 | 06-evaluation L150 C768 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L150 C793 · Camera image topics | `two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L150 C793 · Camera image topics | `two` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L150 C857 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L154 C18 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L154 C66 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L154 C73 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L154 C134 · One-time search | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L156 C39 · Fixed-choice seconds | `ten` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C242 · DREAM faster builds | `nine` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C396 · Pooled fit CPU-s/s | `0.005` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C451 · Extraction vs MCAP-Zstd3 encode | `twice` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C39 · Fixed-choice seconds | `ten` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C242 · DREAM faster builds | `nine` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C396 · Pooled fit CPU-s/s | `0.005` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C451 · Extraction vs MCAP-Zstd3 encode | `twice` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
 | 06-evaluation L156 C457 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L156 C547 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L156 C572 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L156 C593 · Depth coder | `9.3` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C608 · Depth DREAM | `9.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C645 · Depth Best-per-topic | `12.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C711 · ZED Best-per-topic mean | `5.6` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C731 · Right DREAM | `0.75` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C737 · Left DREAM | `1.03` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C819 · Main Best-per-topic | `0.072` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L156 C832 · Main DREAM | `0.254` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C593 · Depth coder | `9.3` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C608 · Depth DREAM | `9.4` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C645 · Depth Best-per-topic | `12.4` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C711 · ZED Best-per-topic mean | `5.6` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C731 · Right DREAM | `0.75` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C737 · Left DREAM | `1.03` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C819 · Main Best-per-topic | `0.072` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C832 · Main DREAM | `0.254` | literals.csv / unrounded (match) series.json build + measurements.json q5 | q5/topics.csv | claims.collect | `make check-paper` |
 | 06-evaluation L160 C128 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L160 C220 · Shared search | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L161 C59 · Full payback | `13.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L161 C75 · Known choices (months) | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L161 C92 · Shared payback | `2.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L161 C108 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C59 · Full payback | `13.2` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C75 · Known choices (months) | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C92 · Shared payback | `2.2` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C108 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L161 C174 · Share per recording | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L163 C58 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L165 C48 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L165 C127 · Search fraction numerator | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L167 C6 · USD per hour | `0.085` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C41 · USD per GiB-month | `0.023` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C89 · Fixed months | `1.0` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C93 · Search months | `12.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C182 · Fixed months | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C223 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C361 · IA months | `1.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C369 · Glacier months | `5.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C385 · IA price | `0.0125` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C398 · Glacier price | `0.004` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C426 · Disk months | `12.6` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L167 C458 · Replicas | `three` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C6 · USD per hour | `0.085` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C41 · USD per GiB-month | `0.023` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C89 · Fixed months | `1.0` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C93 · Search months | `12.2` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C182 · Fixed months | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C223 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C361 · IA months | `1.8` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C369 · Glacier months | `5.8` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C385 · IA price | `0.0125` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C398 · Glacier price | `0.004` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C426 · Disk months | `12.6` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C458 · Replicas | `three` | literals.csv / unrounded (match) series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L169 C80 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L170 C109 · Cost allocation | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L177 C26 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L177 C57 · Camera weight (%) | `80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C57 · Camera weight (%) | `80` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L177 C65 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L177 C96 · Camera ratio (%) | `70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C125 · LiDAR ratio (%) | `34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C158 · Camera weight | `0.80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C168 · Camera ratio | `0.70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C173 · LiDAR weight | `0.20` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C183 · LiDAR ratio | `0.34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L177 C195 · Full drive incl. small topics | `0.63` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C96 · Camera ratio (%) | `70` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C125 · LiDAR ratio (%) | `34` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C158 · Camera weight | `0.80` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C168 · Camera ratio | `0.70` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C173 · LiDAR weight | `0.20` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C183 · LiDAR ratio | `0.34` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C195 · Full drive incl. small topics | `0.63` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 | 06-evaluation L179 C5 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L179 C33 · Rendered wire share (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L179 C70 · Cohort MCAP-Zstd3 share | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
@@ -786,7 +790,7 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 09-conclusion L2 C631 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 09-conclusion L2 C875 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 09-conclusion L2 C918 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 09-conclusion L2 C939 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 09-conclusion L2 C939 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | claims.collect | `make check-paper` |
 
 ## Macro definitions and uses
 
@@ -796,22 +800,22 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 
 | Definition and use | Printed value or TeX cells | Derived file and column | Raw files | Script and function | Command |
 | --- | --- | --- | --- | --- | --- |
-| fig/raw/data/deployment-values.tex L1 `\DeployBestGB` | `29.803` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L2 `\DeployDuration` | `600.1` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L3 `\DeployExact` | `149942` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L4 `\DeployFastGB` 06-evaluation L150 | `28.780` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L5 `\DeployFastMCAP` | `0.6294` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L6 `\DeployHesaiFastMCAP` | `0.3367` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L7 `\DeployHesaiFitShare` | `100.00\%` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L8 `\DeployHesaiZstdNineteenGB` | `8.328` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L9 `\DeployMCAPGB` 06-evaluation L150 | `45.725` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L10 `\DeployMessages` | `149942` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L11 `\DeployOriginalGB` | `91.202` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L12 `\DeployRefits` | `0` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L13 `\DeployRenderedShare` | `39.42\%` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L14 `\DeploySizeBest` | `0.8043` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L15 `\DeploySizeGB` | `23.970` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L16 `\DeployZstdNineteenCandidateSumGB` | `41.110` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L1 `\DeployBestGB` | `29.803` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L2 `\DeployDuration` | `600.1` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L3 `\DeployExact` | `149942` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L4 `\DeployFastGB` 06-evaluation L150 | `28.780` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L5 `\DeployFastMCAP` | `0.6294` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L6 `\DeployHesaiFastMCAP` | `0.3367` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L7 `\DeployHesaiFitShare` | `100.00\%` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L8 `\DeployHesaiZstdNineteenGB` | `8.328` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz + q4/drive-zstd19.json | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L9 `\DeployMCAPGB` 06-evaluation L150 | `45.725` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L10 `\DeployMessages` | `149942` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L11 `\DeployOriginalGB` | `91.202` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L12 `\DeployRefits` | `0` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L13 `\DeployRenderedShare` | `39.42\%` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L14 `\DeploySizeBest` | `0.8043` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L15 `\DeploySizeGB` | `23.970` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L16 `\DeployZstdNineteenCandidateSumGB` | `41.110` | value ← measurements.json q4 | q4/drive.csv + q4/scans.csv.gz + q4/drive-zstd19.json | make_values.drive | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L2 `\ScanSpeedDisk` 00-abstract L6, 01-introduction L46, 06-evaluation L93, 09-conclusion L2 | `1.68` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L3 `\HistorySpeedDisk` 06-evaluation L93 | `1.92` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L4 `\TopicMeanDisk` 06-evaluation L113 | `2.51` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
@@ -819,7 +823,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/evaluation-summary.tex L6 `\HistorySpeedFlash` 06-evaluation L93 | `2.42` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L7 `\TopicMeanFlash` 06-evaluation L113 | `2.43` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L8 `\ReadMedian` 06-evaluation L89 | `2.15` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L9 `\ReadStages` 06-evaluation L102 | `HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\ & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\ & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\ & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\ & Startup & 1,138 & -- & 56.8 & 135 & \textbf{88} & -- & \textbf{2.5} & 4\\ \midrule NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 & 21\\ & W2 & 321 & \textbf{1,531} & \textbf{792} & 2,092 & \textbf{29} & 4,393 & 1,190 & 1,979\\ & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\ & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\ & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\` | value ← explanation.csv to_first_s, tail_s, physical_read_B, extents | timed + q2/audits/trace/*/*/summary.json | read_values.times → displays.derive + prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L9 `\ReadStages` 06-evaluation L102 | `HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\ & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\ & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\ & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\ & Startup & 1,138 & -- & 56.8 & 135 & \textbf{88} & -- & \textbf{2.5} & 4\\ \midrule NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.0} & 72 & 29.4 & 21\\ & W2 & 321 & \textbf{1,531} & \textbf{792} & 2,092 & \textbf{29} & 4,393 & 1,190 & 1,979\\ & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\ & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\ & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\` | value ← explanation.csv to_first_s, tail_s, physical_read_B, extents | timed + q2/audits/trace/*/*/summary.json | read_values.times → displays.derive + prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L21 `\FractionDisk` 06-evaluation L113 | `5--54\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L22 `\FractionFlash` 06-evaluation L113 | `89--98\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
 | fig/raw/data/evaluation-summary.tex L23 `\ArchivePairs` 06-evaluation L82 | `\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\ RELLIS & 4,161.0 & 1,168.8 & 2,516.1 & 992.7 & LAZ\\ GEODE & 1,681.3 & 917.1 & 978.4 & 799.0 & LAZ\\ UrbanNav right & 673.8 & 382.3 & 521.3 & 358.1 & LAZ\\ UrbanNav main & 3,637.1 & 1,749.1 & 2,502.8 & 1,612.0 & Regroup\\ NarrowWide & 1,224.2 & 564.2 & 852.4 & 535.2 & LAZ\\ \multicolumn{6}{@{}l}{\emph{Depth and confidence}}\\ Citrus confidence & 938.2 & 749.8 & 696.9 & 670.8 & fpzip\\ Citrus depth & 416.5 & 313.0 & 377.4 & 277.5 & fpzip\\ Freiburg3 & 31.7 & 17.0 & 16.4 & 7.2 & Zstd 19\\ \multicolumn{6}{@{}l}{\emph{Colour images (UrbanNav)}}\\ ZED left & 2,045.8 & 954.3 & 937.7 & 664.8 & JPEG XL\\ ZED right & 2,023.4 & 940.1 & 936.5 & 652.1 & JPEG XL\\ \midrule \textbf{Ten topics} & 16,833.0 & 7,755.8 & 10,335.9 & 6,569.4 & \\` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes → prepare-summary.py | `make check-paper` |
@@ -829,13 +833,13 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/final-values.tex L4 `\AllMCAP` | `33.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L5 `\AllSize` | `18.1` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L6 `\AllSizeBest` | `0.83` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/final-values.tex L7 `\BuildFullPayback` 06-evaluation L167 | `13.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L8 `\BuildMCAPPerSecond` 06-evaluation L156 | `0.11` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L9 `\BuildSearchCPU` 06-evaluation L163 | `123,907` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L10 `\BuildSearchPerSecond` 06-evaluation L163 | `80` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L11 `\BuildSearchRoundedCPU` | `123,900` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L12 `\BuildSearchUSD` | `2.93` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L13 `\BuildSharedPayback` 06-evaluation L167 | `2.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L7 `\BuildFullPayback` 06-evaluation L167 | `13.2` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L8 `\BuildMCAPPerSecond` 06-evaluation L156 | `0.11` | value ← series.json build + measurements.json q5 | q5/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L9 `\BuildSearchCPU` 06-evaluation L163 | `123,907` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L10 `\BuildSearchPerSecond` 06-evaluation L163 | `80` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L11 `\BuildSearchRoundedCPU` | `123,900` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L12 `\BuildSearchUSD` | `2.93` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L13 `\BuildSharedPayback` 06-evaluation L167 | `2.2` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/final-values.tex L14 `\ComplementBest` 06-evaluation L84 | `11.4` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L15 `\ComplementCount` | `47` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L16 `\ComplementFast` 06-evaluation L84 | `14.9` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
@@ -1105,7 +1109,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L332 `\QtwoFirstHDDCMHTPairedPfiftySpeedup` | `0.041739` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L333 `\QtwoFirstHDDCitrusFarmPairedPfiftySpeedup` | `0.10206` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L334 `\QtwoFirstHDDCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L335 `\QtwoFirstHDDDreamAfterResolveMS` | `1137.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L335 `\QtwoFirstHDDDreamAfterResolveMS` | `1137.9` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L336 `\QtwoFirstHDDDreamCpuSeconds` | `0.22879` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L337 `\QtwoFirstHDDDreamMaxMS` | `2877.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L338 `\QtwoFirstHDDDreamMaxRSSMiB` | `1329.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1116,7 +1120,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L343 `\QtwoFirstHDDDreamPninetyfiveMS` | `2428.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L344 `\QtwoFirstHDDDreamResolveMS` | `0.0016175` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L345 `\QtwoFirstHDDDreamTailMS` | `0.0010925` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L346 `\QtwoFirstHDDDreamToFirstMS` | `1137.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L346 `\QtwoFirstHDDDreamToFirstMS` | `1137.9` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L347 `\QtwoFirstHDDEuRoCPairedPfiftySpeedup` | `0.12971` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L348 `\QtwoFirstHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L349 `\QtwoFirstHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1129,7 +1133,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L356 `\QtwoFirstHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L357 `\QtwoFirstHDDFreiburgPairedPfiftySpeedup` | `0.13195` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L358 `\QtwoFirstHDDGeodePairedPfiftySpeedup` | `0.10662` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L359 `\QtwoFirstHDDLzFourAfterResolveMS` | `84.096` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L359 `\QtwoFirstHDDLzFourAfterResolveMS` | `84.096` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L360 `\QtwoFirstHDDLzFourCMHTPairedPfiftySpeedup` | `0.12007` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L361 `\QtwoFirstHDDLzFourCitrusFarmPairedPfiftySpeedup` | `0.073914` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L362 `\QtwoFirstHDDLzFourCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1158,7 +1162,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L385 `\QtwoFirstHDDLzFourRellisPairedPfiftySpeedup` | `0.028958` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L386 `\QtwoFirstHDDLzFourResolveMS` | `0.002978` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L387 `\QtwoFirstHDDLzFourTailMS` | `0.00088252` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L388 `\QtwoFirstHDDLzFourToFirstMS` | `84.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L388 `\QtwoFirstHDDLzFourToFirstMS` | `84.1` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L389 `\QtwoFirstHDDLzFourUrbanNavPairedPfiftySpeedup` | `0.038226` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L390 `\QtwoFirstHDDMaxRecordingMedianSpeedup` | `0.45554` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L391 `\QtwoFirstHDDMinRecordingMedianSpeedup` | `0.032466` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1182,7 +1186,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L409 `\QtwoFirstHDDPfiftySpeedup` | `0.10434` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L410 `\QtwoFirstHDDPninetyfiveSpeedup` | `0.43255` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L411 `\QtwoFirstHDDRellisPairedPfiftySpeedup` | `0.066113` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L412 `\QtwoFirstHDDStockAfterResolveMS` | `87.738` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L412 `\QtwoFirstHDDStockAfterResolveMS` | `87.738` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L413 `\QtwoFirstHDDStockCpuSeconds` | `0.030038` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L414 `\QtwoFirstHDDStockMaxMS` | `171.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L415 `\QtwoFirstHDDStockMaxRSSMiB` | `1485.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1193,9 +1197,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L420 `\QtwoFirstHDDStockPninetyfiveMS` | `154.42` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L421 `\QtwoFirstHDDStockResolveMS` | `0.002813` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L422 `\QtwoFirstHDDStockTailMS` | `0.00079101` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L423 `\QtwoFirstHDDStockToFirstMS` | `87.741` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L423 `\QtwoFirstHDDStockToFirstMS` | `87.741` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L424 `\QtwoFirstHDDUrbanNavPairedPfiftySpeedup` | `0.032466` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L425 `\QtwoFirstHDDZstdNineteenAfterResolveMS` | `71.604` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L425 `\QtwoFirstHDDZstdNineteenAfterResolveMS` | `71.604` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L426 `\QtwoFirstHDDZstdNineteenCMHTPairedPfiftySpeedup` | `0.070313` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L427 `\QtwoFirstHDDZstdNineteenCitrusFarmPairedPfiftySpeedup` | `0.092758` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L428 `\QtwoFirstHDDZstdNineteenCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1224,9 +1228,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L451 `\QtwoFirstHDDZstdNineteenRellisPairedPfiftySpeedup` | `0.035373` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L452 `\QtwoFirstHDDZstdNineteenResolveMS` | `0.0035745` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L453 `\QtwoFirstHDDZstdNineteenTailMS` | `0.00077402` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L454 `\QtwoFirstHDDZstdNineteenToFirstMS` | `71.607` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L454 `\QtwoFirstHDDZstdNineteenToFirstMS` | `71.607` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L455 `\QtwoFirstHDDZstdNineteenUrbanNavPairedPfiftySpeedup` | `0.035785` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L456 `\QtwoFirstHDDZstdThreeAfterResolveMS` | `87.738` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L456 `\QtwoFirstHDDZstdThreeAfterResolveMS` | `87.738` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L457 `\QtwoFirstHDDZstdThreeCMHTPairedPfiftySpeedup` | `0.041739` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L458 `\QtwoFirstHDDZstdThreeCitrusFarmPairedPfiftySpeedup` | `0.10206` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L459 `\QtwoFirstHDDZstdThreeCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1255,7 +1259,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L482 `\QtwoFirstHDDZstdThreeRellisPairedPfiftySpeedup` | `0.066113` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L483 `\QtwoFirstHDDZstdThreeResolveMS` | `0.002813` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L484 `\QtwoFirstHDDZstdThreeTailMS` | `0.00079101` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L485 `\QtwoFirstHDDZstdThreeToFirstMS` | `87.741` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L485 `\QtwoFirstHDDZstdThreeToFirstMS` | `87.741` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L486 `\QtwoFirstHDDZstdThreeUrbanNavPairedPfiftySpeedup` | `0.032466` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L487 `\QtwoFirstNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L488 `\QtwoFirstNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1269,7 +1273,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L496 `\QtwoFirstNVMeCMHTPairedPfiftySpeedup` | `0.19363` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L497 `\QtwoFirstNVMeCitrusFarmPairedPfiftySpeedup` | `0.35657` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L498 `\QtwoFirstNVMeCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L499 `\QtwoFirstNVMeDreamAfterResolveMS` | `105.33` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L499 `\QtwoFirstNVMeDreamAfterResolveMS` | `105.33` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L500 `\QtwoFirstNVMeDreamCpuSeconds` | `0.23217` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L501 `\QtwoFirstNVMeDreamMaxMS` | `1304.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L502 `\QtwoFirstNVMeDreamMaxRSSMiB` | `1285.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1280,7 +1284,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L507 `\QtwoFirstNVMeDreamPninetyfiveMS` | `1054.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L508 `\QtwoFirstNVMeDreamResolveMS` | `0.00063451` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L509 `\QtwoFirstNVMeDreamTailMS` | `0.00088449` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L510 `\QtwoFirstNVMeDreamToFirstMS` | `105.33` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L510 `\QtwoFirstNVMeDreamToFirstMS` | `105.33` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L511 `\QtwoFirstNVMeEuRoCPairedPfiftySpeedup` | `0.076472` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L512 `\QtwoFirstNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L513 `\QtwoFirstNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1293,7 +1297,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L520 `\QtwoFirstNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L521 `\QtwoFirstNVMeFreiburgPairedPfiftySpeedup` | `0.066772` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L522 `\QtwoFirstNVMeGeodePairedPfiftySpeedup` | `0.060015` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L523 `\QtwoFirstNVMeLzFourAfterResolveMS` | `11.33` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L523 `\QtwoFirstNVMeLzFourAfterResolveMS` | `11.33` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L524 `\QtwoFirstNVMeLzFourCMHTPairedPfiftySpeedup` | `0.16568` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L525 `\QtwoFirstNVMeLzFourCitrusFarmPairedPfiftySpeedup` | `0.28965` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L526 `\QtwoFirstNVMeLzFourCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1322,7 +1326,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L549 `\QtwoFirstNVMeLzFourRellisPairedPfiftySpeedup` | `0.078664` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L550 `\QtwoFirstNVMeLzFourResolveMS` | `0.00083751` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L551 `\QtwoFirstNVMeLzFourTailMS` | `0.0005685` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L552 `\QtwoFirstNVMeLzFourToFirstMS` | `11.331` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L552 `\QtwoFirstNVMeLzFourToFirstMS` | `11.331` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L553 `\QtwoFirstNVMeLzFourUrbanNavPairedPfiftySpeedup` | `0.041642` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L554 `\QtwoFirstNVMeMaxRecordingMedianSpeedup` | `0.40618` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L555 `\QtwoFirstNVMeMinRecordingMedianSpeedup` | `0.014276` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1346,7 +1350,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L573 `\QtwoFirstNVMePfiftySpeedup` | `0.071622` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L574 `\QtwoFirstNVMePninetyfiveSpeedup` | `0.38386` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L575 `\QtwoFirstNVMeRellisPairedPfiftySpeedup` | `0.056927` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L576 `\QtwoFirstNVMeStockAfterResolveMS` | `12.517` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L576 `\QtwoFirstNVMeStockAfterResolveMS` | `12.517` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L577 `\QtwoFirstNVMeStockCpuSeconds` | `0.011744` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L578 `\QtwoFirstNVMeStockMaxMS` | `40.414` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L579 `\QtwoFirstNVMeStockMaxRSSMiB` | `1152.2` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1357,9 +1361,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L584 `\QtwoFirstNVMeStockPninetyfiveMS` | `39.599` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L585 `\QtwoFirstNVMeStockResolveMS` | `0.00084199` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L586 `\QtwoFirstNVMeStockTailMS` | `0.00044399` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L587 `\QtwoFirstNVMeStockToFirstMS` | `12.518` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L587 `\QtwoFirstNVMeStockToFirstMS` | `12.518` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L588 `\QtwoFirstNVMeUrbanNavPairedPfiftySpeedup` | `0.029593` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L589 `\QtwoFirstNVMeZstdNineteenAfterResolveMS` | `12.679` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L589 `\QtwoFirstNVMeZstdNineteenAfterResolveMS` | `12.679` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L590 `\QtwoFirstNVMeZstdNineteenCMHTPairedPfiftySpeedup` | `0.18751` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L591 `\QtwoFirstNVMeZstdNineteenCitrusFarmPairedPfiftySpeedup` | `0.40249` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L592 `\QtwoFirstNVMeZstdNineteenCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1388,9 +1392,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L615 `\QtwoFirstNVMeZstdNineteenRellisPairedPfiftySpeedup` | `0.082558` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L616 `\QtwoFirstNVMeZstdNineteenResolveMS` | `0.00078751` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L617 `\QtwoFirstNVMeZstdNineteenTailMS` | `0.00036351` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L618 `\QtwoFirstNVMeZstdNineteenToFirstMS` | `12.68` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L618 `\QtwoFirstNVMeZstdNineteenToFirstMS` | `12.68` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L619 `\QtwoFirstNVMeZstdNineteenUrbanNavPairedPfiftySpeedup` | `0.042552` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L620 `\QtwoFirstNVMeZstdThreeAfterResolveMS` | `12.517` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L620 `\QtwoFirstNVMeZstdThreeAfterResolveMS` | `12.517` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L621 `\QtwoFirstNVMeZstdThreeCMHTPairedPfiftySpeedup` | `0.19363` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L622 `\QtwoFirstNVMeZstdThreeCitrusFarmPairedPfiftySpeedup` | `0.35657` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L623 `\QtwoFirstNVMeZstdThreeCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1419,7 +1423,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L646 `\QtwoFirstNVMeZstdThreeRellisPairedPfiftySpeedup` | `0.056927` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L647 `\QtwoFirstNVMeZstdThreeResolveMS` | `0.00084199` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L648 `\QtwoFirstNVMeZstdThreeTailMS` | `0.00044399` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L649 `\QtwoFirstNVMeZstdThreeToFirstMS` | `12.518` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L649 `\QtwoFirstNVMeZstdThreeToFirstMS` | `12.518` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L650 `\QtwoFirstNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `0.029593` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L651 `\QtwoFirstPooledBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L652 `\QtwoFirstPooledBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1433,7 +1437,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L660 `\QtwoFirstPooledCMHTPairedPfiftySpeedup` | `0.11768` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L661 `\QtwoFirstPooledCitrusFarmPairedPfiftySpeedup` | `0.22932` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L662 `\QtwoFirstPooledCount` | `20` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L663 `\QtwoFirstPooledDreamAfterResolveMS` | `549.21` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L663 `\QtwoFirstPooledDreamAfterResolveMS` | `549.21` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L664 `\QtwoFirstPooledDreamCpuSeconds` | `0.22879` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L665 `\QtwoFirstPooledDreamMaxMS` | `2877.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L666 `\QtwoFirstPooledDreamMaxRSSMiB` | `1329.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1444,7 +1448,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L671 `\QtwoFirstPooledDreamPninetyfiveMS` | `1929.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L672 `\QtwoFirstPooledDreamResolveMS` | `0.0011065` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L673 `\QtwoFirstPooledDreamTailMS` | `0.0009795` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L674 `\QtwoFirstPooledDreamToFirstMS` | `549.22` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L674 `\QtwoFirstPooledDreamToFirstMS` | `549.22` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L675 `\QtwoFirstPooledEuRoCPairedPfiftySpeedup` | `0.10309` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L676 `\QtwoFirstPooledFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L677 `\QtwoFirstPooledFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1457,7 +1461,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L684 `\QtwoFirstPooledFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L685 `\QtwoFirstPooledFreiburgPairedPfiftySpeedup` | `0.099363` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L686 `\QtwoFirstPooledGeodePairedPfiftySpeedup` | `0.083316` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L687 `\QtwoFirstPooledLzFourAfterResolveMS` | `39.014` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L687 `\QtwoFirstPooledLzFourAfterResolveMS` | `39.014` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L688 `\QtwoFirstPooledLzFourCMHTPairedPfiftySpeedup` | `0.14287` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L689 `\QtwoFirstPooledLzFourCitrusFarmPairedPfiftySpeedup` | `0.18178` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L690 `\QtwoFirstPooledLzFourCount` | `20` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1486,7 +1490,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L713 `\QtwoFirstPooledLzFourRellisPairedPfiftySpeedup` | `0.053811` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L714 `\QtwoFirstPooledLzFourResolveMS` | `0.002009` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L715 `\QtwoFirstPooledLzFourTailMS` | `0.00066051` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L716 `\QtwoFirstPooledLzFourToFirstMS` | `39.016` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L716 `\QtwoFirstPooledLzFourToFirstMS` | `39.016` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L717 `\QtwoFirstPooledLzFourUrbanNavPairedPfiftySpeedup` | `0.039934` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L718 `\QtwoFirstPooledMaxRecordingMedianSpeedup` | `0.40531` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L719 `\QtwoFirstPooledMinRecordingMedianSpeedup` | `0.02456` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1510,7 +1514,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L737 `\QtwoFirstPooledPfiftySpeedup` | `0.089267` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L738 `\QtwoFirstPooledPninetyfiveSpeedup` | `0.40865` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L739 `\QtwoFirstPooledRellisPairedPfiftySpeedup` | `0.06152` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L740 `\QtwoFirstPooledStockAfterResolveMS` | `38.732` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L740 `\QtwoFirstPooledStockAfterResolveMS` | `38.732` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L741 `\QtwoFirstPooledStockCpuSeconds` | `0.022005` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L742 `\QtwoFirstPooledStockMaxMS` | `171.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L743 `\QtwoFirstPooledStockMaxRSSMiB` | `1485.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1521,9 +1525,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L748 `\QtwoFirstPooledStockPninetyfiveMS` | `135.88` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L749 `\QtwoFirstPooledStockResolveMS` | `0.0010735` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L750 `\QtwoFirstPooledStockTailMS` | `0.000546` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L751 `\QtwoFirstPooledStockToFirstMS` | `38.734` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L751 `\QtwoFirstPooledStockToFirstMS` | `38.734` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L752 `\QtwoFirstPooledUrbanNavPairedPfiftySpeedup` | `0.03103` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L753 `\QtwoFirstPooledZstdNineteenAfterResolveMS` | `42.712` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L753 `\QtwoFirstPooledZstdNineteenAfterResolveMS` | `42.712` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L754 `\QtwoFirstPooledZstdNineteenCMHTPairedPfiftySpeedup` | `0.12891` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L755 `\QtwoFirstPooledZstdNineteenCitrusFarmPairedPfiftySpeedup` | `0.24762` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L756 `\QtwoFirstPooledZstdNineteenCount` | `20` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1552,9 +1556,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L779 `\QtwoFirstPooledZstdNineteenRellisPairedPfiftySpeedup` | `0.058966` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L780 `\QtwoFirstPooledZstdNineteenResolveMS` | `0.001043` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L781 `\QtwoFirstPooledZstdNineteenTailMS` | `0.0006005` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L782 `\QtwoFirstPooledZstdNineteenToFirstMS` | `42.714` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L782 `\QtwoFirstPooledZstdNineteenToFirstMS` | `42.714` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L783 `\QtwoFirstPooledZstdNineteenUrbanNavPairedPfiftySpeedup` | `0.039169` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L784 `\QtwoFirstPooledZstdThreeAfterResolveMS` | `38.732` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L784 `\QtwoFirstPooledZstdThreeAfterResolveMS` | `38.732` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L785 `\QtwoFirstPooledZstdThreeCMHTPairedPfiftySpeedup` | `0.11768` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L786 `\QtwoFirstPooledZstdThreeCitrusFarmPairedPfiftySpeedup` | `0.22932` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L787 `\QtwoFirstPooledZstdThreeCount` | `20` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -1583,10 +1587,10 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L810 `\QtwoFirstPooledZstdThreeRellisPairedPfiftySpeedup` | `0.06152` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L811 `\QtwoFirstPooledZstdThreeResolveMS` | `0.0010735` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L812 `\QtwoFirstPooledZstdThreeTailMS` | `0.000546` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L813 `\QtwoFirstPooledZstdThreeToFirstMS` | `38.734` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L813 `\QtwoFirstPooledZstdThreeToFirstMS` | `38.734` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L814 `\QtwoFirstPooledZstdThreeUrbanNavPairedPfiftySpeedup` | `0.03103` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L815 `\QtwoPlacement` | `(all ten recordings on the WDC PC SN810, 512\,GB)` | value ← NVMe model and capacity_GB | q2/placement/sn810-placement.json + q2/host.json | read_values.reads | `make check-paper` |
-| fig/raw/data/q2-values.tex L816 `\QtwoReplayMemoryDreamAfterResolveMS` | `52.924` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L816 `\QtwoReplayMemoryDreamAfterResolveMS` | `52.924` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L817 `\QtwoReplayMemoryDreamCpuSeconds` | `7.8812` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L818 `\QtwoReplayMemoryDreamMaxMS` | `5170.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L819 `\QtwoReplayMemoryDreamMaxRSSMiB` | `848.24` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1597,8 +1601,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L824 `\QtwoReplayMemoryDreamPninetyfiveMS` | `5008.5` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L825 `\QtwoReplayMemoryDreamResolveMS` | `0.00070999` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L826 `\QtwoReplayMemoryDreamTailMS` | `1967.6` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L827 `\QtwoReplayMemoryDreamToFirstMS` | `52.924` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L828 `\QtwoReplayMemoryLzFourAfterResolveMS` | `26.941` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L827 `\QtwoReplayMemoryDreamToFirstMS` | `52.924` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L828 `\QtwoReplayMemoryLzFourAfterResolveMS` | `26.941` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L829 `\QtwoReplayMemoryLzFourCpuSeconds` | `3.0178` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L830 `\QtwoReplayMemoryLzFourMaxMS` | `10992` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L831 `\QtwoReplayMemoryLzFourMaxRSSMiB` | `702.1` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1609,8 +1613,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L836 `\QtwoReplayMemoryLzFourPninetyfiveMS` | `8309.5` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L837 `\QtwoReplayMemoryLzFourResolveMS` | `0.0007225` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L838 `\QtwoReplayMemoryLzFourTailMS` | `2992.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L839 `\QtwoReplayMemoryLzFourToFirstMS` | `26.942` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L840 `\QtwoReplayMemoryZstdNineteenAfterResolveMS` | `28.461` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L839 `\QtwoReplayMemoryLzFourToFirstMS` | `26.942` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L840 `\QtwoReplayMemoryZstdNineteenAfterResolveMS` | `28.461` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L841 `\QtwoReplayMemoryZstdNineteenCpuSeconds` | `4.9547` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L842 `\QtwoReplayMemoryZstdNineteenMaxMS` | `17643` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L843 `\QtwoReplayMemoryZstdNineteenMaxRSSMiB` | `625.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1621,8 +1625,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L848 `\QtwoReplayMemoryZstdNineteenPninetyfiveMS` | `14069` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L849 `\QtwoReplayMemoryZstdNineteenResolveMS` | `0.0006655` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L850 `\QtwoReplayMemoryZstdNineteenTailMS` | `4926.9` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L851 `\QtwoReplayMemoryZstdNineteenToFirstMS` | `28.462` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L852 `\QtwoReplayMemoryZstdThreeAfterResolveMS` | `36.067` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L851 `\QtwoReplayMemoryZstdNineteenToFirstMS` | `28.462` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L852 `\QtwoReplayMemoryZstdThreeAfterResolveMS` | `36.067` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L853 `\QtwoReplayMemoryZstdThreeCpuSeconds` | `4.1044` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L854 `\QtwoReplayMemoryZstdThreeMaxMS` | `15017` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L855 `\QtwoReplayMemoryZstdThreeMaxRSSMiB` | `624.42` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1633,7 +1637,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L860 `\QtwoReplayMemoryZstdThreePninetyfiveMS` | `11673` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L861 `\QtwoReplayMemoryZstdThreeResolveMS` | `0.00072601` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L862 `\QtwoReplayMemoryZstdThreeTailMS` | `4063.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L863 `\QtwoReplayMemoryZstdThreeToFirstMS` | `36.068` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L863 `\QtwoReplayMemoryZstdThreeToFirstMS` | `36.068` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L864 `\QtwoReplayPreloadedHDDDreamMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L865 `\QtwoReplayPreloadedHDDDreamMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L866 `\QtwoReplayPreloadedHDDDreamMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1661,7 +1665,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L888 `\QtwoReplayTopicHDDBestPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L889 `\QtwoReplayTopicHDDBestTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L890 `\QtwoReplayTopicHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L891 `\QtwoReplayTopicHDDDreamAfterResolveMS` | `510.28` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L891 `\QtwoReplayTopicHDDDreamAfterResolveMS` | `510.28` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L892 `\QtwoReplayTopicHDDDreamCpuSeconds` | `9.081` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L893 `\QtwoReplayTopicHDDDreamMaxMS` | `15544` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L894 `\QtwoReplayTopicHDDDreamMaxRSSMiB` | `1268.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1672,7 +1676,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L899 `\QtwoReplayTopicHDDDreamPninetyfiveMS` | `14170` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L900 `\QtwoReplayTopicHDDDreamResolveMS` | `0.001685` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L901 `\QtwoReplayTopicHDDDreamTailMS` | `7929.1` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L902 `\QtwoReplayTopicHDDDreamToFirstMS` | `510.28` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L902 `\QtwoReplayTopicHDDDreamToFirstMS` | `510.28` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L903 `\QtwoReplayTopicHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L904 `\QtwoReplayTopicHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L905 `\QtwoReplayTopicHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1682,7 +1686,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L909 `\QtwoReplayTopicHDDFasterPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L910 `\QtwoReplayTopicHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L911 `\QtwoReplayTopicHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L912 `\QtwoReplayTopicHDDLzFourAfterResolveMS` | `113.83` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L912 `\QtwoReplayTopicHDDLzFourAfterResolveMS` | `113.83` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L913 `\QtwoReplayTopicHDDLzFourCpuSeconds` | `7.8182` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L914 `\QtwoReplayTopicHDDLzFourMaxMS` | `68156` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L915 `\QtwoReplayTopicHDDLzFourMaxRSSMiB` | `1266.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1693,7 +1697,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L920 `\QtwoReplayTopicHDDLzFourPninetyfiveMS` | `58664` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L921 `\QtwoReplayTopicHDDLzFourResolveMS` | `0.0028475` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L922 `\QtwoReplayTopicHDDLzFourTailMS` | `21335` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L923 `\QtwoReplayTopicHDDLzFourToFirstMS` | `113.84` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L923 `\QtwoReplayTopicHDDLzFourToFirstMS` | `113.84` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L924 `\QtwoReplayTopicHDDParallelMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L925 `\QtwoReplayTopicHDDParallelMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L926 `\QtwoReplayTopicHDDParallelMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1703,7 +1707,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L930 `\QtwoReplayTopicHDDParallelPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L931 `\QtwoReplayTopicHDDParallelTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L932 `\QtwoReplayTopicHDDParallelToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L933 `\QtwoReplayTopicHDDStockAfterResolveMS` | `117.97` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L933 `\QtwoReplayTopicHDDStockAfterResolveMS` | `117.97` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L934 `\QtwoReplayTopicHDDStockCpuSeconds` | `8.6967` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L935 `\QtwoReplayTopicHDDStockMaxMS` | `47496` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L936 `\QtwoReplayTopicHDDStockMaxRSSMiB` | `1181.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1714,8 +1718,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L941 `\QtwoReplayTopicHDDStockPninetyfiveMS` | `42557` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L942 `\QtwoReplayTopicHDDStockResolveMS` | `0.00294` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L943 `\QtwoReplayTopicHDDStockTailMS` | `22311` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L944 `\QtwoReplayTopicHDDStockToFirstMS` | `117.97` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L945 `\QtwoReplayTopicHDDZstdNineteenAfterResolveMS` | `108.69` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L944 `\QtwoReplayTopicHDDStockToFirstMS` | `117.97` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L945 `\QtwoReplayTopicHDDZstdNineteenAfterResolveMS` | `108.69` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L946 `\QtwoReplayTopicHDDZstdNineteenCpuSeconds` | `7.6454` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L947 `\QtwoReplayTopicHDDZstdNineteenMaxMS` | `41541` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L948 `\QtwoReplayTopicHDDZstdNineteenMaxRSSMiB` | `1315.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1726,8 +1730,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L953 `\QtwoReplayTopicHDDZstdNineteenPninetyfiveMS` | `38166` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L954 `\QtwoReplayTopicHDDZstdNineteenResolveMS` | `0.002884` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L955 `\QtwoReplayTopicHDDZstdNineteenTailMS` | `15869` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L956 `\QtwoReplayTopicHDDZstdNineteenToFirstMS` | `108.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L957 `\QtwoReplayTopicHDDZstdThreeAfterResolveMS` | `117.97` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L956 `\QtwoReplayTopicHDDZstdNineteenToFirstMS` | `108.7` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L957 `\QtwoReplayTopicHDDZstdThreeAfterResolveMS` | `117.97` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L958 `\QtwoReplayTopicHDDZstdThreeCpuSeconds` | `8.6967` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L959 `\QtwoReplayTopicHDDZstdThreeMaxMS` | `47496` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L960 `\QtwoReplayTopicHDDZstdThreeMaxRSSMiB` | `1181.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1738,7 +1742,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L965 `\QtwoReplayTopicHDDZstdThreePninetyfiveMS` | `42557` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L966 `\QtwoReplayTopicHDDZstdThreeResolveMS` | `0.00294` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L967 `\QtwoReplayTopicHDDZstdThreeTailMS` | `22311` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L968 `\QtwoReplayTopicHDDZstdThreeToFirstMS` | `117.97` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L968 `\QtwoReplayTopicHDDZstdThreeToFirstMS` | `117.97` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L969 `\QtwoReplayTopicNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L970 `\QtwoReplayTopicNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L971 `\QtwoReplayTopicNVMeBestMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1748,7 +1752,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L975 `\QtwoReplayTopicNVMeBestPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L976 `\QtwoReplayTopicNVMeBestTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L977 `\QtwoReplayTopicNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L978 `\QtwoReplayTopicNVMeDreamAfterResolveMS` | `80.277` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L978 `\QtwoReplayTopicNVMeDreamAfterResolveMS` | `80.277` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L979 `\QtwoReplayTopicNVMeDreamCpuSeconds` | `7.9828` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L980 `\QtwoReplayTopicNVMeDreamMaxMS` | `5250.8` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L981 `\QtwoReplayTopicNVMeDreamMaxRSSMiB` | `1238` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1759,7 +1763,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L986 `\QtwoReplayTopicNVMeDreamPninetyfiveMS` | `5095.4` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L987 `\QtwoReplayTopicNVMeDreamResolveMS` | `0.00065799` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L988 `\QtwoReplayTopicNVMeDreamTailMS` | `1992.1` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L989 `\QtwoReplayTopicNVMeDreamToFirstMS` | `80.277` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L989 `\QtwoReplayTopicNVMeDreamToFirstMS` | `80.277` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L990 `\QtwoReplayTopicNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L991 `\QtwoReplayTopicNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L992 `\QtwoReplayTopicNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1769,7 +1773,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L996 `\QtwoReplayTopicNVMeFasterPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L997 `\QtwoReplayTopicNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L998 `\QtwoReplayTopicNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L999 `\QtwoReplayTopicNVMeLzFourAfterResolveMS` | `27.555` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L999 `\QtwoReplayTopicNVMeLzFourAfterResolveMS` | `27.555` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1000 `\QtwoReplayTopicNVMeLzFourCpuSeconds` | `3.2714` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1001 `\QtwoReplayTopicNVMeLzFourMaxMS` | `12493` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1002 `\QtwoReplayTopicNVMeLzFourMaxRSSMiB` | `1165.4` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1780,7 +1784,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1007 `\QtwoReplayTopicNVMeLzFourPninetyfiveMS` | `9816.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1008 `\QtwoReplayTopicNVMeLzFourResolveMS` | `0.000612` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1009 `\QtwoReplayTopicNVMeLzFourTailMS` | `3771.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1010 `\QtwoReplayTopicNVMeLzFourToFirstMS` | `27.555` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1010 `\QtwoReplayTopicNVMeLzFourToFirstMS` | `27.555` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1011 `\QtwoReplayTopicNVMeParallelMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1012 `\QtwoReplayTopicNVMeParallelMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1013 `\QtwoReplayTopicNVMeParallelMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1790,7 +1794,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1017 `\QtwoReplayTopicNVMeParallelPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1018 `\QtwoReplayTopicNVMeParallelTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1019 `\QtwoReplayTopicNVMeParallelToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1020 `\QtwoReplayTopicNVMeStockAfterResolveMS` | `29.518` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1020 `\QtwoReplayTopicNVMeStockAfterResolveMS` | `29.518` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1021 `\QtwoReplayTopicNVMeStockCpuSeconds` | `4.2853` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1022 `\QtwoReplayTopicNVMeStockMaxMS` | `16193` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1023 `\QtwoReplayTopicNVMeStockMaxRSSMiB` | `1186` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1801,8 +1805,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1028 `\QtwoReplayTopicNVMeStockPninetyfiveMS` | `12948` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1029 `\QtwoReplayTopicNVMeStockResolveMS` | `0.0006175` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1030 `\QtwoReplayTopicNVMeStockTailMS` | `4764.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1031 `\QtwoReplayTopicNVMeStockToFirstMS` | `29.518` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1032 `\QtwoReplayTopicNVMeZstdNineteenAfterResolveMS` | `30.562` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1031 `\QtwoReplayTopicNVMeStockToFirstMS` | `29.518` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1032 `\QtwoReplayTopicNVMeZstdNineteenAfterResolveMS` | `30.562` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1033 `\QtwoReplayTopicNVMeZstdNineteenCpuSeconds` | `5.179` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1034 `\QtwoReplayTopicNVMeZstdNineteenMaxMS` | `18678` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1035 `\QtwoReplayTopicNVMeZstdNineteenMaxRSSMiB` | `1185` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1813,8 +1817,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1040 `\QtwoReplayTopicNVMeZstdNineteenPninetyfiveMS` | `15181` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1041 `\QtwoReplayTopicNVMeZstdNineteenResolveMS` | `0.00061649` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1042 `\QtwoReplayTopicNVMeZstdNineteenTailMS` | `5534.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1043 `\QtwoReplayTopicNVMeZstdNineteenToFirstMS` | `30.562` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1044 `\QtwoReplayTopicNVMeZstdThreeAfterResolveMS` | `29.518` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1043 `\QtwoReplayTopicNVMeZstdNineteenToFirstMS` | `30.562` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1044 `\QtwoReplayTopicNVMeZstdThreeAfterResolveMS` | `29.518` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1045 `\QtwoReplayTopicNVMeZstdThreeCpuSeconds` | `4.2853` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1046 `\QtwoReplayTopicNVMeZstdThreeMaxMS` | `16193` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1047 `\QtwoReplayTopicNVMeZstdThreeMaxRSSMiB` | `1186` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1825,7 +1829,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1052 `\QtwoReplayTopicNVMeZstdThreePninetyfiveMS` | `12948` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1053 `\QtwoReplayTopicNVMeZstdThreeResolveMS` | `0.0006175` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1054 `\QtwoReplayTopicNVMeZstdThreeTailMS` | `4764.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1055 `\QtwoReplayTopicNVMeZstdThreeToFirstMS` | `29.518` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1055 `\QtwoReplayTopicNVMeZstdThreeToFirstMS` | `29.518` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1056 `\QtwoReplayWholeHDDBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1057 `\QtwoReplayWholeHDDBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1058 `\QtwoReplayWholeHDDBestMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1835,7 +1839,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1062 `\QtwoReplayWholeHDDBestPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1063 `\QtwoReplayWholeHDDBestTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1064 `\QtwoReplayWholeHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1065 `\QtwoReplayWholeHDDDreamAfterResolveMS` | `1204` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1065 `\QtwoReplayWholeHDDDreamAfterResolveMS` | `1204` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1066 `\QtwoReplayWholeHDDDreamCpuSeconds` | `10.04` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1067 `\QtwoReplayWholeHDDDreamMaxMS` | `105760` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1068 `\QtwoReplayWholeHDDDreamMaxRSSMiB` | `1363.6` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1846,7 +1850,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1073 `\QtwoReplayWholeHDDDreamPninetyfiveMS` | `81156` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1074 `\QtwoReplayWholeHDDDreamResolveMS` | `0.0017125` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1075 `\QtwoReplayWholeHDDDreamTailMS` | `13890` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1076 `\QtwoReplayWholeHDDDreamToFirstMS` | `1204` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1076 `\QtwoReplayWholeHDDDreamToFirstMS` | `1204` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1077 `\QtwoReplayWholeHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1078 `\QtwoReplayWholeHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1079 `\QtwoReplayWholeHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1856,7 +1860,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1083 `\QtwoReplayWholeHDDFasterPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1084 `\QtwoReplayWholeHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1085 `\QtwoReplayWholeHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1086 `\QtwoReplayWholeHDDLzFourAfterResolveMS` | `85.541` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1086 `\QtwoReplayWholeHDDLzFourAfterResolveMS` | `85.541` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1087 `\QtwoReplayWholeHDDLzFourCpuSeconds` | `9.6702` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1088 `\QtwoReplayWholeHDDLzFourMaxMS` | `198760` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1089 `\QtwoReplayWholeHDDLzFourMaxRSSMiB` | `1266.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1867,7 +1871,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1094 `\QtwoReplayWholeHDDLzFourPninetyfiveMS` | `178780` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1095 `\QtwoReplayWholeHDDLzFourResolveMS` | `0.003358` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1096 `\QtwoReplayWholeHDDLzFourTailMS` | `24153` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1097 `\QtwoReplayWholeHDDLzFourToFirstMS` | `85.545` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1097 `\QtwoReplayWholeHDDLzFourToFirstMS` | `85.545` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1098 `\QtwoReplayWholeHDDParallelMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1099 `\QtwoReplayWholeHDDParallelMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1100 `\QtwoReplayWholeHDDParallelMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1877,7 +1881,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1104 `\QtwoReplayWholeHDDParallelPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1105 `\QtwoReplayWholeHDDParallelTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1106 `\QtwoReplayWholeHDDParallelToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1107 `\QtwoReplayWholeHDDStockAfterResolveMS` | `84.338` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1107 `\QtwoReplayWholeHDDStockAfterResolveMS` | `84.338` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1108 `\QtwoReplayWholeHDDStockCpuSeconds` | `9.3566` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1109 `\QtwoReplayWholeHDDStockMaxMS` | `160350` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1110 `\QtwoReplayWholeHDDStockMaxRSSMiB` | `1266.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1888,8 +1892,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1115 `\QtwoReplayWholeHDDStockPninetyfiveMS` | `138460` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1116 `\QtwoReplayWholeHDDStockResolveMS` | `0.0029915` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1117 `\QtwoReplayWholeHDDStockTailMS` | `22043` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1118 `\QtwoReplayWholeHDDStockToFirstMS` | `84.34` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1119 `\QtwoReplayWholeHDDZstdNineteenAfterResolveMS` | `69.089` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1118 `\QtwoReplayWholeHDDStockToFirstMS` | `84.34` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1119 `\QtwoReplayWholeHDDZstdNineteenAfterResolveMS` | `69.089` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1120 `\QtwoReplayWholeHDDZstdNineteenCpuSeconds` | `7.8071` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1121 `\QtwoReplayWholeHDDZstdNineteenMaxMS` | `155170` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1122 `\QtwoReplayWholeHDDZstdNineteenMaxRSSMiB` | `1266.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1900,8 +1904,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1127 `\QtwoReplayWholeHDDZstdNineteenPninetyfiveMS` | `131870` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1128 `\QtwoReplayWholeHDDZstdNineteenResolveMS` | `0.002782` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1129 `\QtwoReplayWholeHDDZstdNineteenTailMS` | `16656` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1130 `\QtwoReplayWholeHDDZstdNineteenToFirstMS` | `69.093` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1131 `\QtwoReplayWholeHDDZstdThreeAfterResolveMS` | `84.338` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1130 `\QtwoReplayWholeHDDZstdNineteenToFirstMS` | `69.093` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1131 `\QtwoReplayWholeHDDZstdThreeAfterResolveMS` | `84.338` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1132 `\QtwoReplayWholeHDDZstdThreeCpuSeconds` | `9.3566` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1133 `\QtwoReplayWholeHDDZstdThreeMaxMS` | `160350` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1134 `\QtwoReplayWholeHDDZstdThreeMaxRSSMiB` | `1266.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1912,7 +1916,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1139 `\QtwoReplayWholeHDDZstdThreePninetyfiveMS` | `138460` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1140 `\QtwoReplayWholeHDDZstdThreeResolveMS` | `0.0029915` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1141 `\QtwoReplayWholeHDDZstdThreeTailMS` | `22043` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1142 `\QtwoReplayWholeHDDZstdThreeToFirstMS` | `84.34` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1142 `\QtwoReplayWholeHDDZstdThreeToFirstMS` | `84.34` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1143 `\QtwoReplayWholeNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1144 `\QtwoReplayWholeNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1145 `\QtwoReplayWholeNVMeBestMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1922,7 +1926,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1149 `\QtwoReplayWholeNVMeBestPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1150 `\QtwoReplayWholeNVMeBestTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1151 `\QtwoReplayWholeNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1152 `\QtwoReplayWholeNVMeDreamAfterResolveMS` | `94.81` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1152 `\QtwoReplayWholeNVMeDreamAfterResolveMS` | `94.81` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1153 `\QtwoReplayWholeNVMeDreamCpuSeconds` | `8.9259` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1154 `\QtwoReplayWholeNVMeDreamMaxMS` | `17352` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1155 `\QtwoReplayWholeNVMeDreamMaxRSSMiB` | `1351` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1933,7 +1937,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1160 `\QtwoReplayWholeNVMeDreamPninetyfiveMS` | `14375` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1161 `\QtwoReplayWholeNVMeDreamResolveMS` | `0.00067601` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1162 `\QtwoReplayWholeNVMeDreamTailMS` | `2254.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1163 `\QtwoReplayWholeNVMeDreamToFirstMS` | `94.81` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1163 `\QtwoReplayWholeNVMeDreamToFirstMS` | `94.81` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1164 `\QtwoReplayWholeNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1165 `\QtwoReplayWholeNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1166 `\QtwoReplayWholeNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1943,7 +1947,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1170 `\QtwoReplayWholeNVMeFasterPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1171 `\QtwoReplayWholeNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1172 `\QtwoReplayWholeNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1173 `\QtwoReplayWholeNVMeLzFourAfterResolveMS` | `11.998` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1173 `\QtwoReplayWholeNVMeLzFourAfterResolveMS` | `11.998` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1174 `\QtwoReplayWholeNVMeLzFourCpuSeconds` | `3.7519` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1175 `\QtwoReplayWholeNVMeLzFourMaxMS` | `28092` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1176 `\QtwoReplayWholeNVMeLzFourMaxRSSMiB` | `1254.7` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1954,7 +1958,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1181 `\QtwoReplayWholeNVMeLzFourPninetyfiveMS` | `26435` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1182 `\QtwoReplayWholeNVMeLzFourResolveMS` | `0.00057601` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1183 `\QtwoReplayWholeNVMeLzFourTailMS` | `4461` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1184 `\QtwoReplayWholeNVMeLzFourToFirstMS` | `11.999` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1184 `\QtwoReplayWholeNVMeLzFourToFirstMS` | `11.999` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1185 `\QtwoReplayWholeNVMeParallelMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1186 `\QtwoReplayWholeNVMeParallelMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1187 `\QtwoReplayWholeNVMeParallelMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -1964,7 +1968,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1191 `\QtwoReplayWholeNVMeParallelPninetyfiveMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1192 `\QtwoReplayWholeNVMeParallelTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1193 `\QtwoReplayWholeNVMeParallelToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
-| fig/raw/data/q2-values.tex L1194 `\QtwoReplayWholeNVMeStockAfterResolveMS` | `12.452` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1194 `\QtwoReplayWholeNVMeStockAfterResolveMS` | `12.452` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1195 `\QtwoReplayWholeNVMeStockCpuSeconds` | `5.1526` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1196 `\QtwoReplayWholeNVMeStockMaxMS` | `37297` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1197 `\QtwoReplayWholeNVMeStockMaxRSSMiB` | `1118.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1975,8 +1979,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1202 `\QtwoReplayWholeNVMeStockPninetyfiveMS` | `34057` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1203 `\QtwoReplayWholeNVMeStockResolveMS` | `0.00080551` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1204 `\QtwoReplayWholeNVMeStockTailMS` | `5681.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1205 `\QtwoReplayWholeNVMeStockToFirstMS` | `12.452` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1206 `\QtwoReplayWholeNVMeZstdNineteenAfterResolveMS` | `14.542` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1205 `\QtwoReplayWholeNVMeStockToFirstMS` | `12.452` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1206 `\QtwoReplayWholeNVMeZstdNineteenAfterResolveMS` | `14.542` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1207 `\QtwoReplayWholeNVMeZstdNineteenCpuSeconds` | `5.5709` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1208 `\QtwoReplayWholeNVMeZstdNineteenMaxMS` | `42798` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1209 `\QtwoReplayWholeNVMeZstdNineteenMaxRSSMiB` | `1185` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1987,8 +1991,8 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1214 `\QtwoReplayWholeNVMeZstdNineteenPninetyfiveMS` | `38915` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1215 `\QtwoReplayWholeNVMeZstdNineteenResolveMS` | `0.00058599` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1216 `\QtwoReplayWholeNVMeZstdNineteenTailMS` | `5836.4` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1217 `\QtwoReplayWholeNVMeZstdNineteenToFirstMS` | `14.542` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1218 `\QtwoReplayWholeNVMeZstdThreeAfterResolveMS` | `12.452` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1217 `\QtwoReplayWholeNVMeZstdNineteenToFirstMS` | `14.542` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1218 `\QtwoReplayWholeNVMeZstdThreeAfterResolveMS` | `12.452` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1219 `\QtwoReplayWholeNVMeZstdThreeCpuSeconds` | `5.1526` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1220 `\QtwoReplayWholeNVMeZstdThreeMaxMS` | `37297` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1221 `\QtwoReplayWholeNVMeZstdThreeMaxRSSMiB` | `1118.3` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -1999,7 +2003,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1226 `\QtwoReplayWholeNVMeZstdThreePninetyfiveMS` | `34057` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1227 `\QtwoReplayWholeNVMeZstdThreeResolveMS` | `0.00080551` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L1228 `\QtwoReplayWholeNVMeZstdThreeTailMS` | `5681.2` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/q2-values.tex L1229 `\QtwoReplayWholeNVMeZstdThreeToFirstMS` | `12.452` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
+| fig/raw/data/q2-values.tex L1229 `\QtwoReplayWholeNVMeZstdThreeToFirstMS` | `12.452` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1230 `\QtwoStageRows` | `W1 & HDD & 17.60 & 181.40 & 81.59 & 18.88 & 18.35 & 94.59 & 400.81 & 35.81\\ W1 & NVMe & 2.09 & 21.46 & 28.87 & 18.80 & 0.12 & 18.05 & 71.83 & 29.39\\ W3 & HDD & 24.11 & 52.76 & 32.54 & 1.53 & 29.05 & 100.67 & 85.43 & 6.02\\ W3 & NVMe & 2.10 & 1.89 & 6.82 & 1.61 & 0.34 & 11.53 & 13.97 & 4.96\\ W4 & HDD & 24.39 & 41.54 & 50.59 & 3.07 & 31.11 & 98.38 & 110.53 & 7.31\\ W4 & NVMe & 2.10 & 2.21 & 8.07 & 3.04 & 0.34 & 12.10 & 22.44 & 6.46\\` | value ← measurements.json q2.selective, readers | timed | read_values.selective | `make check-paper` |
 | fig/raw/data/q2-values.tex L1237 `\QtwoTopicCitrusDepthHDDBest` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1238 `\QtwoTopicCitrusDepthHDDBoundFraction` | `0.083536` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -2648,7 +2652,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1881 `\QtwoWFourHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1882 `\QtwoWFourHDDCMHTPairedPfiftySpeedup` | `1.3228` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1883 `\QtwoWFourHDDCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1884 `\QtwoWFourHDDDreamAfterResolveMS` | `23.636` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1884 `\QtwoWFourHDDDreamAfterResolveMS` | `23.636` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1885 `\QtwoWFourHDDDreamCpuSeconds` | `0.06493` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1886 `\QtwoWFourHDDDreamMaxMS` | `317.16` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1887 `\QtwoWFourHDDDreamMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2659,7 +2663,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1892 `\QtwoWFourHDDDreamPninetyfiveMS` | `259.03` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1893 `\QtwoWFourHDDDreamResolveMS` | `22.467` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1894 `\QtwoWFourHDDDreamTailMS` | `50.587` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1895 `\QtwoWFourHDDDreamToFirstMS` | `41.537` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1895 `\QtwoWFourHDDDreamToFirstMS` | `41.537` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1896 `\QtwoWFourHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1897 `\QtwoWFourHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1898 `\QtwoWFourHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -2670,7 +2674,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1903 `\QtwoWFourHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1904 `\QtwoWFourHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L1905 `\QtwoWFourHDDGeodePairedPfiftySpeedup` | `1.9201` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1906 `\QtwoWFourHDDLzFourAfterResolveMS` | `74.046` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1906 `\QtwoWFourHDDLzFourAfterResolveMS` | `74.046` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1907 `\QtwoWFourHDDLzFourCMHTPairedPfiftySpeedup` | `1.6738` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1908 `\QtwoWFourHDDLzFourCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1909 `\QtwoWFourHDDLzFourCpuSeconds` | `0.067553` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2694,7 +2698,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1927 `\QtwoWFourHDDLzFourRellisPairedPfiftySpeedup` | `2.2787` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1928 `\QtwoWFourHDDLzFourResolveMS` | `29.717` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1929 `\QtwoWFourHDDLzFourTailMS` | `123.25` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1930 `\QtwoWFourHDDLzFourToFirstMS` | `104.79` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1930 `\QtwoWFourHDDLzFourToFirstMS` | `104.79` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1931 `\QtwoWFourHDDLzFourUrbanNavPairedPfiftySpeedup` | `1.0463` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1932 `\QtwoWFourHDDMaxRecordingMedianSpeedup` | `2.9994` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1933 `\QtwoWFourHDDMinRecordingMedianSpeedup` | `0.83427` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2716,7 +2720,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1949 `\QtwoWFourHDDPfiftySpeedup` | `1.9165` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1950 `\QtwoWFourHDDPninetyfiveSpeedup` | `3.6239` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1951 `\QtwoWFourHDDRellisPairedPfiftySpeedup` | `2.3962` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1952 `\QtwoWFourHDDStockAfterResolveMS` | `68.574` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1952 `\QtwoWFourHDDStockAfterResolveMS` | `68.574` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1953 `\QtwoWFourHDDStockCpuSeconds` | `0.068006` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1954 `\QtwoWFourHDDStockMaxMS` | `490` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1955 `\QtwoWFourHDDStockMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2727,9 +2731,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1960 `\QtwoWFourHDDStockPninetyfiveMS` | `427.88` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1961 `\QtwoWFourHDDStockResolveMS` | `27.663` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1962 `\QtwoWFourHDDStockTailMS` | `110.53` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1963 `\QtwoWFourHDDStockToFirstMS` | `98.382` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1963 `\QtwoWFourHDDStockToFirstMS` | `98.382` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1964 `\QtwoWFourHDDUrbanNavPairedPfiftySpeedup` | `0.83427` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1965 `\QtwoWFourHDDZstdNineteenAfterResolveMS` | `54.504` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1965 `\QtwoWFourHDDZstdNineteenAfterResolveMS` | `54.504` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1966 `\QtwoWFourHDDZstdNineteenCMHTPairedPfiftySpeedup` | `1.2155` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1967 `\QtwoWFourHDDZstdNineteenCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1968 `\QtwoWFourHDDZstdNineteenCpuSeconds` | `0.06775` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2753,9 +2757,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L1986 `\QtwoWFourHDDZstdNineteenRellisPairedPfiftySpeedup` | `2.0567` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1987 `\QtwoWFourHDDZstdNineteenResolveMS` | `28.144` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1988 `\QtwoWFourHDDZstdNineteenTailMS` | `94.195` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1989 `\QtwoWFourHDDZstdNineteenToFirstMS` | `83.419` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1989 `\QtwoWFourHDDZstdNineteenToFirstMS` | `83.419` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1990 `\QtwoWFourHDDZstdNineteenUrbanNavPairedPfiftySpeedup` | `0.84389` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L1991 `\QtwoWFourHDDZstdThreeAfterResolveMS` | `68.574` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L1991 `\QtwoWFourHDDZstdThreeAfterResolveMS` | `68.574` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1992 `\QtwoWFourHDDZstdThreeCMHTPairedPfiftySpeedup` | `1.3228` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1993 `\QtwoWFourHDDZstdThreeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L1994 `\QtwoWFourHDDZstdThreeCpuSeconds` | `0.068006` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2779,7 +2783,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2012 `\QtwoWFourHDDZstdThreeRellisPairedPfiftySpeedup` | `2.3962` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2013 `\QtwoWFourHDDZstdThreeResolveMS` | `27.663` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2014 `\QtwoWFourHDDZstdThreeTailMS` | `110.53` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2015 `\QtwoWFourHDDZstdThreeToFirstMS` | `98.382` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2015 `\QtwoWFourHDDZstdThreeToFirstMS` | `98.382` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2016 `\QtwoWFourHDDZstdThreeUrbanNavPairedPfiftySpeedup` | `0.83427` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2017 `\QtwoWFourNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2018 `\QtwoWFourNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -2792,7 +2796,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2025 `\QtwoWFourNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2026 `\QtwoWFourNVMeCMHTPairedPfiftySpeedup` | `2.1797` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2027 `\QtwoWFourNVMeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2028 `\QtwoWFourNVMeDreamAfterResolveMS` | `1.1712` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2028 `\QtwoWFourNVMeDreamAfterResolveMS` | `1.1712` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2029 `\QtwoWFourNVMeDreamCpuSeconds` | `0.023157` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2030 `\QtwoWFourNVMeDreamMaxMS` | `45.661` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2031 `\QtwoWFourNVMeDreamMaxRSSMiB` | `1289.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2803,7 +2807,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2036 `\QtwoWFourNVMeDreamPninetyfiveMS` | `41.011` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2037 `\QtwoWFourNVMeDreamResolveMS` | `1.0091` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2038 `\QtwoWFourNVMeDreamTailMS` | `8.0693` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2039 `\QtwoWFourNVMeDreamToFirstMS` | `2.205` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2039 `\QtwoWFourNVMeDreamToFirstMS` | `2.205` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2040 `\QtwoWFourNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2041 `\QtwoWFourNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2042 `\QtwoWFourNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -2814,7 +2818,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2047 `\QtwoWFourNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2048 `\QtwoWFourNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2049 `\QtwoWFourNVMeGeodePairedPfiftySpeedup` | `2.1721` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2050 `\QtwoWFourNVMeLzFourAfterResolveMS` | `10.714` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2050 `\QtwoWFourNVMeLzFourAfterResolveMS` | `10.714` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2051 `\QtwoWFourNVMeLzFourCMHTPairedPfiftySpeedup` | `1.8074` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2052 `\QtwoWFourNVMeLzFourCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2053 `\QtwoWFourNVMeLzFourCpuSeconds` | `0.037786` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2838,7 +2842,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2071 `\QtwoWFourNVMeLzFourRellisPairedPfiftySpeedup` | `2.5771` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2072 `\QtwoWFourNVMeLzFourResolveMS` | `1.3064` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2073 `\QtwoWFourNVMeLzFourTailMS` | `17.198` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2074 `\QtwoWFourNVMeLzFourToFirstMS` | `12.052` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2074 `\QtwoWFourNVMeLzFourToFirstMS` | `12.052` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2075 `\QtwoWFourNVMeLzFourUrbanNavPairedPfiftySpeedup` | `2.0744` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2076 `\QtwoWFourNVMeMaxRecordingMedianSpeedup` | `3.2153` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2077 `\QtwoWFourNVMeMinRecordingMedianSpeedup` | `2.1251` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2860,7 +2864,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2093 `\QtwoWFourNVMePfiftySpeedup` | `2.4164` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2094 `\QtwoWFourNVMePninetyfiveSpeedup` | `3.7065` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2095 `\QtwoWFourNVMeRellisPairedPfiftySpeedup` | `2.9676` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2096 `\QtwoWFourNVMeStockAfterResolveMS` | `10.737` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2096 `\QtwoWFourNVMeStockAfterResolveMS` | `10.737` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2097 `\QtwoWFourNVMeStockCpuSeconds` | `0.039487` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2098 `\QtwoWFourNVMeStockMaxMS` | `143.13` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2099 `\QtwoWFourNVMeStockMaxRSSMiB` | `1289.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2871,9 +2875,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2104 `\QtwoWFourNVMeStockPninetyfiveMS` | `117.94` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2105 `\QtwoWFourNVMeStockResolveMS` | `1.2837` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2106 `\QtwoWFourNVMeStockTailMS` | `22.44` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2107 `\QtwoWFourNVMeStockToFirstMS` | `12.095` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2107 `\QtwoWFourNVMeStockToFirstMS` | `12.095` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2108 `\QtwoWFourNVMeUrbanNavPairedPfiftySpeedup` | `2.1251` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2109 `\QtwoWFourNVMeZstdNineteenAfterResolveMS` | `10.673` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2109 `\QtwoWFourNVMeZstdNineteenAfterResolveMS` | `10.673` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2110 `\QtwoWFourNVMeZstdNineteenCMHTPairedPfiftySpeedup` | `2.1648` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2111 `\QtwoWFourNVMeZstdNineteenCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2112 `\QtwoWFourNVMeZstdNineteenCpuSeconds` | `0.040168` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2897,9 +2901,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2130 `\QtwoWFourNVMeZstdNineteenRellisPairedPfiftySpeedup` | `3.239` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2131 `\QtwoWFourNVMeZstdNineteenResolveMS` | `1.275` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2132 `\QtwoWFourNVMeZstdNineteenTailMS` | `22.494` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2133 `\QtwoWFourNVMeZstdNineteenToFirstMS` | `11.966` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2133 `\QtwoWFourNVMeZstdNineteenToFirstMS` | `11.966` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2134 `\QtwoWFourNVMeZstdNineteenUrbanNavPairedPfiftySpeedup` | `2.2032` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2135 `\QtwoWFourNVMeZstdThreeAfterResolveMS` | `10.737` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2135 `\QtwoWFourNVMeZstdThreeAfterResolveMS` | `10.737` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2136 `\QtwoWFourNVMeZstdThreeCMHTPairedPfiftySpeedup` | `2.1797` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2137 `\QtwoWFourNVMeZstdThreeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2138 `\QtwoWFourNVMeZstdThreeCpuSeconds` | `0.039487` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2923,7 +2927,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2156 `\QtwoWFourNVMeZstdThreeRellisPairedPfiftySpeedup` | `2.9676` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2157 `\QtwoWFourNVMeZstdThreeResolveMS` | `1.2837` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2158 `\QtwoWFourNVMeZstdThreeTailMS` | `22.44` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2159 `\QtwoWFourNVMeZstdThreeToFirstMS` | `12.095` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2159 `\QtwoWFourNVMeZstdThreeToFirstMS` | `12.095` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2160 `\QtwoWFourNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `2.1251` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2161 `\QtwoWFourPooledBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2162 `\QtwoWFourPooledBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -2936,7 +2940,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2169 `\QtwoWFourPooledBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2170 `\QtwoWFourPooledCMHTPairedPfiftySpeedup` | `1.7964` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2171 `\QtwoWFourPooledCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2172 `\QtwoWFourPooledDreamAfterResolveMS` | `2.16` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2172 `\QtwoWFourPooledDreamAfterResolveMS` | `2.16` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2173 `\QtwoWFourPooledDreamCpuSeconds` | `0.047176` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2174 `\QtwoWFourPooledDreamMaxMS` | `317.16` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2175 `\QtwoWFourPooledDreamMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2947,7 +2951,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2180 `\QtwoWFourPooledDreamPninetyfiveMS` | `240.81` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2181 `\QtwoWFourPooledDreamResolveMS` | `1.4743` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2182 `\QtwoWFourPooledDreamTailMS` | `24.536` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2183 `\QtwoWFourPooledDreamToFirstMS` | `4.0775` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2183 `\QtwoWFourPooledDreamToFirstMS` | `4.0775` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2184 `\QtwoWFourPooledFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2185 `\QtwoWFourPooledFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2186 `\QtwoWFourPooledFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -2958,7 +2962,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2191 `\QtwoWFourPooledFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2192 `\QtwoWFourPooledFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2193 `\QtwoWFourPooledGeodePairedPfiftySpeedup` | `2.0622` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2194 `\QtwoWFourPooledLzFourAfterResolveMS` | `36.306` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2194 `\QtwoWFourPooledLzFourAfterResolveMS` | `36.306` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2195 `\QtwoWFourPooledLzFourCMHTPairedPfiftySpeedup` | `1.7381` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2196 `\QtwoWFourPooledLzFourCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2197 `\QtwoWFourPooledLzFourCpuSeconds` | `0.053141` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -2982,7 +2986,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2215 `\QtwoWFourPooledLzFourRellisPairedPfiftySpeedup` | `2.5144` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2216 `\QtwoWFourPooledLzFourResolveMS` | `2.077` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2217 `\QtwoWFourPooledLzFourTailMS` | `59.959` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2218 `\QtwoWFourPooledLzFourToFirstMS` | `39.149` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2218 `\QtwoWFourPooledLzFourToFirstMS` | `39.149` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2219 `\QtwoWFourPooledLzFourUrbanNavPairedPfiftySpeedup` | `1.727` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2220 `\QtwoWFourPooledMaxRecordingMedianSpeedup` | `3.1082` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2221 `\QtwoWFourPooledMinRecordingMedianSpeedup` | `1.4789` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3004,7 +3008,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2237 `\QtwoWFourPooledPfiftySpeedup` | `2.2292` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2238 `\QtwoWFourPooledPninetyfiveSpeedup` | `3.6996` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2239 `\QtwoWFourPooledRellisPairedPfiftySpeedup` | `2.8669` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2240 `\QtwoWFourPooledStockAfterResolveMS` | `37.748` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2240 `\QtwoWFourPooledStockAfterResolveMS` | `37.748` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2241 `\QtwoWFourPooledStockCpuSeconds` | `0.054928` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2242 `\QtwoWFourPooledStockMaxMS` | `490` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2243 `\QtwoWFourPooledStockMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3015,9 +3019,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2248 `\QtwoWFourPooledStockPninetyfiveMS` | `357.46` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2249 `\QtwoWFourPooledStockResolveMS` | `2.0708` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2250 `\QtwoWFourPooledStockTailMS` | `57.744` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2251 `\QtwoWFourPooledStockToFirstMS` | `45.989` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2251 `\QtwoWFourPooledStockToFirstMS` | `45.989` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2252 `\QtwoWFourPooledUrbanNavPairedPfiftySpeedup` | `1.4789` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2253 `\QtwoWFourPooledZstdNineteenAfterResolveMS` | `38.41` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2253 `\QtwoWFourPooledZstdNineteenAfterResolveMS` | `38.41` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2254 `\QtwoWFourPooledZstdNineteenCMHTPairedPfiftySpeedup` | `1.6002` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2255 `\QtwoWFourPooledZstdNineteenCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2256 `\QtwoWFourPooledZstdNineteenCpuSeconds` | `0.055251` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3041,9 +3045,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2274 `\QtwoWFourPooledZstdNineteenRellisPairedPfiftySpeedup` | `2.8971` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2275 `\QtwoWFourPooledZstdNineteenResolveMS` | `1.9428` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2276 `\QtwoWFourPooledZstdNineteenTailMS` | `50.342` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2277 `\QtwoWFourPooledZstdNineteenToFirstMS` | `49.075` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2277 `\QtwoWFourPooledZstdNineteenToFirstMS` | `49.075` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2278 `\QtwoWFourPooledZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.6203` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2279 `\QtwoWFourPooledZstdThreeAfterResolveMS` | `37.748` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2279 `\QtwoWFourPooledZstdThreeAfterResolveMS` | `37.748` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2280 `\QtwoWFourPooledZstdThreeCMHTPairedPfiftySpeedup` | `1.7964` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2281 `\QtwoWFourPooledZstdThreeCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2282 `\QtwoWFourPooledZstdThreeCpuSeconds` | `0.054928` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3067,7 +3071,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2300 `\QtwoWFourPooledZstdThreeRellisPairedPfiftySpeedup` | `2.8669` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2301 `\QtwoWFourPooledZstdThreeResolveMS` | `2.0708` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2302 `\QtwoWFourPooledZstdThreeTailMS` | `57.744` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2303 `\QtwoWFourPooledZstdThreeToFirstMS` | `45.989` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2303 `\QtwoWFourPooledZstdThreeToFirstMS` | `45.989` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2304 `\QtwoWFourPooledZstdThreeUrbanNavPairedPfiftySpeedup` | `1.4789` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2305 `\QtwoWOneHDDBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2306 `\QtwoWOneHDDBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3080,7 +3084,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2313 `\QtwoWOneHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2314 `\QtwoWOneHDDCMHTPairedPfiftySpeedup` | `1.166` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2315 `\QtwoWOneHDDCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2316 `\QtwoWOneHDDDreamAfterResolveMS` | `155.58` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2316 `\QtwoWOneHDDDreamAfterResolveMS` | `155.58` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2317 `\QtwoWOneHDDDreamCpuSeconds` | `0.14472` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2318 `\QtwoWOneHDDDreamMaxMS` | `3654.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2319 `\QtwoWOneHDDDreamMaxRSSMiB` | `2961.7` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3091,7 +3095,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2324 `\QtwoWOneHDDDreamPninetyfiveMS` | `2454.7` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2325 `\QtwoWOneHDDDreamResolveMS` | `16.736` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2326 `\QtwoWOneHDDDreamTailMS` | `81.586` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2327 `\QtwoWOneHDDDreamToFirstMS` | `181.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2327 `\QtwoWOneHDDDreamToFirstMS` | `181.4` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2328 `\QtwoWOneHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2329 `\QtwoWOneHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2330 `\QtwoWOneHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3102,7 +3106,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2335 `\QtwoWOneHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2336 `\QtwoWOneHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2337 `\QtwoWOneHDDGeodePairedPfiftySpeedup` | `1.8394` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2338 `\QtwoWOneHDDLzFourAfterResolveMS` | `98.645` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2338 `\QtwoWOneHDDLzFourAfterResolveMS` | `98.645` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2339 `\QtwoWOneHDDLzFourCMHTPairedPfiftySpeedup` | `2.0204` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2340 `\QtwoWOneHDDLzFourCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2341 `\QtwoWOneHDDLzFourCpuSeconds` | `0.19945` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3126,7 +3130,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2359 `\QtwoWOneHDDLzFourRellisPairedPfiftySpeedup` | `2.4997` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2360 `\QtwoWOneHDDLzFourResolveMS` | `0.0028835` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2361 `\QtwoWOneHDDLzFourTailMS` | `532.94` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2362 `\QtwoWOneHDDLzFourToFirstMS` | `98.649` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2362 `\QtwoWOneHDDLzFourToFirstMS` | `98.649` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2363 `\QtwoWOneHDDLzFourUrbanNavPairedPfiftySpeedup` | `1.6026` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2364 `\QtwoWOneHDDMaxRecordingMedianSpeedup` | `3.0133` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2365 `\QtwoWOneHDDMinRecordingMedianSpeedup` | `1.166` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3148,7 +3152,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2381 `\QtwoWOneHDDPfiftySpeedup` | `1.8129` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2382 `\QtwoWOneHDDPninetyfiveSpeedup` | `3.588` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2383 `\QtwoWOneHDDRellisPairedPfiftySpeedup` | `2.2857` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2384 `\QtwoWOneHDDStockAfterResolveMS` | `94.586` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2384 `\QtwoWOneHDDStockAfterResolveMS` | `94.586` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2385 `\QtwoWOneHDDStockCpuSeconds` | `0.16794` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2386 `\QtwoWOneHDDStockMaxMS` | `7884.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2387 `\QtwoWOneHDDStockMaxRSSMiB` | `1229.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3159,9 +3163,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2392 `\QtwoWOneHDDStockPninetyfiveMS` | `4418.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2393 `\QtwoWOneHDDStockResolveMS` | `0.0026675` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2394 `\QtwoWOneHDDStockTailMS` | `400.81` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2395 `\QtwoWOneHDDStockToFirstMS` | `94.59` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2395 `\QtwoWOneHDDStockToFirstMS` | `94.59` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2396 `\QtwoWOneHDDUrbanNavPairedPfiftySpeedup` | `1.2299` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2397 `\QtwoWOneHDDZstdNineteenAfterResolveMS` | `65.983` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2397 `\QtwoWOneHDDZstdNineteenAfterResolveMS` | `65.983` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2398 `\QtwoWOneHDDZstdNineteenCMHTPairedPfiftySpeedup` | `1.0185` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2399 `\QtwoWOneHDDZstdNineteenCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2400 `\QtwoWOneHDDZstdNineteenCpuSeconds` | `0.16378` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3185,9 +3189,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2418 `\QtwoWOneHDDZstdNineteenRellisPairedPfiftySpeedup` | `2.4391` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2419 `\QtwoWOneHDDZstdNineteenResolveMS` | `0.003286` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2420 `\QtwoWOneHDDZstdNineteenTailMS` | `331.65` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2421 `\QtwoWOneHDDZstdNineteenToFirstMS` | `65.988` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2421 `\QtwoWOneHDDZstdNineteenToFirstMS` | `65.988` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2422 `\QtwoWOneHDDZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.0587` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2423 `\QtwoWOneHDDZstdThreeAfterResolveMS` | `94.586` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2423 `\QtwoWOneHDDZstdThreeAfterResolveMS` | `94.586` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2424 `\QtwoWOneHDDZstdThreeCMHTPairedPfiftySpeedup` | `1.166` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2425 `\QtwoWOneHDDZstdThreeCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2426 `\QtwoWOneHDDZstdThreeCpuSeconds` | `0.16794` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3211,7 +3215,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2444 `\QtwoWOneHDDZstdThreeRellisPairedPfiftySpeedup` | `2.2857` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2445 `\QtwoWOneHDDZstdThreeResolveMS` | `0.0026675` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2446 `\QtwoWOneHDDZstdThreeTailMS` | `400.81` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2447 `\QtwoWOneHDDZstdThreeToFirstMS` | `94.59` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2447 `\QtwoWOneHDDZstdThreeToFirstMS` | `94.59` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2448 `\QtwoWOneHDDZstdThreeUrbanNavPairedPfiftySpeedup` | `1.2299` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2449 `\QtwoWOneNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2450 `\QtwoWOneNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3224,7 +3228,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2457 `\QtwoWOneNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2458 `\QtwoWOneNVMeCMHTPairedPfiftySpeedup` | `2.7944` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2459 `\QtwoWOneNVMeCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2460 `\QtwoWOneNVMeDreamAfterResolveMS` | `21.081` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2460 `\QtwoWOneNVMeDreamAfterResolveMS` | `21.081` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2461 `\QtwoWOneNVMeDreamCpuSeconds` | `0.085827` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2462 `\QtwoWOneNVMeDreamMaxMS` | `825.14` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2463 `\QtwoWOneNVMeDreamMaxRSSMiB` | `1888.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3235,7 +3239,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2468 `\QtwoWOneNVMeDreamPninetyfiveMS` | `433.95` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2469 `\QtwoWOneNVMeDreamResolveMS` | `0.38592` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2470 `\QtwoWOneNVMeDreamTailMS` | `28.866` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2471 `\QtwoWOneNVMeDreamToFirstMS` | `21.463` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2471 `\QtwoWOneNVMeDreamToFirstMS` | `21.463` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2472 `\QtwoWOneNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2473 `\QtwoWOneNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2474 `\QtwoWOneNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3246,7 +3250,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2479 `\QtwoWOneNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2480 `\QtwoWOneNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2481 `\QtwoWOneNVMeGeodePairedPfiftySpeedup` | `1.8613` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2482 `\QtwoWOneNVMeLzFourAfterResolveMS` | `15.567` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2482 `\QtwoWOneNVMeLzFourAfterResolveMS` | `15.567` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2483 `\QtwoWOneNVMeLzFourCMHTPairedPfiftySpeedup` | `2.3816` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2484 `\QtwoWOneNVMeLzFourCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2485 `\QtwoWOneNVMeLzFourCpuSeconds` | `0.085733` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3270,7 +3274,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2503 `\QtwoWOneNVMeLzFourRellisPairedPfiftySpeedup` | `2.2412` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2504 `\QtwoWOneNVMeLzFourResolveMS` | `0.00076201` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2505 `\QtwoWOneNVMeLzFourTailMS` | `66.687` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2506 `\QtwoWOneNVMeLzFourToFirstMS` | `15.568` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2506 `\QtwoWOneNVMeLzFourToFirstMS` | `15.568` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2507 `\QtwoWOneNVMeLzFourUrbanNavPairedPfiftySpeedup` | `1.1899` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2508 `\QtwoWOneNVMeMaxRecordingMedianSpeedup` | `2.7944` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2509 `\QtwoWOneNVMeMinRecordingMedianSpeedup` | `1.3632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3292,7 +3296,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2525 `\QtwoWOneNVMePfiftySpeedup` | `1.8851` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2526 `\QtwoWOneNVMePninetyfiveSpeedup` | `3.27` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2527 `\QtwoWOneNVMeRellisPairedPfiftySpeedup` | `2.6188` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2528 `\QtwoWOneNVMeStockAfterResolveMS` | `18.05` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2528 `\QtwoWOneNVMeStockAfterResolveMS` | `18.0495` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2529 `\QtwoWOneNVMeStockCpuSeconds` | `0.10062` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2530 `\QtwoWOneNVMeStockMaxMS` | `2522.7` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2531 `\QtwoWOneNVMeStockMaxRSSMiB` | `1162.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3303,9 +3307,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2536 `\QtwoWOneNVMeStockPninetyfiveMS` | `1169` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2537 `\QtwoWOneNVMeStockResolveMS` | `0.00070849` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2538 `\QtwoWOneNVMeStockTailMS` | `71.826` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2539 `\QtwoWOneNVMeStockToFirstMS` | `18.05` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2539 `\QtwoWOneNVMeStockToFirstMS` | `18.0495` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2540 `\QtwoWOneNVMeUrbanNavPairedPfiftySpeedup` | `1.3632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2541 `\QtwoWOneNVMeZstdNineteenAfterResolveMS` | `18.319` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2541 `\QtwoWOneNVMeZstdNineteenAfterResolveMS` | `18.319` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2542 `\QtwoWOneNVMeZstdNineteenCMHTPairedPfiftySpeedup` | `2.8349` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2543 `\QtwoWOneNVMeZstdNineteenCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2544 `\QtwoWOneNVMeZstdNineteenCpuSeconds` | `0.1175` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3329,9 +3333,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2562 `\QtwoWOneNVMeZstdNineteenRellisPairedPfiftySpeedup` | `3.0837` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2563 `\QtwoWOneNVMeZstdNineteenResolveMS` | `0.00069951` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2564 `\QtwoWOneNVMeZstdNineteenTailMS` | `79.989` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2565 `\QtwoWOneNVMeZstdNineteenToFirstMS` | `18.319` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2565 `\QtwoWOneNVMeZstdNineteenToFirstMS` | `18.319` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2566 `\QtwoWOneNVMeZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.5213` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2567 `\QtwoWOneNVMeZstdThreeAfterResolveMS` | `18.05` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2567 `\QtwoWOneNVMeZstdThreeAfterResolveMS` | `18.0495` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2568 `\QtwoWOneNVMeZstdThreeCMHTPairedPfiftySpeedup` | `2.7944` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2569 `\QtwoWOneNVMeZstdThreeCount` | `30` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2570 `\QtwoWOneNVMeZstdThreeCpuSeconds` | `0.10062` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3355,7 +3359,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2588 `\QtwoWOneNVMeZstdThreeRellisPairedPfiftySpeedup` | `2.6188` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2589 `\QtwoWOneNVMeZstdThreeResolveMS` | `0.00070849` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2590 `\QtwoWOneNVMeZstdThreeTailMS` | `71.826` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2591 `\QtwoWOneNVMeZstdThreeToFirstMS` | `18.05` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2591 `\QtwoWOneNVMeZstdThreeToFirstMS` | `18.0495` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2592 `\QtwoWOneNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `1.3632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2593 `\QtwoWOnePooledBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2594 `\QtwoWOnePooledBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3368,7 +3372,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2601 `\QtwoWOnePooledBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2602 `\QtwoWOnePooledCMHTPairedPfiftySpeedup` | `1.1938` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2603 `\QtwoWOnePooledCount` | `60` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2604 `\QtwoWOnePooledDreamAfterResolveMS` | `41.089` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2604 `\QtwoWOnePooledDreamAfterResolveMS` | `41.089` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2605 `\QtwoWOnePooledDreamCpuSeconds` | `0.13936` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2606 `\QtwoWOnePooledDreamMaxMS` | `3654.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2607 `\QtwoWOnePooledDreamMaxRSSMiB` | `2961.7` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3379,7 +3383,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2612 `\QtwoWOnePooledDreamPninetyfiveMS` | `2174.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2613 `\QtwoWOnePooledDreamResolveMS` | `1.0946` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2614 `\QtwoWOnePooledDreamTailMS` | `39.23` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2615 `\QtwoWOnePooledDreamToFirstMS` | `51.177` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2615 `\QtwoWOnePooledDreamToFirstMS` | `51.177` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2616 `\QtwoWOnePooledFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2617 `\QtwoWOnePooledFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2618 `\QtwoWOnePooledFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3390,7 +3394,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2623 `\QtwoWOnePooledFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2624 `\QtwoWOnePooledFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2625 `\QtwoWOnePooledGeodePairedPfiftySpeedup` | `1.8394` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2626 `\QtwoWOnePooledLzFourAfterResolveMS` | `48.644` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2626 `\QtwoWOnePooledLzFourAfterResolveMS` | `48.644` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2627 `\QtwoWOnePooledLzFourCMHTPairedPfiftySpeedup` | `2.1128` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2628 `\QtwoWOnePooledLzFourCount` | `60` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2629 `\QtwoWOnePooledLzFourCpuSeconds` | `0.12449` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3414,7 +3418,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2647 `\QtwoWOnePooledLzFourRellisPairedPfiftySpeedup` | `2.2888` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2648 `\QtwoWOnePooledLzFourResolveMS` | `0.001317` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2649 `\QtwoWOnePooledLzFourTailMS` | `236.78` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2650 `\QtwoWOnePooledLzFourToFirstMS` | `48.647` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2650 `\QtwoWOnePooledLzFourToFirstMS` | `48.647` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2651 `\QtwoWOnePooledLzFourUrbanNavPairedPfiftySpeedup` | `1.369` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2652 `\QtwoWOnePooledMaxRecordingMedianSpeedup` | `2.5759` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2653 `\QtwoWOnePooledMinRecordingMedianSpeedup` | `1.1938` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3436,7 +3440,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2669 `\QtwoWOnePooledPfiftySpeedup` | `1.8144` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2670 `\QtwoWOnePooledPninetyfiveSpeedup` | `3.5443` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2671 `\QtwoWOnePooledRellisPairedPfiftySpeedup` | `2.5759` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2672 `\QtwoWOnePooledStockAfterResolveMS` | `47.031` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2672 `\QtwoWOnePooledStockAfterResolveMS` | `47.031` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2673 `\QtwoWOnePooledStockCpuSeconds` | `0.13627` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2674 `\QtwoWOnePooledStockMaxMS` | `7884.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2675 `\QtwoWOnePooledStockMaxRSSMiB` | `1229.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3447,9 +3451,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2680 `\QtwoWOnePooledStockPninetyfiveMS` | `3216.1` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2681 `\QtwoWOnePooledStockResolveMS` | `0.001519` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2682 `\QtwoWOnePooledStockTailMS` | `225.08` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2683 `\QtwoWOnePooledStockToFirstMS` | `47.032` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2683 `\QtwoWOnePooledStockToFirstMS` | `47.032` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2684 `\QtwoWOnePooledUrbanNavPairedPfiftySpeedup` | `1.3632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2685 `\QtwoWOnePooledZstdNineteenAfterResolveMS` | `45.003` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2685 `\QtwoWOnePooledZstdNineteenAfterResolveMS` | `45.003` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2686 `\QtwoWOnePooledZstdNineteenCMHTPairedPfiftySpeedup` | `1.2291` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2687 `\QtwoWOnePooledZstdNineteenCount` | `60` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2688 `\QtwoWOnePooledZstdNineteenCpuSeconds` | `0.13712` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3473,9 +3477,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2706 `\QtwoWOnePooledZstdNineteenRellisPairedPfiftySpeedup` | `2.7868` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2707 `\QtwoWOnePooledZstdNineteenResolveMS` | `0.001404` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2708 `\QtwoWOnePooledZstdNineteenTailMS` | `198.46` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2709 `\QtwoWOnePooledZstdNineteenToFirstMS` | `45.004` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2709 `\QtwoWOnePooledZstdNineteenToFirstMS` | `45.004` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2710 `\QtwoWOnePooledZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.3413` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2711 `\QtwoWOnePooledZstdThreeAfterResolveMS` | `47.031` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2711 `\QtwoWOnePooledZstdThreeAfterResolveMS` | `47.031` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2712 `\QtwoWOnePooledZstdThreeCMHTPairedPfiftySpeedup` | `1.1938` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2713 `\QtwoWOnePooledZstdThreeCount` | `60` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2714 `\QtwoWOnePooledZstdThreeCpuSeconds` | `0.13627` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3499,7 +3503,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2732 `\QtwoWOnePooledZstdThreeRellisPairedPfiftySpeedup` | `2.5759` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2733 `\QtwoWOnePooledZstdThreeResolveMS` | `0.001519` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2734 `\QtwoWOnePooledZstdThreeTailMS` | `225.08` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2735 `\QtwoWOnePooledZstdThreeToFirstMS` | `47.032` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2735 `\QtwoWOnePooledZstdThreeToFirstMS` | `47.032` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2736 `\QtwoWOnePooledZstdThreeUrbanNavPairedPfiftySpeedup` | `1.3632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2737 `\QtwoWThreeHDDBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2738 `\QtwoWThreeHDDBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3512,7 +3516,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2745 `\QtwoWThreeHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2746 `\QtwoWThreeHDDCMHTPairedPfiftySpeedup` | `1.3623` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2747 `\QtwoWThreeHDDCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2748 `\QtwoWThreeHDDDreamAfterResolveMS` | `23.168` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2748 `\QtwoWThreeHDDDreamAfterResolveMS` | `23.168` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2749 `\QtwoWThreeHDDDreamCpuSeconds` | `0.031748` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2750 `\QtwoWThreeHDDDreamMaxMS` | `3352.2` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2751 `\QtwoWThreeHDDDreamMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3523,7 +3527,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2756 `\QtwoWThreeHDDDreamPninetyfiveMS` | `1409.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2757 `\QtwoWThreeHDDDreamResolveMS` | `30.758` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2758 `\QtwoWThreeHDDDreamTailMS` | `32.539` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2759 `\QtwoWThreeHDDDreamToFirstMS` | `52.76` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2759 `\QtwoWThreeHDDDreamToFirstMS` | `52.76` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2760 `\QtwoWThreeHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2761 `\QtwoWThreeHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2762 `\QtwoWThreeHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3534,7 +3538,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2767 `\QtwoWThreeHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2768 `\QtwoWThreeHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2769 `\QtwoWThreeHDDGeodePairedPfiftySpeedup` | `2.223` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2770 `\QtwoWThreeHDDLzFourAfterResolveMS` | `73.989` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2770 `\QtwoWThreeHDDLzFourAfterResolveMS` | `73.989` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2771 `\QtwoWThreeHDDLzFourCMHTPairedPfiftySpeedup` | `1.6793` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2772 `\QtwoWThreeHDDLzFourCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2773 `\QtwoWThreeHDDLzFourCpuSeconds` | `0.050744` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3558,7 +3562,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2791 `\QtwoWThreeHDDLzFourRellisPairedPfiftySpeedup` | `1.3328` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2792 `\QtwoWThreeHDDLzFourResolveMS` | `33.186` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2793 `\QtwoWThreeHDDLzFourTailMS` | `94.954` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2794 `\QtwoWThreeHDDLzFourToFirstMS` | `106.74` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2794 `\QtwoWThreeHDDLzFourToFirstMS` | `106.74` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2795 `\QtwoWThreeHDDLzFourUrbanNavPairedPfiftySpeedup` | `1.0559` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2796 `\QtwoWThreeHDDMaxRecordingMedianSpeedup` | `2.7916` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2797 `\QtwoWThreeHDDMinRecordingMedianSpeedup` | `0.95719` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3580,7 +3584,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2813 `\QtwoWThreeHDDPfiftySpeedup` | `1.6811` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2814 `\QtwoWThreeHDDPninetyfiveSpeedup` | `3.3736` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2815 `\QtwoWThreeHDDRellisPairedPfiftySpeedup` | `1.3203` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2816 `\QtwoWThreeHDDStockAfterResolveMS` | `70.958` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2816 `\QtwoWThreeHDDStockAfterResolveMS` | `70.958` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2817 `\QtwoWThreeHDDStockCpuSeconds` | `0.053253` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2818 `\QtwoWThreeHDDStockMaxMS` | `2650.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2819 `\QtwoWThreeHDDStockMaxRSSMiB` | `1485.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3591,9 +3595,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2824 `\QtwoWThreeHDDStockPninetyfiveMS` | `1310` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2825 `\QtwoWThreeHDDStockResolveMS` | `31.585` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2826 `\QtwoWThreeHDDStockTailMS` | `85.428` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2827 `\QtwoWThreeHDDStockToFirstMS` | `100.67` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2827 `\QtwoWThreeHDDStockToFirstMS` | `100.67` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2828 `\QtwoWThreeHDDUrbanNavPairedPfiftySpeedup` | `0.95719` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2829 `\QtwoWThreeHDDZstdNineteenAfterResolveMS` | `54.033` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2829 `\QtwoWThreeHDDZstdNineteenAfterResolveMS` | `54.033` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2830 `\QtwoWThreeHDDZstdNineteenCMHTPairedPfiftySpeedup` | `1.2974` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2831 `\QtwoWThreeHDDZstdNineteenCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2832 `\QtwoWThreeHDDZstdNineteenCpuSeconds` | `0.052757` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3617,9 +3621,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2850 `\QtwoWThreeHDDZstdNineteenRellisPairedPfiftySpeedup` | `1.2871` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2851 `\QtwoWThreeHDDZstdNineteenResolveMS` | `30.39` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2852 `\QtwoWThreeHDDZstdNineteenTailMS` | `74.622` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2853 `\QtwoWThreeHDDZstdNineteenToFirstMS` | `81.87` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2853 `\QtwoWThreeHDDZstdNineteenToFirstMS` | `81.87` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2854 `\QtwoWThreeHDDZstdNineteenUrbanNavPairedPfiftySpeedup` | `0.96899` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2855 `\QtwoWThreeHDDZstdThreeAfterResolveMS` | `70.958` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2855 `\QtwoWThreeHDDZstdThreeAfterResolveMS` | `70.958` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2856 `\QtwoWThreeHDDZstdThreeCMHTPairedPfiftySpeedup` | `1.3623` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2857 `\QtwoWThreeHDDZstdThreeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2858 `\QtwoWThreeHDDZstdThreeCpuSeconds` | `0.053253` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3643,7 +3647,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2876 `\QtwoWThreeHDDZstdThreeRellisPairedPfiftySpeedup` | `1.3203` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2877 `\QtwoWThreeHDDZstdThreeResolveMS` | `31.585` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2878 `\QtwoWThreeHDDZstdThreeTailMS` | `85.428` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2879 `\QtwoWThreeHDDZstdThreeToFirstMS` | `100.67` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2879 `\QtwoWThreeHDDZstdThreeToFirstMS` | `100.67` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2880 `\QtwoWThreeHDDZstdThreeUrbanNavPairedPfiftySpeedup` | `0.95719` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2881 `\QtwoWThreeNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2882 `\QtwoWThreeNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3656,7 +3660,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2889 `\QtwoWThreeNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2890 `\QtwoWThreeNVMeCMHTPairedPfiftySpeedup` | `2.2354` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2891 `\QtwoWThreeNVMeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2892 `\QtwoWThreeNVMeDreamAfterResolveMS` | `1.122` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2892 `\QtwoWThreeNVMeDreamAfterResolveMS` | `1.122` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2893 `\QtwoWThreeNVMeDreamCpuSeconds` | `0.00971` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2894 `\QtwoWThreeNVMeDreamMaxMS` | `514.73` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2895 `\QtwoWThreeNVMeDreamMaxRSSMiB` | `1298` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3667,7 +3671,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2900 `\QtwoWThreeNVMeDreamPninetyfiveMS` | `384.64` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2901 `\QtwoWThreeNVMeDreamResolveMS` | `0.7468` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2902 `\QtwoWThreeNVMeDreamTailMS` | `6.8179` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2903 `\QtwoWThreeNVMeDreamToFirstMS` | `1.8904` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2903 `\QtwoWThreeNVMeDreamToFirstMS` | `1.8904` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2904 `\QtwoWThreeNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2905 `\QtwoWThreeNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2906 `\QtwoWThreeNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3678,7 +3682,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2911 `\QtwoWThreeNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2912 `\QtwoWThreeNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L2913 `\QtwoWThreeNVMeGeodePairedPfiftySpeedup` | `2.3083` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2914 `\QtwoWThreeNVMeLzFourAfterResolveMS` | `10.712` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2914 `\QtwoWThreeNVMeLzFourAfterResolveMS` | `10.712` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2915 `\QtwoWThreeNVMeLzFourCMHTPairedPfiftySpeedup` | `1.9245` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2916 `\QtwoWThreeNVMeLzFourCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2917 `\QtwoWThreeNVMeLzFourCpuSeconds` | `0.017637` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3702,7 +3706,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2935 `\QtwoWThreeNVMeLzFourRellisPairedPfiftySpeedup` | `1.4021` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2936 `\QtwoWThreeNVMeLzFourResolveMS` | `0.9285` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2937 `\QtwoWThreeNVMeLzFourTailMS` | `11.572` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2938 `\QtwoWThreeNVMeLzFourToFirstMS` | `11.567` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2938 `\QtwoWThreeNVMeLzFourToFirstMS` | `11.567` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2939 `\QtwoWThreeNVMeLzFourUrbanNavPairedPfiftySpeedup` | `1.1275` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2940 `\QtwoWThreeNVMeMaxRecordingMedianSpeedup` | `4.8602` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2941 `\QtwoWThreeNVMeMinRecordingMedianSpeedup` | `1.141` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3724,7 +3728,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2957 `\QtwoWThreeNVMePfiftySpeedup` | `2.2196` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2958 `\QtwoWThreeNVMePninetyfiveSpeedup` | `5.186` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2959 `\QtwoWThreeNVMeRellisPairedPfiftySpeedup` | `1.3686` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2960 `\QtwoWThreeNVMeStockAfterResolveMS` | `10.698` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2960 `\QtwoWThreeNVMeStockAfterResolveMS` | `10.698` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2961 `\QtwoWThreeNVMeStockCpuSeconds` | `0.019569` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2962 `\QtwoWThreeNVMeStockMaxMS` | `543.79` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2963 `\QtwoWThreeNVMeStockMaxRSSMiB` | `1289.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3735,9 +3739,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2968 `\QtwoWThreeNVMeStockPninetyfiveMS` | `418.12` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2969 `\QtwoWThreeNVMeStockResolveMS` | `0.9291` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2970 `\QtwoWThreeNVMeStockTailMS` | `13.972` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2971 `\QtwoWThreeNVMeStockToFirstMS` | `11.53` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2971 `\QtwoWThreeNVMeStockToFirstMS` | `11.53` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2972 `\QtwoWThreeNVMeUrbanNavPairedPfiftySpeedup` | `1.141` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2973 `\QtwoWThreeNVMeZstdNineteenAfterResolveMS` | `10.692` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2973 `\QtwoWThreeNVMeZstdNineteenAfterResolveMS` | `10.692` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2974 `\QtwoWThreeNVMeZstdNineteenCMHTPairedPfiftySpeedup` | `2.2894` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2975 `\QtwoWThreeNVMeZstdNineteenCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2976 `\QtwoWThreeNVMeZstdNineteenCpuSeconds` | `0.020511` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3761,9 +3765,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L2994 `\QtwoWThreeNVMeZstdNineteenRellisPairedPfiftySpeedup` | `1.4384` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2995 `\QtwoWThreeNVMeZstdNineteenResolveMS` | `0.93355` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2996 `\QtwoWThreeNVMeZstdNineteenTailMS` | `15.101` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2997 `\QtwoWThreeNVMeZstdNineteenToFirstMS` | `11.531` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2997 `\QtwoWThreeNVMeZstdNineteenToFirstMS` | `11.531` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L2998 `\QtwoWThreeNVMeZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.1386` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L2999 `\QtwoWThreeNVMeZstdThreeAfterResolveMS` | `10.698` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L2999 `\QtwoWThreeNVMeZstdThreeAfterResolveMS` | `10.698` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3000 `\QtwoWThreeNVMeZstdThreeCMHTPairedPfiftySpeedup` | `2.2354` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3001 `\QtwoWThreeNVMeZstdThreeCount` | `500` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3002 `\QtwoWThreeNVMeZstdThreeCpuSeconds` | `0.019569` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3787,7 +3791,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3020 `\QtwoWThreeNVMeZstdThreeRellisPairedPfiftySpeedup` | `1.3686` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3021 `\QtwoWThreeNVMeZstdThreeResolveMS` | `0.9291` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3022 `\QtwoWThreeNVMeZstdThreeTailMS` | `13.972` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3023 `\QtwoWThreeNVMeZstdThreeToFirstMS` | `11.53` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3023 `\QtwoWThreeNVMeZstdThreeToFirstMS` | `11.53` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3024 `\QtwoWThreeNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `1.141` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3025 `\QtwoWThreePooledBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3026 `\QtwoWThreePooledBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3800,7 +3804,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3033 `\QtwoWThreePooledBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3034 `\QtwoWThreePooledCMHTPairedPfiftySpeedup` | `1.8004` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3035 `\QtwoWThreePooledCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3036 `\QtwoWThreePooledDreamAfterResolveMS` | `4.0192` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3036 `\QtwoWThreePooledDreamAfterResolveMS` | `4.0192` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3037 `\QtwoWThreePooledDreamCpuSeconds` | `0.025439` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3038 `\QtwoWThreePooledDreamMaxMS` | `3352.2` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3039 `\QtwoWThreePooledDreamMaxRSSMiB` | `1611.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3811,7 +3815,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3044 `\QtwoWThreePooledDreamPninetyfiveMS` | `1089` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3045 `\QtwoWThreePooledDreamResolveMS` | `22.409` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3046 `\QtwoWThreePooledDreamTailMS` | `10.948` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3047 `\QtwoWThreePooledDreamToFirstMS` | `41.555` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3047 `\QtwoWThreePooledDreamToFirstMS` | `41.555` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3048 `\QtwoWThreePooledFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3049 `\QtwoWThreePooledFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3050 `\QtwoWThreePooledFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3822,7 +3826,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3055 `\QtwoWThreePooledFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3056 `\QtwoWThreePooledFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3057 `\QtwoWThreePooledGeodePairedPfiftySpeedup` | `2.2951` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3058 `\QtwoWThreePooledLzFourAfterResolveMS` | `45.455` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3058 `\QtwoWThreePooledLzFourAfterResolveMS` | `45.455` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3059 `\QtwoWThreePooledLzFourCMHTPairedPfiftySpeedup` | `1.8518` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3060 `\QtwoWThreePooledLzFourCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3061 `\QtwoWThreePooledLzFourCpuSeconds` | `0.044776` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3846,7 +3850,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3079 `\QtwoWThreePooledLzFourRellisPairedPfiftySpeedup` | `1.3791` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3080 `\QtwoWThreePooledLzFourResolveMS` | `24.779` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3081 `\QtwoWThreePooledLzFourTailMS` | `17.529` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3082 `\QtwoWThreePooledLzFourToFirstMS` | `83.702` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3082 `\QtwoWThreePooledLzFourToFirstMS` | `83.702` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3083 `\QtwoWThreePooledLzFourUrbanNavPairedPfiftySpeedup` | `1.1008` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3084 `\QtwoWThreePooledMaxRecordingMedianSpeedup` | `4.1436` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3085 `\QtwoWThreePooledMinRecordingMedianSpeedup` | `1.0872` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3868,7 +3872,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3101 `\QtwoWThreePooledPfiftySpeedup` | `1.9911` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3102 `\QtwoWThreePooledPninetyfiveSpeedup` | `4.8901` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3103 `\QtwoWThreePooledRellisPairedPfiftySpeedup` | `1.361` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3104 `\QtwoWThreePooledStockAfterResolveMS` | `45.817` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3104 `\QtwoWThreePooledStockAfterResolveMS` | `45.817` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3105 `\QtwoWThreePooledStockCpuSeconds` | `0.047101` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3106 `\QtwoWThreePooledStockMaxMS` | `2650.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3107 `\QtwoWThreePooledStockMaxRSSMiB` | `1485.8` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3879,9 +3883,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3112 `\QtwoWThreePooledStockPninetyfiveMS` | `1079.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3113 `\QtwoWThreePooledStockResolveMS` | `23.552` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3114 `\QtwoWThreePooledStockTailMS` | `20.07` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3115 `\QtwoWThreePooledStockToFirstMS` | `84.807` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3115 `\QtwoWThreePooledStockToFirstMS` | `84.807` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3116 `\QtwoWThreePooledUrbanNavPairedPfiftySpeedup` | `1.0872` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3117 `\QtwoWThreePooledZstdNineteenAfterResolveMS` | `45.345` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3117 `\QtwoWThreePooledZstdNineteenAfterResolveMS` | `45.345` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3118 `\QtwoWThreePooledZstdNineteenCMHTPairedPfiftySpeedup` | `1.785` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3119 `\QtwoWThreePooledZstdNineteenCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3120 `\QtwoWThreePooledZstdNineteenCpuSeconds` | `0.049566` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3905,9 +3909,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3138 `\QtwoWThreePooledZstdNineteenRellisPairedPfiftySpeedup` | `1.3823` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3139 `\QtwoWThreePooledZstdNineteenResolveMS` | `22.469` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3140 `\QtwoWThreePooledZstdNineteenTailMS` | `21.695` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3141 `\QtwoWThreePooledZstdNineteenToFirstMS` | `69.554` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3141 `\QtwoWThreePooledZstdNineteenToFirstMS` | `69.554` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3142 `\QtwoWThreePooledZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.1022` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3143 `\QtwoWThreePooledZstdThreeAfterResolveMS` | `45.817` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3143 `\QtwoWThreePooledZstdThreeAfterResolveMS` | `45.817` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3144 `\QtwoWThreePooledZstdThreeCMHTPairedPfiftySpeedup` | `1.8004` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3145 `\QtwoWThreePooledZstdThreeCount` | `1,000` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3146 `\QtwoWThreePooledZstdThreeCpuSeconds` | `0.047101` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3931,7 +3935,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3164 `\QtwoWThreePooledZstdThreeRellisPairedPfiftySpeedup` | `1.361` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3165 `\QtwoWThreePooledZstdThreeResolveMS` | `23.552` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3166 `\QtwoWThreePooledZstdThreeTailMS` | `20.07` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3167 `\QtwoWThreePooledZstdThreeToFirstMS` | `84.807` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3167 `\QtwoWThreePooledZstdThreeToFirstMS` | `84.807` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3168 `\QtwoWThreePooledZstdThreeUrbanNavPairedPfiftySpeedup` | `1.0872` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3169 `\QtwoWTwoHDDBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3170 `\QtwoWTwoHDDBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3945,7 +3949,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3178 `\QtwoWTwoHDDBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3179 `\QtwoWTwoHDDCMHTPairedPfiftySpeedup` | `0.96712` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3180 `\QtwoWTwoHDDCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3181 `\QtwoWTwoHDDDreamAfterResolveMS` | `1015.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3181 `\QtwoWTwoHDDDreamAfterResolveMS` | `1015.9` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3182 `\QtwoWTwoHDDDreamCpuSeconds` | `7.0695` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3183 `\QtwoWTwoHDDDreamMaxMS` | `54535` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3184 `\QtwoWTwoHDDDreamMaxRSSMiB` | `1304.2` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3957,7 +3961,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3190 `\QtwoWTwoHDDDreamPninetyfiveMS` | `48868` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3191 `\QtwoWTwoHDDDreamResolveMS` | `184.57` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3192 `\QtwoWTwoHDDDreamTailMS` | `11417` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3193 `\QtwoWTwoHDDDreamToFirstMS` | `1200.5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3193 `\QtwoWTwoHDDDreamToFirstMS` | `1200.5` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3194 `\QtwoWTwoHDDFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3195 `\QtwoWTwoHDDFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3196 `\QtwoWTwoHDDFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -3969,7 +3973,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3202 `\QtwoWTwoHDDFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3203 `\QtwoWTwoHDDFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3204 `\QtwoWTwoHDDGeodePairedPfiftySpeedup` | `1.5275` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3205 `\QtwoWTwoHDDLzFourAfterResolveMS` | `168.24` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3205 `\QtwoWTwoHDDLzFourAfterResolveMS` | `168.24` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3206 `\QtwoWTwoHDDLzFourCMHTPairedPfiftySpeedup` | `1.6469` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3207 `\QtwoWTwoHDDLzFourCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3208 `\QtwoWTwoHDDLzFourCpuSeconds` | `6.8067` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -3994,7 +3998,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3227 `\QtwoWTwoHDDLzFourRellisPairedPfiftySpeedup` | `1.4354` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3228 `\QtwoWTwoHDDLzFourResolveMS` | `223.55` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3229 `\QtwoWTwoHDDLzFourTailMS` | `15762` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3230 `\QtwoWTwoHDDLzFourToFirstMS` | `363.24` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3230 `\QtwoWTwoHDDLzFourToFirstMS` | `363.24` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3231 `\QtwoWTwoHDDLzFourUrbanNavPairedPfiftySpeedup` | `3.8837` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3232 `\QtwoWTwoHDDMaxRecordingMedianSpeedup` | `2.1653` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3233 `\QtwoWTwoHDDMinRecordingMedianSpeedup` | `0.96712` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4017,7 +4021,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3250 `\QtwoWTwoHDDPfiftySpeedup` | `1.5275` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3251 `\QtwoWTwoHDDPninetyfiveSpeedup` | `2.1147` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3252 `\QtwoWTwoHDDRellisPairedPfiftySpeedup` | `1.4984` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3253 `\QtwoWTwoHDDStockAfterResolveMS` | `152.97` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3253 `\QtwoWTwoHDDStockAfterResolveMS` | `152.97` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3254 `\QtwoWTwoHDDStockCpuSeconds` | `7.7428` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3255 `\QtwoWTwoHDDStockMaxMS` | `81717` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3256 `\QtwoWTwoHDDStockMaxRSSMiB` | `1222.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4029,9 +4033,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3262 `\QtwoWTwoHDDStockPninetyfiveMS` | `76721` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3263 `\QtwoWTwoHDDStockResolveMS` | `184.36` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3264 `\QtwoWTwoHDDStockTailMS` | `18910` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3265 `\QtwoWTwoHDDStockToFirstMS` | `355.84` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3265 `\QtwoWTwoHDDStockToFirstMS` | `355.84` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3266 `\QtwoWTwoHDDUrbanNavPairedPfiftySpeedup` | `2.1653` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3267 `\QtwoWTwoHDDZstdNineteenAfterResolveMS` | `145.64` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3267 `\QtwoWTwoHDDZstdNineteenAfterResolveMS` | `145.64` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3268 `\QtwoWTwoHDDZstdNineteenCMHTPairedPfiftySpeedup` | `0.86427` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3269 `\QtwoWTwoHDDZstdNineteenCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3270 `\QtwoWTwoHDDZstdNineteenCpuSeconds` | `6.3192` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4056,9 +4060,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3289 `\QtwoWTwoHDDZstdNineteenRellisPairedPfiftySpeedup` | `1.4508` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3290 `\QtwoWTwoHDDZstdNineteenResolveMS` | `175` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3291 `\QtwoWTwoHDDZstdNineteenTailMS` | `12965` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3292 `\QtwoWTwoHDDZstdNineteenToFirstMS` | `320.65` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3292 `\QtwoWTwoHDDZstdNineteenToFirstMS` | `320.65` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3293 `\QtwoWTwoHDDZstdNineteenUrbanNavPairedPfiftySpeedup` | `2.0179` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3294 `\QtwoWTwoHDDZstdThreeAfterResolveMS` | `152.97` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3294 `\QtwoWTwoHDDZstdThreeAfterResolveMS` | `152.97` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3295 `\QtwoWTwoHDDZstdThreeCMHTPairedPfiftySpeedup` | `0.96712` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3296 `\QtwoWTwoHDDZstdThreeCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3297 `\QtwoWTwoHDDZstdThreeCpuSeconds` | `7.7428` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4083,7 +4087,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3316 `\QtwoWTwoHDDZstdThreeRellisPairedPfiftySpeedup` | `1.4984` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3317 `\QtwoWTwoHDDZstdThreeResolveMS` | `184.36` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3318 `\QtwoWTwoHDDZstdThreeTailMS` | `18910` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3319 `\QtwoWTwoHDDZstdThreeToFirstMS` | `355.84` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3319 `\QtwoWTwoHDDZstdThreeToFirstMS` | `355.84` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3320 `\QtwoWTwoHDDZstdThreeUrbanNavPairedPfiftySpeedup` | `2.1653` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3321 `\QtwoWTwoNVMeBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3322 `\QtwoWTwoNVMeBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -4097,7 +4101,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3330 `\QtwoWTwoNVMeBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3331 `\QtwoWTwoNVMeCMHTPairedPfiftySpeedup` | `3.6632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3332 `\QtwoWTwoNVMeCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3333 `\QtwoWTwoNVMeDreamAfterResolveMS` | `320.62` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3333 `\QtwoWTwoNVMeDreamAfterResolveMS` | `320.62` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3334 `\QtwoWTwoNVMeDreamCpuSeconds` | `6.1853` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3335 `\QtwoWTwoNVMeDreamMaxMS` | `8651.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3336 `\QtwoWTwoNVMeDreamMaxRSSMiB` | `1361.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4109,7 +4113,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3342 `\QtwoWTwoNVMeDreamPninetyfiveMS` | `8041.6` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3343 `\QtwoWTwoNVMeDreamResolveMS` | `38.414` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3344 `\QtwoWTwoNVMeDreamTailMS` | `1531` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3345 `\QtwoWTwoNVMeDreamToFirstMS` | `369.52` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3345 `\QtwoWTwoNVMeDreamToFirstMS` | `369.52` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3346 `\QtwoWTwoNVMeFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3347 `\QtwoWTwoNVMeFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3348 `\QtwoWTwoNVMeFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -4121,7 +4125,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3354 `\QtwoWTwoNVMeFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3355 `\QtwoWTwoNVMeFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3356 `\QtwoWTwoNVMeGeodePairedPfiftySpeedup` | `2.595` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3357 `\QtwoWTwoNVMeLzFourAfterResolveMS` | `42.648` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3357 `\QtwoWTwoNVMeLzFourAfterResolveMS` | `42.648` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3358 `\QtwoWTwoNVMeLzFourCMHTPairedPfiftySpeedup` | `2.9838` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3359 `\QtwoWTwoNVMeLzFourCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3360 `\QtwoWTwoNVMeLzFourCpuSeconds` | `3.1654` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4146,7 +4150,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3379 `\QtwoWTwoNVMeLzFourRellisPairedPfiftySpeedup` | `2.5536` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3380 `\QtwoWTwoNVMeLzFourResolveMS` | `33.85` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3381 `\QtwoWTwoNVMeLzFourTailMS` | `3493` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3382 `\QtwoWTwoNVMeLzFourToFirstMS` | `57.154` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3382 `\QtwoWTwoNVMeLzFourToFirstMS` | `57.154` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3383 `\QtwoWTwoNVMeLzFourUrbanNavPairedPfiftySpeedup` | `1.425` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3384 `\QtwoWTwoNVMeMaxRecordingMedianSpeedup` | `3.6632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3385 `\QtwoWTwoNVMeMinRecordingMedianSpeedup` | `1.5578` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4169,7 +4173,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3402 `\QtwoWTwoNVMePfiftySpeedup` | `2.595` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3403 `\QtwoWTwoNVMePninetyfiveSpeedup` | `3.6014` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3404 `\QtwoWTwoNVMeRellisPairedPfiftySpeedup` | `3.3545` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3405 `\QtwoWTwoNVMeStockAfterResolveMS` | `29.338` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3405 `\QtwoWTwoNVMeStockAfterResolveMS` | `29.338` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3406 `\QtwoWTwoNVMeStockCpuSeconds` | `4.1176` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3407 `\QtwoWTwoNVMeStockMaxMS` | `18790` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3408 `\QtwoWTwoNVMeStockMaxRSSMiB` | `1152.2` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4181,9 +4185,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3414 `\QtwoWTwoNVMeStockPninetyfiveMS` | `18094` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3415 `\QtwoWTwoNVMeStockResolveMS` | `32.684` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3416 `\QtwoWTwoNVMeStockTailMS` | `4393` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3417 `\QtwoWTwoNVMeStockToFirstMS` | `55.982` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3417 `\QtwoWTwoNVMeStockToFirstMS` | `55.982` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3418 `\QtwoWTwoNVMeUrbanNavPairedPfiftySpeedup` | `1.7695` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3419 `\QtwoWTwoNVMeZstdNineteenAfterResolveMS` | `30.219` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3419 `\QtwoWTwoNVMeZstdNineteenAfterResolveMS` | `30.219` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3420 `\QtwoWTwoNVMeZstdNineteenCMHTPairedPfiftySpeedup` | `3.8601` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3421 `\QtwoWTwoNVMeZstdNineteenCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3422 `\QtwoWTwoNVMeZstdNineteenCpuSeconds` | `4.4438` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4208,9 +4212,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3441 `\QtwoWTwoNVMeZstdNineteenRellisPairedPfiftySpeedup` | `3.8773` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3442 `\QtwoWTwoNVMeZstdNineteenResolveMS` | `33.133` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3443 `\QtwoWTwoNVMeZstdNineteenTailMS` | `4715.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3444 `\QtwoWTwoNVMeZstdNineteenToFirstMS` | `57.124` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3444 `\QtwoWTwoNVMeZstdNineteenToFirstMS` | `57.124` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3445 `\QtwoWTwoNVMeZstdNineteenUrbanNavPairedPfiftySpeedup` | `1.9891` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3446 `\QtwoWTwoNVMeZstdThreeAfterResolveMS` | `29.338` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3446 `\QtwoWTwoNVMeZstdThreeAfterResolveMS` | `29.338` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3447 `\QtwoWTwoNVMeZstdThreeCMHTPairedPfiftySpeedup` | `3.6632` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3448 `\QtwoWTwoNVMeZstdThreeCount` | `5` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3449 `\QtwoWTwoNVMeZstdThreeCpuSeconds` | `4.1176` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4235,7 +4239,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3468 `\QtwoWTwoNVMeZstdThreeRellisPairedPfiftySpeedup` | `3.3545` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3469 `\QtwoWTwoNVMeZstdThreeResolveMS` | `32.684` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3470 `\QtwoWTwoNVMeZstdThreeTailMS` | `4393` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3471 `\QtwoWTwoNVMeZstdThreeToFirstMS` | `55.982` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3471 `\QtwoWTwoNVMeZstdThreeToFirstMS` | `55.982` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3472 `\QtwoWTwoNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `1.7695` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3473 `\QtwoWTwoPooledBestMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3474 `\QtwoWTwoPooledBestMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -4249,7 +4253,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3482 `\QtwoWTwoPooledBestToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3483 `\QtwoWTwoPooledCMHTPairedPfiftySpeedup` | `2.3152` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3484 `\QtwoWTwoPooledCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3485 `\QtwoWTwoPooledDreamAfterResolveMS` | `781.95` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3485 `\QtwoWTwoPooledDreamAfterResolveMS` | `781.95` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3486 `\QtwoWTwoPooledDreamCpuSeconds` | `6.6274` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3487 `\QtwoWTwoPooledDreamMaxMS` | `54535` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3488 `\QtwoWTwoPooledDreamMaxRSSMiB` | `1361.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4261,7 +4265,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3494 `\QtwoWTwoPooledDreamPninetyfiveMS` | `41785` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3495 `\QtwoWTwoPooledDreamResolveMS` | `50.609` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3496 `\QtwoWTwoPooledDreamTailMS` | `5761.9` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3497 `\QtwoWTwoPooledDreamToFirstMS` | `812.17` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3497 `\QtwoWTwoPooledDreamToFirstMS` | `812.17` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3498 `\QtwoWTwoPooledFasterMaxMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3499 `\QtwoWTwoPooledFasterMaxRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3500 `\QtwoWTwoPooledFasterMedianRSSMiB` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
@@ -4273,7 +4277,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3506 `\QtwoWTwoPooledFasterTailMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3507 `\QtwoWTwoPooledFasterToFirstMS` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3508 `\QtwoWTwoPooledGeodePairedPfiftySpeedup` | `2.0613` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3509 `\QtwoWTwoPooledLzFourAfterResolveMS` | `78.794` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3509 `\QtwoWTwoPooledLzFourAfterResolveMS` | `78.794` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3510 `\QtwoWTwoPooledLzFourCMHTPairedPfiftySpeedup` | `2.3153` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3511 `\QtwoWTwoPooledLzFourCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3512 `\QtwoWTwoPooledLzFourCpuSeconds` | `5.5546` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4298,7 +4302,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3531 `\QtwoWTwoPooledLzFourRellisPairedPfiftySpeedup` | `1.9945` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3532 `\QtwoWTwoPooledLzFourResolveMS` | `37.385` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3533 `\QtwoWTwoPooledLzFourTailMS` | `11928` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3534 `\QtwoWTwoPooledLzFourToFirstMS` | `175.36` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3534 `\QtwoWTwoPooledLzFourToFirstMS` | `175.36` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3535 `\QtwoWTwoPooledLzFourUrbanNavPairedPfiftySpeedup` | `2.6543` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3536 `\QtwoWTwoPooledMaxRecordingMedianSpeedup` | `2.4265` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3537 `\QtwoWTwoPooledMinRecordingMedianSpeedup` | `1.735` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4321,7 +4325,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3554 `\QtwoWTwoPooledPfiftySpeedup` | `1.8409` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3555 `\QtwoWTwoPooledPninetyfiveSpeedup` | `3.5243` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3556 `\QtwoWTwoPooledRellisPairedPfiftySpeedup` | `2.4265` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3557 `\QtwoWTwoPooledStockAfterResolveMS` | `75.911` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3557 `\QtwoWTwoPooledStockAfterResolveMS` | `75.911` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3558 `\QtwoWTwoPooledStockCpuSeconds` | `5.9916` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3559 `\QtwoWTwoPooledStockMaxMS` | `81717` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3560 `\QtwoWTwoPooledStockMaxRSSMiB` | `1222.4` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4333,9 +4337,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3566 `\QtwoWTwoPooledStockPninetyfiveMS` | `70476` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3567 `\QtwoWTwoPooledStockResolveMS` | `34.678` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3568 `\QtwoWTwoPooledStockTailMS` | `13277` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3569 `\QtwoWTwoPooledStockToFirstMS` | `138.24` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3569 `\QtwoWTwoPooledStockToFirstMS` | `138.24` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3570 `\QtwoWTwoPooledUrbanNavPairedPfiftySpeedup` | `1.9674` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3571 `\QtwoWTwoPooledZstdNineteenAfterResolveMS` | `61.042` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3571 `\QtwoWTwoPooledZstdNineteenAfterResolveMS` | `61.042` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3572 `\QtwoWTwoPooledZstdNineteenCMHTPairedPfiftySpeedup` | `2.3622` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3573 `\QtwoWTwoPooledZstdNineteenCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3574 `\QtwoWTwoPooledZstdNineteenCpuSeconds` | `5.3815` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4360,9 +4364,9 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3593 `\QtwoWTwoPooledZstdNineteenRellisPairedPfiftySpeedup` | `2.6641` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3594 `\QtwoWTwoPooledZstdNineteenResolveMS` | `37.426` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3595 `\QtwoWTwoPooledZstdNineteenTailMS` | `10376` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3596 `\QtwoWTwoPooledZstdNineteenToFirstMS` | `147.17` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3596 `\QtwoWTwoPooledZstdNineteenToFirstMS` | `147.17` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3597 `\QtwoWTwoPooledZstdNineteenUrbanNavPairedPfiftySpeedup` | `2.0035` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3598 `\QtwoWTwoPooledZstdThreeAfterResolveMS` | `75.911` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3598 `\QtwoWTwoPooledZstdThreeAfterResolveMS` | `75.911` | value ← measurements.json q2.selective readers, median(t_first − t_resolve) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3599 `\QtwoWTwoPooledZstdThreeCMHTPairedPfiftySpeedup` | `2.3152` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3600 `\QtwoWTwoPooledZstdThreeCount` | `10` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3601 `\QtwoWTwoPooledZstdThreeCpuSeconds` | `5.9916` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4387,7 +4391,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3620 `\QtwoWTwoPooledZstdThreeRellisPairedPfiftySpeedup` | `2.4265` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3621 `\QtwoWTwoPooledZstdThreeResolveMS` | `34.678` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3622 `\QtwoWTwoPooledZstdThreeTailMS` | `13277` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L3623 `\QtwoWTwoPooledZstdThreeToFirstMS` | `138.24` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L3623 `\QtwoWTwoPooledZstdThreeToFirstMS` | `138.24` | value ← measurements.json q2.selective readers, median(t_first − t_open) × 1000 | timed | read_values.times → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3624 `\QtwoWTwoPooledZstdThreeUrbanNavPairedPfiftySpeedup` | `1.9674` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L3625 `\QtwoWholeCMHTHDDBest` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L3626 `\QtwoWholeCMHTHDDDream` | `4.4777` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
@@ -4594,16 +4598,16 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/storage-totals.tex L26 `\ZstdNineteenOpenLorisRatio` | `1.068` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-reads-final.tex L1 `\TopicReadsFinal` | `RELLIS & 0.27 & 1.37 & \textbf{16.5} & 4.34 & 4.96 & 4.38 & \textbf{39.3} & 12.7 & 11.0 & 16.5\\ GEODE & 0.51 & 1.56 & \textbf{15.6} & 7.03 & 11.0 & 8.08 & \textbf{69.5} & 26.1 & 24.3 & 34.0\\ UrbanNav right & 0.43 & 2.49 & \textbf{107} & 30.5 & 30.5 & 21.5 & \textbf{404} & 211 & 191 & 269\\ UrbanNav main & 0.45 & 2.26 & \textbf{25.6} & 10.9 & 11.7 & 5.85 & \textbf{89.3} & 44.4 & 36.5 & 60.9\\ NarrowWide & 0.39 & 2.29 & \textbf{79.6} & 18.6 & 26.6 & 20.0 & \textbf{269} & 139 & 114 & 186\\ Citrus conf. & 0.78 & 1.25 & \textbf{3.22} & 2.71 & 2.74 & 3.16 & \textbf{61.4} & 18.0 & 15.2 & 24.2\\ Citrus depth & 0.71 & 1.32 & \textbf{6.52} & 5.75 & 5.97 & 6.18 & \textbf{73.9} & 22.7 & 20.4 & 27.3\\ Freiburg3 & 0.47 & 0.70 & \textbf{64.8} & 18.5 & 23.4 & 18.6 & \textbf{138} & 25.2 & 32.9 & 29.1\\ ZED left & 0.42 & 3.22 & \textbf{45.1} & 17.2 & 20.0 & 9.00 & \textbf{82.7} & 59.6 & 51.8 & 72.0\\ ZED right & 0.41 & 3.25 & \textbf{45.8} & 17.2 & 20.2 & 8.76 & \textbf{81.3} & 59.5 & 51.9 & 72.6\\` | value ← Replay | timed | read_analysis.analyze → read_values.topic_table | `make check-paper` |
 | fig/raw/data/topic-sizes-slim.tex L1 `\TopicSizesSlim` | `RELLIS & 12,967.1 & 1,958.5 & 1,168.8 & \textbf{992.7} & 2,516.1 & 4,161.0 & LAZ\\ GEODE & 5,782.2 & 1,343.8 & 917.1 & \textbf{799.0} & 978.4 & 1,681.3 & LAZ\\ UrbanNav right & 968.9 & 539.5 & 382.3 & \textbf{358.1} & 521.3 & 673.8 & LAZ\\ UrbanNav main & 5,419.0 & 2,972.1 & 1,749.1 & \textbf{1,612.0} & 2,502.8 & 3,637.1 & Regroup\\ NarrowWide & 1,686.8 & 931.4 & 564.2 & \textbf{535.2} & 852.4 & 1,224.2 & LAZ\\ \midrule Citrus confid. & 1,069.1 & 1,069.1 & 749.8 & \textbf{670.8} & 696.9 & 938.2 & fpzip\\ Citrus depth & 1,061.7 & 1,061.7 & 313.0 & \textbf{277.5} & 377.4 & 416.5 & fpzip\\ Freiburg3 & 564.0 & 18.1 & 17.0 & \textbf{7.2} & 16.4 & 31.7 & Zstd19\\ \midrule ZED left & 4,525.7 & 3,016.9 & 954.3 & \textbf{664.8} & 937.7 & 2,045.8 & JPEG XL\\ ZED right & 4,525.7 & 3,016.9 & 940.1 & \textbf{652.1} & 936.5 & 2,023.4 & JPEG XL\\ \midrule Pooled & 38,570.3 & 15,928.0 & 7,755.8 & \textbf{6,569.4} & 10,335.9 & 16,833.0 & \\` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/topic-values.tex L1 `\BuildBestMed` 06-evaluation L156 | `0.79` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/topic-values.tex L2 `\BuildExtractShort` 06-evaluation L156 | `0.24` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/topic-values.tex L3 `\BuildTotalMed` 06-evaluation L156 | `0.49` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L1 `\BuildBestMed` 06-evaluation L156 | `0.79` | value ← series.json build + measurements.json q5 | q5/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L2 `\BuildExtractShort` 06-evaluation L156 | `0.24` | value ← series.json build + measurements.json q5 | q5/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L3 `\BuildTotalMed` 06-evaluation L156 | `0.49` | value ← series.json build + measurements.json q5 | q5/topics.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/topic-values.tex L4 `\CloudRange` | `0.28--0.57` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L5 `\ColourRange` | `0.46--0.47` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L6 `\DenseGB` 06-evaluation L86 | `32.2` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L7 `\DepthRange` | `0.53--0.80` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L8 `\FitOriginalGB` 02-background L14 | `38.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L9 `\FitWireShare` 02-background L14 | `56.06` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/topic-values.tex L10 `\MainPayback` | `1.0` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L10 `\MainPayback` | `1.0` | value ← series.json payback + measurements.json q5 | q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/topic-values.tex L11 `\PlanesRatio` | `0.41` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L12 `\RawTopicsGB` 02-background L14 | `68.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L13 `\SmallWireShare` 05-access L20 | `0.20` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv + q1/findings/stream-types.csv | measurements.sizes | `make check-paper` |

@@ -1,5 +1,5 @@
 {
-  "question": "q5",
+  "question": "q4",
   "description": "Measure each LiDAR scan and the complete vehicle archive.",
   "recordings": [
     "vehicle"

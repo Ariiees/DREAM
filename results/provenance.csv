@@ -1,0 +1,7 @@
+question,subject,runner,source,checksums,command
+q1,Storage,evaluation/q1_size,results/raw/q1/provenance.json,results/raw/q1/checksums.sha256,make q1
+q2,Reads,evaluation/q2_reads,results/raw/q2/provenance.json,results/raw/q2/checksums.sha256,make q2 ARGS=--verify
+q3,Generalisation to new sensors,evaluation/q3_sensors,results/raw/q3/provenance.json,results/raw/q3/checksums.sha256,make q3
+q4,Stability on the real drive,evaluation/q4_vehicle,results/raw/q4/provenance.json,results/raw/q4/checksums.sha256,make q4
+q5,Build cost and payback,evaluation/q5_cost,results/raw/q5/provenance.json,results/raw/q5/checksums.sha256,make q5
+correctness,Bit-exact readback,evaluation/correctness,results/raw/correctness/provenance.json,results/raw/correctness/checksums.sha256,make correctness

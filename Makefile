@@ -23,7 +23,7 @@ PYTHON := python3 -B
 native:
 	sh environment/build_native.sh
 test: native
-	@set -e; for name in layers map_coverage roundtrip selective typed_codecs sensor_fixture; do $(PYTHON) -m tests.$$name; done
+	@set -e; for name in layers receipt_inventory map_coverage roundtrip selective typed_codecs sensor_fixture; do $(PYTHON) -m tests.$$name; done
 review-smoke: native
 	$(PYTHON) -m tests.review_smoke --data "$(DREAM_DATA)" --work "$(DREAM_WORK)"
 smoke: native
@@ -31,8 +31,8 @@ smoke: native
 q1_dir = q1_size
 q2_dir = q2_reads
 q3_dir = q3_sensors
-q4_dir = q5_vehicle
-q5_dir = q4_cost
+q4_dir = q4_vehicle
+q5_dir = q5_cost
 q6_dir = q6_boundaries
 findings_dir = findings
 correctness_dir = correctness
@@ -40,8 +40,10 @@ q1_args = --jobs $(or $(JOBS),1) $(if $(ARCHIVES),--archive-root "$(ARCHIVES)")
 q2_args = $(if $(DEVICE),--device "$(DEVICE)") $(if $(ARCHIVES),--archives "$(ARCHIVES)")
 q6_args = $(if $(DEVICE),--device "$(DEVICE)")
 q4_args = $(if $(strip $(RECORDING)),,--from-receipts)
+q4_display = $(if $(strip $(RECORDING) $(ARGS)),,bash environment/review-paper.sh fig8 --raw)
 q1 q2 q3 q4 q5 q6 findings correctness: native
 	$(PYTHON) -m evaluation.$($@_dir).run --data "$(DREAM_DATA)" --work "$(DREAM_WORK)" $(if $(RECORDING),--recording "$(RECORDING)") $(if $(OUT),--out "$(OUT)") $($@_args) $(ARGS)
+	$($@_display)
 all-public:
 	sh environment/public.sh
 endif

@@ -9,3 +9,6 @@ __pycache__
 **/__pycache__
 **/*.so
 results/raw/rerun
+.claude
+.ssh
+.env

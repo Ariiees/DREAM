@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-from evaluation.q5_vehicle import aggregates
+from evaluation.q4_vehicle import aggregates
 from measurements import ROOT, RAW, WORK, OUT, rows, TOPICS, data
 from make_values import DEST, inputs
 from numbering import pinned
@@ -100,7 +100,7 @@ def table_inputs():
         selected='Direct records' if r['internal_outcome']=='direct' else (
             'Fitted projection' if r['selected_family']=='range_geometry' else r['selected_family'])
         decisions.append(dict(subject=name,prediction='',selected=selected))
-    decisions.extend(aggregates.decisions(rows('q5/drive.csv')[:-1]))
+    decisions.extend(aggregates.decisions(rows('q4/drive.csv')[:-1]))
     write_csv(OUT/'table7.csv',decisions)
     program=data('q1/programs/rellis-max.json')['programs']['0']
     ir=program['program']['ir']
@@ -126,7 +126,7 @@ def derive():
         path.write_text(content)
     series, facts = [json.loads((OUT/(name+'.json')).read_text()) for name in ('series','measurements')]
     write_json(OUT/'artwork.json', artwork(series,facts))
-    vehicle(rows('q5/scans.csv.gz'))
+    vehicle(rows('q4/scans.csv.gz'))
     table_inputs()
     # The released source fixes extents in prepare-summary.py. Derive them
     # separately from the trace on each device and replace the two extent cells per row.

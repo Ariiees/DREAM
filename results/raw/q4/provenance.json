@@ -1,6 +1,6 @@
 {
   "commit": "a1545109a6d5d8ea096e9052984379adf0d1d5d5",
-  "command": "make q4 RECORDING=<id>",
+  "command": "make q5 RECORDING=<id>",
   "host": {
     "cpu": "Intel Core i7-13700F",
     "ram_GB": 64,
@@ -34,62 +34,50 @@
   "end": null,
   "scope": "Imported receipts. Start and end are null where no campaign-level timestamp was recorded.",
   "input_sha256": {
-    "rellis": [
-      "d7f5797e3f007625d844a5a9fbc25ad42aaad69f792ab6598d80d68a6b4598d1",
-      "fa5db784b77756cd7f1bad7e2ee6b30dabdf4e36b9bad2ca304d2bf696a8e77f",
-      "4ebb33d334ca524ee3cd47d396238861476b119e13f6fae3adb3a2758ceadc9f",
-      "c6d77c5ddab12a823e33273c0fb43a127bddd7877985f774dc0ce285aba24ddd"
-    ],
-    "geode": [
-      "b49a42088ebe1cb71be0f75cc2b70e84dd688406168dbc5c2b0f0f8c7671c43c"
-    ],
-    "openloris-office": [
-      "d18e335a34dc25b6f26df911886bdefbeeeacd41620c0ea525fe0314ea9f7a65"
-    ],
-    "urbannav": [
-      "ce09a8eff1fd60b3adcccce155e902c3bb5b3a8f8eb35e8ad9058a2862e1b04f"
-    ],
-    "cmht": [
-      "b17897098ddffe4ad7523ce0135efa23e6e0a7635b54e039d1a2cf5d346a2c4a"
-    ],
-    "citrusfarm": [
-      "4c8cf85bd0ccf17b0eea9895c3f60d2ec37f2f6286960290c6e45ba6bdf2323f"
-    ],
-    "euroc": [
-      "6dc6192fac63dd0a05ba745548b41fe8cae14724168a98865a81d37e681bbc81"
-    ],
-    "narrowwide": [
-      "a5b84f2023932f46bce8dd59392f22263d02966969ce76244936cfb6133a6616"
-    ],
-    "tum-freiburg3-far": [
-      "4b98c2985c4cdd6290baf91c32850582f6735f4b4d861807cf978530379bbe1e"
-    ],
-    "minimal-circles": [
-      "3a5b3b75306a2bb6b486a50b62bdd5a8712a167827db8843fb3114c3a515c168"
+    "vehicle": [
+      "04a8f96a19f8a6a05e2d9b20ad3b60c01fd984d5ca17d740e8e2cc1ad54d9b35",
+      "07e451058ab32a2d2fdacf61ea4f756a5c80c376ebbc0f051c1fd2bb41bf0ade",
+      "e34091027a5fe74a925e62fcf49f19e2150e13e3fa444f8699b116524d74471b",
+      "7a2b4bc39163175fe0c8589c5a34584337a046c917479511a9199888aa159a25",
+      "7d34a9809ee4eaf8d983c5427e51e9acadfbf62ba408690d7d99e6029c2990e1",
+      "345ff9680452c7cfa78e7b4d4830615d3bd4671f5ac4e2e736d159ed66bcfdd8",
+      "97f7cff7928a14ae97460f68f585234b07f7969b563dce84bdeacf09beba9ef2",
+      "6517ad6446f4d68964b699b3162709c2bca394a5402c535545bec681b74899bc",
+      "5a828ea06cc3cd87142f79d57f9b9abaf3cab214b9b95e1a11080dd0f5efabd9",
+      "185849d7a176942ba0c95f265b6bd3215c353047520c69d46f1b1f049283d0b0",
+      "b91b0f07e5b2834f2688aa655c386f22de26405c01960d3d56184ddb0e4170e3",
+      "63f29630c493d3108291bc9d3f5be8eb78f5a691a573a5b4fa0d64107b7f260d",
+      "c8e93d72f86ab4ad666b5b7ea12f4dd8431c4325853d11645c8224c56353b3c5",
+      "e519854318952497ae9123c9659b7e55911bf2eee02f22a97ac7303411c9960d",
+      "42109cb44a7a5aae8e14db6fbfc910b0d61828c44644e2c8b4b6e6283aa35b67",
+      "01c0150b676a331ccf964f1218330cc11212967dc27d1c909df87b4e34b74846",
+      "6a72038dc672df0792d7bf64bef1cd7bf46353eb2d780b4b695343e923ff6110",
+      "af2e2df4ca5446555b65a0f2d00bae7ec5e19b6a4bba368b11d2d2ccdc728da3",
+      "30b61757cd6ded854ae39adc4cc5e3aa293d8d6cd0ea12e815a5d1adce208c6b",
+      "c07f3efc6f94cd21af3f2deced98e078f43ca98b16b2309b8958d0e5f84f9dc7",
+      "16d5b1c928ea8174a17b3b5841ce2d60b1bbfd5508d447cb4a8f9c4b2a1684be",
+      "f86ff2e8c90c5e7462912d5ddab31158c637e0a0950d3cc90da74565003a4cb5",
+      "a97239e2b7d200879cf50a2cb25766ec5f02a244c68f76332c59a8ec33ca0b65"
     ]
   },
   "files": {
-    "build-verification.json": {
-      "sha256": "ceba888f8b53cbb194394dd0d502e09334f17e425de953f22997cbca86f328df",
-      "before_sanitization_sha256": "8fd65a70c37c3d981333071f31aaaf3ac3e3bb281a09f0a83ee25d8f9fe2b702"
+    "drive-zstd19.json": {
+      "sha256": "80f42a208c1f897c9ee6a6d0b0ad21b61daed4bb4def2e5812ae633ab8f2b95d"
     },
-    "prices.json": {
-      "sha256": "43b9e9243bef59153ac3061caf38e023db83f523b8125858852b57be3037014f",
+    "drive.csv": {
+      "sha256": "b588b9183c3ed339db7baa5911065b6f6823c03c370095bee1ea2be697b791f7",
       "upstream_sha256": [
-        "54191d2f21450e786a4074637c6976ef79df89b892ccc3c1eeb660c529ad6eaf"
+        "64d8c23eb12f65c10b76ce5d6f3d1377b7bc60b9c7feb606dcb35632efd1ed30"
       ]
     },
-    "topics.csv": {
-      "sha256": "b492ab33162f9062844bdd8fbe30fb61775520aa2f16d8bd30efbd6b0439fdb0",
+    "scans.csv.gz": {
+      "sha256": "77a4d8e81c853face71ad864fd8ec91fff7930c114ef0573353b6ea0c1a7293d",
       "upstream_sha256": [
-        "627c4c92355543f029e0ba82c01161d2d18d5c89bd1e85fefb1ed6f243508341"
+        "8fa50381c0fa52593c38c5c40debaa9be06415868effde0b10623be963c14982"
       ]
     },
-    "whole-build.csv": {
-      "sha256": "35773f0b85641e1376a310db6adfba50f8e487af9b854801f1ab5609a883d040",
-      "upstream_sha256": [
-        "a4cfa4f20b9373c388f3ddaa8dc255fd364961acde06891bbd3346ec66cc8e7f"
-      ]
+    "vehicle-files.json": {
+      "sha256": "70a9e56de712a89a67e651bbdb83c7b4a695f5a18e8503bd5f621d22f8123a0d"
     }
   }
 }

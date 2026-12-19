@@ -1,5 +1,6 @@
 """Reader-specific macros, table bodies and figure coordinates for the registered design."""
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from statistics import median, geometric_mean
 import json
 from pathlib import Path
@@ -220,10 +221,10 @@ def topic_table(replay):
     index={(r["name"],r["topic"],r["device"],r["arm"]):r for r in replay if r["pattern"]=="topic"}
     rows=[]
     def fmt(value):
-        # The integrated body was typeset from the two-decimal QtwoAllTopicRows.
-        # The independent literal check also applies direct three-digit rounding.
-        value=float(f"{value:.2f}")
-        return f"{value:.2f}" if value<10 else f"{value:.1f}" if value<100 else f"{value:.0f}"
+        # Apply the display precision once to the rate from replay.csv.
+        digits = 2 if value < 10 else 1 if value < 100 else 0
+        quantum = Decimal(1).scaleb(-digits)
+        return format(Decimal(str(value)).quantize(quantum, rounding=ROUND_HALF_UP), "f")
     for case,topic,_,label in TOPICS:
         def metric(device,arm,key):
             return float(index[CASES[case],topic,device,arm][key])

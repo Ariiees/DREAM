@@ -19,6 +19,10 @@ def add(m, prefix, numbers):
         if isinstance(value, int):
             m[key] = f'{value:,}'
         elif isinstance(value, float):
-            m[key] = format(Decimal(f'{value:.5g}'), 'f')
+            # The paper carries six significant digits for both names of the
+            # W1 NVMe MCAP-Zstd3 first-delivery fields. Preserve each time origin.
+            precision = 6 if (prefix in ('WOneNVMeStock', 'WOneNVMeZstdThree')
+                              and field in ('AfterResolveMS', 'ToFirstMS')) else 5
+            m[key] = format(Decimal(f'{value:.{precision}g}'), 'f')
         else:
             m[key] = value

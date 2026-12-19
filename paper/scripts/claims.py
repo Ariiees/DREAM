@@ -98,7 +98,7 @@ def collect():
         return min(a),max(a)
     facts=json.loads((OUT/'measurements.json').read_text())
     series=json.loads((OUT/'series.json').read_text())
-    q1,q3,build,vehicle=[facts[k] for k in ('q1','q3','q4','q5')]
+    q1,q3,build,vehicle=[facts[k] for k in ('q1','q3','q5','q4')]
     totals=q1['bytes']
     cohort,allbytes=totals['Fit'],totals['All']
     topics=rows('q1/topics.csv')
@@ -106,7 +106,7 @@ def collect():
     fit=subset(topics,cohort='de-rendered')
     parts=rows('q1/components.csv')
     axes=rows('q3/axes.csv')
-    drive=rows('q5/drive.csv')
+    drive=rows('q4/drive.csv')
     cameras=[r for r in drive if r['F_chosen'].startswith('packed YUV')]
     chunks=[r for r in drive if r['F_chosen'].startswith('chunk')]
     laser=next(r for r in drive if r['F_fitted_scans'])
@@ -136,13 +136,13 @@ def collect():
             add(n,'36',controlled,'DREAM-Max vs fitting disabled (%)','control',sec)
     add(45,'36',controlled,'DREAM-Max vs fitting disabled (%)','control',I)
     add(44,'56',100*q1['wire_share'],'Rendered wire share (%)',sec=I)
-    add(46,'ten',vehicle['duration']/60,'Drive minutes','q5',I)
+    add(46,'ten',vehicle['duration']/60,'Drive minutes','q4',I)
     add(46,'two',len(new),'New LiDARs','q3',I)
     add(2,'two',len(new),'New LiDARs','q3',C)
-    add(2,'ten',vehicle['duration']/60,'Drive minutes','q5',C)
+    add(2,'ten',vehicle['duration']/60,'Drive minutes','q4',C)
     add(2,'two',SAMPLE_SECONDS,'Fitting seconds','parameters',C)
     add(2,'half',q1['wire_share'],'Rendered wire share',sec=C,rule='>')
-    add(2,'ten',vehicle['duration']/60,'Drive minutes','q5')
+    add(2,'ten',vehicle['duration']/60,'Drive minutes','q4')
     for sec,n in [(B,13),(B,14)]+[(E,n) for n in (32,61,61,66,68,74,76,113,133,137,138,179,181)]:
         add(n,'ten',ten,'De-rendered topics',sec=sec)
     for n in (5,66):
@@ -211,7 +211,7 @@ def collect():
     add(5,'25.7',secs/60,'Public minutes')
     group(5,'ten 149,942 91.2 256',[vehicle['duration']/60,vehicle['messages'],vehicle['raw_B']/1e9,
           len(drive[-1]['ordered_sha256'])*4],
-          'Drive minutes|Drive messages|Drive GB|Digest bits','q5')
+          'Drive minutes|Drive messages|Drive GB|Digest bits','q4')
     order=['UrbanNav-HK-Tunnel','CMHT','RELLIS','GEODE','NarrowWide','CitrusFarm',
            'Freiburg3-far','Minimal-circles-02','OpenLORIS-office1-1','EuRoC']
     for n,case in enumerate(order+['Total'],12):
@@ -366,10 +366,10 @@ def collect():
           [int(h['messages']),int(h['total_groups']),int(h['direct_B'])/1e6,
            int(h['fitted_B'])/1e6,hs,int(l['messages']),int(l['total_groups'])],
           'Hesai scans|Hesai groups|Direct MB|Fitted MB|Hesai saved (%)|Livox scans|Livox groups','q3')
-    add(117,'eight',len(drive)-1,'Vehicle predictions','q5')
+    add(117,'eight',len(drive)-1,'Vehicle predictions','q4')
     for n,t,v,k in [(127,'600',vehicle['duration'],'Duration s'),(128,'6,001',vehicle['scans'],'Hesai scans'),
                     (129,'two',len(cameras),'Cameras'),(130,'five',len(chunks),'Chunked')]:
-        add(n,t,v,k,'q5',cell=True)
+        add(n,t,v,k,'q4',cell=True)
     group(133,'82 49 15 21',[100*float(row(i,axes)['production_Y']) for i in (0,1)]+
           list(bounds(100*float(row(i,axes)['production_Y']) for i in range(2,5))),
           'RELLIS Y (%)|GEODE Y (%)|UrbanNav and NarrowWide lower Y (%)|Upper Y (%)','q3')
@@ -390,8 +390,8 @@ def collect():
     fractions=[100*int(r['correction_B'])/int(r['original_B']) for r in corr]
     prefix=100*sumint(corr[:SAMPLE_SECONDS],'correction_B')/sumint(corr[:SAMPLE_SECONDS],'original_B')
     threshold=max(100*REFIT_FLOOR,REFIT_MULTIPLIER*prefix)
-    add(143,'ten',vehicle['duration']/60,'Vehicle minutes','q5')
-    add(143,'one',vehicle['programs'],'Initial projection','q5')
+    add(143,'ten',vehicle['duration']/60,'Vehicle minutes','q4')
+    add(143,'one',vehicle['programs'],'Initial projection','q4')
     for n in (147,148):
         group(n,('single' if n==148 else 'one')+' 6,001',[vehicle['programs'],vehicle['scans']],'Programs|Scans','scans')
     for n in (148,150):
@@ -409,7 +409,7 @@ def collect():
     add(150,'quarter',threshold/zshare,'Threshold relative to Zstd3','scans',rule='about 10%')
 
     # Q5. Verified builds use all five cost columns. MCAP times encoding alone.
-    costs=rows('q4/topics.csv')
+    costs=rows('q5/topics.csv')
     pooled=pick(costs,recording='pooled')
     def full(i):
         return sum(float(v) for key,v in row(i,costs).items() if key.endswith('_cpu_s_per_recorded_s'))
@@ -417,13 +417,13 @@ def collect():
         return sum(float(row(i,costs)['Best_'+k+'_cpu_per_recorded_s']) for k in ('encode','verify'))
     group(156,'ten nine 0.005',[min(int(row(i,costs)['recorded_s']) for i in range(ten)),
           sum(full(i)<best(i) for i in range(ten)),float(pooled['fit_cpu_s_per_recorded_s'])],
-          'Fixed-choice seconds|DREAM faster builds|Pooled fit CPU-s/s','q4')
+          'Fixed-choice seconds|DREAM faster builds|Pooled fit CPU-s/s','q5')
     add(156,'twice',float(pooled['derender_cpu_s_per_recorded_s'])/build['pooled_mcap_cpu'],
-        'Extraction vs MCAP-Zstd3 encode','q4',rule='about 10%')
+        'Extraction vs MCAP-Zstd3 encode','q5',rule='about 10%')
     group(156,'9.3 9.4 12.4 5.6 0.75 1.03 0.072 0.254',
           [float(row(7,costs)['coder_cpu_s_per_recorded_s']),full(7),best(7),median([best(8),best(9)]),
-           full(9),full(8),best(3),full(3)],'Depth coder|Depth DREAM|Depth Best-per-topic|ZED Best-per-topic mean|Right DREAM|Left DREAM|Main Best-per-topic|Main DREAM','q4')
-    price=data('q4/prices.json')
+           full(9),full(8),best(3),full(3)],'Depth coder|Depth DREAM|Depth Best-per-topic|ZED Best-per-topic mean|Right DREAM|Left DREAM|Main Best-per-topic|Main DREAM','q5')
+    price=data('q5/prices.json')
     cpu=price['ec2']['on_demand_USD_per_instance_hour']
     std,ia,glacier=[price['s3'][k][0] for k in ('Standard','Standard-IA','Glacier Instant')]
     disk=price['hdd']
@@ -444,7 +444,7 @@ def collect():
     wcam,wlidar=cam/total,int(laser['MCAP_B'])/total
     group(177,'80 70 34 0.80 0.70 0.20 0.34 0.63',
           [100*wcam,100*camratio,100*vehicle['lidar_ratio'],wcam,camratio,wlidar,vehicle['lidar_ratio'],vehicle['ratio']],
-          'Camera weight (%)|Camera ratio (%)|LiDAR ratio (%)|Camera weight|Camera ratio|LiDAR weight|LiDAR ratio|Full drive incl. small topics','q5')
+          'Camera weight (%)|Camera ratio (%)|LiDAR ratio (%)|Camera weight|Camera ratio|LiDAR weight|LiDAR ratio|Full drive incl. small topics','q4')
     group(179,'56 54 27 33',[100*q1['wire_share'],rendered,100*q1['saving_B']/allbytes['MCAP'],overall],
           'Rendered wire share (%)|DREAM cohort saving (%)|Cohort contribution (pp)|All saving (%)')
     add(179,'half',q1['mcap_share'],'Cohort MCAP-Zstd3 share',rule='about half')
@@ -473,7 +473,7 @@ def collect():
     for n in (52,):
         add(n,'95',95,'Percentile, inclusive interpolation','paired',rule='definition')
     add(74,'four',len({r['pattern'] for r in matched}),'Selective workloads','paired')
-    add(150,'two',len(cameras),'Camera image topics','q5')
+    add(150,'two',len(cameras),'Camera image topics','q4')
     add(161,'one',months(),'Known choices (months)','payback')
     for n,t in [(161,'ten'),(167,'ten')]:
         add(n,t,public,'Recordings sharing search','payback')
@@ -517,7 +517,7 @@ def collect():
     add(2,'four',len({r['pattern'] for r in matched}),'Selective workloads','paired',access)
     add(20,'ten',public,'Public recordings','q1',access)
     for sec,n in [(writer,79),(writer,79),(access,34)]:
-        add(n,'256',len(drive[-1]['ordered_sha256'])*4,'Digest bits','q5',sec)
+        add(n,'256',len(drive[-1]['ordered_sha256'])*4,'Digest bits','q4',sec)
     group(97,'5 twice',[100*REFIT_FLOOR,REFIT_MULTIPLIER],'Refit floor (%)|Prefix multiplier','parameters',writer)
     beam_code=(ROOT/'dream/families/beams.py').read_text()
     quantile=float(re.search(r'errors = .*?, (0\.\d+)\)\)',beam_code)[1])

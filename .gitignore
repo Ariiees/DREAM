@@ -10,3 +10,6 @@ results/raw/rerun/
 .agents/
 .aws/
 .codex/
+.claude/
+.ssh/
+.env

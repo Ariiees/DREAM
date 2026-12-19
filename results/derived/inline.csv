@@ -269,8 +269,8 @@ location,element,printed,status
 06-evaluation L30 C73,Zstd level,19,match
 06-evaluation L30 C157,FFV1 name,1,definition
 06-evaluation L30 C160,"Workload, product or configuration name",FFV1,identifier
-06-evaluation L30 C247,Fitting seconds,two,match
-06-evaluation L30 C356,Zstd level,3,match
+06-evaluation L30 C264,Fitting seconds,two,match
+06-evaluation L30 C373,Zstd level,3,match
 06-evaluation L32 C168,Group in recorder seconds,one,definition
 06-evaluation L32 C187,De-rendered topics,Ten,match
 06-evaluation L32 C201,Recordings with de-rendered topics,six,match
@@ -693,7 +693,7 @@ location,element,printed,status
  & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\
  & Startup & 1,138 & -- & 56.8 & 135 & \textbf{88} & -- & \textbf{2.5} & 4\\
 \midrule
-NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 & 21\\
+NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.0} & 72 & 29.4 & 21\\
  & W2 & 321 & \textbf{1,531} & \textbf{792} & 2,092 & \textbf{29} & 4,393 & 1,190 & 1,979\\
  & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\
  & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\

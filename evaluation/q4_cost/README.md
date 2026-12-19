@@ -1,5 +1,0 @@
-# Q5 · What does a verified build cost?
-
-Section 6.4 and Figure 9 measure CPU time for the first ten seconds of each of the ten de-rendered topics. After [input setup](../../REPRODUCE.md), use `DREAM_CPUS=17 make q5 RECORDING=tum-freiburg3-far` on a quiet host. CPU 17 is the reference efficiency core. Choose an allowed core on other hosts. The complete public set takes minutes to hours depending on codecs and hardware. Allow at least 12 GB scratch for the small example.
-
-[The interval builder](run.py) uses the fixed choices and [numerical refit](estimate.py), builds the intervals, verifies them and reports CPU seconds per recorded second. The output CSV and JSON contain fitting, extraction, coding, assembly and verification costs. Message counts, wire bytes and winning codec must match the [recorded intervals](../../results/raw/q4/topics.csv). Compare timing by protocol. The [whole builds](../../results/raw/q4/whole-build.csv) and [price inputs](../../results/raw/q4/prices.json) supply the payback calculation. These prices describe the paper's scenario.

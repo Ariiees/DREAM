@@ -42,10 +42,10 @@ RAW_FILES = {
     'q3':'q3/{axes.csv,other-counts.json}',
     'control':'q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B)',
     'parameters':'dream/parameters.py, dream/select.py',
-    'q5':'q5/drive.csv + q5/scans.csv.gz',
-    'scans':'q5/scans.csv.gz + dream/parameters.py',
-    'q4':'q4/topics.csv',
-    'payback':'q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv',
+    'q4':'q4/drive.csv + q4/scans.csv.gz',
+    'scans':'q4/scans.csv.gz + dream/parameters.py',
+    'q5':'q5/topics.csv',
+    'payback':'q5/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv',
     'host':'q2/{host.json,timed/complete.json}',
     'units':'q2/{design/units.json.gz,timed/complete.json}',
     'placement':'q2/placement/sn810-placement.json',
@@ -65,12 +65,12 @@ SOURCES={
     'agreement':'agreement.csv median_abs_log',
     'trace':'trace.csv requested_B, extents',
     'least':'least-squares.csv R_squared, seconds_per_MB, seconds_per_extent',
-    'scans':'fig8-correction.csv correction_B, original_B + measurements.json q5',
-    'q5':'measurements.json q5',
+    'scans':'fig8-correction.csv correction_B, original_B + measurements.json q4',
+    'q4':'measurements.json q4',
     'q1':'measurements.json q1',
     'q3':'measurements.json q3',
-    'q4':'series.json build + measurements.json q4',
-    'payback':'series.json payback + measurements.json q4',
+    'q5':'series.json build + measurements.json q5',
+    'payback':'series.json payback + measurements.json q5',
     'control':'measurements.json q3.direct_bytes + q1.bytes.Fit',
     'components':'series.json topics',
     'elevation':'series.json patterns.lidar',
@@ -83,7 +83,7 @@ def macro_source(name,body):
     if body==r'\textemdash{}':
         return 'No observation','inventory.json / unmeasured','read_values.reads (missing value)'
     if name.startswith('Deploy'):
-        return RAW_FILES['q5']+(' + q5/drive-zstd19.json' if 'ZstdNineteen' in name else ''),'measurements.json q5','make_values.drive'
+        return RAW_FILES['q4']+(' + q4/drive-zstd19.json' if 'ZstdNineteen' in name else ''),'measurements.json q4','make_values.drive'
     if name in ('PricedTopics','FittedWins','ResolvedWins','ExpansionWins','ExpansionLosses'):
         return 'q3/axes.csv','priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper','make_values.expansion_counts'
     if name in ('DecidableTopics','CueAgreements'):
@@ -91,8 +91,11 @@ def macro_source(name,body):
     if name=='RellisFidelity':
         return 'q1/findings/word-counts.csv','bit_exact / count by field','measurements.findings'
     if name.startswith('Build') or name=='MainPayback':
-        k='q4' if name in ('BuildBestMed','BuildExtractShort','BuildTotalMed','BuildMCAPPerSecond') else 'payback'
+        k='q5' if name in ('BuildBestMed','BuildExtractShort','BuildTotalMed','BuildMCAPPerSecond') else 'payback'
         return RAW_FILES[k],SOURCES[k],'measurements.costs'
+    if name.startswith('Qtwo') and name.endswith(('ToFirstMS','AfterResolveMS')):
+        origin='t_open' if name.endswith('ToFirstMS') else 't_resolve'
+        return TIMED,'measurements.json q2.selective readers, median(t_first − '+origin+') × 1000','read_values.times → q2.add'
     if name=='ReadStages':
         return RAW_FILES['stages'],SOURCES['stages'],'read_values.times → displays.derive + prepare-summary.py'
     if name=='QtwoFigureDevices':
@@ -153,7 +156,7 @@ INFO={
  'table4':('Comparisons by question','literals.csv comparison assignment + author protocol','article',''),
  'table5':('Storage and codecs','commands.csv ArchivePairs + TopicSizesSlim','q1',''),
  'table6':('Stages, physical bytes, extents','commands.csv ReadStages + '+SOURCES['stages'],'stages',''),
- 'table7':('Predictions and decisions','table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q5/drive.csv expected, F_chosen','q3 q5',''),
+ 'table7':('Predictions and decisions','table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q4/drive.csv expected, F_chosen','q3 q4',''),
 }
 
 HEAD="""# From the paper to DREAM
@@ -167,11 +170,13 @@ Run `make check-paper` for an offline recomputation from the sealed measurements
 | Q1 | Storage | evaluation/q1_size | q1 | `make q1` |
 | Q2 | Reads | evaluation/q2_reads | q2 | `make q2` |
 | Q3 | Generalisation to new sensors | evaluation/q3_sensors | q3 | `make q3` |
-| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (released drive aggregates) |
-| Q5 | Build cost and payback | evaluation/q4_cost | q4 | `make q5` |
-| Q6 | Limits | evaluation/q6_boundaries | q1, q2, q5 | `make q6` |
+| Q4 | Stability on the real drive | evaluation/q4_vehicle | q4 | `make q4` (released drive aggregates) |
+| Q5 | Build cost and payback | evaluation/q5_cost | q5 | `make q5` |
+| Q6 | Limits | evaluation/q6_boundaries | q1, q2, q4 | `make q6` |
 
-Internal q4 corresponds to paper Q5. Internal q5 corresponds to paper Q4. The commands in sealed provenance retain their original directory numbering. See the [runner arguments and hardware](REPRODUCE.md) before any full run. [Sections 3–5](README.md#from-paper-to-code) describe the implementation and [search spaces](README.md#search-spaces-and-budget).
+The [provenance index](results/provenance.csv) associates each receipt with its current question and command. See the [runner arguments and hardware](REPRODUCE.md) before any full run. [Sections 3–5](README.md#paper-terms--code) describe the implementation and [search spaces](REPRODUCE.md#search-spaces-and-budget).
+
+The two sealed provenance records preserve their command strings. For Figure 8, the scan file named in the pinned drawing notes and generator comment now lives at [results/raw/q4/scans.csv.gz](results/raw/q4/scans.csv.gz). Use the commands above for this checkout.
 
 ## How to read the map
 
@@ -183,6 +188,8 @@ The abstract and Figure 4a compare DREAM-Max to Best-per-topic. Section 1 and th
 
 For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The prefix pools bytes over seconds 0 and 1. The plotted reference is max(5%, twice that fraction). The drive example in Equation (6) uses approximate weights and omits the small-message terms from its illustration. The full-drive calculation includes every topic.
 
+The four NVMe W1 MCAP-Zstd3 first-delivery definitions carry six significant digits. Table 6 uses the median of `t_first − t_resolve`. The two unused `ToFirstMS` definitions include resolution in the artifact calculation. [The audit](paper/CHECK_PAPER.md) distinguishes these time origins and lists the auxiliary replay rates that differ when rounded once.
+
 ## Worked lookups
 
 | Paper location | Calculation from the released files | Command |
@@ -190,9 +197,9 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 | §5.2 L25 | Global source ordinal 123 on RELLIS. [clock_example.delays](paper/scripts/clock_example.py) selects image 113 from the [clock extract](paper/evidence/rellis-clocks.csv) by nearest sensor time. Subtracting stamp and ts gives 9.279128 and 17.628630 ms. Pass the rebuilt RELLIS DREAM catalog path to verify this extract against its placement hash. | `python3 paper/scripts/clock_example.py` |
 | Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L68 (controlled comparison) replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
 | §6 L137–140, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
-| §6 L147–150, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
-| §6 L156–167, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
-| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
+| §6 L147–150, Figure 8 | `displays.vehicle` reduces q4/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
+| §6 L156–167, Figure 9 | `measurements.costs` uses q5/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q5/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
+| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q4/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
 
 ## Numbered displays
 """
@@ -234,7 +241,7 @@ def make():
         'eq:selection':('dream/select.py certified_price, select', 'make q1 ARGS="--refit"'),
         'eq:bound':('dream/guards.py direct_wins + dream/layout.py materialize', 'make test'),
         'eq:read':('dream/equations.py read_time + replay.csv W, rate', 'make fig6 RAW=1'),
-        'eq:mix':('dream/equations.py mix + claims.collect, q5/drive.csv F_B, MCAP_B','make check-paper'),
+        'eq:mix':('dream/equations.py mix + claims.collect, q4/drive.csv F_B, MCAP_B','make check-paper'),
         'alg:writer':('dream/build.py build', 'make review-smoke')}
     numbers=[]
     for p in sorted((SOURCE/'sections').glob('*.tex')):

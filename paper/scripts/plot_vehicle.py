@@ -21,7 +21,7 @@ HERE = Path(sys.argv[1])
 STYLE = Path(__file__).with_name("vehicle.mplstyle")
 
 def figure():
-    with gzip.open(RAW / "q5/scans.csv.gz","rt",newline="") as f:
+    with gzip.open(RAW / "q4/scans.csv.gz","rt",newline="") as f:
         rows = list(csv.DictReader(f))
     times = [float(r["elapsed_s"]) for r in rows]
     if times != sorted(times) or [int(r["scan"]) for r in rows] != list(range(len(rows))):

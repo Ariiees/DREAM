@@ -2,25 +2,25 @@
 
 Run `make check-paper` from the repository root. [Map](../PAPER_MAP.md) · [Reproduction](../REPRODUCE.md) · [Literal ledger](../results/derived/literals.csv) · [Commands](../results/derived/commands.csv) · [Display cells](../results/derived/display-values.csv)
 
-Snapshot manifest SHA-256 `917aa19c39092705459e7dd3e417afaf826c1740060447b869d8b3fecba439e0`. The check verified 76 snapshot files, 569 sealed result files and 21,992 receipt consistency checks. No benchmark is executed.
+Snapshot manifest SHA-256 `f8784c023a61a967e019dc3b09ef078b54a99781bc646f4d5a2fd6ef8cff6dec`. The check verified 76 snapshot files, 575 receipt files (569 results and six inventories) and 21,992 receipt consistency checks. No benchmark is executed.
 
 ## Coverage
 
+**All measured quantities in the typeset paper match.**
+The strict audit also covers unused macro bodies and numbers attributed to external sources. The explicit dashes are reserved fields with no measurements.
+
 - 673 literal occurrences, including captions and descriptions. 422 numeric matches, 0 mismatches, 3 untraceable occurrences, 118 definitions and 130 names or identifiers.
-- 3,811 macro bodies. 3,111 calculated matches, 700 explicit dashes and 0 mismatches. The dashes are reserved fields, with no measurements. The command ledger lists each by name. 39 macros have direct section uses.
-- 4,488 data and drawing checks, including every plot CSV cell. 4 differences are listed below.
+- 3,811 macro bodies. 3,108 calculated matches, 700 explicit dashes and 3 mismatches. The command ledger lists each by name. 39 macros have direct section uses.
+- 4,488 data and drawing checks, including every plot CSV cell. 3 differences are listed below.
 - 10 of 10 PDF number sequences and 7 of 7 complete table bodies match. Figure 1 has two PDFs.
 
 ### Numerical conventions
 
 For literal values, round decimal inputs once to the printed places, half up. Apply strict inequalities before rounding. “About half” uses 0.4–0.6 and the other “about” comparisons use 10% relative tolerance. These are audit conventions. The ledger shows each exact rule. Spelled-out counts have integer precision. A third denotes 1/3. Configuration names, mathematical constants and design examples are indexed separately from observations.
 
-Macro bodies are compared exactly after trimming outer whitespace. The generators use their published formatting, including five significant figures for Q2 floating-point fields and decimal half-up for the summary. Table 6 rounds median trace extents half up. CSV numbers are compared as decimals and categorical cells as strings. Drawing coordinates use the indicated displayed precision, with 1e−12 tolerance for binary conversion. Figure 8a retains the author’s vector simplification. Each vertex is checked against the nearest scan time and the logarithmic byte scale to 0.00005 of each axis.
+Macro bodies are compared exactly after trimming outer whitespace. The generators use their published formatting, normally five significant figures for Q2, six for the four W1 NVMe MCAP-Zstd3 first-delivery fields, and decimal half-up for the summary. Table 6 rounds median trace extents half up. CSV numbers are compared as decimals and categorical cells as strings. Drawing coordinates use the indicated displayed precision, with 1e−12 tolerance for binary conversion. Figure 8a retains the author’s vector simplification. Each vertex is checked against the nearest scan time and the logarithmic byte scale to 0.00005 of each axis.
 
 ## Differences in the text
-
-| Location | Quantity | Printed | Unrounded | Expected or bound |
-| --- | --- | --- | --- | --- |
 
 Every measured text literal agrees at the stated precision.
 
@@ -38,7 +38,7 @@ The 5% NVMe bound holds for the registered paired statistic. Read literally as a
 2. **§6.1 L5 and L48, order.** The registered MCAP controls allow permutations of messages tied in recorder time. Each of the three MCAP readers on each device changes 71 positions in three primary requests, RELLIS whole (2), GEODE W2 (21) and GEODE whole (48). DREAM changes none. The audit verifies identities and payload hashes. The qualification in L48 agrees with [the order ledger](../results/derived/order.csv). See `evaluation/q2_reads/delivery.py`.
 3. **§6.1 L34, chunk size and layout.** The writer passes a 4 MiB chunk target and flushes at topic/second boundaries. One RELLIS message is 6,291,671 bytes, so 4 MiB cannot be a hard maximum. [Layout measurements](../results/raw/q1/controls/layout.csv) cover eight recordings for MCAP-Zstd19 and MCAP-LZ4. The pooled comparison is within 0.3%. The file does not establish this for all recordings individually or MCAP-Zstd3. GEODE alone exceeds 0.3% with Zstd19.
 4. **§4.4 L97 and §6.3 L150, refitting.** The sector encoder sums compressed correction lengths in `dream/families/firing_groups.py`. `dream/layout.py` accumulates a topic total per recorder second and tracks a single crossing flag per topic. Only stored `projection` mode consumes the queued refit. The scan series verifies the plotted aggregate. No drive scan triggered a refit, so the drive does not test recovery from drift.
-5. **Code cross-references.** Some module docstrings retain different equation and section numbers, including `dream/select.py`, `dream/guards.py` and `dream/equations.py`. Follow [main.aux counters](numbering.json) and the [implementation map](../README.md#from-paper-to-code). Internal q4 is cost and q5 is the drive. Sealed provenance retains those command names.
+5. **Code cross-references.** Some module docstrings retain different equation and section numbers, including `dream/select.py`, `dream/guards.py` and `dream/equations.py`. Follow [main.aux counters](numbering.json) and the [implementation map](../README.md#paper-terms--code). The [provenance index](../results/provenance.csv) pairs sealed measurement commands with current targets.
 
 ## Untraceable and partially supported quantities
 
@@ -53,24 +53,33 @@ The 5% NVMe bound holds for the registered paired statistic. Read literally as a
 - §5.2 L25 uses global ordinals. [The clock extract](evidence/rellis-clocks.csv) comes from the hashed RELLIS catalog. All 2,231 left-camera stamps identify image 113 as the nearest to scan 123. It leads by 9.279128 ms in sensor time and 17.628630 ms in recorder time.
 - The Freiburg3 coder stage costs 9.3 CPU-s/s in §6.4 L156. The timings do not split the stage further by frame.
 - Figure 4a and §6.2 use the sum of the ten direct prices from `q3/axes.csv` as the fitting-disabled comparator. This checks the reported percentage. A separately sealed fitting-disabled archive size is unavailable. Figure 4b “Direct” includes the shared and residual bytes after subtracting displayed state and XOR.
-- Table 7 decisions can be checked against `q3/axes.csv` and `q5/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.
+- Table 7 decisions can be checked against `q3/axes.csv` and `q4/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.
 
 ## Macro and display differences
 
-| File or figure | Series | Field | Source | Recomputed |
+**Table 6, §6.2** · `fig/raw/data/evaluation-summary.tex` L16 reports 18.0 ms for NVMe W1 MCAP-Zstd3 First. The median measured from resolution is 18.0495035020 ms. The two `AfterResolveMS` macros retain six significant digits before the table rounds to a tenth of a millisecond.
+
+### Macro comparisons
+
+The two `ToFirstMS` macros measure from the end of opening (`t_first − t_open`), including resolution. The source gives them the `AfterResolveMS` value (`t_first − t_resolve`). Table 6 uses `AfterResolveMS`. Neither `ToFirstMS` alias nor `TopicReadsFinal` contributes to the typeset results.
+
+| Source | Macro | Direct section uses | Snapshot | Recomputed |
 | --- | --- | --- | --- | --- |
-| Table 6 | NVMe W1 MCAP-Zstd3 | to_first_s | 18.1 | 18.04950350197032 |
-| topic-reads-final.tex | UrbanNav main | NVMe MCAP-Zstd19 | 36.5 | 36.55045122147383 |
-| topic-reads-final.tex | NarrowWide points | HDD MCAP-Zstd19 | 26.6 | 26.547384260787858 |
-| topic-reads-final.tex | CitrusFarm confidence | NVMe MCAP-Zstd19 | 15.2 | 15.149207914257596 |
+| q2-values.tex L2539 | QtwoWOneNVMeStockToFirstMS | None | 18.0495 | 18.0502 |
+| q2-values.tex L2591 | QtwoWOneNVMeZstdThreeToFirstMS | None | 18.0495 | 18.0502 |
+| topic-reads-final.tex L1 | TopicReadsFinal | None | See cells below | See cells below |
 
-**Table 6, §6.2** · `fig/raw/data/evaluation-summary.tex` L16, NVMe W1 MCAP-Zstd3 First. The released generator formats 18.0495035 ms to five significant digits (18.050), then rounds half up to 18.1. Rounding once gives 18.0. The proposed change is to pass the full `explanation.csv` median `to_first_s` into `prepare-summary.py`, multiply by 1,000 and round once to the display precision. The snapshot and generator remain unchanged.
+| File or figure | Series | Field | Snapshot | Recomputed |
+| --- | --- | --- | --- | --- |
+| topic-reads-final.tex | UrbanNav main | NVMe MCAP-Zstd19 | 36.5 | 36.6 |
+| topic-reads-final.tex | NarrowWide points | HDD MCAP-Zstd19 | 26.6 | 26.5 |
+| topic-reads-final.tex | CitrusFarm confidence | NVMe MCAP-Zstd19 | 15.2 | 15.1 |
 
-**Auxiliary rates** · `fig/raw/data/topic-reads-final.tex` L5–7. Formatting the intermediate replay rates to two decimals before converting to three significant digits affects UrbanNav main, NarrowWide and CitrusFarm confidence. Full-precision formatting gives 36.6, 26.5 and 15.1 respectively. The macro body is reproduced exactly and these cells are absent from the typeset paper.
+**Auxiliary rates** · `fig/raw/data/topic-reads-final.tex` L5–7. The snapshot formats replay rates to two decimal places before applying display precision. The artifact now formats all 80 rates directly from `replay.csv`. The source remains pinned. The independent check recomputes every rate at the printed precision.
 
 ### PDF comparison
 
-Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 dpi. The pixel count is diagnostic because glyph positioning depends on the TeX and Poppler builds. The host build showed spacing differences in Figure 3. The Docker rendering matched Figure 3 and differed by 81 pixels in Figure 8 with the same numerical labels. The Figure 7 marks differ on both systems.
+Numeric tokens follow Poppler reading order. The raster check compares RGB pixels at 144 dpi. TeX and Poppler versions can change glyph placement. See [verification](VERIFICATION.md) for the host and container comparison.
 
 | PDF | Source numbers | Rebuilt numbers | Numbers | Changed pixels | Text ignoring spaces |
 | --- | --- | --- | --- | --- | --- |
@@ -84,8 +93,6 @@ Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 d
 | fig7.pdf | 20 | 20 | match | 0 | same |
 | fig8.pdf | 30 | 30 | match | 0 | same |
 | fig9.pdf | 55 | 55 | match | 0 | same |
-
-The reference Figure 3 uses pdfTeX 1.40.29. With host pdfTeX 1.40.22, small shifts in label positions affect 3,107 pixels at 144 dpi. Page dimensions, extracted text and all 29 numeric tokens agree. Figures 4 and 7 use the unmodified drawing generator and the recomputed artwork values.
 
 | Table | Expanded body |
 | --- | --- |
@@ -109,7 +116,7 @@ The reference Figure 3 uses pdfTeX 1.40.29. With host pdfTeX 1.40.22, small shif
 
 ## Key recalculations
 
-The checks below come from the raw receipts via `claims.collect`, `make_values.expansion_counts` and `read_values.selective`. W3 uses the median of matched time ratios per device. Startup has a separate population. The model uses CPU and storage prices in `q4/prices.json`.
+The checks below come from the raw receipts via `claims.collect`, `make_values.expansion_counts` and `read_values.selective`. W3 uses the median of matched time ratios per device. Startup has a separate population. The model uses CPU and storage prices in `q5/prices.json`.
 
 | Macro | Calculated | Function |
 | --- | --- | --- |

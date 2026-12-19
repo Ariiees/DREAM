@@ -1,0 +1,5 @@
+# Q4 · Does the fitted program remain stable?
+
+Section 6.3 and Figure 8 report one 600-second drive. The [vehicle recording](../../data/vehicle/README.md) is private. Run `make q4` in seconds with no recording. The [receipt check](run.py) verifies the sealed inputs, per-topic totals, order of the scan series, number of refits and medians. The default command also renders Figure 8. The reducer writes the correction series, the drive decisions for Table 7, Q4 and Q6 summaries and provenance under the work root. Expect 149,942 messages, 6,001 Hesai scans and zero refits. [Scan records](../../results/raw/q4/scans.csv.gz) feed both panels of Figure 8.
+
+Only a holder of the original 22 shards can run `make q4 RECORDING=vehicle`. That path requires 91.21 GB of source data, about 100 GB scratch and several hours. It compares each reopened scan with the wire and verifies the program and record sizes. The released material supports the plotted series and arithmetic. Independent source-to-wire verification of the private drive requires access to the recording. See [the guide](../../REPRODUCE.md).
