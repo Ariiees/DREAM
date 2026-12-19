@@ -1,0 +1,3 @@
+operation,input,output,input_bits,output_bits,nominal_ratio
+Range projection,one range,three coordinates,16,96,6.0
+Colour conversion,one YUV422 pair,two RGB pixels,32,48,1.5

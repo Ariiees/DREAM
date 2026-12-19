@@ -1,0 +1,11 @@
+topic,DREAM_cpu_s,Best_per_topic_verified_cpu_s,MCAP_Zstd3_encode_cpu_s
+RELLIS,0.754,1.14,0.255
+GEODE,0.517,0.609,0.149
+UrbanNav right,0.068,0.118,0.027
+UrbanNav main,0.254,0.072,0.11
+NarrowWide,0.112,0.177,0.038
+Citrus confidence,0.458,0.963,0.214
+Citrus depth,0.314,0.605,0.162
+Freiburg3,9.405,12.445,0.073
+ZED left,1.03,5.641,0.063
+ZED right,0.748,5.625,0.059

@@ -1,40 +1,46 @@
-% [Rewritten 2026-12-09 v7] Storage layout and read path merged (Figure 3c and 3d). Subsections follow one read:
-% how data is stored, how a request finds it, how it is regenerated, and how fast this is.
-\section{Storage and Read Path: Any Scan or Frame, Back Bit for Bit}\label{sec:layout}\label{sec:reader}
-A smaller archive helps only if it stays easy to read. Archives are read rarely, but not uniformly. We summarized how widely used tools and industry pipelines read recordings (Table~\ref{tab:layout}) and found four characteristic patterns: a \emph{window on one topic} (W1), a \emph{replay from a time} (W2), \emph{a scan with its supporting messages} (W3) and a \emph{scan history} (W4).
+\section{Storage Layout and Read Path}\label{sec:layout}\label{sec:reader}
+A fitted record can take less time to fetch yet longer to reconstruct. Whether the reader benefits depends on what the application requests. Table~\ref{tab:layout} links four workloads to Figure~\ref{fig:architecture}c--d. Topic queries~\cite{bora} read a time window (W1). Software tests~\cite{autoware} replay all topics from a start time (W2). Camera--LiDAR calibration~\cite{koide} and multi-sweep detection~\cite{nuscenes} instead gather a scan with its nearest image (W3) or a history of~scans~(W4).
 
-These patterns use two clocks. Every message carries a \emph{recorder time}, which orders arrivals, and usually a \emph{sensor time}, which records when the data was captured and pairs messages across sensors. W1 and W2 follow recorder time. W3 and W4 find support by sensor time, and because the two clocks can order messages differently, that support can lie outside the recorder-time window that selected the scan. A reader must therefore fetch one scan or frame without decoding its neighbours and locate support by either clock. Table~\ref{tab:layout} derives one layout decision from each pattern, and Figure~\ref{fig:architecture}c--d shows the result for RELLIS.
-
-\begin{table}[tb]\centering
-\caption{Read patterns summarized from widely used tools and industry pipelines, and the layout decision each one drives. Each row names tools that read recordings this way.}\label{tab:layout}
+\begin{table}[b]\centering
+\caption{How W1--W4 shape the archive layout and reader.}\label{tab:layout}
 \small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.37\columnwidth}>{\raggedright\arraybackslash}p{.27\columnwidth}>{\raggedright\arraybackslash}X@{}}\toprule
-Use & Access pattern & Layout decision\\\midrule
-Camera calibration over a bag interval~\cite{kalibr13}; frame-wise dataset access~\cite{kitti} & W1: one topic over a time window & Topic files; small topics chunked by recorder-second\\
-Regression replay of a driving stack~\cite{autoware}; estimator evaluation~\cite{vinsmono} & W2: replay from a time in arrival order, ties kept & Topics stored in source order; source ordinal in the catalog\\
-Keyframe annotation at 2\,Hz from 20\,Hz LiDAR and scan-to-image projection~\cite{nuscenes}; LiDAR--camera calibration~\cite{koide} & W3: one frame and its support by sensor time & One record per scan or frame; sensor-time index with deterministic ties; explicit dependencies\\
-Stacking past sweeps for detection~\cite{nuscenes}; accumulating range data for scan matching~\cite{cartographer} & W4: a scan history with its poses & Union of dependencies fetched once\\
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.29\columnwidth}>{\raggedright\arraybackslash}p{.36\columnwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Example use} & \textbf{Messages requested} & \textbf{DREAM design}\\\midrule
+Inspecting frames from one camera & W1. One topic over a time interval & One file per topic\\
+Testing a software update & W2. All topics from a start time to the end & Source ordinals across topic files\\
+Image and scan alignment & W3. One scan, its nearest image, calibration and motion data for both & Sensor-time index and an entry point per scan or frame\\
+Combining successive scans & W4. A scan history with motion data for each scan & Fetch shared records and chunks once\\
 \bottomrule\end{tabularx}\end{table}
 
-\subsection{Topic files and records}\label{sec:records}
-Each topic has its own file, and a large message becomes one independent \emph{record}: the coded state, correction and envelope of a fitted message, or a direct encoding of the whole message. Programs are stored once per stream. Independent records do not mean records without dependencies: a fitted record still needs its program and any input it references, and the reader fetches these along with it. DREAM deliberately does not group frames as an inter-frame video codec does. A group can save bytes, but a reader seeking one frame must first decode from an earlier keyframe~\cite{h264}. Small messages, such as poses and inertial readings, are chunked per topic and recorder-second.
+\subsection{Topic Files and Record Boundaries}\label{sec:records}
+A topic window (W1) can skip unrelated messages because DREAM stores each topic in its own file in source order. A scan with its nearest image (W3) needs finer access. Even a precise index may leave a reader decompressing an entire chunk to extract one scan.
 
-\subsection{A catalog with two clocks}\label{sec:support}
-To find messages by either clock, a SQLite \emph{catalog} lists every message with its topic, ordinal, recorder time, available publication and header times, frame identity, stored extent, original length, program, dependencies and digest. A missing timestamp is distinct from a valid zero. Indexes order messages by topic, time and ordinal under both clocks. Each large record has its own extent; within a small-topic chunk, the catalog locates the message in the uncompressed bytes.
+DREAM therefore gives each scan or frame its own record. In the 150-byte example in Section~\ref{sec:bound}, the reader can retrieve the second scan from its 40-byte record alone. Likewise, the scans in Figure~\ref{fig:architecture}c share a program but have separate states and corrections. This lets the reader skip earlier frames even when a codec using inter prediction, such as H.264, would need them~\cite{h264}.
 
-\subsection{Locating messages and their support}\label{sec:requests}
-Each request starts in the time domain it uses. W1 selects by topic and recorder time. W2 seeks to a recorder-time boundary and returns the suffix in source order, including messages with tied timestamps. W3 takes the nearest image by sensor stamp (earlier stamp, then lower ordinal, on a tie), the latest calibration for its frame at or before it (last received on a tie), and the pose or inertial messages bracketing the scan and the image. W4 takes the last scans up to an anchor with their bracketing poses. The reader fetches the union of all dependencies once, merging nearby records of a file into one read, and reports missing support when the recording cannot supply it.
+Poses and other small messages account for only \SmallWireShare{}\% of the original bytes across the ten public recordings. To avoid a record per reading, DREAM groups them by topic and recorder second. Retrieving one then requires decoding a short chunk. When several requested poses fall in the same chunk, the reader decodes it just once.
 
-\subsection{Regenerating and verifying}\label{sec:rerender}
-For a fitted record, the reader decodes the state and the correction, runs the stream's program and applies Equation~\eqref{eq:restore}: it computes $R_\theta(m_i,d_i)$, XORs the correction and restores the envelope around the array. A direct record decodes to the message itself. The reader then compares the SHA-256 digest of each regenerated message with the digest in the catalog and delivers each message in source order as soon as it and every earlier message are verified. Long reads stream each topic file in order while $k$ workers rebuild and verify records. Exactness is therefore checked again at read time, not assumed from the write. The program records its arithmetic, including operand widths, operation order and the final cast, so a reader repeats the recorded computation rather than its compiler's defaults, and the digest check exposes any platform on which the result would still differ.
+\subsection{Selecting Messages by Time}\label{sec:support}\label{sec:requests}
+Recorder time sets the W1 window and the W2 replay start. To match observations across topics, the reader needs sensor time. DREAM's SQLite catalog indexes each clock by topic, time and source ordinal, distinguishing missing timestamps from valid zeros.
 
-\subsection{Coding and read speed}\label{sec:coders}\label{sec:readrate}
-DREAM spends decode work to save stored bytes. The right question is therefore not whether it decodes as fast as a byte compressor, but whether it reads fast enough for the uses in Table~\ref{tab:layout}. A read pays for transfer and for reconstruction. Let $S_q$ be the bytes a request reads, $B$ the device bandwidth, $W$ the one-core work to reconstruct its records and $k$ the number of decoder workers. Because records are independent, transfer and reconstruction overlap; ignoring startup and seeks,
+In RELLIS, the image closest to scan~123 is image~113. It was captured 9.3\,ms before the scan and arrived 17.6\,ms before it. Replay starting at the scan therefore omits its nearest image. For W3 the reader instead searches both sides of the scan's sensor time. Ties favour the earlier timestamp, then the earlier source ordinal. It selects the latest calibration matching the image's frame identifier at or before capture.
+
+For W4, recorder time and source ordinal order the scan history. A three-scan history includes the target and its two predecessors. For motion support, the reader brackets each W4 scan and both W3 captures with pose or inertial readings. It takes the last reading at or before capture and the first after, reporting missing support.
+
+\subsection{Fetching and Reconstructing Messages}\label{sec:rerender}
+The request determines what to return. The encoding determines what to fetch. Two scans may share a pose, two poses a chunk, and a colour image may require a recorded mosaic (Section~\ref{sec:binding}).
+
+The catalog lists record offsets and lengths, positions in decoded chunks and, for fits, the program and its inputs $d_i$. Each input reference names a byte range in an earlier message. Source ordinals thus decrease along reference chains, ruling out cycles. A selective read fetches each distinct record or chunk once.
+
+Workers decode direct records or apply Equation~\eqref{eq:restore}, then check each recovered $b_i$ against its catalog length and SHA-256 digest. Only requested messages are returned, with their original identities (Equation~\eqref{eq:objective}). Thus the RELLIS query starts from the scan but delivers the image first.
+
+\subsection{Sustained Replay}\label{sec:readrate}
+Topic files separate messages that arrived together. To replay all topics (W2), the reader includes all ties at the start time and processes successive windows in source order. It merges adjacent reads per file and fetches the next window while workers reconstruct and verify the current one. Workers can finish out of order, but the reader releases messages in source order.
+
+Let $S_q$ be bytes fetched, $B$ effective bandwidth, $W$ decoding, reconstruction and verification work in core-seconds, and $k$ the worker count. With balanced work, full overlap and negligible startup and seek costs, we estimate replay time $T$ as
 \begin{equation}
- T\approx\max\left(S_q/B,\;W/k\right).
- \label{eq:read}\end{equation}
-DREAM shrinks the first term and enlarges $W$, so the outcome depends on the device. Against a bandwidth-bound baseline that reads $S_b$ bytes, DREAM is faster when it reads fewer bytes and $W/k<S_b/B$, that is, on devices slower than $B^*=kS_b/W$. Long-term archives usually sit on such capacity storage, such as hard disks or object-storage tiers.
+ T\approx\max(S_q/B,\;W/k).
+ \label{eq:read}
+\end{equation}
+For a bandwidth-bound baseline reading $S_b>S_q$ bytes at the same bandwidth, DREAM finishes sooner when $W/k<S_b/B$, or $B<kS_b/W$. Additional workers help until transfer limits throughput.
 
-A read touches only the records it requests and their dependencies (Section~\ref{sec:records}), and because records are independent, reconstruction parallelizes without coordination: a read becomes transfer-bound once $k\geq WB/S_q$, so a replay target can be met with CPU rather than storage.
-
-Coding is separate from de-rendering. The layout can feed the same state, corrections and direct records to any lossless coder that keeps an entry point per scan or frame, and the choice trades stored bytes for decode work. DREAM offers two configurations. The \emph{default} restricts state, corrections and direct records to coders that decode quickly: Zstd at level 3 or 19, optionally after a median-edge predictor on image planes. The \emph{max-compression option} prices the full coder menu and keeps the smallest admissible encoding. Both reuse the same fits, record boundaries and indexes, and differ only in how they code them. Together, the layout and Equation~\eqref{eq:read} predict what Section~\ref{sec:eval} should find: selective reads skip most records and should be fast on any device, while a long replay reconstructs nearly every message and gains most where storage, not CPU, is the bottleneck.
+Equation~\eqref{eq:read} describes sustained replay. For short requests, skipping neighbouring records can save work even with direct encoding. But a scan and its nearest image occupy separate topic files, so the extra seeks and startup may outweigh the saving. We measure these costs separately in Section~\ref{sec:publicreads}.

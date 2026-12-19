@@ -1,45 +1,43 @@
-\section{Sensor Recordings Store Renderings}\label{sec:background}
-% [Rewritten 2026-12-10 v9] Background (what a recording is, Figure 1a) -> how we studied ten recordings -> a chain of
-% four findings, each grounded in a figure or measurement; each finding ends with the question that leads to the next. [2026-12-11] No RQ/goal lists: design choices are justified where they appear.
+\section{What Sensor Recordings Reveal}\label{sec:background}
 
-\subsection{What a recording holds}
-In Figure~\ref{fig:first}a, a sensor sends raw signals, such as LiDAR packets or camera frames, to a driver on the robot's computer, the \emph{host}. The driver converts them into a standard message type, such as a ROS point cloud or image~\cite{ros2}, and publishes it on a named stream, a \emph{topic}. The recorder subscribes like any other module and writes every topic's serialized messages in arrival order~\cite{ros2,mcap}, so the archive receives the driver's output, not the sensor's. Around its points or pixels, a message carries an \emph{envelope} of timestamp, frame identifier, dimensions, strides and padding, and an exact archive must return all of it.
+\subsection{From Measurements to Recorded Messages}
+Where does a measurement first take the form we see in a recording? A LiDAR can project ranges into Cartesian coordinates on the device or send the ranges to the host for projection. In either case the recorder sees coordinates, so the coordinates alone cannot tell us where the projection took place. We therefore traced the operations that turn a sensor measurement into a recorded message. We call this sequence the \emph{acquisition path}.
 
-\subsection{How we studied ten recordings}
-We traced every sensor stream in ten public recordings from road vehicles and from field and indoor robots (Table~\ref{tab:data}), plus three recordings that each isolate one acquisition path: a colour camera that delivers a Bayer mosaic (CED), a LiDAR that computes points inside the device (Livox) and a spinning LiDAR whose points the host projects (Hesai). For each stream we read the driver's documentation and source to learn what the sensor measures and what the message carries, and we counted its bytes.
+A single camera driver may publish images, depth maps and calibration data on separate topics, each with its own acquisition path. We therefore examined all 57 sensor topics separately in ten public recordings from road vehicles, field and indoor robots, an aerial vehicle and a handheld rig. Table~\ref{tab:boundary} summarises what the devices deliver, what the host computes and what the recorder retains. We used driver documentation and source code to trace these paths. DREAM itself fits programs from recorded messages alone.
 
-\begin{table*}[t]
-\centering
-\caption{Acquisition paths in the recordings. Expansion counts nominal bits of the modelled field before compression. The last column names the renderer family (Section~\ref{sec:library}) that undoes each path, or why none applies; Section~\ref{sec:eval} reports what DREAM kept.}\label{tab:boundary}
-\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.135\textwidth}>{\raggedright\arraybackslash}p{.135\textwidth}>{\raggedright\arraybackslash}p{.10\textwidth}l>{\raggedright\arraybackslash}p{.135\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
-Acquisition path & Sensor measures & Message carries & Expansion & Rendered by & Recordings & Renderer family\\\midrule
-Spinning LiDAR, host projects & One range per beam and firing & $x,y,z$ per point & ${\approx}6\times$ (coordinates) & Host & RELLIS, UrbanNav, Hesai, our drive & Projection\\
-Spinning LiDAR, unorganized & One range per beam and firing & $x,y,z$; some beams skipped & ${\approx}6\times$, beam order lost & Host & McMaster CMHT & Projection, only if beam order is recoverable\\
-LiDAR, device computes & Computed inside the device & $x,y,z$ per point & $1\times$ (copied) & Device & Livox & None: keep delivered values\\
-Depth camera, host converts & Integer depth code & Floating-point metres & $2\times$ & Host & Freiburg3 & Depth lookup\\
-Colour camera, YUV 4:2:2 & Luma and shared chroma & Full RGB & $1.5\times$ & Host & UrbanNav ZED & Colour conversion\\
-Colour camera, Bayer mosaic & One colour per pixel & Full RGB & $3\times$ & Host & CED & Demosaic\\
-Host rectifies & Image before rectification & Resampled image & Neighbours blended & Host & CitrusFarm & None: price repairs, expect direct coding\\
-Camera, finished pixels & Computed inside the camera & Pixels or a compressed bitstream & $1\times$ (copied) & Device & RELLIS stereo, GEODE, EuRoC, our drive & None: keep delivered values\\
-\bottomrule
-\end{tabularx}
-\end{table*}
+Even within RELLIS-3D (RELLIS), the host projects LiDAR ranges but copies stereo images unchanged. Other cameras leave more work to the host. In the UrbanNav tunnel recording, for example, the ZED driver computes RGB values for pixel pairs sharing chroma.
+
+Table~\ref{tab:boundary} compares nominal field widths before compression. Storage also depends on how often a field occurs. A timestamp may appear once per scan, whereas each point carries three coordinates. We therefore measured each topic's byte share by summing the sizes of its complete serialized messages.
+
+\subsection{Opportunities and Limits of De-Rendering}
+\finding{1}{Ten topics with rendered arrays account for more than half the recorded bytes}
+To measure how much data de-rendering can affect, we count topics where the fitted representation in DREAM-Max does more than reorder bytes and beats direct encoding in a strict majority of one-second groups (Section~\ref{sec:setup}). Ten of 57 topics qualify. Five carry point clouds, two carry depth maps, one carries confidence maps and two carry colour images. Their messages total \FitOriginalGB{} of \RawTopicsGB{}\,GB (\FitWireShare{}\%), including side fields and padding.
+
+These totals count every byte needed for replay. An image message, for instance, includes dimensions, a timestamp, a frame identifier and sometimes row padding alongside the pixels. Replay must also preserve each message's position in the recording.
+
+In RELLIS, three projected coordinates occupy 12 of 48 bytes per point, or 3.24\,GB over 2,061 scans of $64\times 2{,}048$ point slots. The driver also stores each range in 32 bits although 16 suffice (Figure~\ref{fig:first}b). The archive can thus predict coordinates from a field it must preserve anyway. Could it reproduce the entire point cloud from the original LiDAR packets alone?
+
+\finding{2}{Sensor packets alone may be insufficient for exact replay}
+We ran the packets released with RELLIS through a current driver. No reconstructed scan matched its recorded counterpart byte for byte. The release lacks sensor-specific calibration, and the driver uses a different data type for the beam identifier (ring).
+
+Yet even an imperfect projection can save space if its errors compress well. We therefore asked what the coordinates themselves reveal about the projection.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/fig_patterns.pdf}
-\caption{Renderings leave fixed patterns (Finding~3). (a) Share of points per 0.1$^\circ$ elevation bin in ten NarrowWide scans from a 16-beam Velodyne: every point lies at one beam's elevation, and the bins in between are empty. (b) Share of adjacent pixel pairs with equal chroma in Pramuka's left images, by starting pixel; solid is host-rendered colour, dashed is rectified.}
-\label{fig:observations}\Description{Point elevations collapse onto beam angles; chroma agreement by pixel offset.}\end{figure}
+\includegraphics[width=\columnwidth]{figures/fig2-patterns.pdf}
+\caption{(a) In ten NarrowWide scans, points beyond 1\,m occupy 16 of 321 elevation bins ($0.1^\circ$ each). (b) Chroma agreement for horizontal pixel pairs in Pramuka left images. Even and Odd refer to the first column of each pair, counting from zero. Rectification nearly erases the gap.}\label{fig:observations}
+\Description{In NarrowWide, 16 of 321 bins contain all sampled points beyond one metre. Even and odd starting positions give 99.70 and 63.04 percent chroma agreement before rectification and 74.85 and 74.38 percent afterwards.}
+\end{figure}
 
-\subsection{What the recordings reveal}
-\finding{1}{About half of the recorded bytes are renderings}
-Table~\ref{tab:boundary} compares, for each acquisition path, what the sensor measures with what its message carries. Wherever a host driver computes the message, it expands the measurement by 1.5 to 6 times in nominal bits~\cite{ousterxyz,depthrep,malvar}; Figure~\ref{fig:first}b shows the 6-times case for one RELLIS point and what it costs a whole scan. Summing the bytes of every topic, the ten topics whose host rendering can be undone, namely point clouds, depth and confidence maps and colour images, carry \FitOriginalGB{} of the \RawTopicsGB{}\,GB the recorder received (\FitWireShare{}\%), counting their other fields and padding too; the rest are arrays the device computed, host renderings that cannot be undone (Finding~4) and \SmallWireShare{}\% of small messages such as poses. The measurements behind the rendered streams, with their stored widths and padding, occupy only \PlanesRatioIncludingDirect{} times their bytes before any compression. An archive of measurements could therefore shrink about half of a recording by more than two times before it compresses anything. But the recording holds only the rendered messages. \emph{Why not simply keep the sensor's packets and rerun the driver?}
+\finding{3}{Recorded values retain traces of the computations that produced them}
+The handheld NarrowWide sequence uses the same LiDAR message type as RELLIS. It records coordinates, intensity, ring and time, but no range, so the archive must infer ranges from coordinates to repeat the projection.
 
-\finding{2}{Recordings lack what re-rendering would need}
-We tried this on RELLIS, which also publishes its LiDAR packets. Replaying them through a current driver reproduced none of its 2,061 recorded scans bit for bit, because the release lacks the unit calibration and today's driver writes different fields, such as the ring type. Many recordings keep no packets at all. Whatever an archive wants to recover, it must recover from the recorded messages themselves. \emph{Is enough left in the messages to do so?}
+NarrowWide's LiDAR fires repeatedly at fixed elevations. From coordinates alone, we computed elevations and distances for ten scans spaced 100 scans apart. All 171,723 points beyond 1~metre (m) fell into 16 of 321 elevation bins (Figure~\ref{fig:observations}a). Distances lay near multiples of 2~millimetres (mm). These patterns suggest beam elevations and a range unit.
 
-\finding{3}{Renderings leave fixed patterns in the values}
-A driver applies the same parameters to every message, so its computation leaves the same traces in every message. Figure~\ref{fig:observations} shows two of them. A spinning LiDAR fires each beam at a fixed elevation, and its driver turns each range into coordinates with that beam's angles. In NarrowWide, all 171,723 points of ten scans fall at exactly 16 elevations, one per beam, with nothing in between (Figure~\ref{fig:observations}a), and the ranges recomputed from their coordinates all lie on a 2\,mm grid. The messages carry only coordinates, intensity, ring and time, so both patterns come from the coordinates alone. A YUV 4:2:2 camera, which sends one brightness (luma) sample per pixel and one colour (chroma) sample per pixel pair, lets its driver copy the shared chroma into both pixels. In Pramuka's colour images, every pair starting at an even pixel therefore has equal chroma, while odd-starting pairs agree far less often (Figure~\ref{fig:observations}b). Such traces reveal the kind of computation and its parameters. They do not reveal every bit: a program recovered from them may still differ from the driver in the last bit of a float, so it must be judged by whether it reproduces the recorded bytes, not by whether it is the driver. \emph{Does every stream carry a rendering that can be undone this way?}
+Pixel pairs can likewise reveal a colour conversion. In YUV~4:2:2, pixels 0 and 1 share chroma, as do 2 and 3. A pair starting at pixel 1 thus crosses a group boundary. In a separate test on unrectified Pramuka images, chroma agreed for 99.70\% of pairs starting in even columns but only 63.04\% of those starting in odd columns, as this pairing suggests (Figure~\ref{fig:observations}b). We then checked whether the gap survived rectification, which blends neighbouring pixels.
 
-\finding{4}{Not every stream has a rendering that can be undone}
-The rows of Table~\ref{tab:boundary} that are not host-rendered say no. Some paths leave nothing to undo: the device computes the values and the host copies them, as with Livox coordinates, finished camera images and compressed bitstreams. Some host steps erase what a reversal needs: McMaster CMHT's unorganized cloud hides which beam produced a point, CitrusFarm's rectification blends neighbouring pixels, and clipping maps several colours to one byte, which leaves several admissible inputs for 20.85\% of sampled OpenLORIS pixels. An archive must therefore price each stream both ways and keep the cheaper, exact representation.
+\finding{4}{The acquisition path determines which patterns survive}
+Rectification narrowed Pramuka's even--odd gap from 36.66 to 0.47 percentage points. Chroma agreement fell to 74.85\% for even columns and rose to 74.38\% for odd ones. In McMaster CMHT point clouds, missing beam positions likewise obscure the firing order.
+
+Some operations also discard information. Clipping, for example, maps several colours to the same pixel. Under the conversion we tested, 20.85\% of 73,728 sampled OpenLORIS pixels admitted multiple inputs.
+
+The archive need not resolve this ambiguity. Any measurement state and program suffice if their prediction and an exact correction reproduce the recorded bytes. Sharing the program reduces its cost per scan, but the reader must still locate it and each scan's state and correction.

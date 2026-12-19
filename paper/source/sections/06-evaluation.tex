@@ -1,159 +1,219 @@
-% [Rewritten 2026-12-10 v9] Opens with the six questions and their subsections; setup covers datasets, hardware,
-% procedure, baselines, metrics and fairness; each result subsection describes the experiment, reads its figure,
-% then explains what the result means and where the gain comes from.
 \section{Evaluation}\label{sec:eval}
-Sections~\ref{sec:overview}--\ref{sec:layout} argue that de-rendering makes an exact archive smaller and fast to read; this section tests it on real recordings through six questions:
-\begin{itemize}
-\item \emph{Q1}, how small, and is the saving de-rendering (Section~\ref{sec:removed})?
-\item \emph{Q2}, how fast to read, selectively and by replay (Section~\ref{sec:publicreads})?
-\item \emph{Q3}, does the decision hold on new sensors (Section~\ref{sec:principle})?
-\item \emph{Q4}, what does exactness cost to build (Section~\ref{sec:exactcost})?
-\item \emph{Q5}, does one program stay valid on a real drive (Section~\ref{sec:deploy})?
-\item \emph{Q6}, where are the boundaries (Section~\ref{sec:boundaries})?
-\end{itemize}
-For every gain we state its source: \emph{de-rendering}, which changes what is stored, or the \emph{storage layout}, which changes how it is stored and read.
+We measure savings in space and read time (Q1--Q2), test our predictions on new sensors and a full drive (Q3--Q4), then ask when the savings repay the cost (Q5--Q6).
 
-\subsection{Setup}\label{sec:setup}
-\emph{Recordings.} We use the ten public recordings of Section~\ref{sec:background} in full, with 57 topics (Table~\ref{tab:data}); three path-test recordings serve Q3 and our own drive serves Q5.
+\subsection{Experimental Setup}\label{sec:setup}\label{sec:coders}
+\noindent\textbf{Recordings.}\enspace The ten complete public recordings (Table~\ref{tab:data}) cover LiDAR, colour, grey-scale, depth, infrared and radar. Their 57 topics hold \RExactMessages{} messages in \StorageRawGB{}\,GB over 25.7 minutes (about 160\,GB per hour). A separate ten-minute drive on an autonomous vehicle adds 149,942 messages and 91.2\,GB (0.55\,TB per hour). We write all messages with each system and verify identities and SHA-256 digests in source order on readback (Equation~\eqref{eq:objective}). DREAM reproduced both sets bit for bit.
 
 \begin{table}[t]\centering
-\caption{Recordings and the topics DREAM de-renders, decided by its own pricing (Section~\ref{sec:setup}).}\label{tab:data}\label{tab:formats}
-\fontsize{7.6}{9}\selectfont\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
-Recording & Platform & De-rendered topics\\\midrule
-UrbanNav tunnel~\cite{urbannav} & Car & 2 LiDAR, 2 colour\\
-McMaster CMHT~\cite{cmht} & Car & None\\
-RELLIS~\cite{rellispaper} & Off-road robot & LiDAR points\\
-GEODE~\cite{geode} & Multi-platform rig & LiDAR points\\
-NarrowWide~\cite{narrow} & Multi-platform rig & LiDAR points\\
-CitrusFarm~\cite{citrusdata} & Farm robot & Depth, confidence\\
-TUM Freiburg3-far~\cite{tum} & RGB-D camera & Depth\\
-Minimal-circles~\cite{sidminimal} & RGB-D camera & None\\
-OpenLORIS office~\cite{openloris} & Service robot & None\\
-EuRoC~\cite{euroc} & Aerial vehicle & None\\\midrule
-CED, Livox, Hesai~\cite{ced,koide,hesaibound} & Path tests & Q3, Section~\ref{sec:principle}\\
-Our drive & Car & Hesai LiDAR points\\
+\caption{Ten public recordings and separate tests. GB measures serialized messages. The last column lists de-rendered topics (conf. denotes confidence). Totals use unrounded values.}\label{tab:data}\label{tab:formats}
+\fontsize{7.6}{9}\selectfont\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xrrrl@{}}\toprule
+\textbf{Recording} & \textbf{Sensors} & \textbf{s} & \textbf{Msgs} & \textbf{GB} & \textbf{De-rendered}\\\midrule
+UrbanNav~\cite{urbannav} & 3 LiDAR, stereo & 398.6 & 196,057 & 18.02 & 2 LiDAR, 2 RGB\\
+CMHT~\cite{cmht} & LiDAR, RGB, IR & 67.1 & 4,700 & 3.33 & None\\
+RELLIS~\cite{rellispaper} & Ouster, cameras & 206.2 & 96,966 & 24.90 & LiDAR\\
+GEODE~\cite{geode} & Ouster, stereo & 183.9 & 45,943 & 6.79 & LiDAR\\
+NarrowWide~\cite{narrow} & Velodyne, RGB & 403.0 & 108,745 & 2.13 & LiDAR\\
+CitrusFarm~\cite{citrusdata} & ZED~2i stereo & 28.9 & 1,152 & 4.25 & Depth, conf.\\
+Freiburg3-far~\cite{tum} & Xtion RGB-D & 16.1 & 4,104 & 1.00 & Depth\\
+Minimal-circles~\cite{sidminimal} & RealSense RGB & 63.8 & 1,915 & 5.29 & None\\
+OpenLORIS~\cite{openloris} & RealSense RGB & 27.0 & 809 & 0.99 & None\\
+EuRoC~\cite{euroc} & Grey stereo & 145.5 & 5,824 & 2.10 & None\\\midrule
+\textbf{Total} & & \textbf{1,540.1} & \textbf{466,215} & \textbf{68.81} & 10 topics\\\midrule
+\multicolumn{6}{@{}l}{\textbf{Separate tests}}\\\midrule
+\multicolumn{6}{@{}l}{Hesai~\cite{hesaipub} and Livox~\cite{koide} LiDARs: generalisation (Q3)}\\
+\multicolumn{6}{@{}l}{Bayer colour images~\cite{ced}: acquisition path}\\
+\multicolumn{6}{@{}l}{Pramuka underwater images~\cite{pramuka}: rectification (Figure~\ref{fig:observations}b)}\\
+\multicolumn{6}{@{}l}{Drive on a real autonomous vehicle: predictions, stability (Q3--Q4)}\\
 \bottomrule\end{tabularx}\end{table}
 
-\emph{Hardware.} All experiments run on one host with an Intel Core i7-13700F, 64\,GB of memory, Ubuntu~22.04 and Linux~6.8. Archives are read from a WD Blue hard disk (HDD, XFS) attached over 5\,Gbit/s USB and from a dedicated NVMe solid-state drive (WD PC SN810, 512\,GB, ext4) that holds every reader's files and was not written during the measurements. The two lie on either side of $B^*$ (Equation~\eqref{eq:read}), so they test both terms of the read model.
+\noindent\textbf{Configurations.}\enspace DREAM tries Zstd levels~3 and~19, optionally with median-edge prediction on image planes. DREAM-Max adds FF Video~1 (FFV1) and JPEG~XL. Both fit on the first two seconds $P$ of each topic, share programs, record boundaries and indexes, and use independent Zstd level~3 encoding for $\operatorname{dir}$.
 
-\emph{Procedure.} We build every archive from the same selected messages. Reads are cold: before every trial the reader's files are evicted from the page cache, and on the HDD a 192-MiB direct read elsewhere on the disk clears the drive's own cache. Each reader runs in its default configuration on the same four performance cores, DREAM with four workers and MCAP's reader on one thread. Requests are every registered W1 and W2 request, 100 W3 and 100 W4 anchors on each of the five recordings with LiDAR scans, the start of a replay of each recording, and full replays of each de-rendered topic and recording. Each runs once per reader and device, in a random order fixed with the analysis in advance; no trial is excluded, and a random tenth, run again, differs at the median by at most 13\% on the HDD and 4\% on NVMe for W3 and W4. Each de-rendered topic is also replayed from memory to measure reconstruction alone. Build costs use one core, because compute is priced per core-hour.
+Before measuring any baseline, we classify a topic as de-rendered if fitting in DREAM-Max does more than reorder bytes and beats direct coding in a strict majority of one-second groups. Ten topics in six recordings qualify. All totals include the other four recordings. EuRoC copies pixels unchanged. Clipping makes fitting costlier on the RealSense colour cameras in Minimal-circles and OpenLORIS. In CMHT, missing beams obscure firing order, leaving only a point reordering that saves 0.02\% (Section~\ref{sec:background}).
 
-\emph{Baselines.} We write MCAP files with the official library under Zstd level 3 (MCAP-Zstd3), level 19 and LZ4~\cite{mcap}, one chunk per topic and recorder-second up to 4\,MiB; this favours MCAP's one-topic reads at no cost in size (recorder order changes the files by under 0.3\%). The official reader reads them with chunk checksums on, so that both sides return verified bytes; for the sensor-time lookups of W3, W4 and W2's synchronizer, which MCAP cannot index, it borrows DREAM's catalog (76\,MB, not charged). So that no gain can come from a better codec, \emph{Best-per-topic} picks, for every topic, the smallest encoding that verifies among byte regrouping with Zstd, repaired LASzip (LAZ), Draco, fpzip, FFV1, PNG, JPEG XL, JPEG-LS, RVL, single-topic MCAP and lossless inter-frame H.264; it has no common container or reader, so it is a size baseline.
+\noindent\textbf{Baselines.}\enspace To measure recorder savings (Table~\ref{tab:comparisons}), we compare DREAM with MCAP, the default ROS~2 log format. We use its official writer with Zstd levels~3 and~19 and Lempel--Ziv~4 (LZ4). We group messages by topic and recorder second in chunks of up to 4~mebibytes (MiB) uncompressed. This lets MCAP skip unrelated topics and keeps file sizes within 0.3\% of those with recorder-order chunks.
 
-\emph{Fair comparison.} DREAM's default (Section~\ref{sec:coders}) is compared with the three MCAP files, and its max-compression option (Max), which may use the full coder menu, with Best-per-topic. Every arm pays for framing, repair data and indexes, and ratios are taken over summed bytes. The writer's own pricing splits the topics before any external codec is priced: a \emph{de-rendered topic} uses fitted records in more than half of its recorder-second groups; ten topics qualify, and the other \ComplementCount{} form the \emph{complement}.
+Could better codecs alone match DREAM? For each topic, Best-per-topic selects the smallest verified direct encoding among single-topic MCAP, byte regrouping with Zstd, Draco, LASzip~\cite{laszip} with our repairs, fpzip~\cite{fpzip} and run-length and variable-length depth coding (RVL)~\cite{rvl}. For images it also tries FFV1, Portable Network Graphics (PNG), two Joint Photographic Experts Group (JPEG) standards (JPEG~XL and JPEG-LS) and lossless H.264 even when decoding requires earlier frames. This oracle covers all DREAM-Max codecs but lacks a common reader, so we compare only size and build cost. All size ratios use summed bytes including framing, indexes, programs and repairs.
 
-\emph{Correctness first.} DREAM returned all \RExactMessages{} selected public messages in source order with matching SHA-256 digests, at write time and in every read below, and all 149,942 messages of our drive. 
+\begin{table}[t]\centering
+\caption{Size comparisons pair similar codec sets. We time reads only against MCAP and use MCAP-Zstd3 alone in Q4.}\label{tab:comparisons}
+\fontsize{7.6}{9}\selectfont\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\columnwidth}{@{}ll>{\raggedright\arraybackslash}Xl@{}}\toprule
+\textbf{Configuration} & \textbf{Baseline} & \textbf{Metric} & \textbf{Q}\\\midrule
+DREAM & MCAP-Zstd3, -Zstd19, -LZ4 & Size, reads & 1, 2, 4, 6\\
+DREAM-Max & Best-per-topic & Size & 1, 6\\
+DREAM & Best-per-topic & Build cost & 5\\
+\bottomrule\end{tabularx}\end{table}
+
+\smallskip\noindent\textbf{Matched reads.}\enspace Both readers return identical verified messages in source order. We enable chunk checksums, off by default in the official Python reader (mcap~1.3.1). Since MCAP lacks a sensor-time index, we give it access to DREAM's 76~megabyte (MB) catalog for W2 synchronisation and W3--W4 lookups but charge only DREAM for its bytes. MCAP then makes one native call per topic spanning its targets.
+
+Each device serves \QtwoAnchorsHDDCount{} requests across the five recordings with both LiDAR and cameras (Table~\ref{tab:layout}). In each, W1 reads camera, LiDAR and inertial or odometry topics separately for 5 and 30\,s. W2 synchronises LiDAR and camera while replaying all topics from a start time to the end (2,352--98,029 messages). W3 randomly samples 100 scans with their nearest images and support (3--7 messages each). W4 randomly samples 100 histories of 5 or 10 scans (6--30 messages). We also time startup, full recordings and complete topics.
+
+We fixed requests, seeds and analysis before timing. To cover more requests, we run each once per reader and device in seeded random order without exclusions or redraws. Repeating a random 10\% changes median W3 and W4 times by at most 13\% on the hard disk (HDD) and 4\% on the Non-Volatile Memory Express (NVMe) solid-state drive. We compute median and 95th-percentile MCAP/DREAM time ratios and count requests where DREAM is no slower.
+
+\smallskip\noindent\textbf{Hardware.}\enspace All trials use one Intel Core i7-13700F with 64\,GB of memory, Ubuntu~22.04 and Linux~6.8. Both readers use the same four performance cores with idle hyperthread siblings. DREAM uses four workers by default. The official MCAP reader is single-threaded. Timings therefore depend on both hardware and parallelism. We replay each de-rendered topic from memory to measure reconstruction work $W$. We measure build cost in CPU-seconds on one efficiency core because compute is billed per core.
+
+We test a Western Digital Blue HDD over a 5\,Gb/s Universal Serial Bus (USB) link and a dedicated 512\,GB PC SN810 NVMe drive with no concurrent writes. Before each trial we evict all archive and catalog pages and verify that none remain resident. To displace the HDD's own cache, we then read 192\,MiB elsewhere on disk, bypassing the page cache. A pilot fixed this amount before timing.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/fig4.pdf}
-\caption{Where DREAM saves bytes; lower is better. (a) Pooled archive size of the ten de-rendered topics and the 47-topic complement. (b) Each de-rendered topic relative to MCAP-Zstd3: DREAM's state, correction and other bytes, with Best-per-topic and Max. (c) Whole recordings: Max relative to Best-per-topic.}
-\label{fig:sizes}\Description{Bar charts of archive sizes.}\end{figure*}
+\caption{(a) Savings by baseline. Fitting saves 36\% with DREAM-Max codecs and layout fixed on ten topics. (b) Size relative to MCAP-Zstd3. Bars split DREAM into state, XOR and direct records with shared costs. Circles mark Best-per-topic and diamonds DREAM-Max. (c) DREAM-Max relative to Best-per-topic by recording. Lower is better in (b) and (c).}\label{fig:sizes}
+\Description{DREAM saves 33 percent overall and 54 percent on ten topics relative to MCAP-Zstd3. For those ten topics, enabling fitting in DREAM-Max saves 36 percent with the same layout and codec choices.}\end{figure*}
 
-\subsection{How small do de-rendered streams become?}\label{sec:removed}
-\textbf{De-rendered streams, about half of the recorded bytes, shrink to \FitFastMCAP{} times MCAP-Zstd3 end to end; with coders and layout held equal, fitting alone takes them to \FitSizeBest{} times.}
-In Figure~\ref{fig:sizes}a, dark bars hold the ten de-rendered topics and white bars the complement. Against MCAP-Zstd3, the default cuts the de-rendered part from 16.8 to 7.8\,GB, and against MCAP-Zstd19 from 14.1\,GB (\FitFastZstdNineteen{} times), a gain that also includes DREAM's coders (Section~\ref{sec:coders}). Best-per-topic may use every codec, so against it Max isolates de-rendering: it cuts the de-rendered part from 10.3 to 6.6\,GB (\FitSizeBest{} times). Inside Max, switching fitting off leaves these topics within 0.1\% of Best-per-topic, so this cut is fitting alone (Section~\ref{sec:fitting}); per topic, fitting keeps 0.39 (RELLIS) to 0.96 (CitrusFarm confidence) of the direct bytes. Nor does one recording carry the result: without RELLIS, the largest de-rendered topic, DREAM still stores the other nine at 0.52 times MCAP-Zstd3, and Max at 0.71 times Best-per-topic.
+\subsection{Storage Savings and Read Performance}\label{sec:removed}
 
-Figure~\ref{fig:sizes}b opens the dark part topic by topic, splitting each bar into state, XOR correction (hatched) and other bytes, such as envelopes, programs and framing. Every topic lies below MCAP-Zstd3 (Table~\ref{tab:sizes}): \CloudRange{} times on point clouds, \DepthRange{} on depth and \ColourRange{} on colour; against MCAP-Zstd19, all but Freiburg3's depth (1.03) lie at 0.34--0.80. Best-per-topic picks LAZ for clouds, fpzip for maps and JPEG XL for colour, and Max beats each. Equation~\eqref{eq:saving} explains the spread: expansion $X$ sets the state and fidelity $Y$ the correction. A LiDAR projection expands each range about six times, so the state planes of the clouds hold only 0.15--0.56 of their original bytes (Table~\ref{tab:sizes}). CitrusFarm's maps have no nominal expansion, but their values carry fewer information-bearing bits than their 32-bit words ($X\geq1.14$ in Figure~\ref{fig:xy}), so they keep 0.75--0.80 of MCAP-Zstd3. Fidelity sets the rest: GEODE's program gets 49\% of words exact against 82\% on RELLIS, so Max keeps 0.82 of Best-per-topic on GEODE against 0.39 on RELLIS, and UrbanNav's clouds, at 15--21\%, still keep only 0.64--0.69. Even a rough program wins because a missed word usually differs only in low-order bits, which the XOR leaves as mostly zero runs (Section~\ref{sec:corrections}): across the ten topics the uncoded XOR arrays span \DenseGB{}\,GB but code to 2.1\,GB.
+\noindent\textbf{Q1. Where do the space savings come from?}\enspace
+Across 57 topics, DREAM stores \StorageRawGB{}\,GB in \AllFast{}\,GB, saving 33\%, 22\% and 48\% over MCAP-Zstd3, MCAP-Zstd19 and MCAP-LZ4 (Figure~\ref{fig:sizes}a).
 
+Ten de-rendered topics account for most of the saving. Against MCAP-Zstd3 they save 54\% (7.76 versus 16.83\,GB), or 9.1 of 11.2\,GB saved overall. Against MCAP-Zstd19 they save \FitZstdNineteenSavedGB{} of \AllZstdNineteenSavedGB{}\,GB. On the other 47 topics DREAM uses Zstd for direct records and chunks, so its total is within 1\% of MCAP-Zstd19's.
+
+\textit{Isolating the representation.} Could better codecs alone explain the saving on those ten topics? Best-per-topic still needs 10.34\,GB, 33\% more than DREAM with Zstd alone. To isolate fitting, we built DREAM-Max twice with identical codecs, layout and access to individual scans and frames. Without fitting, it comes within 0.1\% of Best-per-topic. Enabling fitting alone cuts size by 36\% (Figure~\ref{fig:sizes}a).
+
+The gain persists across topics (Table~\ref{tab:sizes}). Savings over Best-per-topic range from 4\% on CitrusFarm confidence to 61\% on RELLIS. Even without RELLIS, the largest topic, DREAM-Max saves 29\%. Nominal expansion (Table~\ref{tab:boundary}) predicts the gains poorly. DREAM-Max saves 18\% on GEODE despite sixfold expansion and 56\% on Freiburg3 with only twofold expansion. What matters is how well the state and correction compress.
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/fig5.pdf}
-\caption{How fast the archive reads, cold, with MCAP read by its official reader. (a) Median (marker) and 95th percentile (tick; the maximum for W2 and the first message); labels give DREAM's median paired speedup over each MCAP file. (b) Full-topic replay rate of DREAM relative to each MCAP file; right of the line, DREAM is faster.}
-\label{fig:reads}\Description{Latency dumbbells and replay-rate ratios.}\end{figure*}
+\caption{Cold reads with four DREAM workers and one MCAP thread. Ratios above one favour DREAM. (a) Median of $n$ paired MCAP-Zstd3/DREAM time ratios per device. Dashes mark parity. Startup includes opening and resolution. (b) DREAM/MCAP-Zstd3 replay rates. Bold marks maxima and geometric means. Bottom rows span workloads (a) or topics (b).}\label{fig:reads}
+\Description{For all four request patterns the median speedup exceeds one against all three MCAP configurations on each device. DREAM also replays the ten topics faster, but takes longer to start full replay.}\end{figure*}
+\begin{table}[t]\centering
+\caption{Sizes in decimal MB. Both variants beat their baselines on all ten topics. Codec names the best direct method. LAZ includes repairs. Regroup uses Zstd after regrouping.}\label{tab:sizes}
+\fontsize{7.8}{9.2}\selectfont\setlength{\tabcolsep}{1.25pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{\hspace{7pt}}rrl@{}}\toprule
+&\multicolumn{2}{c}{Against MCAP-Zstd3}&\multicolumn{3}{c}{Against Best-per-topic}\\
+\cmidrule(r){2-3}\cmidrule(l){4-6}
+\textbf{Topic} & Baseline & \textbf{DREAM} & Baseline & \textbf{DREAM-Max} & Codec\\\midrule
+\ArchivePairs\bottomrule\end{tabular*}\end{table}
+
+\textit{How codecs and fitting work together.} De-rendering changes the codec's input. On ZED, JPEG~XL on YUV planes saves 29--30\% over JPEG~XL on recorded RGB pixels, even after correction. On Freiburg3, JPEG~XL on integer depth gives DREAM-Max its 56\% saving. The choice of codec can thus decide whether fitting pays. With Zstd alone DREAM stores 400 of 459 depth frames directly (Figure~\ref{fig:sizes}b) and needs 3\% more space than Zstd level~19. On ZED left and right, DREAM needs 16.6 and 3.6\,MB more than JPEG~XL.
+
+Codec choice also matters on the other 47 topics. Best-per-topic uses \ComplementBest{}\,GB against DREAM's \ComplementFast{}\,GB. JPEG~XL and H.264 on cameras explain 3.3 of the 3.5\,GB gap. DREAM-Max closes most of it, leaving H.264 an advantage at the cost of per-frame access. Across all 57 topics DREAM-Max saves 17\% over Best-per-topic.
+
+\textit{Paying for corrections.} Predictions can miss and still save space if the errors compress well. Across the ten topics, most bits match, so coding shrinks the XOR arrays from \DenseGB{} to 2.1\,GB. Yet on NarrowWide the correction costs 311.3\,MB, more than the 251.6\,MB state (Figure~\ref{fig:sizes}b). Even with 1.3\,MB of overhead, their 564.2\,MB total is less than half of MCAP-Zstd3's 1,224.2\,MB. This is why Equation~\eqref{eq:selection} prices both together.
+
+Some fits need no correction. CitrusFarm depth and confidence images have few distinct upper words. Storing their ranks, a per-image table and the exact low bits saves 20--25\% over MCAP-Zstd3.
+
+Sharing keeps program costs low. In DREAM-Max, 2,061 RELLIS scans average 481,496 bytes each (Figure~\ref{fig:architecture}b), totalling 992.4\,MB. The 3,841-byte program, index and framing add just 0.3\,MB. On the ten topics, de-rendering thus accounts for most of the saving and complements specialised codecs.
+
+\par\smallskip\noindent\phantomsection\label{sec:publicreads}\textbf{Q2. Which reads benefit, and why?}\enspace
+Across W1--W4 and both devices, median speedups range from $1.53\times$ to $2.60\times$ over MCAP-Zstd3 and exceed one against both other MCAP files (Figure~\ref{fig:reads}a). DREAM matches or beats MCAP-Zstd3 on \QtwoAnchorsPooledNoSlower{} of \QtwoAnchorsPooledCount{} requests (median $\ReadMedian{}\times$, 95th percentile $4.56\times$). Of 202 slower requests, 192 run on the HDD, including 140 UrbanNav scans or histories.
+
+\textit{Why do some reads slow down?} For each device we regress time on the number of disjoint byte ranges (extents), megabytes read and CPU time across W1--W4, without a reader indicator. The model explains 96\% of variance on the HDD and 90\% on NVMe. A megabyte costs 11 versus 2\,ms and an extent 0.30 versus 0.11\,ms, so extra seeks can offset the saving in bytes.
+
+\textit{Selective reads (W3, W4).} DREAM reads the scan and nearest image individually and fetches shared support once. MCAP decompresses whole chunks. On the HDD, DREAM cuts W3 reads from 6.0 to 1.5\,MB and time to first delivery after resolution from 71 to 23\,ms (Table~\ref{tab:stages}). Median latency falls from 219 to 114\,ms on the HDD and 22.8 to 10.0\,ms on NVMe. Median paired speedups are $\ScanSpeedDisk{}\times$ and $\ScanSpeedFlash{}\times$, rising to $\HistorySpeedDisk{}\times$ and $\HistorySpeedFlash{}\times$ for histories (W4).
 
 \begin{table}[t]\centering
-\caption{De-rendered topics before and after archiving, in decimal MB. Planes: the uncoded measurement state of fitted frames at its stored width (Freiburg3 codes 400 of 459 frames directly). Bold: smallest archive. Best codec: Best-per-topic's choice.}\label{tab:sizes}
-{\fontsize{7.2}{8.4}\selectfont\setlength{\tabcolsep}{1.7pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrl@{}}\toprule
-Topic & Original & Planes & DREAM & Max & Best & Zstd3 & Best codec\\\midrule
-\TopicSizesSlim\bottomrule\end{tabular*}}\end{table}
-
-\subsection{How fast can the archive be read?}\label{sec:publicreads}
-\textbf{Against MCAP read by its official reader, every selective pattern and every de-rendered replay is faster on both devices, because DREAM reads fewer bytes and decodes records in parallel; only starting a full replay is slower.}
-\emph{Selective reads come from the layout.} MCAP returns a message by decompressing its chunk, and every supporting message on another topic costs a chunk of its own; DREAM's per-frame records and two-clock catalog (Sections~\ref{sec:records}--\ref{sec:requests}) fetch only the requested records and their support. Over all 2,070 W1--W4 requests on the two devices, the median paired speedup over MCAP-Zstd3 is 2.15, and DREAM finished no later on 1,868. In Figure~\ref{fig:reads}a, a scan with its support (W3) is 1.68 times faster on the HDD and 2.22 on NVMe at the median, and 1.49 and 2.28 times faster than MCAP-Zstd19, the smallest MCAP file. Table~\ref{tab:stages} shows why: a W3 request reads 1.5\,MB from DREAM against 6.0\,MB from MCAP-Zstd3, so DREAM's first message arrives after 23 against 71\,ms on the HDD and 1.1 against 10.7\,ms on NVMe. W4, W1 and W2 gain 1.92/2.42, 1.81/1.89 and 1.53/2.60. As Equation~\eqref{eq:read} implies, the reader's identity does not matter once its work is known: extents, bytes and CPU time explain completion times across all four readers ($R^2$ of 0.96 on the HDD and 0.90 on NVMe). The exception confirms this: on UrbanNav's HDD the median W3 is 0.96 and W4 0.83, because its histories span more of the disk (78 extents against 26 per W4 request) and the seeks outweigh the halved bytes; on NVMe, where seeks are cheap, the same requests are 1.14 and 2.13 times faster. These requests also fetch directly coded images and poses: the gain is the layout's.
-
-\emph{Starting a replay is slower; finishing it is faster.} DREAM delivers the first message of a full replay after 1.16\,s against 0.10\,s on the HDD and 108 against 13\,ms on NVMe, on every recording, because the long-read path of Section~\ref{sec:rerender} plans the whole replay from the catalog and fills a read window in each topic file (111\,MB requested against 1.8\,MB) before its workers start. Streaming each file in order pays off later: whole recordings replay at 5.7 times recording speed on the HDD against 3.6, 4.0 and 2.9 for MCAP-Zstd3, -Zstd19 and LZ4, and at 35 against 15, 13 and 19 on NVMe.
-
-\emph{Every de-rendered topic replays faster, for a different reason on each device.} DREAM is the fastest reader for all ten topics on both devices (Table~\ref{tab:topicread}, Figure~\ref{fig:reads}b); its geometric-mean rate is 2.51 times MCAP-Zstd3's on the HDD and 2.43 on NVMe. On the HDD, the transfer term of Equation~\eqref{eq:read} dominates: DREAM reads 0.46 of MCAP-Zstd3's bytes in geometric mean (0.27 on RELLIS, 0.71--0.78 on CitrusFarm's maps), and gains most where de-rendering saves most, 3.8 times on RELLIS. On NVMe, the reconstruction term dominates: DREAM's cold replays reach 0.93--1.00 of its rate from memory. DREAM spends more CPU per recorded second than MCAP-Zstd3 on nine topics (1.25--3.25 times; 0.040 against 0.019 pooled), but its independent records let four workers decode without coordination (Section~\ref{sec:coders}), while the official reader decodes on one thread; on Freiburg3's depth lookup DREAM also needs less CPU (0.70 times). The slowest de-rendered topic still replays at 3.2 times recording speed on the HDD and 39 times on NVMe.
-
-\begin{table}[t]
-\caption{Where a read spends its time: median ms from resolution to the first message and from it to the last, MB read from the device and extents per request. MCAP-Zstd19 and LZ4 share MCAP-Zstd3's extents and differ only in bytes.}
-\label{tab:stages}\centering\fontsize{6.9}{8.2}\selectfont\setlength{\tabcolsep}{1.6pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
-\toprule
-& & \multicolumn{4}{c}{DREAM} & \multicolumn{4}{c}{MCAP-Zstd3}\\
+\caption{Cold reads. First measures time from resolution to first delivery and Rest from first to last (ms). MB and Extents give the volume and number of disjoint ranges read. Medians are separate. Bold marks lower times and byte counts.}\label{tab:stages}
+\fontsize{7.2}{8.6}\selectfont\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule
+& & \multicolumn{4}{c}{\textbf{DREAM}} & \multicolumn{4}{c}{\textbf{MCAP-Zstd3}}\\
 \cmidrule(lr){3-6}\cmidrule(l){7-10}
-& & First & Tail & MB & Ext. & First & Tail & MB & Ext.\\
-\midrule
-HDD & W1 & 156 & 82 & 18.9 & 71 & 95 & 401 & 35.8 & 21\\
-& W2 & 1,016 & 11,417 & 792 & 2,092 & 153 & 18,910 & 1,190 & 1,979\\
-& W3 & 23 & 33 & 1.5 & 25 & 71 & 85 & 6.0 & 17\\
-& W4 & 24 & 51 & 3.1 & 26 & 69 & 111 & 7.3 & 22\\
-& First & 1,138 & -- & 56.8 & 135 & 88 & -- & 2.5 & 4\\
-\midrule
-NVMe & W1 & 21 & 29 & 18.8 & 71 & 18 & 72 & 29.4 & 21\\
-& W2 & 321 & 1,531 & 792 & 2,092 & 29 & 4,393 & 1,190 & 1,979\\
-& W3 & 1.1 & 6.8 & 1.6 & 25 & 10.7 & 14.0 & 5.0 & 17\\
-& W4 & 1.2 & 8.1 & 3.0 & 26 & 10.7 & 22.4 & 6.5 & 22\\
-& First & 105 & -- & 95.0 & 135 & 12.5 & -- & 2.0 & 4\\
-\bottomrule
-\end{tabular*}
-\end{table}
+Device & Test & First & Rest & MB & Extents & First & Rest & MB & Extents\\\midrule
+\ReadStages\bottomrule\end{tabular*}\end{table}
 
-\begin{table}[t]
-\caption{Cold replay of each de-rendered topic, in recorded seconds per wall second (1 is real time). Bytes: DREAM's physical reads on the HDD relative to MCAP-Zstd3. $W$: CPU seconds per recorded second from memory, DREAM relative to MCAP-Zstd3. Bold: fastest per device.}
-\label{tab:topicread}\centering\fontsize{6.9}{8.2}\selectfont\setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
-\toprule
-& & & \multicolumn{4}{c}{HDD} & \multicolumn{4}{c}{NVMe}\\
-\cmidrule(lr){4-7}\cmidrule(l){8-11}
-Topic & Bytes & $W$ & DREAM & Zstd3 & Zstd19 & LZ4 & DREAM & Zstd3 & Zstd19 & LZ4\\
-\midrule
-\TopicReadsFinal
-\bottomrule
-\end{tabular*}
-\end{table}
+Storing each topic separately lets W1 skip unrelated data but can force W4 to seek across files, a cost omitted from Equation~\eqref{eq:read}. On UrbanNav, DREAM reads half as many bytes but visits 78 extents against 26. On the HDD it matches or beats MCAP on just 20 of 100 histories (median $0.83\times$), yet the same requests gain $2.13\times$ on NVMe. UrbanNav also accounts for 21 of DREAM's 25 slowest HDD reads for W3. Across all 500 W3 requests, 95th-percentile latency rises from 1.31 to 1.41\,s on the HDD but falls from 418 to 385\,ms on NVMe.
 
-\subsection{Does it carry over to new sensors?}\label{sec:principle}
-\textbf{DREAM's decision follows the kind of computation, not the device: outcomes registered from the acquisition path held on two new sensors, and the expansion cue agrees with the writer on \CueAgreements{} of \DecidableTopics{} decidable topics.}
-Before opening two path-test recordings, we registered the expected outcome: the fitted projection for a LiDAR whose host projects the ranges (Hesai Pandar64), direct coding for one that computes its points inside the device (Livox Avia). Both held: the projection costs 246.8 against 370.4\,MB for direct coding, and the Livox stayed direct. On our drive (Section~\ref{sec:deploy}) we registered the projection for the LiDAR, delivered values for the two cameras and small-message chunks for GNSS, IMU, steering and camera info; all eight held, though the cameras kept their values split into Y, U and V planes rather than coded directly as we had expected.
+\textit{Windows and replay (W1, W2).} For longer reads, DREAM trades startup time for throughput by merging adjacent reads and assigning them to workers. On the HDD this delays first delivery after resolution from 95 to 156\,ms for W1 but cuts the rest from 401 to 82\,ms. W1 gains $1.81\times$ on the HDD and $1.89\times$ on NVMe. W2 shows the same trade-off on the HDD. First delivery takes 1,016 instead of 153\,ms, but the rest falls from 18,910 to 11,417\,ms.
 
-
-
-Figure~\ref{fig:xy} places each of the ten fitted wins at its expansion $X$ and fidelity $Y$ (Equation~\eqref{eq:xy}). Every public win lies right of $X=1$, while fidelity ranges from 0.15 to 1. A missed word often differs only in low-order bits, which the correction stores cheaply, so even a rough program on an expanding rendering beats direct coding. A topic allows a decisive test only when both representations were priced on the complete topic; \DecidableTopics{} of 60 registered sensor-array topics qualify, from the ten recordings, Pramuka, the path tests and seven others. On \CueAgreements{} of the \DecidableTopics{} the cue agrees with the writer's choice; the two disagreements, the Hesai projection ($X$ of 0.86--1, at 0.67 times direct coding) and a point reordering that saves 0.02\% on CMHT, win without nominal expansion, so the cue is not a condition, which is why the writer prices both sides (Section~\ref{sec:selection}).
-
-
-
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/fig7.pdf}
-\caption{Expansion and fidelity of the ten fitted wins. $X$ counts information-bearing bits (segment: bounded $X$; arrow: lower bound). Every win lies right of $X=1$; fidelity sets the correction size, not whether fitting wins.}
-\label{fig:xy}\Description{Scatter plot of expansion against word fidelity for fitted wins.}\end{figure}
-
-\subsection{What does it cost to build?}\label{sec:exactcost}
-\textbf{Once programs and coders are chosen, exactness costs build CPU that is repaid within \MainPayback{} months on S3 Standard; choosing them costs more.}
-We built the same ten-second interval of each de-rendered topic on one efficiency core with DREAM, with verified Best-per-topic and with MCAP-Zstd3. Extracting state and corrections costs \BuildExtractShort{} CPU-seconds per recorded second, the same order as encoding MCAP-Zstd3 (0.11), and the median complete build costs \BuildTotalMed{} against \BuildBestMed{} for verified Best-per-topic. DREAM is cheaper than verified Best on every topic except UrbanNav's main cloud, where byte regrouping builds faster. These costs, like Figure~\ref{fig:cost}, assume the programs and coder choices are known, as when a writer reuses a recorded recipe for later recordings of the same sensors. Choosing them is the expensive step (Section~\ref{sec:selection}): our research build, which prices every coder of Max on every recorder-second, spent \BuildSearchRoundedCPU{} CPU-seconds (\$\BuildSearchUSD) on the ten recordings, \BuildSearchPerSecond{} per recorded second.
+To plan a full replay across files, DREAM reads 56.8\,MB in 135 extents on the HDD (Table~\ref{tab:stages}). Including opening and resolution, startup takes 1,159\,ms against MCAP-Zstd3's 97\,ms. This one-time cost lets workers overlap reconstruction with reads. Over complete recordings DREAM reaches $5.7\times$ real time on the HDD and $35.3\times$ on NVMe, against $3.0$--$4.0\times$ and $13.1$--$18.7\times$ for the three MCAP files.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/fig6.pdf}
-\caption{Is exactness worth its build cost? (a) Build CPU per topic on one core: DREAM includes fitting one program on the first frame and verification, Best includes verification, MCAP-Zstd3 times encoding alone. (b) Months until the saved storage repays DREAM's extra build CPU against MCAP-Zstd3.}
-\label{fig:cost}\Description{Build cost dot plot and payback months by storage tier.}\end{figure}
-An archive that is not read repays $\Delta C$ extra build CPU-hours after $M=\Delta C\,p_c/(\Delta S\,p_s)$ months, where $\Delta S$ is the GiB saved, $p_c$ the price per core-hour and $p_s$ the price per GiB-month; reads that fetch fewer bytes shorten $M$. With \$0.085 per physical core-hour (an on-demand c5.large), the December 3, 2026 S3 prices and a published 480-TB server bill with three replicas~\cite{ec2rates,s3price,podprice}, DREAM repays its build within \MainPayback{} months on S3 Standard and within six months on every S3 tier we priced, but needs 12.6 months on owned hard disks (Figure~\ref{fig:cost}b): the cheaper the tier, the less each saved byte is worth. Charging the whole search to these short recordings delays payback on S3 Standard to \BuildFullPayback{} months; spread over ten recordings that reuse its choices, to \BuildSharedPayback.
+\caption{Cold replay as a fraction of the four-worker CPU ceiling $4/W$, with $W$ measured in memory per recorded second. NVMe reaches \FractionFlash{} of this rate, the HDD only \FractionDisk{} (Equation~\eqref{eq:read}).}\label{fig:replaymodel}
+\Description{Full-topic replay reaches 5 to 54 percent of the CPU estimate on the HDD and 89 to 98 percent on NVMe.}\end{figure}
 
-\subsection{Does it stay stable on a real vehicle?}\label{sec:deploy}
-\textbf{Over a ten-minute drive of our own vehicle, one program fits every LiDAR scan without drift: the writer never refits, and the stored size per scan stays flat.}
-Public recordings are too short to show whether a program fitted at the start of a drive stays valid to its end, so we recorded a 600\,s drive on our own vehicle: a Hesai LiDAR whose host projects the points, two Basler cameras, satellite positioning (GNSS), an inertial unit (IMU) and steering reports, 91.2\,GB in 149,942 messages. We registered every topic's expected representation beforehand (Section~\ref{sec:principle}).
+\textit{Sustained replay.} DREAM beats all three MCAP files on all ten topics (Figure~\ref{fig:reads}b). Similar geometric mean speedups over MCAP-Zstd3 ($\TopicMeanDisk{}\times$ on the HDD and $\TopicMeanFlash{}\times$ on NVMe) conceal different bottlenecks. The HDD reaches just \FractionDisk{} of the CPU ceiling $4/W$ (Figure~\ref{fig:replaymodel}), so bytes read matter most. On RELLIS, DREAM reads 27\% as many bytes as MCAP-Zstd3 and gains $3.8\times$, against 71\% and $1.13\times$ on CitrusFarm depth.
 
-One projection program, fitted once, covers all 6,001 Hesai scans (Figure~\ref{fig:deploy}). In projection mode the writer may refit at any second (Section~\ref{sec:bound}); it never did. A median scan of 5.99\,MB takes 1.50\,MB compressed alone with Zstd3 and 0.49\,MB in DREAM, 0.21\,MB of it correction, and the DREAM curve stays flat from the first to the last minute; drift would make it rise. DREAM stores the whole drive in 0.63 times the bytes of MCAP-Zstd3, with the de-rendered LiDAR points at 0.34 times.
+On NVMe, DREAM reaches \FractionFlash{} of $4/W$, so reconstruction limits the replay rate. On RELLIS, DREAM achieves $39.3\times$ real time against a ceiling of $40.1\times$. This rate depends on concurrent reconstruction. With one worker, Equation~\eqref{eq:read} predicts a ceiling of only $10.0\times$, below the single-threaded MCAP reader's measured $12.7\times$.
+
+\subsection{Generalisation and Stability}\label{sec:principle}\label{sec:generalization}
+The public recordings guided our design. We therefore test our predictions on new sensors and the stability of a fit over a full drive.
+
+\noindent\textbf{Q3. Can we predict the choice for a new sensor?}\enspace
+We registered predictions from acquisition paths before inspecting the data (Table~\ref{tab:expect}). Hesai leaves projection to the host, whereas Livox supplies coordinates. We therefore expected only Hesai to benefit from projection.
+
+Both predictions held. Fitting new projection parameters reduced storage for 300 Hesai scans in 30\,s (30 groups) from 370.4 to 246.8\,MB, saving 33\%. On Livox, fitting never beat direct coding (157 scans in 16\,s, 16 groups).
+
+All eight predictions held on the drive. Five concerned chunking small topics. On the other three, DREAM fitted a LiDAR projection and retained both cameras' YUV values. It also reordered the camera bytes into planes, which we had not predicted. Reordering alone does not count as de-rendering.
+
+\begin{table}[t]\centering
+\caption{Predictions registered before inspecting the data. The writer retained both cameras' values but also reordered their bytes into planes.}\label{tab:expect}\label{tab:deploy}
+\fontsize{7.9}{9.3}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.36\columnwidth}>{\raggedright\arraybackslash}p{.22\columnwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Topic} & \textbf{Predicted} & \textbf{DREAM selected}\\\midrule
+\multicolumn{3}{@{}l}{\emph{New LiDARs}}\\
+Hesai Pandar64 (300 scans) & Fit projection & Fitted projection\\
+Livox Avia (157 scans) & Encode directly & Direct records\\\midrule
+\multicolumn{3}{@{}l}{\emph{Real drive, 600\,s}}\\
+Hesai LiDAR (6,001 scans) & Fit projection & Fitted projection\\
+Two Basler cameras & Keep values & Values kept, reordered into planes\\
+Five small topics: position, inertial, steering, camera metadata & Chunk by topic & Per-topic chunks\\
+\bottomrule\end{tabularx}\end{table}
+
+\textit{Can expansion alone predict these choices?} The nominal widths in Table~\ref{tab:boundary} count unused bits and omit the program. Effective expansion $X_{\rm eff}$ instead divides information-bearing output bits by the bits for state and program parameters. We registered the hypothesis that fitting pays only if $X_{\rm eff}>1$ and the correction costs less than the state saves.
+
+Figure~\ref{fig:xy} plots the fraction $Y$ of words, samples or pixels predicted exactly against $X_{\rm eff}$. All ten de-rendered topics expand, yet correction costs vary. RELLIS matches 82\% of coordinate words versus 49\% for GEODE, whose XOR share is larger (Figure~\ref{fig:sizes}b). UrbanNav and NarrowWide LiDARs save over 40\% against MCAP-Zstd3 despite matching only 15--21\% of words. Even a mismatch compresses well if XOR leaves the high bits zero.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig7.pdf}
+\caption{Effective expansion $X_{\rm eff}$ and exact match fraction $Y$ on ten de-rendered topics. Segments show intervals and arrows lower bounds. The lower rows include all 31 topics priced both ways.}\label{fig:xy}
+\Description{The ten plotted topics have expansion above one. Of 31 topics priced both ways, fitting won on 14. Of the 13 winners with a resolved expansion, 11 have expansion above one. The exceptions are Hesai and a CMHT reordering. Seven topics with expansion above one still chose direct coding.}\end{figure}
+
+The plot omits losses, so we compared whole-topic costs on all \PricedTopics{} topics priced both ways, including reorderings. Fitting won on \FittedWins{}. Of the \ResolvedWins{} winners with known expansion, \ExpansionWins{} had $X_{\rm eff}>1$. One exception, CMHT, saved just 0.02\% by reordering. Yet Hesai saved 33\% despite $0.86\leq X_{\rm eff}\leq1$. Expansion was common but not strictly necessary. Counting bits ignores compressibility, so it missed the gain that the acquisition path predicted.
+
+Nor does expansion ensure savings. Direct coding won on \ExpansionLosses{} topics with $X_{\rm eff}>1$. Four were ties within 0.1\% with expansion within 2\% of unity. The other three had costly corrections. Rectification blends pixels on two CitrusFarm colour streams. On UrbanNav's left LiDAR the programs match only 1\% of words.
+
+The acquisition path predicts where fitting should pay. The writer fits new parameters and compares encoded sizes. Falling back to direct records costs search time and possibly one stored program (3,841 bytes on RELLIS). Equation~\eqref{eq:bound} caps group record bytes at the cost of independent encoding. We tested two new LiDARs and one vehicle. New depth and colour sensors remain untested.
+
+\par\smallskip\noindent\phantomsection\label{sec:deploy}\textbf{Q4. Does the initial fit hold throughout a drive?}\enspace
+Temperature, vibration or recalibration can degrade a projection without affecting replay accuracy. To see whether corrections grew as DREAM reused the projection, we tracked record and correction sizes over ten minutes.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/fig8.pdf}
-\caption{One program over a ten-minute drive. (a) Bytes per LiDAR scan in the recording, compressed alone with Zstd3 and stored by DREAM. (b) Share of fitted records per second; the program never changes and no refit occurs.}\label{fig:deploy}
-\Description{Time series over the real-vehicle drive.}\end{figure}
+\caption{One program served 6,001 Hesai scans. (a) Bytes per scan (log scale) with Zstd level~3 per scan. (b) Per-second corrections peaked at 4.9\% of original bytes, below the 6.5\% threshold.}\label{fig:deploy}
+\Description{A single program covers 6,001 scans. DREAM records stay near half a megabyte with no sustained increase, and the per-second correction share stays between 2.2 and 4.9 percent, below the 6.5 percent refit threshold.}\end{figure}
 
-\subsection{Boundaries}\label{sec:boundaries}\label{sec:generalization}\label{sec:whole}
-\textbf{The boundaries follow from the design: streams with nothing to undo tie with direct coding, fast storage exposes the CPU traded for I/O, and a recording saves in proportion to what was rendered.}
-\emph{Nothing to undo.} The complement carries no rendering a family can undo, so the writer keeps direct encodings within the bound of Equation~\eqref{eq:bound}: Max stores \ComplementSize{} against \ComplementBest{}\,GB for Best-per-topic, and the default \ComplementFast{} against \ComplementMCAP{}\,GB for MCAP-Zstd3 but \ComplementZstdNineteen\,GB for MCAP-Zstd19 (\ComplementFastZstdNineteen{} times): its saving here comes from coding level, not from its layout.
+One projection fitted on the first two seconds served all 6,001 scans. Figure~\ref{fig:deploy}a shows how little the encoded size varies. The median falls from 5,990,600 bytes as recorded to 1,496,783 with per-scan Zstd level~3 and 492,141 with DREAM.
 
-\emph{The CPU--I/O trade-off.} DREAM spends 1.25--3.25 times MCAP-Zstd3's CPU per recorded second on nine de-rendered topics; on NVMe it stays ahead only because independent records decode on four workers, already at 0.93--1.00 of its rate from memory, so a faster device would not help. Starting a replay costs a read window per topic file, which a short replay may not repay.
+The writer checks for drift per angular sector (Section~\ref{sec:bound}). Figure~\ref{fig:deploy}b aggregates sectors by second. Corrections took 3.2\% of original bytes on $P$ and 2.2--4.9\% thereafter. Medians in the first and last minutes were similar (3.5\% and 3.4\%). Twice the unrounded initial ratio gives the 6.5\% threshold, about a quarter of per-scan Zstd's 25\%. This leaves room for early warning, though state and overhead also count towards break-even. No refit occurred, so recovery from drift remains untested.
 
-\emph{Whole recordings.} A recording saves in proportion to its rendered share. Across the ten recordings, the default stores \AllFast{} against \AllMCAP{}\,GB for MCAP-Zstd3 (\AllFastMCAP{} times, smaller on all ten), \AllZstdNineteen\,GB for MCAP-Zstd19 (\AllFastZstdNineteen{} times, though up to 7\% larger on three recordings with little rendered data) and \AllLzFour\,GB for MCAP-LZ4 (\AllFastLzFour{} times), and Max \AllSize{} against \AllBest{}\,GB for Best-per-topic (\AllSizeBest{} times, smaller on seven and within 0.3\% on the rest). Figure~\ref{fig:sizes}c shows this per recording: the six recordings with de-rendered topics shrink to 0.71--0.94 times Best-per-topic, and the four without stay between 0.97 and 1.002: where nothing is rendered, DREAM still pays for per-frame entry points and its catalog. The de-rendered topics hold half of the MCAP-Zstd3 bytes but provide 9.1 of the 11.2\,GB saved, and against MCAP-Zstd19 6.3 of the 6.5\,GB.
+Over the drive DREAM uses 34\% of MCAP-Zstd3's LiDAR bytes but 63\% for the full recording (\DeployFastGB{} versus \DeployMCAPGB{}\,GB). The two cameras account for 61\% of the original bytes and neither is de-rendered. Q6 quantifies how this mix affects the saving.
+
+\subsection{Practical Limits of DREAM}\label{sec:boundaries}\label{sec:exactcost}
+
+\noindent\textbf{Q5. How costly is the writer's search?}\enspace Q3 and Q4 suggest reusing choices across drives. We separate the search cost from the work that each recording still requires.
+
+\textit{With choices fixed,} we time the first ten seconds of each de-rendered topic, including first-frame fitting, state and correction extraction, coding, assembly and verification (Figure~\ref{fig:cost}a). DREAM costs less than Best-per-topic on nine topics, with medians of \BuildTotalMed{} and \BuildBestMed{} CPU-seconds per recorded second. In the same units, fitting a known program costs about 0.005 and extraction costs \BuildExtractShort{}, about twice MCAP-Zstd3's encoding cost of \BuildMCAPPerSecond{}.
+
+Codecs explain the largest costs. On Freiburg3, Zstd level~19 on direct frames takes 9.3 of DREAM's 9.4 CPU-seconds per recorded second, against 12.4 for Best-per-topic. On ZED, JPEG~XL costs Best-per-topic 5.6 against DREAM's 0.75--1.03. Only UrbanNav's main LiDAR favours the direct alternative, byte regrouping (0.072 versus 0.254).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig9.pdf}
+\caption{Build cost. (a) Bars compare verified DREAM and Best-per-topic builds with choices fixed (CPU time ratio, log scale). MCAP-Zstd3 times only encoding. (b) Sharing one search across $r$ recordings cuts modelled break-even retention from 13.2 months at $r=1$ to 2.2 at $r=10$.}\label{fig:cost}
+\Description{The estimated retention threshold falls from 13.2 months for one recording to 2.2 months when ten comparable recordings share a search. The dashed reference is one month with known choices.}\end{figure}
+
+\textit{Finding the choices.} We searched all ten recordings separately. Trying every DREAM-Max codec for each recorder second took \BuildSearchCPU{} CPU-seconds, or \BuildSearchPerSecond{} per recorded second, far more than extraction. If later recordings from the same sensors reuse these choices, they incur only the per-record cost.
+
+\textit{When does storage repay the build?} Relative to MCAP-Zstd3, let $\Delta C(r)$ be extra CPU-hours per recording, including $1/r$ of a search shared across $r$ comparable recordings, and $\Delta S$ the gibibytes (GiB) saved. At prices $p_c$ per core-hour and $p_s$ per GiB-month, break-even retention is
+\[M(r)=p_c\,\Delta C(r)/(p_s\,\Delta S)\ \text{months.}\]
+At \$0.085 per physical core-hour and \$0.023 per GiB-month with no reads, $M(r)\approx 1.0+12.2/r$ months (Figure~\ref{fig:cost}b). With known choices, the build pays for itself in one month.
+
+The search adds $12.2/r$ months. Sharing it cuts total payback from \BuildFullPayback{} months for one recording to \BuildSharedPayback{} for ten.
+
+With known choices, cheaper storage extends payback to 1.8 and 5.8 months at \$0.0125 and \$0.004 per GiB-month, respectively, and 12.6 months on owned disks with three replicas. Under these assumptions DREAM suits recordings kept for months or longer.
+
+\par\smallskip\begin{samepage}\noindent\phantomsection\label{sec:whole}\textbf{Q6. What limits the gains?}\enspace
+\textit{Topic mix.} Let $S_c$ count bytes per disjoint topic class $c$, charging shared costs once. Each class contributes in proportion to its share of baseline bytes,
+\begin{equation}
+ \frac{S^{\rm DREAM}}{S^{\rm base}} =
+ \sum_c w_c\,\frac{S_c^{\rm DREAM}}{S_c^{\rm base}},\qquad
+ w_c = \frac{S_c^{\rm base}}{\sum_j S_j^{\rm base}} .
+ \label{eq:mix}
+\end{equation}\end{samepage}
+This explains the gap in Q4. Cameras hold 80\% of MCAP-Zstd3's bytes. DREAM uses 70\% of its camera bytes and 34\% of its LiDAR bytes, giving $0.80\times0.70+0.20\times0.34\approx 0.63$ overall.
+
+The ten de-rendered topics hold 56\% of the original public data but half of MCAP-Zstd3's bytes. Their 54\% saving thus accounts for 27 of the 33 percentage points saved. Fleet operators can apply Equation~\eqref{eq:mix} using byte shares and acquisition paths (Table~\ref{tab:boundary}).
+
+Figure~\ref{fig:sizes}c shows the effect of topic mix. DREAM-Max saves 6--29\% over Best-per-topic on the six recordings with de-rendered topics. Elsewhere it saves 3\% on Minimal-circles and costs 0.07\%, 0.10\% and 0.22\% more on OpenLORIS, EuRoC and CMHT.
+
+Independent access can cost space. DREAM uses up to 7\% more than MCAP-Zstd19 on OpenLORIS, Freiburg3 and Minimal-circles. MCAP codes frames jointly, whereas Equation~\eqref{eq:bound} compares with independent coding.
+
+\textit{Available cores.} Faster storage reduces $S_q/B$ but leaves $W/k$ unchanged (Equation~\eqref{eq:read}). DREAM needs more CPU than MCAP-Zstd3 on nine of ten topics (0.040 versus 0.019 CPU-seconds per recorded second overall), so it relies on spare cores on NVMe. On ZED right, four workers reach $81.3\times$ real time versus $59.5\times$ despite using $3.25\times$ as much CPU time. When transfer dominates, fewer cores suffice.

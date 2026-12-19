@@ -1,0 +1,43 @@
+\documentclass[border=0.55pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[tt=false,type1=true]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{graphicx,xcolor}
+\DeclareMathSizes{7.6}{7.6}{7.2}{7.2}
+\DeclareMathSizes{8.5}{8.5}{7.2}{7.2}
+\begin{document}
+% Figure 1(a). Native LaTeX picture, included at column width.
+\begingroup
+\setlength{\unitlength}{1pt}%
+\fontsize{8.2}{9.4}\selectfont
+\resizebox{241pt}{!}{%
+\begin{picture}(241,98)(0,0)
+  \thinlines
+  % Physical feedback loop.
+  \put(206,74){\line(0,1){13}}
+  \put(16,87){\line(1,0){190}}
+  \put(16,87){\vector(0,-1){15}}
+  \put(111,93){\makebox(0,0){\fontsize{7.5}{8.5}\selectfont Control commands}}
+  \put(0.3,50){\framebox(31.4,22){\shortstack{Physical\\world}}}
+  \put(31.7,61){\vector(1,0){9.3}}
+  \put(41,50){\framebox(32,22){Sensors}}
+  \put(73,61){\vector(1,0){33}}
+  \put(89.5,67){\makebox(0,0){\fontsize{7.5}{8.5}\selectfont Samples}}
+  \put(106,50){\framebox(33,22){Drivers}}
+  % Both consumers see the same driver output.
+  \put(172,48){\framebox(68,26){\shortstack{\textbf{Driving software}\\[-2pt]Uses messages\\[-2pt]within milliseconds}}}
+  \put(172,1){\framebox(68,26){\shortstack{\textbf{Archive}\\[-2pt]Keeps messages\\[-2pt]for years}}}
+  \put(99,3){\framebox(47,22){Recorder}}
+  \thicklines
+  \put(139,61){\vector(1,0){33}}
+  \put(155.5,67){\makebox(0,0){\fontsize{7.5}{8.5}\selectfont Messages}}
+  \put(122.5,50){\vector(0,-1){25}}
+  \put(146,14){\vector(1,0){26}}
+  \thinlines
+  \put(117,37.5){\makebox(0,0)[r]{\fontsize{7.5}{8.5}\selectfont Same messages}}
+  \put(206,37.5){\vector(0,1){10.5}}
+  \put(206,37.5){\vector(0,-1){10.5}}
+  \put(201,37.5){\makebox(0,0)[r]{\textbf{Mismatch}}}
+\end{picture}}%
+\endgroup
+\end{document}

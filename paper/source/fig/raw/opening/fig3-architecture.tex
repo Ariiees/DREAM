@@ -1,0 +1,148 @@
+\documentclass[border=0.55pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[tt=false,type1=true]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{graphicx,xcolor}
+\DeclareMathSizes{7.6}{7.6}{7.2}{7.2}
+\DeclareMathSizes{8.5}{8.5}{7.2}{7.2}
+\usepackage{tikz}
+\begin{document}
+% Figure 3. Edit this source in place. All coordinates and type sizes are in pt.
+% The two grayscale samples are the original embedded rasters from the original system figure.
+% In the example the record sizes are means for the wider codec set (Section 6.1).
+% Only the point slot in panel (a) is drawn to scale. Each byte occupies 10.5 pt.
+\begingroup
+\definecolor{drinkblue}{RGB}{44,81,99}%
+\colorlet{drwash}{drinkblue!14}%
+\colorlet{drgray}{black!22}%
+\newcommand{\drlabel}[3]{\node[anchor=west] at (#1,#2) {#3};}%
+\newcommand{\drtitle}[3]{\node[anchor=west,font=\fontsize{8.9}{9.4}\selectfont\bfseries] at (#1,#2) {#3};}%
+\newcommand{\drbox}[6]{%
+  \draw[fill=#5] (#1,#2) rectangle (#3,#4);
+  \node at ({(#1+#3)/2},{(#2+#4)/2}) {#6};}%
+\newcommand{\drfield}[4]{%
+  \drbox{10.5*#1}{24}{10.5*#2}{37}{#3}{#4}}%
+\newcommand{\drsmall}{\fontsize{7.15}{8.1}\selectfont}%
+\resizebox{504pt}{!}{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line width=.38pt,>=stealth,
+    every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\fontsize{7.8}{8.6}\selectfont},
+    flow/.style={->,line width=.55pt},ref/.style={->,draw=drinkblue,line width=.65pt},
+    division/.style={line width=.44pt,black!60}]
+% (a) The complete serialized scan is 215 bytes plus 64 x 2048 point slots.
+\drtitle{0}{5}{(a) Recorded messages}
+\node[anchor=east] at (504,5) {Point clouds\enspace$\vert$\enspace Colour images\enspace$\vert$\enspace Depth maps\enspace$\vert$\enspace Poses and inertial readings};
+\drlabel{0}{16.5}{\textbf{RELLIS example}\quad One 48-byte point}
+\node[anchor=east] at (504,16.5) {$64\times2{,}048$ points per scan};
+\node at (239,16.5) {\drsmall Reflectivity};
+\draw[thin] (258,16.5) -- (262.5,16.5) -- (262.5,24);
+\node at (296,16.5) {\drsmall Ring};
+\draw[thin] (287,16.5) -- (278.25,16.5) -- (278.25,30.5);
+\drfield{0}{4}{drwash}{$x$ (32 bits)}
+\drfield{4}{8}{drwash}{$y$ (32 bits)}
+\drfield{8}{12}{drwash}{$z$ (32 bits)}
+\drfield{12}{16}{drgray}{}
+\drfield{16}{20}{white}{Intensity}
+\drfield{20}{24}{white}{Time}
+\drfield{24}{26}{white}{}
+\drfield{26}{27}{white}{}
+\drfield{27}{28}{drgray}{}
+\drfield{28}{30}{white}{\drsmall Noise}
+\drfield{30}{32}{drgray}{}
+\drfield{32}{36}{drwash}{\drsmall 32-bit range}
+\drfield{36}{48}{drgray}{Padding (12 bytes)}
+\draw[drinkblue,line width=.76pt] (0,24) -- (126,24) (336,24) -- (378,24);
+\foreach \z in {262.5,278.25}{
+  \draw[thin] (\z,23.5) -- (\z,30.5);
+  \fill (\z,30.5) circle[radius=.93pt];}
+\draw[division] (0,42) -- (504,42);
+% (b) Fitting and direct encoding are alternatives with the same verification step.
+\drtitle{0}{50}{(b) Writer}
+\node[anchor=east] at (504,50) {One serialized scan\quad $64\times2{,}048\times48+215=6{,}291{,}671$ bytes};
+\drlabel{0}{72}{Scan or frame}
+\draw (48,72) -- (54,72);
+\fill (54,72) circle[radius=.9pt];
+\draw[flow] (54,72) -- (54,63) -- (64,63);
+\draw[flow] (54,72) -- (54,81) -- (64,81);
+\drbox{64}{56.5}{123}{69.5}{drwash}{Fit on sample}
+\draw[flow] (123,63) -- (136,63);
+\drbox{136}{56.5}{195}{69.5}{drwash}{Derive state}
+\draw[flow] (195,63) -- (208,63);
+\drbox{208}{56.5}{281}{69.5}{drwash}{Compute correction}
+\drbox{64}{74.5}{281}{87.5}{white}{Encode the complete message directly}
+\draw (281,63) -- (289,63) -- (289,81) -- (281,81);
+\fill (289,72) circle[radius=.9pt];
+\draw[flow] (289,72) -- (298,72);
+\drbox{298}{60}{398}{84}{black!4}{\textbf{Compare sizes}\\Per record, then per group}
+\draw[flow] (398,72) -- (411,72);
+\drbox{411}{60}{504}{84}{black!4}{\textbf{Reconstruct and verify}\\Store selected record}
+% Separate the shared program from the per-scan byte accounting.
+\drlabel{0}{96}{\textbf{Shared across 2,061 scans}}
+\drlabel{119}{96}{\textbf{Example fitted record}}
+\node[anchor=east] at (504,96) {Mean size\quad \textbf{481,496 bytes} per scan (7.65\% of the original)};
+\draw[fill=black!4] (0,102) rectangle (109,132);
+\drlabel{5}{108}{\textbf{Projection program $\theta$}}
+\drlabel{5}{117}{64 beams, 1\,mm range unit}
+\drlabel{5}{126}{3,841 bytes}
+\draw[fill=drwash] (119,102) rectangle (291,132);
+\node at (155,117) {\includegraphics[width=62pt,height=21pt]{assets/fig3-ranges}};
+\drlabel{191}{108}{\textbf{State and side fields}}
+\drlabel{191}{117}{16-bit ranges, intensity, \ldots}
+\drlabel{191}{126}{395,672 bytes}
+\draw (291,102) rectangle (426,132);
+\node at (323,117) {\includegraphics[width=54pt,height=21pt]{assets/fig3-correction}};
+\drlabel{354}{108}{\textbf{XOR correction}}
+\drlabel{354}{117}{$a_i\oplus R(\theta_i,m_i,d_i)$}
+\drlabel{354}{126}{85,609 bytes}
+\draw (426,102) rectangle (504,132);
+\node at (465,108) {\textbf{Envelope}};
+\node at (465,117) {$p_i$ and $q_i$};
+\node at (465,126) {215 bytes};
+\draw[division] (0,137) -- (504,137);
+% (c) Message positions, extents and program references are logical catalog fields.
+\drtitle{0}{145}{(c) Archive}
+\drlabel{62}{145}{\textbf{Topic files in source order}}
+\drlabel{241}{145}{\textbf{Catalog}\quad One entry per message, including timestamps and a digest}
+\drlabel{0}{159}{Point clouds}
+\drlabel{0}{173}{Images}
+\drlabel{0}{187}{Poses}
+\drbox{62}{152}{126}{166}{drwash}{Scan $i$}
+\drbox{126}{152}{190}{166}{drwash}{Scan $i+1$}
+\drbox{190}{152}{217}{166}{white}{$\cdots$}
+\drbox{62}{166}{110}{180}{white}{Frame $j$}
+\drbox{110}{166}{174}{180}{white}{Frame $j+1$}
+\drbox{174}{166}{217}{180}{white}{$\cdots$}
+\drbox{62}{180}{134}{194}{black!5}{Second $s$}
+\drbox{134}{180}{217}{194}{black!5}{Second $s+1$}
+\draw (220,152) -- (223,152) -- (223,194) -- (220,194);
+\draw[flow] (241,173) -- (223,173);
+\drbox{241}{152}{295}{166}{black!7}{Message}
+\drbox{295}{152}{368}{166}{black!7}{Offset, length}
+\drbox{368}{152}{412}{166}{black!7}{Program}
+\foreach \y/\idx in {166/i,180/{i+1}}{
+  \drbox{241}{\y}{295}{\y+14}{white}{Scan $\idx$}
+  \drbox{295}{\y}{368}{\y+14}{white}{$o_{\idx}, n_{\idx}$}
+  \drbox{368}{\y}{412}{\y+14}{drwash}{$\theta$}}
+\drbox{436}{162}{504}{190}{drwash}{\textbf{Shared program}\\Projection $\theta$}
+\draw[ref] (412,173) -- (423,173) -- (423,169) -- (436,169);
+\draw[ref] (412,187) -- (427,187) -- (427,183) -- (436,183);
+\draw[division] (0,199) -- (504,199);
+% (d) Both branches yield complete messages, independent of the query type.
+\drtitle{0}{208}{(d) Reader}
+\drlabel{0}{227}{Request}
+\draw[flow] (29,227) -- (44,227);
+\drbox{44}{215}{113}{239}{black!4}{Look up messages\\in the catalog}
+\draw[flow] (113,227) -- (126,227);
+\drbox{126}{215}{205}{239}{black!4}{Fetch records and\\decoding inputs}
+\draw (205,227) -- (213,227);
+\draw[flow] (213,227) -- (213,218) -- (222,218);
+\draw[flow] (213,227) -- (213,236) -- (222,236);
+\drbox{222}{211.5}{347}{224.5}{drwash}{Run program and apply correction}
+\drbox{222}{229.5}{347}{242.5}{white}{Decode the complete message}
+\draw (347,218) -- (355,218) -- (355,236) -- (347,236);
+\draw[flow] (355,227) -- (364,227);
+\drbox{364}{215}{420}{239}{black!4}{Verify each\\message}
+\draw[flow] (420,227) -- (433,227);
+\node at (469,227) {Return messages\\in source order};
+\end{tikzpicture}}%
+\endgroup
+\end{document}

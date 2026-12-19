@@ -1,0 +1,39 @@
+\documentclass[border=0.55pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[tt=false,type1=true]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{graphicx,xcolor}
+\DeclareMathSizes{7.6}{7.6}{7.2}{7.2}
+\DeclareMathSizes{8.5}{8.5}{7.2}{7.2}
+\begin{document}
+% Figure 1(b). One 8-bit field occupies 10pt in every row.
+\begingroup
+\setlength{\unitlength}{1pt}%
+\fontsize{8.2}{9.4}\selectfont
+\newcommand{\fieldcell}[4]{\put(#1,#2){\framebox(#3,12){#4}}}%
+\newcommand{\widthnote}[3]{\put(#1,#2){\makebox(0,0){\fontsize{7.5}{8.1}\selectfont #3}}}%
+\resizebox{241pt}{!}{%
+\begin{picture}(241,63)
+  \thinlines
+  \put(0,58){\makebox(0,0)[l]{\textbf{Operation}}}
+  \put(68,58){\makebox(0,0){\textbf{Input}}}
+  \put(164,58){\makebox(0,0){\textbf{Driver output}}}
+  \put(229,58){\makebox(0,0){\textbf{Ratio}}}
+  \put(0,51.5){\line(1,0){241}}
+  \put(0,40){\makebox(0,0)[l]{\shortstack[l]{Range\\projection}}}
+  \fieldcell{58}{34}{20}{$r$}
+  \put(92,40){\vector(1,0){9}}
+  \fieldcell{104}{34}{40}{$x$}\fieldcell{144}{34}{40}{$y$}\fieldcell{184}{34}{40}{$z$}
+  \widthnote{68}{28}{16 bits}\widthnote{164}{28}{96 bits}
+  \put(234,40){\makebox(0,0){$6\times$}}
+  \put(0,14){\makebox(0,0)[l]{\shortstack[l]{Colour\\conversion}}}
+  \fieldcell{48}{8}{10}{$Y'_0$}\fieldcell{58}{8}{10}{$Y'_1$}
+  \fieldcell{68}{8}{10}{$U$}\fieldcell{78}{8}{10}{$V$}
+  \put(92,14){\vector(1,0){9}}
+  \fieldcell{104}{8}{10}{$R$}\fieldcell{114}{8}{10}{$G$}\fieldcell{124}{8}{10}{$B$}
+  \fieldcell{134}{8}{10}{$R$}\fieldcell{144}{8}{10}{$G$}\fieldcell{154}{8}{10}{$B$}
+  \widthnote{68}{2.5}{32 bits}\widthnote{134}{2.5}{48 bits}
+  \put(232,14){\makebox(0,0){$1.5\times$}}
+\end{picture}}%
+\endgroup
+\end{document}

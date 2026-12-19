@@ -1,0 +1,16 @@
+{
+  "source": "RELLIS point cloud in Section 3. Mean record sizes correspond to the wider codec set in Section 6.2.",
+  "scans": 2061,
+  "beams": 64,
+  "columns": 2048,
+  "point_bytes": 48,
+  "point_offsets_bytes": {"x":0,"y":4,"z":8,"padding1":12,"intensity":16,"time":20,"reflectivity":24,"ring":26,"padding2":27,"noise":28,"padding3":30,"range":32,"padding4":36},
+  "range_unit_mm": 1,
+  "program_bytes_once": 3841,
+  "envelope_bytes": 215,
+  "recorded_scan_bytes": 6291671,
+  "mean_state_and_side_bytes": 395672,
+  "mean_XOR_bytes": 85609,
+  "mean_record_bytes": 481496,
+  "record_fraction_percent": 7.65
+}

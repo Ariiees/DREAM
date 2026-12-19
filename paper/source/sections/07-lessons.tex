@@ -1,8 +1,8 @@
-% [Rewritten 2026-12-09 v7, kept in v8] Replaces the former Limits section: a way for readers to judge their own data,
-% the limits stated as conditions, and lessons for robotics/AV and for data management.
-\section{Lessons: When De-Rendering Pays}\label{sec:lessons}\label{sec:limits}
-Archiving the measurement pays when the data is rendered on the host in a way that can be undone, read selectively or from capacity storage, and kept long enough to repay the build (Section~\ref{sec:boundaries}); otherwise the guards keep it no larger than direct coding.
+\section{Lessons and Discussion}\label{sec:lessons}\label{sec:limits}
+Codecs see bytes, but the redundancy in sensor recordings lies in the process that produced them. The scene in front of a robot changes in every frame, while the computation that turns measurements into messages repeats throughout the drive. A compressor that knows only the values cannot see this repetition. Once the process is known, the repetition becomes obvious. We expect the same to hold for much of the data we keep, in robotics and elsewhere, wherever computation stands between the instrument and the record.
 
-\emph{Lessons for robotics and autonomous driving.} Recording can be separated from rendering: a recorder can keep the measurement and render at read time, as range-image formats do for new data~\cite{waymo}, and drivers can publish their computation with the recording, which turns de-rendering into lookup.
+Exactness may look like a constraint, but in DREAM it is the source of freedom. When the recorded bytes are restored and verified, the explanation of how to reproduce them can change. It can be simple or learned, refitted or replaced, and no reader can tell the difference. For databases, this reverses a familiar problem. Instead of maintaining a view whose definition is known, an archive can recover the definition of a view that has lost it, and it can keep refining that definition long after the data were written.
 
-\emph{Lessons for data management.} Like derived telemetry or materialized features, sensor recordings keep a deterministic program's output without its definition. DREAM suggests a recipe: recover a state and a program from the stored values, keep an exact correction, and fall back when recovery does not pay.
+An archive that explains its data also learns about the systems that produced them. When an explanation stops fitting, an instrument or its software has changed. When a measurement was discarded upstream, no explanation can restore it. Both observations point upstream. Drivers that publish how they compute and recorders that keep what was measured would make recordings easier to store and verify, and easier to reuse with software that does not yet exist.
+
+As computation increasingly shapes what we observe, we believe that data and the processes that produce them should be managed together.

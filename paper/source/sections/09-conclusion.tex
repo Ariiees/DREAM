@@ -1,3 +1,8 @@
-% [Rewritten 2026-12-09 v7] Ends on the takeaway.
 \section{Conclusion}\label{sec:conclusion}
-Sensor recordings store what drivers rendered, not what sensors measured, about half of the bytes in ten public recordings. DREAM de-renders them exactly. De-rendered streams shrink to \FitFastMCAP{} times MCAP-Zstd3, and selective reads and replays are faster than MCAP read by its official reader, although a replay starts later. When stored data is the output of a known kind of computation, recovering that computation can be worth more than a stronger codec.
+Ten topics with rendered arrays accounted for 56\% of the original bytes across ten public recordings. Their values still carried traces of how the drivers computed them. DREAM uses those traces to fit a program shared across a topic. It stores a compact state and an exact correction for each fitted scan or frame and uses direct encoding when it costs less. Each scan or frame has its own entry point and can be found by recorder or sensor time.
+
+DREAM stored all \RExactMessages{} messages in \AllFast{}\,GB and replayed them bit for bit. It used 33\% less space than MCAP-Zstd3 overall and 54\% less on the ten de-rendered topics. The representation accounts for most of the saving on those topics. With codecs and layout fixed, enabling fitting in DREAM-Max cut their size by 36\%.
+
+To retrieve a scan with its nearest image and supporting messages, DREAM skips unrelated records. Median speedups over MCAP-Zstd3 were $\ScanSpeedDisk{}\times$ on a hard disk and $\ScanSpeedFlash{}\times$ on a solid-state drive. Fast replay on solid-state storage depended on parallel reconstruction.
+
+We correctly predicted the choices for two new LiDARs. Fitting a projection saved space on the Hesai, while direct encoding won on the Livox. On an autonomous vehicle, one projection fitted to the first two seconds served all 6,001 scans over ten minutes.
