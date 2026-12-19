@@ -93,7 +93,7 @@ done
 make review-smoke
 ~~~
 
-Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags and 12 GB for work files. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
+See the [completed checks](paper/VERIFICATION.md) for expected bytes and ordered digests. Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags and 12 GB for work files. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
 
 ### Inspect a single recording
 

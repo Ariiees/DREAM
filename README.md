@@ -2,7 +2,7 @@
 
 DREAM is a lossless archive for robot recordings. When a sensor stores rendered values, DREAM tries to recover a compact measurement state and a program that renders those values again. It stores the remaining differences so that a reader can recover each original serialized message, including its metadata and order. Direct encodings bound the cost when the fitted model offers little savings.
 
-Start with the [paper](paper/source/main.tex), the [paper map](PAPER_MAP.md) or the [reproduction guide](REPRODUCE.md). Each row in the map connects a printed number, table or figure to the raw files, calculation and evaluation command. The [result inventory](results/README.md) distinguishes the primary observations, agreement repeats and excluded attempts.
+Start with the [paper](paper/source/main.tex), the [paper map](PAPER_MAP.md) or the [reproduction guide](REPRODUCE.md). The [verification report](paper/VERIFICATION.md) gives the host and Docker checks and the six archive comparisons. Each row in the map connects a printed number, table or figure to the raw files, calculation and evaluation command. The [result inventory](results/README.md) distinguishes the primary observations, agreement repeats and excluded attempts.
 
 ## Three reproduction levels
 
