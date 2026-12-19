@@ -2,12 +2,12 @@ command,file,line,uses,printed,value,inputs,raw,calculation,status
 DeployBestGB,deployment-values.tex,1,,29.803,29.803,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployDuration,deployment-values.tex,2,,600.1,600.1,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployExact,deployment-values.tex,3,,149942,149942,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
-DeployFastGB,deployment-values.tex,4,06-evaluation L178,28.780,28.780,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
+DeployFastGB,deployment-values.tex,4,06-evaluation L150,28.780,28.780,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployFastMCAP,deployment-values.tex,5,,0.6294,0.6294,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployHesaiFastMCAP,deployment-values.tex,6,,0.3367,0.3367,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployHesaiFitShare,deployment-values.tex,7,,100.00\%,100.00\%,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployHesaiZstdNineteenGB,deployment-values.tex,8,,8.328,8.328,measurements.json q5,q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json,make_values.drive,match
-DeployMCAPGB,deployment-values.tex,9,06-evaluation L178,45.725,45.725,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
+DeployMCAPGB,deployment-values.tex,9,06-evaluation L150,45.725,45.725,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployMessages,deployment-values.tex,10,,149942,149942,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployOriginalGB,deployment-values.tex,11,,91.202,91.202,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployRefits,deployment-values.tex,12,,0,0,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
@@ -15,14 +15,14 @@ DeployRenderedShare,deployment-values.tex,13,,39.42\%,39.42\%,measurements.json 
 DeploySizeBest,deployment-values.tex,14,,0.8043,0.8043,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeploySizeGB,deployment-values.tex,15,,23.970,23.970,measurements.json q5,q5/drive.csv + q5/scans.csv.gz,make_values.drive,match
 DeployZstdNineteenCandidateSumGB,deployment-values.tex,16,,41.110,41.110,measurements.json q5,q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json,make_values.drive,match
-ScanSpeedDisk,evaluation-summary.tex,2,"00-abstract L6, 01-introduction L46, 06-evaluation L101, 09-conclusion L6",1.68,1.68,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
-HistorySpeedDisk,evaluation-summary.tex,3,06-evaluation L101,1.92,1.92,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
-TopicMeanDisk,evaluation-summary.tex,4,06-evaluation L123,2.51,2.51,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
-ScanSpeedFlash,evaluation-summary.tex,5,"00-abstract L6, 01-introduction L46, 06-evaluation L101, 09-conclusion L6",2.22,2.22,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
-HistorySpeedFlash,evaluation-summary.tex,6,06-evaluation L101,2.42,2.42,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
-TopicMeanFlash,evaluation-summary.tex,7,06-evaluation L123,2.43,2.43,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
-ReadMedian,evaluation-summary.tex,8,06-evaluation L97,2.15,2.15,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
-ReadStages,evaluation-summary.tex,9,06-evaluation L110,"HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\
+ScanSpeedDisk,evaluation-summary.tex,2,"00-abstract L6, 01-introduction L46, 06-evaluation L93, 09-conclusion L2",1.68,1.68,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
+HistorySpeedDisk,evaluation-summary.tex,3,06-evaluation L93,1.92,1.92,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
+TopicMeanDisk,evaluation-summary.tex,4,06-evaluation L113,2.51,2.51,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
+ScanSpeedFlash,evaluation-summary.tex,5,"00-abstract L6, 01-introduction L46, 06-evaluation L93, 09-conclusion L2",2.22,2.22,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
+HistorySpeedFlash,evaluation-summary.tex,6,06-evaluation L93,2.42,2.42,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
+TopicMeanFlash,evaluation-summary.tex,7,06-evaluation L113,2.43,2.43,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
+ReadMedian,evaluation-summary.tex,8,06-evaluation L89,2.15,2.15,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add → prepare-summary.py,match
+ReadStages,evaluation-summary.tex,9,06-evaluation L102,"HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\
  & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\
  & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\
  & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\
@@ -43,9 +43,9 @@ NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 
  & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\
  & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\
  & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\","explanation.csv to_first_s, tail_s, physical_read_B, extents","q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json",read_values.times → displays.derive + prepare-summary.py,match
-FractionDisk,evaluation-summary.tex,21,"06-evaluation L120, 06-evaluation L123",5--54\%,5--54\%,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
-FractionFlash,evaluation-summary.tex,22,"06-evaluation L120, 06-evaluation L125",89--98\%,89--98\%,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
-ArchivePairs,evaluation-summary.tex,23,06-evaluation L84,"\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\
+FractionDisk,evaluation-summary.tex,21,06-evaluation L113,5--54\%,5--54\%,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
+FractionFlash,evaluation-summary.tex,22,06-evaluation L113,89--98\%,89--98\%,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays → prepare-summary.py,match
+ArchivePairs,evaluation-summary.tex,23,06-evaluation L82,"\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\
 RELLIS & 4,161.0 & 1,168.8 & 2,516.1 & 992.7 & LAZ\\
 GEODE & 1,681.3 & 917.1 & 978.4 & 799.0 & LAZ\\
 UrbanNav right & 673.8 & 382.3 & 521.3 & 358.1 & LAZ\\
@@ -75,32 +75,32 @@ ZED right & 2,023.4 & 940.1 & 936.5 & 652.1 & JPEG XL\\
 \midrule
 \textbf{Ten topics} & 16,833.0 & 7,755.8 & 10,335.9 & 6,569.4 & \\",measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes → prepare-summary.py,match
 AllBest,final-values.tex,1,,21.8,21.8,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-AllFast,final-values.tex,2,"01-introduction L46, 06-evaluation L66, 09-conclusion L4",22.6,22.6,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+AllFast,final-values.tex,2,"01-introduction L46, 06-evaluation L66, 09-conclusion L2",22.6,22.6,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllFastMCAP,final-values.tex,3,,0.67,0.67,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllMCAP,final-values.tex,4,,33.8,33.8,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllSize,final-values.tex,5,,18.1,18.1,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllSizeBest,final-values.tex,6,,0.83,0.83,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-BuildFullPayback,final-values.tex,7,06-evaluation L199,13.2,13.2,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
-BuildMCAPPerSecond,final-values.tex,8,06-evaluation L184,0.11,0.11,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
-BuildSearchCPU,final-values.tex,9,06-evaluation L193,"123,907","123,907",series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
-BuildSearchPerSecond,final-values.tex,10,06-evaluation L193,80,80,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
+BuildFullPayback,final-values.tex,7,06-evaluation L167,13.2,13.2,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
+BuildMCAPPerSecond,final-values.tex,8,06-evaluation L156,0.11,0.11,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
+BuildSearchCPU,final-values.tex,9,06-evaluation L163,"123,907","123,907",series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
+BuildSearchPerSecond,final-values.tex,10,06-evaluation L163,80,80,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
 BuildSearchRoundedCPU,final-values.tex,11,,"123,900","123,900",series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
 BuildSearchUSD,final-values.tex,12,,2.93,2.93,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
-BuildSharedPayback,final-values.tex,13,06-evaluation L199,2.2,2.2,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
-ComplementBest,final-values.tex,14,06-evaluation L88,11.4,11.4,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+BuildSharedPayback,final-values.tex,13,06-evaluation L167,2.2,2.2,series.json payback + measurements.json q4,"q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv",measurements.costs,match
+ComplementBest,final-values.tex,14,06-evaluation L84,11.4,11.4,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementCount,final-values.tex,15,,47,47,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-ComplementFast,final-values.tex,16,06-evaluation L88,14.9,14.9,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+ComplementFast,final-values.tex,16,06-evaluation L84,14.9,14.9,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementMCAP,final-values.tex,17,,17.0,17.0,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementSize,final-values.tex,18,,11.6,11.6,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 CueAgreements,final-values.tex,19,,18,18,measurements.json q3,"q3/{axes.csv,other-counts.json}",measurements.sensors,match
 DecidableTopics,final-values.tex,20,,20,20,measurements.json q3,"q3/{axes.csv,other-counts.json}",measurements.sensors,match
 FitFastMCAP,final-values.tex,21,,0.46,0.46,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 FitSizeBest,final-values.tex,22,,0.64,0.64,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-PricedTopics,final-values.tex,24,06-evaluation L160,31,31,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
-FittedWins,final-values.tex,25,06-evaluation L160,14,14,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
-ResolvedWins,final-values.tex,26,06-evaluation L160,13,13,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
-ExpansionWins,final-values.tex,27,06-evaluation L160,11,11,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
-ExpansionLosses,final-values.tex,28,06-evaluation L162,7,7,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
+PricedTopics,final-values.tex,24,06-evaluation L140,31,31,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
+FittedWins,final-values.tex,25,06-evaluation L140,14,14,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
+ResolvedWins,final-values.tex,26,06-evaluation L140,13,13,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
+ExpansionWins,final-values.tex,27,06-evaluation L140,11,11,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
+ExpansionLosses,final-values.tex,28,06-evaluation L140,7,7,"priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper",q3/axes.csv,make_values.expansion_counts,match
 RellisFidelity,public-results.tex,1,,75.64/73.85/96.27,75.64/73.85/96.27,bit_exact / count by field,q1/findings/word-counts.csv,measurements.findings,match
 QtwoAllTopicRows,q2-values.tex,1,,"RELLIS & DREAM & 1,168.8 & 0.100 & 39.88 & 16.51 & 39.27\\
  & Zstd3 & 4,161.0 & 0.073 & 13.73 & 4.34 & 12.73\\
@@ -296,7 +296,7 @@ QtwoAnchorsNVMeZstdThreePninetyfiveSpeedup,q2-values.tex,153,,4.8848,4.8848,"by-
 QtwoAnchorsNVMeZstdThreeRellisPairedPfiftySpeedup,q2-values.tex,154,,2.8308,2.8308,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsNVMeZstdThreeUrbanNavPairedPfiftySpeedup,q2-values.tex,155,,1.7695,1.7695,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledCMHTPairedPfiftySpeedup,q2-values.tex,156,,1.7907,1.7907,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
-QtwoAnchorsPooledCount,q2-values.tex,157,06-evaluation L97,"2,070","2,070","absolute.csv + measurements.json q2.selective (reader, metric)","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
+QtwoAnchorsPooledCount,q2-values.tex,157,06-evaluation L89,"2,070","2,070","absolute.csv + measurements.json q2.selective (reader, metric)","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledGeodePairedPfiftySpeedup,q2-values.tex,158,,2.1792,2.1792,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledLzFourCMHTPairedPfiftySpeedup,q2-values.tex,159,,1.7902,1.7902,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledLzFourCount,q2-values.tex,160,,"2,070","2,070","absolute.csv + measurements.json q2.selective (reader, metric)","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
@@ -315,7 +315,7 @@ QtwoAnchorsPooledLzFourUrbanNavPairedPfiftySpeedup,q2-values.tex,172,,1.1827,1.1
 QtwoAnchorsPooledMaxRecordingMedianSpeedup,q2-values.tex,173,,3.2227,3.2227,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledMinRecordingMedianSpeedup,q2-values.tex,174,,1.1059,1.1059,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledNarrowWidePairedPfiftySpeedup,q2-values.tex,175,,3.2227,3.2227,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
-QtwoAnchorsPooledNoSlower,q2-values.tex,176,06-evaluation L97,"1,868","1,868","by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
+QtwoAnchorsPooledNoSlower,q2-values.tex,176,06-evaluation L89,"1,868","1,868","by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledNoSlowerParallel,q2-values.tex,177,,\textemdash{},\textemdash{},inventory.json / unmeasured,No observation,read_values.reads (missing value),no observation
 QtwoAnchorsPooledPairedMaxSpeedup,q2-values.tex,178,,9.3327,9.3327,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
 QtwoAnchorsPooledPairedPfiftySpeedup,q2-values.tex,179,,2.1508,2.1508,"by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv","q2/timed/{complete.json,*/trials.jsonl.gz}",read_values.selective → q2.add,match
@@ -3982,12 +3982,12 @@ QtwoWholeUrbanNavNVMeParallel,q2-values.tex,3797,,\textemdash{},\textemdash{},in
 QtwoWholeUrbanNavNVMeStock,q2-values.tex,3798,,13.245,13.245,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays,match
 QtwoWholeUrbanNavNVMeZstdNineteen,q2-values.tex,3799,,11.666,11.666,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays,match
 QtwoWholeUrbanNavNVMeZstdThree,q2-values.tex,3800,,13.245,13.245,"replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio","q2/timed/{complete.json,*/trials.jsonl.gz}",read_analysis.analyze → read_values.add_replays,match
-RExactMessages,round5-values.tex,1,"01-introduction L46, 06-evaluation L5, 09-conclusion L4","466,215","466,215",measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+RExactMessages,round5-values.tex,1,"01-introduction L46, 06-evaluation L5, 09-conclusion L2","466,215","466,215",measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllFastLzFour,storage-totals.tex,1,,0.52,0.52,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllFastZstdNineteen,storage-totals.tex,2,,0.78,0.78,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllLzFour,storage-totals.tex,3,,43.6,43.6,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 AllZstdNineteen,storage-totals.tex,4,,29.1,29.1,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-AllZstdNineteenSavedGB,storage-totals.tex,5,06-evaluation L68,6.5,6.5,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+AllZstdNineteenSavedGB,storage-totals.tex,5,,6.5,6.5,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementFastLzFour,storage-totals.tex,6,,0.67,0.67,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementFastZstdNineteen,storage-totals.tex,7,,0.99,0.99,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ComplementLzFour,storage-totals.tex,8,,22.1,22.1,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
@@ -3997,7 +3997,7 @@ FitFastLzFour,storage-totals.tex,11,,0.36,0.36,measurements.json q1 + series.jso
 FitFastZstdNineteen,storage-totals.tex,12,,0.55,0.55,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 FitLzFour,storage-totals.tex,13,,21.5,21.5,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 FitZstdNineteen,storage-totals.tex,14,,14.1,14.1,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-FitZstdNineteenSavedGB,storage-totals.tex,15,06-evaluation L68,6.3,6.3,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+FitZstdNineteenSavedGB,storage-totals.tex,15,,6.3,6.3,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 PlanesRatioIncludingDirect,storage-totals.tex,16,,0.43,0.43,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 StorageBestGB,storage-totals.tex,17,,21.8,21.8,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 StorageMCAPGB,storage-totals.tex,18,,33.8,33.8,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
@@ -4049,12 +4049,12 @@ Freiburg3 & 564.0 & 18.1 & 17.0 & \textbf{7.2} & 16.4 & 31.7 & Zstd19\\
 \midrule ZED left & 4,525.7 & 3,016.9 & 954.3 & \textbf{664.8} & 937.7 & 2,045.8 & JPEG XL\\
 ZED right & 4,525.7 & 3,016.9 & 940.1 & \textbf{652.1} & 936.5 & 2,023.4 & JPEG XL\\
 \midrule Pooled & 38,570.3 & 15,928.0 & 7,755.8 & \textbf{6,569.4} & 10,335.9 & 16,833.0 & \\",measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-BuildBestMed,topic-values.tex,1,06-evaluation L184,0.79,0.79,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
-BuildExtractShort,topic-values.tex,2,06-evaluation L184,0.24,0.24,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
-BuildTotalMed,topic-values.tex,3,06-evaluation L184,0.49,0.49,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
+BuildBestMed,topic-values.tex,1,06-evaluation L156,0.79,0.79,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
+BuildExtractShort,topic-values.tex,2,06-evaluation L156,0.24,0.24,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
+BuildTotalMed,topic-values.tex,3,06-evaluation L156,0.49,0.49,series.json build + measurements.json q4,q4/topics.csv,measurements.costs,match
 CloudRange,topic-values.tex,4,,0.28--0.57,0.28--0.57,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 ColourRange,topic-values.tex,5,,0.46--0.47,0.46--0.47,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
-DenseGB,topic-values.tex,6,06-evaluation L90,32.2,32.2,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
+DenseGB,topic-values.tex,6,06-evaluation L86,32.2,32.2,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 DepthRange,topic-values.tex,7,,0.53--0.80,0.53--0.80,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 FitOriginalGB,topic-values.tex,8,02-background L14,38.6,38.6,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match
 FitWireShare,topic-values.tex,9,02-background L14,56.06,56.06,measurements.json q1 + series.json topics,"q1/{topics,recordings,default,components}.csv",measurements.sizes,match

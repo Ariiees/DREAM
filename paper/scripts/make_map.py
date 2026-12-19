@@ -30,6 +30,10 @@ RAW_FILES = {
     'layout':'q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py',
     'rellis':'q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv',
     'widths':'fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions',
+    'alp':'references.bib (alp), external vector length',
+    'beams':'dream/families/beams.py (quanta and errors)',
+    'guard':'§4.4 example L83 + dream/guards.py direct_wins',
+    'clocks':'paper/evidence/rellis-clocks.csv (i, sid, stamp, ts) + q2/placement/sn810-placement.json + q1/topics.csv',
     'citation':'references.bib (hot), external estimate',
     'article':'Author definition at the cited source line',
     'elevation':'q1/findings/elevations.json',
@@ -53,6 +57,7 @@ for k in ('agreement','paired','absolute','replay','stages','least'):
 for k in ('least','stages'):
     RAW_FILES[k]+=' + '+RAW_FILES['trace']
 SOURCES={
+    'clocks':'clock_example.delays, all 2,231 left images',
     'paired':'by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv',
     'absolute':'absolute.csv p50, p95',
     'stages':'explanation.csv to_first_s, tail_s, physical_read_B, extents',
@@ -155,14 +160,14 @@ HEAD="""# From the paper to DREAM
 
 [Snapshot](paper/source/main.tex) · [SHA-256 manifest](paper/author.sha256) · [LaTeX counters](paper/numbering.json) · [Audit and exceptions](paper/CHECK_PAPER.md) · [Reproduction](REPRODUCE.md)
 
-Run `make check-paper` for an offline recomputation from the sealed measurements. `make displays` uses just the released derived files and the paper's drawing sources. Use `RAW=1` with an individual display target to rebuild its inputs from measurements. Neither path runs a benchmark.
+Run `make check-paper` for an offline recomputation from the sealed measurements. `make displays` uses just the released derived files and the paper's drawing sources. Use `RAW=1` with an individual display target to rebuild all derived inputs from measurements and check their bytes before drawing. Neither path runs a benchmark.
 
 | Paper question | Subject | Evaluation module | Receipt directory under results/raw | Entry point |
 |---|---|---|---|---|
 | Q1 | Storage | evaluation/q1_size | q1 | `make q1` |
 | Q2 | Reads | evaluation/q2_reads | q2 | `make q2` |
 | Q3 | Generalisation to new sensors | evaluation/q3_sensors | q3 | `make q3` |
-| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (private recording, aggregate checks) |
+| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (released drive aggregates) |
 | Q5 | Build cost and payback | evaluation/q4_cost | q4 | `make q5` |
 | Q6 | Limits | evaluation/q6_boundaries | q1, q2, q5 | `make q6` |
 
@@ -174,7 +179,7 @@ Section files live in [paper/source/sections](paper/source/sections). Lines and 
 
 For W3, divide MCAP-Zstd3 elapsed seconds by DREAM seconds at the **same request key and device**, then take the median. [by-request.csv](results/derived/by-request.csv) holds `value` and [paired.csv](results/derived/paired.csv) holds `p50`. The result is 1.68× on HDD and 2.22× on NVMe. Dividing the two marginal latency medians answers a different question.
 
-The abstract compares DREAM-Max to Best-per-topic. Section 1, Figure 4a, §6.2 and §9 compare to direct prices with fitting disabled. These denominators differ even though both savings round to 36%. The five counts under Figure 7 use whole-topic prices. A strict lower bound above one resolves expansion, an upper bound at most one resolves non-expansion, and a lower bound of one with no upper endpoint leaves the test unresolved.
+The abstract and Figure 4a compare DREAM-Max to Best-per-topic. Section 1 and the last block of Figure 4a compare against direct prices with fitting disabled. Section 6.2 gives both comparisons. These denominators differ even though both savings round to 36%. The five counts under Figure 7 use whole-topic prices. A strict lower bound above one resolves expansion, an upper bound at most one resolves non-expansion, and a lower bound of one with no upper endpoint leaves the test unresolved.
 
 For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The prefix pools bytes over seconds 0 and 1. The plotted reference is max(5%, twice that fraction). The drive example in Equation (6) uses approximate weights and omits the small-message terms from its illustration. The full-drive calculation includes every topic.
 
@@ -182,11 +187,12 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 
 | Paper location | Calculation from the released files | Command |
 |---|---|---|
-| Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L70 and §9 L4 replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
-| §6 L157–162, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
-| §6 L171–176, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the caption. | `make fig8 RAW=1` |
-| §6 L184–201, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
-| §6 L211, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
+| §5.2 L25 | Global source ordinal 123 on RELLIS. [clock_example.delays](paper/scripts/clock_example.py) selects image 113 from the [clock extract](paper/evidence/rellis-clocks.csv) by nearest sensor time. Subtracting stamp and ts gives 9.279128 and 17.628630 ms. Pass the rebuilt RELLIS DREAM catalog path to verify this extract against its placement hash. | `python3 paper/scripts/clock_example.py` |
+| Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L68 (controlled comparison) replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
+| §6 L137–140, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
+| §6 L147–150, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
+| §6 L156–167, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
+| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
 
 ## Numbered displays
 """
@@ -222,12 +228,21 @@ def make():
     lines+=grid(['Item and source','Printed display','Derived values or source','Raw files or definitions','Script and function','Command'],rows)
     lines+=['[Display cells and coordinates](results/derived/display-values.csv) record the plot data and drawing checks. [Table 7](results/derived/table7.csv) records the selected modes. The literal and command ledgers carry the other table cells. The audit compares the numbers in both the PDF and the plot files. Tables 1, 2 and 4 use author definitions. Tables 3 and 7 combine author labels with measured values. Tables 5 and 6 expand generated commands.','',
             '## Sections, equations and algorithm','']
+    implementations={
+        'eq:restore':('dream/record.py rebuild + dream/restore.py', 'make test'),
+        'eq:objective':('dream/equations.py archive_bytes + dream/verify.py', 'make q1'),
+        'eq:selection':('dream/select.py certified_price, select', 'make q1 ARGS="--refit"'),
+        'eq:bound':('dream/guards.py direct_wins + dream/layout.py materialize', 'make test'),
+        'eq:read':('dream/equations.py read_time + replay.csv W, rate', 'make fig6 RAW=1'),
+        'eq:mix':('dream/equations.py mix + claims.collect, q5/drive.csv F_B, MCAP_B','make check-paper'),
+        'alg:writer':('dream/build.py build', 'make review-smoke')}
     numbers=[]
     for p in sorted((SOURCE/'sections').glob('*.tex')):
         for n,line in enumerate(p.read_text().splitlines(),1):
             for label in re.findall(r'\\label\{((?:sec|eq|alg):[^}]+)\}',line):
-                numbers.append([label,labels[label],f'{p.stem} L{n}'])
-    lines+=grid(['LaTeX label','Number in main.aux','Source'],numbers)
+                fn,cmd=implementations[label] if not label.startswith('sec:') else ('main.aux → numbering.counters','make paper')
+                numbers.append([label,labels[label],f'{p.stem} L{n}',fn,'`'+cmd+'`'])
+    lines+=grid(['LaTeX label','Number in main.aux','Source','Implementation','Command'],numbers)
     lines+=['## Printed literals','',
             'Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv) contains the unrounded values, printed precision, comparison rule and status. The ledger includes repeated occurrences, captions, accessibility descriptions, examples and configuration names. Cross-references use the counters above.','']
     records=[]

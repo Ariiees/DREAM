@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-TARGETS := native test smoke q1 q2 q3 q4 q5 q6 findings correctness all-public
+TARGETS := native test smoke review-smoke q1 q2 q3 q4 q5 q6 findings correctness all-public
 .PHONY: $(TARGETS) image
 .DEFAULT_GOAL := test
 
@@ -24,6 +24,8 @@ native:
 	sh environment/build_native.sh
 test: native
 	@set -e; for name in layers map_coverage roundtrip selective typed_codecs sensor_fixture; do $(PYTHON) -m tests.$$name; done
+review-smoke: native
+	$(PYTHON) -m tests.review_smoke --data "$(DREAM_DATA)" --work "$(DREAM_WORK)"
 smoke: native
 	$(PYTHON) -m tests.smoke --data "$(DREAM_DATA)" --work "$(DREAM_WORK)"
 q1_dir = q1_size

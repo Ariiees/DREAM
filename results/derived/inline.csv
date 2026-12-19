@@ -5,8 +5,8 @@ location,element,printed,status
 00-abstract L6 C36,"DREAM vs MCAP-Zstd3, all (%)",33,match
 00-abstract L6 C107,"DREAM vs MCAP-Zstd3, de-rendered (%)",54,match
 00-abstract L6 C289,DREAM-Max vs Best-per-topic (%),36,match
-01-introduction L2 C347,"Workload, product or configuration name",Robot Operating System~2,identifier
-01-introduction L2 C373,"Workload, product or configuration name",ROS~2,identifier
+01-introduction L2 C309,"Workload, product or configuration name",Robot Operating System~2,identifier
+01-introduction L2 C335,"Workload, product or configuration name",ROS~2,identifier
 01-introduction L6 C13,Diagram roles,One,definition
 01-introduction L6 C39,Diagram roles,two,definition
 01-introduction L10 C98,Pixel pair and luma indices,two,definition
@@ -34,6 +34,7 @@ location,element,printed,status
 01-introduction L36 C157,Float width,32,match
 01-introduction L36 C594,Per-message rendering,once,definition
 01-introduction L38 C40,Design problems,three,match
+01-introduction L38 C327,Scan example,Third,definition
 01-introduction L38 C384,Scan example,single,definition
 01-introduction L40 C919,Stored program,once,definition
 01-introduction L42 C18,Contribution items,three,match
@@ -48,7 +49,7 @@ location,element,printed,status
 01-introduction L46 C449,New LiDARs,two,match
 01-introduction L46 C478,Drive minutes,ten,match
 02-background L6 C3,Driver example,single,definition
-02-background L6 C205,Public topics,57,match
+02-background L6 C205,Driver example,57,definition
 02-background L6 C225,Public recordings,ten,match
 02-background L8 C52,"Workload, product or configuration name",RELLIS-3D,identifier
 02-background L10 C125,Timestamp example,once,definition
@@ -57,12 +58,12 @@ location,element,printed,status
 02-background L13 C13,De-rendered topics,Ten,match
 02-background L13 C67,Rendered wire share,half,match
 02-background L14 C22,De-rendered topics,ten,match
-02-background L14 C33,Public topics,57,match
-02-background L14 C196,Group in recorder seconds,one,definition
-02-background L14 C241,Clouds,Five,match
-02-background L14 C266,Depth,two,match
-02-background L14 C288,Confidence,one,match
-02-background L14 C320,Colour,two,match
+02-background L14 C33,Group in recorder seconds,57,definition
+02-background L14 C94,Group in recorder seconds,one,definition
+02-background L14 C139,Clouds,Five,match
+02-background L14 C164,Depth,two,match
+02-background L14 C186,Confidence,one,match
+02-background L14 C218,Colour,two,match
 02-background L18 C16,Fields,three,match
 02-background L18 C51,XYZ bytes,12,match
 02-background L18 C57,Stride,48,match
@@ -106,21 +107,121 @@ location,element,printed,status
 02-background L39 C115,Clipping example,one,definition
 02-background L39 C158,Ambiguous pixels (%),20.85,match
 02-background L39 C169,Sampled pixels,"73,728",match
-06-evaluation L2 C44,"Workload, product or configuration name",Q1,identifier
-06-evaluation L2 C48,"Workload, product or configuration name",Q2,identifier
-06-evaluation L2 C107,"Workload, product or configuration name",Q3,identifier
-06-evaluation L2 C111,"Workload, product or configuration name",Q4,identifier
-06-evaluation L2 C158,"Workload, product or configuration name",Q5,identifier
-06-evaluation L2 C162,"Workload, product or configuration name",Q6,identifier
+03-overview L3 C53,Point bytes,48,match
+03-overview L3 C139,Scan count,"2,061",match
+03-overview L9 C44,Shared rendering,one,definition
+03-overview L12 C212,Repeated payload example,twice,definition
+03-overview L45 C26,Single scan,one,definition
+03-overview L48 C44,Topic processing,one,definition
+03-overview L52 C46,Point bytes,48,match
+03-overview L52 C125,Scan count,"2,061",match
+03-overview L52 C143,Shared program,one,match
+03-overview L52 C147,Program bytes,"3,841",match
+03-overview L52 C188,Mean record B,"481,496",match
+03-overview L52 C203,Scan size (%),7.65,match
+03-overview L54 C102,Scans in Figure 3c,two,definition
+04-writer L2 C217,Decision stages,two,definition
+04-writer L21 C30,Program storage,once,definition
+04-writer L41 C57,Projection and colour examples,two,definition
+04-writer L43 C36,Example ordinal,1,definition
+04-writer L45 C53,Illustrative grid inputs in metres and mm,5.002,definition
+04-writer L45 C77,Illustrative grid inputs in metres and mm,1,definition
+04-writer L45 C89,Illustrative grid inputs in metres and mm,2,definition
+04-writer L45 C224,Range residual percentile,99,match
+04-writer L47 C96,Beam firing,one,definition
+04-writer L54 C36,Example ordinal and YUV pair,2,definition
+04-writer L54 C95,Example ordinal and YUV pair,two,definition
+04-writer L54 C136,Example ordinal and YUV pair,0,definition
+04-writer L54 C141,Example ordinal and YUV pair,1,definition
+04-writer L54 C192,Example ordinal and YUV pair,one,definition
+04-writer L56 C29,Pixel mapping,one,definition
+04-writer L58 C47,RGB clipping limits,"0,255",definition
+04-writer L60 C35,Binary shift base,2,definition
+04-writer L62 C164,Clipping limits and channel count,0,definition
+04-writer L62 C170,Clipping limits and channel count,255,definition
+04-writer L62 C266,Clipping limits and channel count,three,definition
+04-writer L65 C1,Candidate comparison,Two,definition
+04-writer L65 C208,Candidate comparison,single,definition
+04-writer L67 C294,Candidate costs,two,definition
+04-writer L67 C333,Candidate costs,once,definition
+04-writer L72 C27,Direct description,one,definition
+04-writer L74 C85,Candidate choice,one,definition
+04-writer L79 C158,Digest bits,256,match
+04-writer L79 C193,Digest bits,256,match
+04-writer L81 C332,Recorder-second group,one,definition
+04-writer L81 C345,Recorder-second group,one,definition
+04-writer L83 C22,Scans,two,definition
+04-writer L83 C42,Independent bytes,100,definition
+04-writer L83 C75,First fit,60,definition
+04-writer L83 C82,Second fit,130,definition
+04-writer L83 C103,First guarded,60,match
+04-writer L83 C106,Second guarded,100,match
+04-writer L83 C110,Guarded group,160,match
+04-writer L83 C134,First direct,110,definition
+04-writer L83 C142,Second direct,40,definition
+04-writer L83 C178,Direct group,150,match
+04-writer L83 C200,Bytes saved,10,match
+04-writer L83 C257,Cap per scan,100,match
+04-writer L97 C236,Refit floor (%),5,match
+04-writer L97 C244,Prefix multiplier,twice,match
+05-access L2 C104,Record and layout,one,definition
+05-access L2 C208,Selective workloads,four,match
+05-access L2 C389,"Workload, product or configuration name",W1,identifier
+05-access L2 C393,"Workload, product or configuration name",W4,identifier
+05-access L2 C580,Record and layout,one,definition
+05-access L5 C14,"Workload, product or configuration name",W1,identifier
+05-access L5 C18,"Workload, product or configuration name",W4,identifier
+05-access L9 C24,Topic window,one,definition
+05-access L9 C37,"Workload, product or configuration name",W1,identifier
+05-access L9 C41,Topic window,One,definition
+05-access L9 C74,Topic window,One,definition
+05-access L10 C29,"Workload, product or configuration name",W2,identifier
+05-access L11 C28,"Workload, product or configuration name",W3,identifier
+05-access L11 C32,Scan query,One,definition
+05-access L12 C30,"Workload, product or configuration name",W4,identifier
+05-access L12 C114,Shared support,once,definition
+05-access L16 C17,"Workload, product or configuration name",W1,identifier
+05-access L16 C145,"Workload, product or configuration name",W3,identifier
+05-access L16 C250,Topic window,one,definition
+05-access L18 C65,Direct group,150,match
+05-access L18 C159,Second direct,40,match
+05-access L18 C384,"Workload, product or configuration name",H.264,identifier
+05-access L20 C102,Public recordings,ten,match
+05-access L20 C215,Single message retrieval,one,definition
+05-access L23 C24,"Workload, product or configuration name",W1,identifier
+05-access L23 C42,"Workload, product or configuration name",W2,identifier
+05-access L25 C38,Scan ordinal,123,match
+05-access L25 C51,Nearest image ordinal,113,match
+05-access L25 C72,Sensor lead ms,9.3,match
+05-access L25 C108,Recorder lead ms,17.6,match
+05-access L25 C195,"Workload, product or configuration name",W3,identifier
+05-access L27 C5,"Workload, product or configuration name",W4,identifier
+05-access L27 C111,"Workload, product or configuration name",W4,identifier
+05-access L27 C128,"Workload, product or configuration name",W3,identifier
+05-access L30 C79,Reader paths,Two,definition
+05-access L30 C107,Reader paths,two,definition
+05-access L32 C315,Catalog lookup,once,definition
+05-access L34 C136,Digest bits,256,match
+05-access L37 C26,"Workload, product or configuration name",W1,identifier
+05-access L37 C117,"Workload, product or configuration name",W2,identifier
+05-access L37 C330,Topic file,one,definition
+06-evaluation L2 C29,"Workload, product or configuration name",Q1,identifier
+06-evaluation L2 C88,"Workload, product or configuration name",Q2,identifier
+06-evaluation L2 C136,"Workload, product or configuration name",Q3,identifier
+06-evaluation L2 C153,"Workload, product or configuration name",Q4,identifier
+06-evaluation L2 C159,Drive minutes,ten,match
+06-evaluation L2 C204,"Workload, product or configuration name",Q5,identifier
+06-evaluation L2 C221,"Workload, product or configuration name",Q6,identifier
 06-evaluation L5 C43,Public recordings,ten,match
 06-evaluation L5 C163,Public topics,57,match
-06-evaluation L5 C233,Public minutes,25.7,match
-06-evaluation L5 C253,Public GB per hour,160,match
-06-evaluation L5 C283,Drive minutes,ten,match
-06-evaluation L5 C330,Drive messages,"149,942",match
-06-evaluation L5 C351,Drive GB,91.2,match
-06-evaluation L5 C361,Drive TB per hour,0.55,match
-06-evaluation L5 C450,Digest bits,256,match
+06-evaluation L5 C240,Drive minutes,ten,match
+06-evaluation L5 C291,Drive messages,"149,942",match
+06-evaluation L5 C312,Drive GB,91.2,match
+06-evaluation L5 C391,Digest bits,256,match
+06-evaluation L5 C536,Public minutes,25.7,match
+06-evaluation L5 C577,One fit and one-second group,once,definition
+06-evaluation L5 C591,One fit and one-second group,one,definition
+06-evaluation L5 C690,"Workload, product or configuration name",Q4,identifier
 06-evaluation L8 C10,Public recordings,Ten,match
 06-evaluation L12 C28,UrbanNav LiDAR,3,match
 06-evaluation L12 C46,UrbanNav-HK-Tunnel seconds,398.6,match
@@ -168,26 +269,28 @@ location,element,printed,status
 06-evaluation L30 C73,Zstd level,19,match
 06-evaluation L30 C157,FFV1 name,1,definition
 06-evaluation L30 C160,"Workload, product or configuration name",FFV1,identifier
-06-evaluation L30 C201,Fitting seconds,two,match
-06-evaluation L30 C310,Zstd level,3,match
+06-evaluation L30 C247,Fitting seconds,two,match
+06-evaluation L30 C356,Zstd level,3,match
 06-evaluation L32 C168,Group in recorder seconds,one,definition
 06-evaluation L32 C187,De-rendered topics,Ten,match
 06-evaluation L32 C201,Recordings with de-rendered topics,six,match
-06-evaluation L32 C254,Recordings with no de-rendered topic,four,match
-06-evaluation L32 C488,CMHT reordering saving (%),0.02,match
-06-evaluation L34 C137,"Workload, product or configuration name",ROS~2,identifier
-06-evaluation L34 C199,Zstd level,3,match
-06-evaluation L34 C205,Zstd level,19,match
-06-evaluation L34 C224,"Chunk flush target MiB, see message boundary caveat",4,match
-06-evaluation L34 C227,"Workload, product or configuration name",LZ4,identifier
-06-evaluation L34 C299,LZ4 name,4,definition
-06-evaluation L34 C396,"Largest pooled layout delta (%), eight recordings per codec",0.3,match
-06-evaluation L36 C123,Comparison codec definitions,single,definition
+06-evaluation L32 C235,Recordings with no de-rendered topic,four,match
+06-evaluation L32 C464,CMHT reordering saving (%),0.02,match
+06-evaluation L34 C217,"Workload, product or configuration name",ROS~2,identifier
+06-evaluation L34 C283,Zstd level,3,match
+06-evaluation L34 C289,Zstd level,19,match
+06-evaluation L34 C308,"Chunk flush target MiB, see message boundary caveat",4,match
+06-evaluation L34 C311,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L34 C323,"Workload, product or configuration name",MCAP-Zstd19,identifier
+06-evaluation L34 C336,"Workload, product or configuration name",MCAP-LZ4,identifier
+06-evaluation L34 C411,LZ4 name,4,definition
+06-evaluation L34 C529,"Largest pooled layout delta (%), eight recordings per codec",0.3,match
+06-evaluation L36 C123,Single representation,single,definition
 06-evaluation L36 C325,"Workload, product or configuration name",FFV1,identifier
-06-evaluation L36 C364,Comparison codec definitions,two,definition
-06-evaluation L36 C453,"Workload, product or configuration name",H.264,identifier
-06-evaluation L39 C92,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L39 C112,"Workload, product or configuration name",Q4,identifier
+06-evaluation L36 C366,"Workload, product or configuration name",H.264,identifier
+06-evaluation L39 C145,"Workload, product or configuration name",Q3,identifier
+06-evaluation L39 C213,"Workload, product or configuration name",Q4,identifier
+06-evaluation L39 C221,"Workload, product or configuration name",MCAP-Zstd3,identifier
 06-evaluation L43 C9,"Workload, product or configuration name",MCAP-Zstd3,identifier
 06-evaluation L43 C22,"Workload, product or configuration name",Zstd19,identifier
 06-evaluation L43 C31,"Workload, product or configuration name",LZ4,identifier
@@ -198,12 +301,11 @@ location,element,printed,status
 06-evaluation L44 C37,Comparison assignment,1,definition
 06-evaluation L44 C40,Comparison assignment,6,definition
 06-evaluation L45 C39,Comparison assignment,5,definition
-06-evaluation L48 C195,MCAP version,1.3.1,match
-06-evaluation L48 C270,Catalog MB,76,match
-06-evaluation L48 C299,"Workload, product or configuration name",W2,identifier
-06-evaluation L48 C322,"Workload, product or configuration name",W3,identifier
-06-evaluation L48 C326,"Workload, product or configuration name",W4,identifier
-06-evaluation L48 C390,Native call per topic,one,definition
+06-evaluation L48 C294,MCAP version,1.3.1,match
+06-evaluation L48 C369,Catalog MB,76,match
+06-evaluation L48 C398,"Workload, product or configuration name",W2,identifier
+06-evaluation L48 C421,"Workload, product or configuration name",W3,identifier
+06-evaluation L48 C425,"Workload, product or configuration name",W4,identifier
 06-evaluation L50 C63,Matched recordings,five,match
 06-evaluation L50 C142,"Workload, product or configuration name",W1,identifier
 06-evaluation L50 C212,W1 min seconds,5,match
@@ -226,8 +328,8 @@ location,element,printed,status
 06-evaluation L52 C210,"Workload, product or configuration name",W3,identifier
 06-evaluation L52 C217,"Workload, product or configuration name",W4,identifier
 06-evaluation L52 C237,HDD maximum median multiplicative repeat difference (%),13,match
-06-evaluation L52 C269,NVMe maximum median multiplicative repeat difference (%),4,mismatch
-06-evaluation L52 C356,"Percentile, inclusive interpolation",95,definition
+06-evaluation L52 C269,NVMe maximum median multiplicative repeat difference (%),5,match
+06-evaluation L52 C376,"Percentile, inclusive interpolation",95,definition
 06-evaluation L54 C62,Build cores,one,match
 06-evaluation L54 C77,"Workload, product or configuration name",i7-13700F,identifier
 06-evaluation L54 C92,RAM GB,64,match
@@ -235,15 +337,15 @@ location,element,printed,status
 06-evaluation L54 C133,Kernel,6.8,match
 06-evaluation L54 C164,Performance cores,four,match
 06-evaluation L54 C230,Workers,four,match
-06-evaluation L54 C283,Machine and reader thread counts,single,definition
-06-evaluation L54 C480,Machine and reader thread counts,one,definition
-06-evaluation L56 C43,USB Gbit/s,5,match
-06-evaluation L56 C99,NVMe GB,512,match
-06-evaluation L56 C110,"Workload, product or configuration name",SN810,identifier
-06-evaluation L56 C295,Purge MiB,192,match
-06-evaluation L60 C49,DREAM-Max vs fitting disabled (%),36,match
-06-evaluation L60 C96,De-rendered topics,ten,match
-06-evaluation L60 C129,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L54 C272,Machine and reader thread counts,one,definition
+06-evaluation L54 C287,"Workload, product or configuration name",Q2,identifier
+06-evaluation L54 C493,Machine and reader thread counts,one,definition
+06-evaluation L56 C1,Storage devices,Two,match
+06-evaluation L56 C72,USB Gbit/s,5,match
+06-evaluation L56 C151,NVMe GB,512,match
+06-evaluation L56 C162,"Workload, product or configuration name",SN810,identifier
+06-evaluation L56 C347,Purge MiB,192,match
+06-evaluation L60 C165,"Workload, product or configuration name",MCAP-Zstd3,identifier
 06-evaluation L61 C26,"DREAM vs MCAP-Zstd3, all (%)",33,match
 06-evaluation L61 C49,"DREAM vs MCAP-Zstd3, de-rendered (%)",54,match
 06-evaluation L61 C63,De-rendered topics,ten,match
@@ -251,394 +353,341 @@ location,element,printed,status
 06-evaluation L61 C108,De-rendered topics,ten,match
 06-evaluation L61 C156,DREAM-Max vs fitting disabled (%),36,match
 06-evaluation L65 C18,"Workload, product or configuration name",Q1,identifier
-06-evaluation L66 C8,Public topics,57,match
-06-evaluation L66 C78,DREAM vs MCAP-Zstd3 (%),33,match
-06-evaluation L66 C84,DREAM vs MCAP-Zstd19 (%),22,match
-06-evaluation L66 C93,DREAM vs MCAP-LZ4 (%),48,match
-06-evaluation L66 C103,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L66 C115,"Workload, product or configuration name",MCAP-Zstd19,identifier
-06-evaluation L66 C131,"Workload, product or configuration name",MCAP-LZ4,identifier
-06-evaluation L68 C1,De-rendered topics,Ten,match
-06-evaluation L68 C64,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L68 C85,DREAM saved (%),54,match
-06-evaluation L68 C91,DREAM GB,7.76,match
-06-evaluation L68 C103,MCAP-Zstd3 GB,16.83,match
-06-evaluation L68 C118,Cohort saved GB,9.1,match
-06-evaluation L68 C125,All saved GB,11.2,match
-06-evaluation L68 C157,"Workload, product or configuration name",MCAP-Zstd19,identifier
-06-evaluation L68 C252,Complement topics,47,match
-06-evaluation L68 C332,Complement vs MCAP-Zstd19 (%),1,mismatch
-06-evaluation L68 C339,"Workload, product or configuration name",MCAP-Zstd19,identifier
-06-evaluation L70 C94,De-rendered topics,ten,match
-06-evaluation L70 C133,Best-per-topic GB,10.34,match
-06-evaluation L70 C144,Excess over DREAM (%),33,match
-06-evaluation L70 C221,Paired representation choices,twice,definition
-06-evaluation L70 C333,Direct price vs Best-per-topic (%),0.1,match
-06-evaluation L70 C394,Fitting enabled vs disabled (%),36,match
-06-evaluation L72 C97,Confidence saving (%),4,match
-06-evaluation L72 C129,RELLIS saving (%),61,match
-06-evaluation L72 C201,Without RELLIS (%),29,match
-06-evaluation L72 C295,GEODE saving (%),18,match
-06-evaluation L72 C317,Nominal projection,sixfold,match
-06-evaluation L72 C339,Freiburg3 saving (%),56,match
-06-evaluation L72 C347,"Workload, product or configuration name",Freiburg3,identifier
-06-evaluation L72 C367,Nominal depth,twofold,match
-06-evaluation L75 C26,DREAM workers,four,match
-06-evaluation L75 C49,Thread count and parity,one,definition
-06-evaluation L75 C79,Thread count and parity,one,definition
-06-evaluation L75 C122,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L75 C234,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L76 C22,Selective workloads,four,match
-06-evaluation L76 C71,Parity,one,definition
-06-evaluation L76 C87,MCAP configurations,three,match
-06-evaluation L76 C152,De-rendered topics,ten,match
-06-evaluation L78 C73,De-rendered topics,ten,match
-06-evaluation L81 C29,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L86 C124,ZED left saved (%),29,match
-06-evaluation L86 C128,ZED right saved (%),30,match
-06-evaluation L86 C196,"Workload, product or configuration name",Freiburg3,identifier
-06-evaluation L86 C252,Depth saved (%),56,match
-06-evaluation L86 C352,Direct frames,400,match
-06-evaluation L86 C359,All frames,459,match
-06-evaluation L86 C421,Freiburg3 excess (%),3,match
-06-evaluation L86 C452,Zstd level,19,match
-06-evaluation L86 C491,Left excess MB,16.6,mismatch
-06-evaluation L86 C500,Right excess MB,3.6,match
-06-evaluation L88 C40,Complement topics,47,match
-06-evaluation L88 C144,"Workload, product or configuration name",H.264,identifier
-06-evaluation L88 C169,Image codec gap GB,3.3,match
-06-evaluation L88 C180,Complement gap GB,3.5,mismatch
-06-evaluation L88 C230,"Workload, product or configuration name",H.264,identifier
-06-evaluation L88 C293,Public topics,57,match
-06-evaluation L88 C319,All DREAM-Max savings (%),17,match
-06-evaluation L90 C116,De-rendered topics,ten,match
-06-evaluation L90 C197,Coded XOR GB,2.1,match
-06-evaluation L90 C245,NarrowWide XOR MB,311.3,match
-06-evaluation L90 C270,State MB,251.6,match
-06-evaluation L90 C323,Overhead MB,1.3,mismatch
-06-evaluation L90 C350,DREAM MB,564.2,match
-06-evaluation L90 C379,NarrowWide relative size,half,match
-06-evaluation L90 C387,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L90 C400,MCAP-Zstd3 MB,"1,224.2",match
-06-evaluation L92 C169,Minimum map savings (%),20,match
-06-evaluation L92 C173,Maximum map savings (%),25,match
-06-evaluation L92 C183,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L94 C48,RELLIS scans,"2,061",match
-06-evaluation L94 C75,Mean record B,"481,496",match
-06-evaluation L94 C138,Records MB,992.4,match
-06-evaluation L94 C153,Program B,"3,841",match
-06-evaluation L94 C200,Overhead MB,0.3,match
-06-evaluation L94 C216,De-rendered topics,ten,match
-06-evaluation L96 C70,"Workload, product or configuration name",Q2,identifier
-06-evaluation L97 C8,"Workload, product or configuration name",W1,identifier
-06-evaluation L97 C12,"Workload, product or configuration name",W4,identifier
-06-evaluation L97 C61,Minimum paired median,1.53,match
-06-evaluation L97 C77,Maximum paired median,2.60,match
-06-evaluation L97 C94,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L97 C116,Parity,one,definition
-06-evaluation L97 C200,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L97 C312,"Percentile, inclusive interpolation",95,definition
-06-evaluation L97 C329,Pooled paired p95,4.56,match
-06-evaluation L97 C346,Slower,202,match
-06-evaluation L97 C367,HDD slower,192,match
-06-evaluation L97 C397,UrbanNav W3 and W4 slower,140,match
-06-evaluation L99 C155,"Workload, product or configuration name",W1,identifier
-06-evaluation L99 C159,"Workload, product or configuration name",W4,identifier
-06-evaluation L99 C210,HDD R² (%),96,match
-06-evaluation L99 C242,NVMe R² (%),90,match
-06-evaluation L99 C273,HDD ms/MB,11,match
-06-evaluation L99 C283,NVMe ms/MB,2,match
-06-evaluation L99 C303,HDD ms/extent,0.30,match
-06-evaluation L99 C315,NVMe ms/extent,0.11,match
-06-evaluation L101 C26,"Workload, product or configuration name",W3,identifier
-06-evaluation L101 C30,"Workload, product or configuration name",W4,identifier
-06-evaluation L101 C115,Shared support,once,definition
-06-evaluation L101 C176,"Workload, product or configuration name",W3,identifier
-06-evaluation L101 C190,HDD W3 MCAP-Zstd3 physical_read_B MB,6.0,match
-06-evaluation L101 C197,HDD W3 DREAM physical_read_B MB,1.5,match
-06-evaluation L101 C254,HDD W3 MCAP-Zstd3 to_first_s ms,71,match
-06-evaluation L101 C260,HDD W3 DREAM to_first_s ms,23,match
-06-evaluation L101 C319,W3 HDD MCAP-Zstd3 ms,219,match
-06-evaluation L101 C326,W3 HDD DREAM ms,114,match
-06-evaluation L101 C349,W3 NVMe MCAP-Zstd3 ms,22.8,match
-06-evaluation L101 C357,W3 NVMe DREAM ms,10.0,match
-06-evaluation L101 C544,"Workload, product or configuration name",W4,identifier
-06-evaluation L107 C69,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L112 C36,"Workload, product or configuration name",W1,identifier
-06-evaluation L112 C73,"Workload, product or configuration name",W4,identifier
-06-evaluation L112 C169,UrbanNav W4 requested bytes ratio,half,match
-06-evaluation L112 C199,UrbanNav W4 DREAM extents,78,match
-06-evaluation L112 C218,MCAP-Zstd3 extents,26,match
-06-evaluation L112 C266,UrbanNav W4 HDD no slower,20,match
-06-evaluation L112 C272,Count,100,match
-06-evaluation L112 C295,HDD paired p50,0.83,match
-06-evaluation L112 C337,NVMe paired p50,2.13,match
-06-evaluation L112 C385,UrbanNav in HDD DREAM tail,21,match
-06-evaluation L112 C399,Tail length,25,match
-06-evaluation L112 C424,"Workload, product or configuration name",W3,identifier
-06-evaluation L112 C439,W3 per device,500,match
-06-evaluation L112 C443,"Workload, product or configuration name",W3,identifier
-06-evaluation L112 C456,"Percentile, inclusive interpolation",95,definition
-06-evaluation L112 C491,W3 HDD MCAP-Zstd3 p95 s,1.31,match
-06-evaluation L112 C499,W3 HDD DREAM p95 s,1.41,match
-06-evaluation L112 C533,W3 NVMe MCAP-Zstd3 p95 ms,418,match
-06-evaluation L112 C540,W3 NVMe DREAM p95 ms,385,match
-06-evaluation L114 C29,"Workload, product or configuration name",W1,identifier
-06-evaluation L114 C33,"Workload, product or configuration name",W2,identifier
-06-evaluation L114 C215,HDD W1 MCAP-Zstd3 to_first_s ms,95,match
-06-evaluation L114 C221,HDD W1 DREAM to_first_s ms,156,match
-06-evaluation L114 C233,"Workload, product or configuration name",W1,identifier
-06-evaluation L114 C259,HDD W1 MCAP-Zstd3 tail_s ms,401,match
-06-evaluation L114 C266,HDD W1 DREAM tail_s ms,82,match
-06-evaluation L114 C274,"Workload, product or configuration name",W1,identifier
-06-evaluation L114 C284,W1 HDD paired p50,1.81,match
-06-evaluation L114 C312,W1 NVMe paired p50,1.89,match
-06-evaluation L114 C333,"Workload, product or configuration name",W2,identifier
-06-evaluation L114 C394,HDD W2 DREAM to_first_s ms,"1,016",match
-06-evaluation L114 C411,HDD W2 MCAP-Zstd3 to_first_s ms,153,match
-06-evaluation L114 C444,HDD W2 MCAP-Zstd3 tail_s ms,"18,910",match
-06-evaluation L114 C454,HDD W2 DREAM tail_s ms,"11,417",match
-06-evaluation L116 C49,Startup HDD DREAM MB,56.8,match
-06-evaluation L116 C61,Startup HDD DREAM extents,135,match
-06-evaluation L116 C158,Startup DREAM ms,"1,159",match
-06-evaluation L116 C176,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L116 C189,Startup MCAP-Zstd3 ms,97,match
-06-evaluation L116 C202,Startup,one,definition
-06-evaluation L116 C304,DREAM HDD,5.7,match
-06-evaluation L116 C341,DREAM NVMe,35.3,match
-06-evaluation L116 C371,MCAP HDD min,3.0,match
-06-evaluation L116 C378,MCAP HDD max,4.0,match
-06-evaluation L116 C394,MCAP NVMe min,13.1,match
-06-evaluation L116 C402,MCAP NVMe max,18.7,match
-06-evaluation L116 C422,MCAP configurations,three,match
-06-evaluation L120 C43,DREAM workers,four,match
-06-evaluation L120 C68,DREAM workers,4,match
-06-evaluation L121 C40,HDD minimum (%),5,match
-06-evaluation L121 C45,HDD maximum (%),54,match
-06-evaluation L121 C91,NVMe minimum (%),89,match
-06-evaluation L121 C97,NVMe maximum (%),98,match
-06-evaluation L123 C44,MCAP configurations,three,match
-06-evaluation L123 C68,De-rendered topics,ten,match
-06-evaluation L123 C143,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L123 C318,DREAM workers,4,match
-06-evaluation L123 C405,RELLIS bytes (%),27,match
-06-evaluation L123 C427,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L123 C449,RELLIS rate ratio,3.8,match
-06-evaluation L123 C469,Citrus depth bytes (%),71,match
-06-evaluation L123 C479,Citrus depth rate ratio,1.13,match
-06-evaluation L125 C45,DREAM workers,4,match
-06-evaluation L125 C120,RELLIS NVMe DREAM,39.3,match
-06-evaluation L125 C164,Four-worker ceiling,40.1,match
-06-evaluation L125 C230,One-worker comparison,one,definition
-06-evaluation L125 C295,One-worker ceiling,10.0,match
-06-evaluation L125 C318,One-worker comparison,single,definition
-06-evaluation L125 C358,RELLIS NVMe MCAP-Zstd3,12.7,match
-06-evaluation L130 C18,"Workload, product or configuration name",Q3,identifier
-06-evaluation L133 C78,Hesai scans,300,match
-06-evaluation L133 C97,Hesai one-second groups (duration proxy),30,untraceable
-06-evaluation L133 C104,Priced groups,30,match
-06-evaluation L133 C120,Direct MB,370.4,match
-06-evaluation L133 C129,Fitted MB,246.8,match
-06-evaluation L133 C147,Hesai saved (%),33,match
-06-evaluation L133 C197,Livox scans,157,match
-06-evaluation L133 C210,Livox one-second groups (duration proxy),16,untraceable
-06-evaluation L133 C217,Priced groups,16,match
-06-evaluation L135 C5,Vehicle predictions,eight,match
-06-evaluation L135 C42,Chunked,Five,match
-06-evaluation L135 C93,Other predictions,three,match
-06-evaluation L143 C7,"Workload, product or configuration name",Pandar64,identifier
-06-evaluation L143 C17,Hesai scans,300,match
-06-evaluation L144 C13,Livox scans,157,match
-06-evaluation L145 C41,Duration s,600,match
-06-evaluation L146 C14,Hesai scans,"6,001",match
-06-evaluation L147 C1,Cameras,Two,match
-06-evaluation L148 C1,Chunked,Five,match
-06-evaluation L151 C336,Expansion boundary,1,definition
-06-evaluation L153 C117,De-rendered topics,ten,match
-06-evaluation L153 C190,RELLIS Y (%),82,match
-06-evaluation L153 C222,GEODE Y (%),49,match
-06-evaluation L153 C332,Minimum LiDAR savings (%),40,match
-06-evaluation L153 C345,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L153 C378,UrbanNav and NarrowWide lower Y (%),15,match
-06-evaluation L153 C382,Upper Y (%),21,match
-06-evaluation L153 C457,Bit example,zero,definition
-06-evaluation L157 C76,De-rendered topics,ten,match
-06-evaluation L157 C176,Priced both ways,31,match
-06-evaluation L158 C18,De-rendered topics,ten,match
-06-evaluation L158 C58,Expansion boundary,one,definition
-06-evaluation L158 C66,PricedTopics,31,match
-06-evaluation L158 C109,FittedWins,14,match
-06-evaluation L158 C120,ResolvedWins,13,match
-06-evaluation L158 C158,ExpansionWins,11,match
-06-evaluation L158 C182,Expansion boundary,one,definition
-06-evaluation L158 C235,ExpansionLosses,Seven,match
-06-evaluation L158 C269,Expansion boundary,one,definition
-06-evaluation L160 C245,X upper,1,match
-06-evaluation L160 C249,Example of an exception,One,definition
-06-evaluation L160 C281,CMHT reordering saving (%),0.02,match
-06-evaluation L160 C319,Hesai saved (%),33,match
-06-evaluation L160 C333,X lower,0.86,match
-06-evaluation L160 C357,Expansion boundary,1,definition
-06-evaluation L162 C101,UrbanNav left Y (%),1,match
-06-evaluation L162 C105,Direct near ties,Four,match
-06-evaluation L162 C127,Largest tie (%),0.1,match
-06-evaluation L162 C155,Largest lower bound excess (%),2,match
-06-evaluation L162 C179,Remaining direct,three,match
-06-evaluation L162 C240,CitrusFarm rectified,two,match
-06-evaluation L162 C320,Expansion boundary,1,definition
-06-evaluation L164 C178,Shared program in example,one,definition
-06-evaluation L164 C198,Shared program B,"3,841",match
-06-evaluation L164 C319,New LiDARs,two,match
-06-evaluation L164 C338,Private drive count,one,match
-06-evaluation L166 C65,"Workload, product or configuration name",Q4,identifier
-06-evaluation L167 C209,Vehicle minutes,ten,match
-06-evaluation L171 C10,Programs,One,match
-06-evaluation L171 C29,Scans,"6,001",match
-06-evaluation L171 C95,Zstd level,3,match
-06-evaluation L171 C144,Correction maximum (%),4.9,match
-06-evaluation L171 C179,Refit threshold (%),6.5,match
-06-evaluation L172 C16,Programs,single,match
-06-evaluation L172 C38,Scans,"6,001",match
-06-evaluation L172 C75,Median record MB,half,match
-06-evaluation L172 C169,Correction minimum (%),2.2,match
-06-evaluation L172 C177,Correction maximum (%),4.9,match
-06-evaluation L172 C200,Refit threshold (%),6.5,match
-06-evaluation L174 C1,Programs,One,match
-06-evaluation L174 C36,Fitting interval,two,match
-06-evaluation L174 C59,Scans,"6,001",match
-06-evaluation L174 C161,Median original B,"5,990,600",match
-06-evaluation L174 C192,Median Zstd3 B,"1,496,783",match
-06-evaluation L174 C227,Zstd level,3,match
-06-evaluation L174 C233,Median DREAM B,"492,141",match
-06-evaluation L176 C147,Correction on P (%),3.2,match
-06-evaluation L176 C182,Correction minimum (%),2.2,match
-06-evaluation L176 C187,Correction maximum (%),4.9,match
-06-evaluation L176 C257,First minute (%),3.5,match
-06-evaluation L176 C267,Last minute (%),3.4,match
-06-evaluation L176 C275,Multiplier,Twice,match
-06-evaluation L176 C319,Refit threshold (%),6.5,match
-06-evaluation L176 C344,Threshold relative to Zstd3,quarter,match
-06-evaluation L176 C371,Per-scan median Zstd3 share (%),25,match
-06-evaluation L178 C27,LiDAR ratio (%),34,match
-06-evaluation L178 C35,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L178 C64,Drive ratio (%),63,match
-06-evaluation L178 C142,Camera image topics,two,match
-06-evaluation L178 C166,Camera original share (%),61,match
-06-evaluation L178 C221,"Workload, product or configuration name",Q6,identifier
-06-evaluation L182 C18,"Workload, product or configuration name",Q5,identifier
-06-evaluation L182 C66,"Workload, product or configuration name",Q3,identifier
-06-evaluation L182 C73,"Workload, product or configuration name",Q4,identifier
-06-evaluation L184 C48,Fixed-choice seconds,ten,match
-06-evaluation L184 C251,DREAM faster builds,nine,match
-06-evaluation L184 C405,Pooled fit CPU-s/s,0.005,match
-06-evaluation L184 C460,Extraction vs MCAP-Zstd3 encode,twice,match
-06-evaluation L184 C466,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L186 C38,"Workload, product or configuration name",Freiburg3,identifier
-06-evaluation L186 C60,Zstd level,19,match
-06-evaluation L186 C86,Depth coder,9.3,match
-06-evaluation L186 C101,Depth DREAM,9.4,match
-06-evaluation L186 C146,Depth Best-per-topic,12.4,match
-06-evaluation L186 C208,ZED Best-per-topic mean,5.6,match
-06-evaluation L186 C228,Right DREAM,0.75,match
-06-evaluation L186 C234,Left DREAM,1.03,match
-06-evaluation L186 C316,Main Best-per-topic,0.072,match
-06-evaluation L186 C329,Main DREAM,0.254,match
-06-evaluation L190 C128,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L190 C172,Search model parameter,one,definition
-06-evaluation L190 C245,Full payback,13.2,match
-06-evaluation L190 C263,Search model parameter,1,definition
-06-evaluation L190 C269,Shared payback,2.2,match
-06-evaluation L190 C279,Recordings sharing search,10,match
-06-evaluation L191 C59,Full payback,13.2,match
-06-evaluation L191 C75,Known choices (months),one,match
-06-evaluation L191 C92,Shared payback,2.2,match
-06-evaluation L191 C108,Recordings sharing search,ten,match
-06-evaluation L191 C174,Search model parameter,one,definition
-06-evaluation L193 C47,Public recordings,ten,match
-06-evaluation L195 C57,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L195 C132,Search fraction numerator,1,definition
-06-evaluation L197 C6,USD per hour,0.085,match
-06-evaluation L197 C41,USD per GiB-month,0.023,match
-06-evaluation L197 C89,Fixed months,1.0,match
-06-evaluation L197 C93,Search months,12.2,match
-06-evaluation L197 C183,Fixed months,one,match
-06-evaluation L199 C18,Search addend,12.2,match
-06-evaluation L199 C100,Search model parameter,one,definition
-06-evaluation L199 C143,Recordings sharing search,ten,match
-06-evaluation L201 C56,IA months,1.8,match
-06-evaluation L201 C64,Glacier months,5.8,match
-06-evaluation L201 C80,IA price,0.0125,match
-06-evaluation L201 C93,Glacier price,0.004,match
-06-evaluation L201 C132,Disk months,12.6,match
-06-evaluation L201 C164,Replicas,three,match
-06-evaluation L203 C80,"Workload, product or configuration name",Q6,identifier
-06-evaluation L204 C95,Cost allocation,once,definition
-06-evaluation L211 C26,"Workload, product or configuration name",Q4,identifier
-06-evaluation L211 C43,Camera weight (%),80,match
-06-evaluation L211 C51,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L211 C82,Camera ratio (%),70,match
-06-evaluation L211 C111,LiDAR ratio (%),34,match
-06-evaluation L211 C144,Camera weight,0.80,match
-06-evaluation L211 C154,Camera ratio,0.70,match
-06-evaluation L211 C159,LiDAR weight,0.20,match
-06-evaluation L211 C169,LiDAR ratio,0.34,match
-06-evaluation L211 C181,Full drive incl. small topics,0.63,match
-06-evaluation L213 C5,De-rendered topics,ten,match
-06-evaluation L213 C33,Rendered wire share (%),56,match
-06-evaluation L213 C70,Cohort MCAP-Zstd3 share,half,match
-06-evaluation L213 C78,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L213 C104,DREAM cohort saving (%),54,match
-06-evaluation L213 C134,Cohort contribution (pp),27,match
-06-evaluation L213 C144,All saving (%),33,match
-06-evaluation L215 C72,Min saved (%),6,match
-06-evaluation L215 C75,Max saved (%),29,match
-06-evaluation L215 C107,Recordings with de-rendered topics,six,match
-06-evaluation L215 C166,Minimal-circles saving (%),3,match
-06-evaluation L215 C199,OpenLORIS excess (%),0.07,match
-06-evaluation L215 C207,EuRoC excess (%),0.10,match
-06-evaluation L215 C218,CMHT excess (%),0.22,match
-06-evaluation L217 C53,Zstd19 maximum excess (%),7,match
-06-evaluation L217 C67,"Workload, product or configuration name",MCAP-Zstd19,identifier
-06-evaluation L217 C93,"Workload, product or configuration name",Freiburg3,identifier
-06-evaluation L219 C139,"Workload, product or configuration name",MCAP-Zstd3,identifier
-06-evaluation L219 C153,More CPU topics,nine,match
-06-evaluation L219 C161,De-rendered topics,ten,match
-06-evaluation L219 C173,Pooled DREAM W,0.040,match
-06-evaluation L219 C186,Pooled MCAP-Zstd3 W,0.019,match
-06-evaluation L219 C285,DREAM workers,four,match
-06-evaluation L219 C305,ZED right DREAM,81.3,match
-06-evaluation L219 C335,ZED right MCAP-Zstd3,59.5,match
-06-evaluation L219 C362,ZED right W ratio,3.25,match
-09-conclusion L2 C1,Public recordings,Ten,match
-09-conclusion L2 C47,Rendered wire share (%),56,match
-09-conclusion L2 C81,De-rendered topics,ten,match
-09-conclusion L4 C102,"DREAM vs MCAP-Zstd3, all (%)",33,match
-09-conclusion L4 C123,"Workload, product or configuration name",MCAP-Zstd3,identifier
-09-conclusion L4 C146,"DREAM vs MCAP-Zstd3, de-rendered (%)",54,match
-09-conclusion L4 C163,De-rendered topics,ten,match
-09-conclusion L4 C333,DREAM-Max vs fitting disabled (%),36,match
-09-conclusion L6 C120,"Workload, product or configuration name",MCAP-Zstd3,identifier
-09-conclusion L8 C40,New LiDARs,two,match
-09-conclusion L8 C169,Programs,one,match
-09-conclusion L8 C204,Fitting seconds,two,match
-09-conclusion L8 C227,Drive scans,"6,001",match
-09-conclusion L8 C244,Drive minutes,ten,match
-06-evaluation L178,DeployFastGB,28.780,match
-06-evaluation L178,DeployMCAPGB,45.725,match
+06-evaluation L66 C12,Public topics,57,match
+06-evaluation L66 C91,DREAM vs MCAP-Zstd3 (%),33,match
+06-evaluation L66 C97,DREAM vs MCAP-Zstd19 (%),22,match
+06-evaluation L66 C106,DREAM vs MCAP-LZ4 (%),48,match
+06-evaluation L66 C121,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L66 C133,"Workload, product or configuration name",MCAP-Zstd19,identifier
+06-evaluation L66 C149,"Workload, product or configuration name",MCAP-LZ4,identifier
+06-evaluation L66 C189,De-rendered topics,ten,match
+06-evaluation L66 C245,Cohort saved GB,9.1,match
+06-evaluation L66 C256,All saved GB,11.2,match
+06-evaluation L66 C279,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L66 C293,DREAM saved (%),54,match
+06-evaluation L66 C332,Complement topics,47,match
+06-evaluation L66 C432,Complement vs MCAP-Zstd19 (%),1.2,match
+06-evaluation L66 C441,"Workload, product or configuration name",MCAP-Zstd19,identifier
+06-evaluation L68 C54,De-rendered topics,ten,match
+06-evaluation L68 C93,Best-per-topic GB,10.34,match
+06-evaluation L68 C104,Excess over DREAM (%),33,match
+06-evaluation L68 C181,Paired representation choices,twice,definition
+06-evaluation L68 C337,Direct price vs Best-per-topic (%),0.1,match
+06-evaluation L68 C400,Fitting enabled vs disabled (%),36,match
+06-evaluation L68 C416,Paired builds,two,match
+06-evaluation L68 C555,DREAM-Max GB,6.57,match
+06-evaluation L68 C567,Best-per-topic GB,10.34,match
+06-evaluation L70 C63,Confidence saving (%),4,match
+06-evaluation L70 C95,RELLIS saving (%),61,match
+06-evaluation L70 C124,Without RELLIS (%),29,match
+06-evaluation L70 C249,GEODE saving (%),18,match
+06-evaluation L70 C262,Nominal projection,sixfold,match
+06-evaluation L70 C285,"Workload, product or configuration name",Freiburg3,identifier
+06-evaluation L70 C303,Freiburg3 saving (%),56,match
+06-evaluation L70 C318,Nominal depth,twofold,match
+06-evaluation L70 C445,"Workload, product or configuration name",Q3,identifier
+06-evaluation L73 C26,DREAM workers,four,match
+06-evaluation L73 C49,Thread count and parity,one,definition
+06-evaluation L73 C79,Thread count and parity,one,definition
+06-evaluation L73 C120,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L73 C249,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L74 C22,Selective workloads,four,match
+06-evaluation L74 C71,Parity,one,definition
+06-evaluation L74 C87,MCAP configurations,three,match
+06-evaluation L74 C152,De-rendered topics,ten,match
+06-evaluation L76 C30,De-rendered topics,ten,match
+06-evaluation L79 C29,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L84 C149,ZED left saved (%),29,match
+06-evaluation L84 C153,ZED right saved (%),30,match
+06-evaluation L84 C225,"Workload, product or configuration name",Freiburg3,identifier
+06-evaluation L84 C281,Depth saved (%),56,match
+06-evaluation L84 C453,"Workload, product or configuration name",Freiburg3,identifier
+06-evaluation L84 C491,Direct frames,400,match
+06-evaluation L84 C498,All frames,459,match
+06-evaluation L84 C562,Freiburg3 excess (%),3,match
+06-evaluation L84 C589,Zstd level,19,match
+06-evaluation L84 C631,Complement topics,47,match
+06-evaluation L84 C734,"Workload, product or configuration name",H.264,identifier
+06-evaluation L84 C763,Image codec gap GB,3.3,match
+06-evaluation L84 C774,Complement gap GB,3.4,match
+06-evaluation L84 C835,"Workload, product or configuration name",H.264,identifier
+06-evaluation L86 C163,Coded XOR GB,2.1,match
+06-evaluation L86 C276,NarrowWide XOR MB,311.3,match
+06-evaluation L86 C290,State MB,251.6,match
+06-evaluation L86 C309,State and correction components,two,match
+06-evaluation L86 C329,NarrowWide relative size,half,match
+06-evaluation L86 C337,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L86 C350,MCAP-Zstd3 MB,"1,224.2",match
+06-evaluation L86 C540,RELLIS scans,"2,061",match
+06-evaluation L86 C580,Records MB,992.4,match
+06-evaluation L86 C599,Program B,"3,841",match
+06-evaluation L86 C688,Overhead MB,0.3,match
+06-evaluation L86 C889,Minimum map savings (%),20,match
+06-evaluation L86 C893,Maximum map savings (%),25,match
+06-evaluation L86 C903,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L88 C70,"Workload, product or configuration name",Q2,identifier
+06-evaluation L89 C8,"Workload, product or configuration name",W1,identifier
+06-evaluation L89 C12,"Workload, product or configuration name",W4,identifier
+06-evaluation L89 C73,Minimum paired median,1.53,match
+06-evaluation L89 C89,Maximum paired median,2.60,match
+06-evaluation L89 C106,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L89 C128,Parity,one,definition
+06-evaluation L89 C212,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L89 C329,Slower,202,match
+06-evaluation L89 C367,HDD slower,192,match
+06-evaluation L89 C387,UrbanNav W3 and W4 slower,140,match
+06-evaluation L89 C399,"Workload, product or configuration name",W3,identifier
+06-evaluation L89 C405,"Workload, product or configuration name",W4,identifier
+06-evaluation L91 C179,"Workload, product or configuration name",W1,identifier
+06-evaluation L91 C183,"Workload, product or configuration name",W4,identifier
+06-evaluation L91 C248,HDD R² (%),96,match
+06-evaluation L91 C284,NVMe R² (%),90,match
+06-evaluation L91 C305,Reader comparison,two,definition
+06-evaluation L91 C377,HDD ms/MB,11,match
+06-evaluation L91 C399,NVMe ms/MB,2,match
+06-evaluation L91 C428,HDD ms/extent,0.30,match
+06-evaluation L91 C440,NVMe ms/extent,0.11,match
+06-evaluation L91 C558,Reader comparison,two,definition
+06-evaluation L93 C22,"Workload, product or configuration name",W3,identifier
+06-evaluation L93 C26,"Workload, product or configuration name",W4,identifier
+06-evaluation L93 C126,Shared support,once,definition
+06-evaluation L93 C232,"Workload, product or configuration name",W3,identifier
+06-evaluation L93 C261,W3 relative physical bytes,quarter,match
+06-evaluation L93 C316,W3 first delivery ratio,three,match
+06-evaluation L93 C550,"Workload, product or configuration name",W4,identifier
+06-evaluation L96 C36,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L99 C69,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L104 C44,Topic file and request,One,definition
+06-evaluation L104 C68,"Workload, product or configuration name",W1,identifier
+06-evaluation L104 C241,"Workload, product or configuration name",W4,identifier
+06-evaluation L104 C269,UrbanNav W4 requested bytes ratio,half,match
+06-evaluation L104 C306,UrbanNav W4 DREAM extents,78,match
+06-evaluation L104 C328,MCAP-Zstd3 extents,26,match
+06-evaluation L104 C402,UrbanNav W4 HDD no slower,20,match
+06-evaluation L104 C408,Count,100,match
+06-evaluation L104 C431,HDD paired p50,0.83,match
+06-evaluation L104 C502,NVMe paired p50,2.13,match
+06-evaluation L104 C638,Topic file and request,one,definition
+06-evaluation L106 C19,"Workload, product or configuration name",W1,identifier
+06-evaluation L106 C23,"Workload, product or configuration name",W2,identifier
+06-evaluation L106 C168,"Workload, product or configuration name",W1,identifier
+06-evaluation L106 C195,HDD W1 MCAP-Zstd3 to_first_s ms,95,match
+06-evaluation L106 C201,HDD W1 DREAM to_first_s ms,156,match
+06-evaluation L106 C232,HDD W1 MCAP-Zstd3 tail_s ms,401,match
+06-evaluation L106 C239,HDD W1 DREAM tail_s ms,82,match
+06-evaluation L106 C247,"Workload, product or configuration name",W2,identifier
+06-evaluation L106 C335,Startup HDD DREAM MB,56.8,match
+06-evaluation L106 C347,Startup HDD DREAM extents,135,match
+06-evaluation L106 C436,Startup DREAM ms,"1,159",match
+06-evaluation L106 C466,Startup MCAP-Zstd3 ms,97,match
+06-evaluation L106 C527,One startup per replay,once,definition
+06-evaluation L106 C627,DREAM HDD,5.7,match
+06-evaluation L106 C664,DREAM NVMe,35.3,match
+06-evaluation L106 C694,MCAP HDD min,3.0,match
+06-evaluation L106 C701,MCAP HDD max,4.0,match
+06-evaluation L106 C717,MCAP NVMe min,13.1,match
+06-evaluation L106 C725,MCAP NVMe max,18.7,match
+06-evaluation L110 C74,DREAM workers,four,match
+06-evaluation L110 C97,DREAM workers,4,match
+06-evaluation L111 C40,HDD minimum (%),5,match
+06-evaluation L111 C45,HDD maximum (%),54,match
+06-evaluation L111 C91,NVMe minimum (%),89,match
+06-evaluation L111 C97,NVMe maximum (%),98,match
+06-evaluation L113 C19,De-rendered topics,ten,match
+06-evaluation L113 C130,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L113 C344,DREAM workers,4,match
+06-evaluation L113 C401,RELLIS bytes (%),27,match
+06-evaluation L113 C409,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L113 C439,RELLIS rate ratio,3.8,match
+06-evaluation L113 C484,Citrus depth bytes (%),71,match
+06-evaluation L113 C500,Citrus depth rate ratio,1.13,match
+06-evaluation L113 C567,RELLIS NVMe DREAM,39.3,match
+06-evaluation L113 C598,Four-worker ceiling,40.1,match
+06-evaluation L113 C758,One-worker comparison,one,definition
+06-evaluation L113 C775,One-worker comparison,one,definition
+06-evaluation L113 C821,One-worker ceiling,10.0,match
+06-evaluation L113 C857,RELLIS NVMe MCAP-Zstd3,12.7,match
+06-evaluation L113 C870,"Workload, product or configuration name",Q6,identifier
+06-evaluation L116 C18,"Workload, product or configuration name",Q3,identifier
+06-evaluation L117 C300,Hesai scans,300,match
+06-evaluation L117 C317,Hesai groups,30,match
+06-evaluation L117 C320,Recorder seconds per group,one,definition
+06-evaluation L117 C391,Direct MB,370.4,match
+06-evaluation L117 C400,Fitted MB,246.8,match
+06-evaluation L117 C414,Hesai saved (%),33,match
+06-evaluation L117 C423,Livox scans,157,match
+06-evaluation L117 C440,Livox groups,16,match
+06-evaluation L117 C490,Vehicle predictions,eight,match
+06-evaluation L125 C7,"Workload, product or configuration name",Pandar64,identifier
+06-evaluation L125 C17,Hesai scans,300,match
+06-evaluation L126 C13,Livox scans,157,match
+06-evaluation L127 C41,Duration s,600,match
+06-evaluation L128 C14,Hesai scans,"6,001",match
+06-evaluation L129 C1,Cameras,Two,match
+06-evaluation L130 C1,Chunked,Five,match
+06-evaluation L133 C327,Expansion boundary or leading bits,1,definition
+06-evaluation L133 C498,De-rendered topics,ten,match
+06-evaluation L133 C574,RELLIS Y (%),82,match
+06-evaluation L133 C609,GEODE Y (%),49,match
+06-evaluation L133 C722,Minimum LiDAR savings (%),40,match
+06-evaluation L133 C735,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L133 C766,UrbanNav and NarrowWide lower Y (%),15,match
+06-evaluation L133 C770,Upper Y (%),21,match
+06-evaluation L133 C856,Expansion boundary or leading bits,zero,definition
+06-evaluation L137 C76,De-rendered topics,ten,match
+06-evaluation L137 C199,Priced both ways,31,match
+06-evaluation L138 C18,De-rendered topics,ten,match
+06-evaluation L138 C58,Expansion boundary,one,definition
+06-evaluation L138 C66,PricedTopics,31,match
+06-evaluation L138 C109,FittedWins,14,match
+06-evaluation L138 C120,ResolvedWins,13,match
+06-evaluation L138 C158,ExpansionWins,11,match
+06-evaluation L138 C182,Expansion boundary,one,definition
+06-evaluation L138 C235,ExpansionLosses,Seven,match
+06-evaluation L138 C269,Expansion boundary,one,definition
+06-evaluation L140 C173,X upper,1,match
+06-evaluation L140 C233,Hesai saved (%),33,match
+06-evaluation L140 C244,X lower,0.86,match
+06-evaluation L140 C268,UrbanNav left Y (%),1,match
+06-evaluation L140 C421,Direct near ties,four,match
+06-evaluation L140 C446,Largest tie (%),0.1,match
+06-evaluation L140 C456,Remaining direct,three,match
+06-evaluation L140 C490,CitrusFarm rectified,two,match
+06-evaluation L140 C590,Expansion boundary,1,definition
+06-evaluation L140 C793,Maximum extra program,one,definition
+06-evaluation L142 C65,"Workload, product or configuration name",Q4,identifier
+06-evaluation L143 C185,Initial projection,one,match
+06-evaluation L143 C205,Vehicle minutes,ten,match
+06-evaluation L147 C10,Programs,One,match
+06-evaluation L147 C29,Scans,"6,001",match
+06-evaluation L147 C95,Zstd level,3,match
+06-evaluation L148 C16,Programs,single,match
+06-evaluation L148 C38,Scans,"6,001",match
+06-evaluation L148 C75,Median record MB,half,match
+06-evaluation L148 C169,Correction minimum (%),2.2,match
+06-evaluation L148 C177,Correction maximum (%),4.9,match
+06-evaluation L148 C200,Refit threshold (%),6.5,match
+06-evaluation L150 C36,Fitting interval,two,match
+06-evaluation L150 C59,Scans,"6,001",match
+06-evaluation L150 C167,Median scan vs recorded (%),8,match
+06-evaluation L150 C195,Median scan vs per-scan Zstd3,third,match
+06-evaluation L150 C229,Zstd level,3,match
+06-evaluation L150 C393,Correction on P (%),3.2,match
+06-evaluation L150 C428,Correction minimum (%),2.2,match
+06-evaluation L150 C433,Correction maximum (%),4.9,match
+06-evaluation L150 C503,First minute (%),3.5,match
+06-evaluation L150 C513,Last minute (%),3.4,match
+06-evaluation L150 C542,Multiplier,twice,match
+06-evaluation L150 C570,Refit threshold (%),6.5,match
+06-evaluation L150 C585,Threshold relative to Zstd3,quarter,match
+06-evaluation L150 C612,Per-scan median Zstd3 share (%),25,match
+06-evaluation L150 C768,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L150 C793,Camera image topics,two,match
+06-evaluation L150 C857,"Workload, product or configuration name",Q6,identifier
+06-evaluation L154 C18,"Workload, product or configuration name",Q5,identifier
+06-evaluation L154 C66,"Workload, product or configuration name",Q3,identifier
+06-evaluation L154 C73,"Workload, product or configuration name",Q4,identifier
+06-evaluation L154 C134,One-time search,one,definition
+06-evaluation L156 C39,Fixed-choice seconds,ten,match
+06-evaluation L156 C242,DREAM faster builds,nine,match
+06-evaluation L156 C396,Pooled fit CPU-s/s,0.005,match
+06-evaluation L156 C451,Extraction vs MCAP-Zstd3 encode,twice,match
+06-evaluation L156 C457,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L156 C547,"Workload, product or configuration name",Freiburg3,identifier
+06-evaluation L156 C572,Zstd level,19,match
+06-evaluation L156 C593,Depth coder,9.3,match
+06-evaluation L156 C608,Depth DREAM,9.4,match
+06-evaluation L156 C645,Depth Best-per-topic,12.4,match
+06-evaluation L156 C711,ZED Best-per-topic mean,5.6,match
+06-evaluation L156 C731,Right DREAM,0.75,match
+06-evaluation L156 C737,Left DREAM,1.03,match
+06-evaluation L156 C819,Main Best-per-topic,0.072,match
+06-evaluation L156 C832,Main DREAM,0.254,match
+06-evaluation L160 C128,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L160 C220,Shared search,one,definition
+06-evaluation L161 C59,Full payback,13.2,match
+06-evaluation L161 C75,Known choices (months),one,match
+06-evaluation L161 C92,Shared payback,2.2,match
+06-evaluation L161 C108,Recordings sharing search,ten,match
+06-evaluation L161 C174,Share per recording,one,definition
+06-evaluation L163 C58,Public recordings,ten,match
+06-evaluation L165 C48,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L165 C127,Search fraction numerator,1,definition
+06-evaluation L167 C6,USD per hour,0.085,match
+06-evaluation L167 C41,USD per GiB-month,0.023,match
+06-evaluation L167 C89,Fixed months,1.0,match
+06-evaluation L167 C93,Search months,12.2,match
+06-evaluation L167 C182,Fixed months,one,match
+06-evaluation L167 C223,Recordings sharing search,ten,match
+06-evaluation L167 C361,IA months,1.8,match
+06-evaluation L167 C369,Glacier months,5.8,match
+06-evaluation L167 C385,IA price,0.0125,match
+06-evaluation L167 C398,Glacier price,0.004,match
+06-evaluation L167 C426,Disk months,12.6,match
+06-evaluation L167 C458,Replicas,three,match
+06-evaluation L169 C80,"Workload, product or configuration name",Q6,identifier
+06-evaluation L170 C109,Cost allocation,once,definition
+06-evaluation L177 C26,"Workload, product or configuration name",Q4,identifier
+06-evaluation L177 C57,Camera weight (%),80,match
+06-evaluation L177 C65,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L177 C96,Camera ratio (%),70,match
+06-evaluation L177 C125,LiDAR ratio (%),34,match
+06-evaluation L177 C158,Camera weight,0.80,match
+06-evaluation L177 C168,Camera ratio,0.70,match
+06-evaluation L177 C173,LiDAR weight,0.20,match
+06-evaluation L177 C183,LiDAR ratio,0.34,match
+06-evaluation L177 C195,Full drive incl. small topics,0.63,match
+06-evaluation L179 C5,De-rendered topics,ten,match
+06-evaluation L179 C33,Rendered wire share (%),56,match
+06-evaluation L179 C70,Cohort MCAP-Zstd3 share,half,match
+06-evaluation L179 C78,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L179 C104,DREAM cohort saving (%),54,match
+06-evaluation L179 C134,Cohort contribution (pp),27,match
+06-evaluation L179 C144,All saving (%),33,match
+06-evaluation L179 C347,Min saved (%),6,match
+06-evaluation L179 C350,Max saved (%),29,match
+06-evaluation L179 C421,Minimal-circles saving (%),3,match
+06-evaluation L179 C436,CMHT excess (%),0.22,match
+06-evaluation L179 C513,Zstd19 maximum excess (%),7,match
+06-evaluation L179 C527,"Workload, product or configuration name",MCAP-Zstd19,identifier
+06-evaluation L179 C553,"Workload, product or configuration name",Freiburg3,identifier
+06-evaluation L181 C150,"Workload, product or configuration name",MCAP-Zstd3,identifier
+06-evaluation L181 C164,More CPU topics,nine,match
+06-evaluation L181 C172,De-rendered topics,ten,match
+06-evaluation L181 C184,Pooled DREAM W,0.040,match
+06-evaluation L181 C197,Pooled MCAP-Zstd3 W,0.019,match
+06-evaluation L181 C269,"Workload, product or configuration name",Q2,identifier
+06-evaluation L181 C307,DREAM workers,four,match
+06-evaluation L181 C327,ZED right DREAM,81.3,match
+06-evaluation L181 C357,ZED right MCAP-Zstd3,59.5,match
+06-evaluation L181 C384,ZED right W ratio,3.25,match
+07-lessons L2 C311,Temporal conjunction,Once,definition
+08-related-work L2 C119,Prior system classes,two,definition
+08-related-work L6 C131,Values per vector,"1,024",untraceable
+09-conclusion L2 C82,Public recordings,ten,match
+09-conclusion L2 C155,Rendered wire share,half,match
+09-conclusion L2 C510,"DREAM vs MCAP-Zstd3, all (%)",33,match
+09-conclusion L2 C525,"Workload, product or configuration name",MCAP-Zstd3,identifier
+09-conclusion L2 C631,"DREAM vs MCAP-Zstd3, de-rendered (%)",54,match
+09-conclusion L2 C875,New LiDARs,two,match
+09-conclusion L2 C918,Fitting seconds,two,match
+09-conclusion L2 C939,Drive minutes,ten,match
+06-evaluation L150,DeployFastGB,28.780,match
+06-evaluation L150,DeployMCAPGB,45.725,match
 00-abstract L6,ScanSpeedDisk,1.68,match
 01-introduction L46,ScanSpeedDisk,1.68,match
-06-evaluation L101,ScanSpeedDisk,1.68,match
-09-conclusion L6,ScanSpeedDisk,1.68,match
-06-evaluation L101,HistorySpeedDisk,1.92,match
-06-evaluation L123,TopicMeanDisk,2.51,match
+06-evaluation L93,ScanSpeedDisk,1.68,match
+09-conclusion L2,ScanSpeedDisk,1.68,match
+06-evaluation L93,HistorySpeedDisk,1.92,match
+06-evaluation L113,TopicMeanDisk,2.51,match
 00-abstract L6,ScanSpeedFlash,2.22,match
 01-introduction L46,ScanSpeedFlash,2.22,match
-06-evaluation L101,ScanSpeedFlash,2.22,match
-09-conclusion L6,ScanSpeedFlash,2.22,match
-06-evaluation L101,HistorySpeedFlash,2.42,match
-06-evaluation L123,TopicMeanFlash,2.43,match
-06-evaluation L97,ReadMedian,2.15,match
-06-evaluation L110,ReadStages,"HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\
+06-evaluation L93,ScanSpeedFlash,2.22,match
+09-conclusion L2,ScanSpeedFlash,2.22,match
+06-evaluation L93,HistorySpeedFlash,2.42,match
+06-evaluation L113,TopicMeanFlash,2.43,match
+06-evaluation L89,ReadMedian,2.15,match
+06-evaluation L102,ReadStages,"HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\
  & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\
  & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\
  & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\
@@ -649,11 +698,9 @@ NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 
  & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\
  & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\
  & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\",match
-06-evaluation L120,FractionDisk,5--54\%,match
-06-evaluation L123,FractionDisk,5--54\%,match
-06-evaluation L120,FractionFlash,89--98\%,match
-06-evaluation L125,FractionFlash,89--98\%,match
-06-evaluation L84,ArchivePairs,"\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\
+06-evaluation L113,FractionDisk,5--54\%,match
+06-evaluation L113,FractionFlash,89--98\%,match
+06-evaluation L82,ArchivePairs,"\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\
 RELLIS & 4,161.0 & 1,168.8 & 2,516.1 & 992.7 & LAZ\\
 GEODE & 1,681.3 & 917.1 & 978.4 & 799.0 & LAZ\\
 UrbanNav right & 673.8 & 382.3 & 521.3 & 358.1 & LAZ\\
@@ -670,33 +717,31 @@ ZED right & 2,023.4 & 940.1 & 936.5 & 652.1 & JPEG XL\\
 \textbf{Ten topics} & 16,833.0 & 7,755.8 & 10,335.9 & 6,569.4 & \\",match
 01-introduction L46,AllFast,22.6,match
 06-evaluation L66,AllFast,22.6,match
-09-conclusion L4,AllFast,22.6,match
-06-evaluation L199,BuildFullPayback,13.2,match
-06-evaluation L184,BuildMCAPPerSecond,0.11,match
-06-evaluation L193,BuildSearchCPU,"123,907",match
-06-evaluation L193,BuildSearchPerSecond,80,match
-06-evaluation L199,BuildSharedPayback,2.2,match
-06-evaluation L88,ComplementBest,11.4,match
-06-evaluation L88,ComplementFast,14.9,match
-06-evaluation L160,PricedTopics,31,match
-06-evaluation L160,FittedWins,14,match
-06-evaluation L160,ResolvedWins,13,match
-06-evaluation L160,ExpansionWins,11,match
-06-evaluation L162,ExpansionLosses,7,match
+09-conclusion L2,AllFast,22.6,match
+06-evaluation L167,BuildFullPayback,13.2,match
+06-evaluation L156,BuildMCAPPerSecond,0.11,match
+06-evaluation L163,BuildSearchCPU,"123,907",match
+06-evaluation L163,BuildSearchPerSecond,80,match
+06-evaluation L167,BuildSharedPayback,2.2,match
+06-evaluation L84,ComplementBest,11.4,match
+06-evaluation L84,ComplementFast,14.9,match
+06-evaluation L140,PricedTopics,31,match
+06-evaluation L140,FittedWins,14,match
+06-evaluation L140,ResolvedWins,13,match
+06-evaluation L140,ExpansionWins,11,match
+06-evaluation L140,ExpansionLosses,7,match
 06-evaluation L50,QtwoAnchorsHDDCount,"1,035",match
-06-evaluation L97,QtwoAnchorsPooledCount,"2,070",match
-06-evaluation L97,QtwoAnchorsPooledNoSlower,"1,868",match
+06-evaluation L89,QtwoAnchorsPooledCount,"2,070",match
+06-evaluation L89,QtwoAnchorsPooledNoSlower,"1,868",match
 01-introduction L46,RExactMessages,"466,215",match
 06-evaluation L5,RExactMessages,"466,215",match
-09-conclusion L4,RExactMessages,"466,215",match
-06-evaluation L68,AllZstdNineteenSavedGB,6.5,match
-06-evaluation L68,FitZstdNineteenSavedGB,6.3,match
+09-conclusion L2,RExactMessages,"466,215",match
 06-evaluation L5,StorageRawGB,68.8,match
 06-evaluation L66,StorageRawGB,68.8,match
-06-evaluation L184,BuildBestMed,0.79,match
-06-evaluation L184,BuildExtractShort,0.24,match
-06-evaluation L184,BuildTotalMed,0.49,match
-06-evaluation L90,DenseGB,32.2,match
+06-evaluation L156,BuildBestMed,0.79,match
+06-evaluation L156,BuildExtractShort,0.24,match
+06-evaluation L156,BuildTotalMed,0.49,match
+06-evaluation L86,DenseGB,32.2,match
 02-background L14,FitOriginalGB,38.6,match
 02-background L14,FitWireShare,56.06,match
 02-background L14,RawTopicsGB,68.8,match

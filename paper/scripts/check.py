@@ -23,6 +23,9 @@ from read_analysis import READERS, DEVICES, read_receipts
 
 def integrity():
     snapshot.verify()
+    index=ROOT/'paper/evidence/checksums.sha256'
+    if index.read_text().strip()!=snapshot.digest(index.parent/'rellis-clocks.csv')+'  paper/evidence/rellis-clocks.csv':
+        raise ValueError('RELLIS clock extract hash differs')
     n=0
     for q in ('q1','q2','q3','q4','q5','correctness'):
         root=RAW/q
@@ -122,8 +125,8 @@ def values(base):
         for i,label in enumerate(labels):
             for j,field in enumerate(('X','Y')):
                 cell('Figure 7',label,field,ax[k][i][j],bx[k][i][j])
-            if k=='lidar' and ax[k][i][0]<2:
-                cell('Figure 7',label,'upper endpoint',ax['range_end'],bx['intervals'][i] or 'point')
+            if k=='lidar':
+                cell('Figure 7',label,'upper endpoint',*(row[2] if len(row)==3 else 'point' for row in (ax[k][i],bx[k][i])))
     walk('Figure 7',['depth_lower_bounds'],ax['depth_lower_bounds'],bx['depth_lower_bounds'])
     cell('Figure 7','screened','count',ax['screened'],bx['screened'])
     walk('Figure 3',[],json.loads((FIG/'opening/assets/fig3-rellis.json').read_text()),
@@ -204,58 +207,22 @@ def metrics():
     return repeat
 
 
-def regression_equivalent(a,b):
-    """Allow BLAS variation only in computed regression fields. All IDs stay exact."""
-    fields={'least-squares.csv':{'seconds_per_extent','seconds_per_MB','seconds_per_CPU_s',
-                                 'intercept_s','R_squared'},
-            'residuals.csv':{'median_absolute_residual_s'},'literals.csv':{'unrounded'}}
-    def equal(rows1,rows2,keys):
-        if len(rows1)!=len(rows2):
-            return False
-        for x,y in zip(rows1,rows2):
-            if x.keys()!=y.keys():
-                return False
-            for k in x:
-                if x[k]!=y[k]:
-                    if k not in keys or x.get('source','least')!='least':
-                        return False
-                    if not math.isclose(float(x[k]),float(y[k]),rel_tol=1e-12,abs_tol=1e-12):
-                        return False
-        return True
-    if a.name in fields:
-        return equal(table(a),table(b),fields[a.name])
-    if a.name=='measurements.json':
-        left,right=(json.loads(p.read_text()) for p in (a,b))
-        for key in ('least-squares','residuals'):
-            seq1,seq2=(item['q2']['tables'].pop(key) for item in (left,right))
-            if not equal(seq1,seq2,fields[key+'.csv']):
-                return False
-        return left==right
-    return False
-
-
 def compare_release():
     from tests.map_coverage import check as coverage
     coverage()
     files={p.relative_to(base) for base in (OUT,RELEASE) for p in base.rglob('*') if p.is_file()}
     diff=[]
-    numerical=[]
     for file in sorted(files):
         actual,reference=OUT/file,RELEASE/file
         if not (actual.is_file() and reference.is_file()):
             diff.append(str(file))
         elif snapshot.digest(actual)!=snapshot.digest(reference):
-            if regression_equivalent(actual,reference):
-                numerical.append(file.name)
-            else:
-                diff.append(str(file))
+            diff.append(str(file))
     if (ROOT/'PAPER_MAP.md').read_bytes()!=(WORK/'PAPER_MAP.md').read_bytes():
         diff.append('PAPER_MAP.md')
     if diff:
         raise ValueError('Reproduction differs from the release '+str(diff))
-    print(len(files)-len(numerical),'derived files and PAPER_MAP.md reproduced byte for byte')
-    if numerical:
-        print('Regression values agree within 1e-12 in',', '.join(numerical))
+    print(len(files),'derived files and PAPER_MAP.md reproduced byte for byte')
 
 
 def report(seals, pdf, tab, cells, repeat):
@@ -276,28 +243,30 @@ def report(seals, pdf, tab, cells, repeat):
            f'- {len(cells):,} data and drawing checks, including every plot CSV cell. {len(differences)} differences are listed below.',
            f'- {sum(x[3]=="match" for x in pdf)} of {len(pdf)} PDF number sequences and {sum(x[1]=="match" for x in tab)} of {len(tab)} complete table bodies match. Figure 1 has two PDFs.','',
            '### Numerical conventions','',
-           'For literal values, round decimal inputs once to the printed places, half up. Apply strict inequalities before rounding. “About 160” uses the nearest ten. “About half” uses 0.4–0.6 and the other “about” comparisons use 10% relative tolerance. These are audit conventions. The ledger shows each exact rule. A count written in words has integer precision. Configuration names, mathematical constants and design examples are indexed separately from observations.','',
+           'For literal values, round decimal inputs once to the printed places, half up. Apply strict inequalities before rounding. “About half” uses 0.4–0.6 and the other “about” comparisons use 10% relative tolerance. These are audit conventions. The ledger shows each exact rule. Spelled-out counts have integer precision. A third denotes 1/3. Configuration names, mathematical constants and design examples are indexed separately from observations.','',
            'Macro bodies are compared exactly after trimming outer whitespace. The generators use their published formatting, including five significant figures for Q2 floating-point fields and decimal half-up for the summary. Table 6 rounds median trace extents half up. CSV numbers are compared as decimals and categorical cells as strings. Drawing coordinates use the indicated displayed precision, with 1e−12 tolerance for binary conversion. Figure 8a retains the author’s vector simplification. Each vertex is checked against the nearest scan time and the logarithmic byte scale to 0.00005 of each axis.','',
            '## Differences in the text','']
     def loc(r):
         return f"{r['section']} L{r['line']} C{r['column']}"
     lines+=grid(['Location','Quantity','Printed','Unrounded','Expected or bound'],
                 [[loc(r),r['quantity'],r['printed'],r['unrounded'],r['expected']] for r in miss])
-    lines+=['The differences on lines 86, 88 and 90 can be recovered by subtraction after rounding. The ZED left cells give 954.3 − 937.7 = 16.6 MB. The complement totals give 14.9 − 11.4 = 3.5 GB. The NarrowWide residual gives 564.2 − 251.6 − 311.3 = 1.3 MB. The audit above uses the raw bytes.','',
-            '### Measurement definitions and scope','',
+    if not miss:
+        lines+=['Every measured text literal agrees at the stated precision.','']
+    lines+=['### Measurement definitions and scope','',
             '1. **§6.1 L52, repeats.** The registered statistic is 100 × expm1(median(abs(log(repeat / primary)))). A change between two medians on the repeated subset is a different statistic. The [repeat ledger](../results/derived/repeat-metrics.csv) shows both by reader and pattern.','']
     lines+=grid(['Device','Largest registered W3/W4 change','Largest absolute shift of medians'],
                 [[d]+[f"{max(abs(r[k]) for r in repeat if r['device']==d):.4f}%" for k in ('multiplicative_pct','median_shift_pct')] for d in DEVICES])
-    lines+=['2. **§6.1 L5 and L48, order.** The registered MCAP controls allow permutations of messages tied in recorder time. Each of the three MCAP readers on each device changes 71 positions in three primary requests, RELLIS whole (2), GEODE W2 (21) and GEODE whole (48). DREAM changes none. The audit verifies identities and payload hashes. Exact source order for both readers is stronger than the [receipts](../results/derived/order.csv) support. See `evaluation/q2_reads/delivery.py`.',
+    lines+=['The 5% NVMe bound holds for the registered paired statistic. Read literally as a change of medians, L52 would be too strong. On the repeated NVMe subset DREAM shifts by 15.6276% for W3 and 13.0202% for W4. The corresponding median per-request changes are 4.1818% and 3.4977%.','',
+            '2. **§6.1 L5 and L48, order.** The registered MCAP controls allow permutations of messages tied in recorder time. Each of the three MCAP readers on each device changes 71 positions in three primary requests, RELLIS whole (2), GEODE W2 (21) and GEODE whole (48). DREAM changes none. The audit verifies identities and payload hashes. The qualification in L48 agrees with [the order ledger](../results/derived/order.csv). See `evaluation/q2_reads/delivery.py`.',
             '3. **§6.1 L34, chunk size and layout.** The writer passes a 4 MiB chunk target and flushes at topic/second boundaries. One RELLIS message is 6,291,671 bytes, so 4 MiB cannot be a hard maximum. [Layout measurements](../results/raw/q1/controls/layout.csv) cover eight recordings for MCAP-Zstd19 and MCAP-LZ4. The pooled comparison is within 0.3%. The file does not establish this for all recordings individually or MCAP-Zstd3. GEODE alone exceeds 0.3% with Zstd19.',
-            '4. **§4.4 L99 and §6.3 L176, refitting.** The sector encoder sums compressed correction lengths in `dream/families/firing_groups.py`. `dream/layout.py` accumulates a topic total per recorder second and tracks a single crossing flag per topic. Only stored `projection` mode consumes the queued refit. The paper can be read as testing independent sector thresholds. The released scan series verifies the plotted aggregate only.',
+            '4. **§4.4 L97 and §6.3 L150, refitting.** The sector encoder sums compressed correction lengths in `dream/families/firing_groups.py`. `dream/layout.py` accumulates a topic total per recorder second and tracks a single crossing flag per topic. Only stored `projection` mode consumes the queued refit. The scan series verifies the plotted aggregate. No drive scan triggered a refit, so the drive does not test recovery from drift.',
             '5. **Code cross-references.** Some module docstrings retain different equation and section numbers, including `dream/select.py`, `dream/guards.py` and `dream/equations.py`. Follow [main.aux counters](numbering.json) and the [implementation map](../README.md#from-paper-to-code). Internal q4 is cost and q5 is the drive. Sealed provenance retains those command names.','',
             '## Untraceable and partially supported quantities','']
     lines+=grid(['Location','Printed','Quantity','Available evidence'],[[loc(r),r['printed'],r['quantity'],r['unrounded']] for r in gaps])
-    lines+=['- §6.3 L133 gives 30 s and 16 s. The Hesai and Livox rows verify 30 and 16 one-second groups. The independent elapsed spans are absent from the release.',
-            '- §6.3 L162 gives four near ties within 2% of unity. Their lower bounds meet that test, but all four X_upper fields are blank. The upper limit on effective expansion cannot be verified independently.',
-            '- Figure 3b supplies 395,672 state and side bytes and 85,609 XOR bytes in `fig/raw/opening/assets/fig3-rellis.json`. Their sum plus the 215-byte envelope matches 481,496 bytes. The independent DREAM-Max split is unavailable. The released stream breakdown is for DREAM. The original 16-bit range width and table expansions are nominal inputs. The §5.2 L25 example pairing RELLIS scan 123 and image 113 (9.3 and 17.6 ms) requires the recording or its message catalog. The supplied figure assets do not give both timestamps.',
-            '- §6.4 L186 gives 9.3 CPU-s/s on direct Freiburg3 frames. The receipt gives the entire coder stage. It does not itemize that cost by frame or codec.',
+    lines+=['- The cited 14 TB per vehicle per day in §1 and the ALP vector length in §8 are external citations. They have no independent measurement in this release.',
+            '- Figure 3b supplies 395,672 state and side bytes and 85,609 XOR bytes in `fig/raw/opening/assets/fig3-rellis.json`. Together with the 215-byte envelope these sum to 481,496 bytes. Only the total is independently derived for DREAM-Max. The released stream breakdown is for DREAM. The 16-bit range width and nominal expansions are design inputs.',
+            '- §5.2 L25 uses global ordinals. [The clock extract](evidence/rellis-clocks.csv) comes from the hashed RELLIS catalog. All 2,231 left-camera stamps identify image 113 as the nearest to scan 123. It leads by 9.279128 ms in sensor time and 17.628630 ms in recorder time.',
+            '- The Freiburg3 coder stage costs 9.3 CPU-s/s in §6.4 L156. The timings do not split the stage further by frame.',
             '- Figure 4a and §6.2 use the sum of the ten direct prices from `q3/axes.csv` as the fitting-disabled comparator. This checks the reported percentage. A separately sealed fitting-disabled archive size is unavailable. Figure 4b “Direct” includes the shared and residual bytes after subtracting displayed state and XOR.',
             '- Table 7 decisions can be checked against `q3/axes.csv` and `q5/drive.csv`. The displayed sensor predictions are distinct from the expansion hypothesis. The receipts alone cannot establish when an author made a prediction. Private vehicle payloads are unavailable.','',
             '## Macro and display differences','']
@@ -305,10 +274,12 @@ def report(seals, pdf, tab, cells, repeat):
         lines+=grid(['Macro','Source','Recomputed'],[[r['command'],r['printed'],r['value']] for r in fail])
     lines+=grid(['File or figure','Series','Field','Source','Recomputed'],
                 [[r[k] for k in ('location','key','field','printed','calculated')] for r in differences])
-    lines+=['Figure 7 draws both UrbanNav LiDARs with the same 1.2–1.5 interval as NarrowWide. The two UrbanNav [axis rows](../results/raw/q3/axes.csv) have coincident endpoints. The generated figure shows points. The ZED match fractions use `production_Y`. The auxiliary `topic-reads-final.tex` rounds to two decimal places before formatting. The source macro reproduces exactly, but rounding once gives 36.6, 26.5 and 15.1. These three cells are absent from Table 6. In Table 6 itself, NVMe W1 MCAP-Zstd3 first delivery is 18.0495035 ms. The five-significant-figure intermediate 18.050 rounds to 18.1, while one rounding gives 18.0.','',
+    lines+=['**Table 6, §6.2** · `fig/raw/data/evaluation-summary.tex` L16, NVMe W1 MCAP-Zstd3 First. The released generator formats 18.0495035 ms to five significant digits (18.050), then rounds half up to 18.1. Rounding once gives 18.0. The proposed change is to pass the full `explanation.csv` median `to_first_s` into `prepare-summary.py`, multiply by 1,000 and round once to the display precision. The snapshot and generator remain unchanged.','',
+            '**Auxiliary rates** · `fig/raw/data/topic-reads-final.tex` L5–7. Formatting the intermediate replay rates to two decimals before converting to three significant digits affects UrbanNav main, NarrowWide and CitrusFarm confidence. Full-precision formatting gives 36.6, 26.5 and 15.1 respectively. The macro body is reproduced exactly and these cells are absent from the typeset paper.','',
             '### PDF comparison','',
             'Numeric tokens follow Poppler reading order. Raster comparisons use RGB at 144 dpi. The pixel count is diagnostic because glyph positioning depends on the TeX and Poppler builds. The host build showed spacing differences in Figure 3. The Docker rendering matched Figure 3 and differed by 81 pixels in Figure 8 with the same numerical labels. The Figure 7 marks differ on both systems.','']
     lines+=grid(['PDF','Source numbers','Rebuilt numbers','Numbers','Changed pixels','Text ignoring spaces'],pdf)
+    lines+=['The reference Figure 3 uses pdfTeX 1.40.29. With host pdfTeX 1.40.22, small shifts in label positions affect 3,107 pixels at 144 dpi. Page dimensions, extracted text and all 29 numeric tokens agree. Figures 4 and 7 use the unmodified drawing generator and the recomputed artwork values.','']
     lines+=grid(['Table','Expanded body'],tab)
     csvs=sorted((FIG/'data').glob('*.csv'))
     lines+=grid(['Plot data','Cells checked','Differences','Byte identical'],
@@ -321,7 +292,7 @@ def report(seals, pdf, tab, cells, repeat):
             'MainPayback','BuildFullPayback','BuildSharedPayback'}
     lines+=grid(['Macro','Calculated','Function'],[[r['command'],r['value'],r['calculation']] for r in macros if r['command'] in wanted])
     lines+=grid(['Source','Quantity','Printed','Recomputed'],[[loc(r),r['quantity'],r['printed'],r['unrounded']]
-                for r in literal if r['status']=='match' and ((r['section']==claims.E and int(r['line']) in (70,176,184,197,201,211))
+                for r in literal if r['status']=='match' and ((r['section']==claims.E and int(r['line']) in (68,150,156,167,177))
                 or (r['section'] in (claims.A,claims.I) and r['printed']=='36'))])
     lines+=['[Figure 8b](../results/derived/fig8-correction.csv) covers all 600 seconds and 6,001 scans. Twice the unrounded ratio on the first two seconds gives 6.467053%, displayed as 6.47% in the figure notes and 6.5% in the paper.','']
     (WORK/'CHECK_PAPER.md').write_text('\n'.join(lines))
@@ -346,6 +317,11 @@ def main():
         make_map.macro_rows()
         make_map.make()
         repeat=metrics()
+        if args.raw and not checking:
+            # Even a single requested display checks the complete set of released inputs.
+            displays.populate(OUT)
+            write_csv(OUT/'display-values.csv',values(OUT))
+            compare_release()
     else:
         snapshot.verify()
     base=OUT if raw else RELEASE
@@ -368,7 +344,7 @@ def main():
     if checking:
         write_csv(OUT/'display-values.csv',cells)
         different=report(seals,pdf,tab,cells,repeat)
-        if target in ('check','check-strict'):
+        if args.raw or target in ('check','check-strict'):
             compare_release()
         if target=='check-strict' and different:
             raise SystemExit('See CHECK_PAPER.md for paper discrepancies')

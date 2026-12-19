@@ -4246,21 +4246,23 @@ evaluation-artwork.json,cpu_seconds_per_recorded_second/ZedRight,1,5.625,5.625,m
 evaluation-artwork.json,cpu_seconds_per_recorded_second/ZedRight,2,0.059,0.059,match
 Figure 7,RELLIS,X,5.65,5.65,match
 Figure 7,RELLIS,Y,0.82,0.82,match
+Figure 7,RELLIS,upper endpoint,point,point,match
 Figure 7,GEODE,X,5.91,5.91,match
 Figure 7,GEODE,Y,0.49,0.49,match
-Figure 7,UrbanNav main,X,1.2,1.49,mismatch
+Figure 7,GEODE,upper endpoint,point,point,match
+Figure 7,UrbanNav main,X,1.49,1.49,match
 Figure 7,UrbanNav main,Y,0.21,0.21,match
-Figure 7,UrbanNav main,upper endpoint,1.5,point,mismatch
-Figure 7,UrbanNav right,X,1.2,1.45,mismatch
+Figure 7,UrbanNav main,upper endpoint,point,point,match
+Figure 7,UrbanNav right,X,1.45,1.45,match
 Figure 7,UrbanNav right,Y,0.15,0.15,match
-Figure 7,UrbanNav right,upper endpoint,1.5,point,mismatch
+Figure 7,UrbanNav right,upper endpoint,point,point,match
 Figure 7,NarrowWide,X,1.2,1.2,match
 Figure 7,NarrowWide,Y,0.147,0.147,match
 Figure 7,NarrowWide,upper endpoint,1.5,1.5,match
 Figure 7,ZED left,X,1.5,1.5,match
-Figure 7,ZED left,Y,0.9895,0.9892,mismatch
+Figure 7,ZED left,Y,0.9892,0.9892,match
 Figure 7,ZED right,X,1.5,1.5,match
-Figure 7,ZED right,Y,0.9917,0.9914,mismatch
+Figure 7,ZED right,Y,0.9914,0.9914,match
 Figure 7,depth_lower_bounds,0,1.14,1.14,match
 Figure 7,depth_lower_bounds,1,1.25,1.25,match
 Figure 7,depth_lower_bounds,2,1.76,1.76,match

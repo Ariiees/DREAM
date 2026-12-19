@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 
+from evaluation.q5_vehicle import aggregates
 from measurements import ROOT, RAW, WORK, OUT, rows, TOPICS, data
 from make_values import DEST, inputs
 from numbering import pinned
@@ -50,16 +51,7 @@ def write_json(file, content):
 
 
 def vehicle(scans):
-    seconds = defaultdict(list)
-    for r in scans:
-        seconds[int(r['recorder_second'])].append(r)
-    result = []
-    for index, group in sorted(seconds.items()):
-        correction, original = [sum(int(r[k]) for r in group) for k in ('correction_B', 'original_B')]
-        result.append(dict(recorder_second=index, scans=len(group), correction_B=correction,
-                           original_B=original, correction_ratio=f'{correction/original:.6f}'))
-    if list(seconds) != list(range(len(seconds))):
-        raise ValueError("Gap in correction series")
+    result = aggregates.timeline(scans)
     write_csv(OUT/'fig8-correction.csv', result)
     # Recover the scan assigned to each simplified vertex by recorder time.
     # Invert the log-axis ticks to check the vertices against the byte series.
@@ -92,8 +84,7 @@ def artwork(series, facts):
                     for r in rows('q1/recordings.csv'))
     a['recording_Max_over_Best'] = {short.get(name,name):round(v,3 if v<1 else 4) for v,name in ratios}
     a['controlled_saving_percent'] = round(100*(1-facts['q1']['bytes']['Fit']['Size']/facts['q3']['direct_bytes']))
-    a['expansion'] = dict(lidar=[p[:2] for p in series['xy_lidar']],
-                          intervals=[p[2] for p in series['xy_lidar']],
+    a['expansion'] = dict(lidar=[p[:2] if p[2] is None else p for p in series['xy_lidar']],
                           depth_lower_bounds=[p[0] for p in series['xy_depth']],
                           colour=series['xy_colour'], screened=facts['q3']['assessed'])
     return a
@@ -109,14 +100,7 @@ def table_inputs():
         selected='Direct records' if r['internal_outcome']=='direct' else (
             'Fitted projection' if r['selected_family']=='range_geometry' else r['selected_family'])
         decisions.append(dict(subject=name,prediction='',selected=selected))
-    fields={'Fit projection':('Fit projection','projection','Fitted projection'),
-            'Keep delivered values':('Keep values','packed YUV permutation','Values kept, reordered into planes'),
-            'Small-message chunks':('Chunk by topic','chunk','Per-topic chunks')}
-    drive=rows('q5/drive.csv')[:-1]
-    for key,(prediction,mode,description) in fields.items():
-        selected={r['F_chosen'].split(' (')[0] for r in drive if r['expected']==key}
-        decisions.append(dict(subject=mode,prediction=prediction,
-                              selected=description if selected=={mode} else ', '.join(sorted(selected))))
+    decisions.extend(aggregates.decisions(rows('q5/drive.csv')[:-1]))
     write_csv(OUT/'table7.csv',decisions)
     program=data('q1/programs/rellis-max.json')['programs']['0']
     ir=program['program']['ir']
@@ -184,16 +168,6 @@ def populate(base):
         (DEST/name).write_text(''.join(lines))
     (DEST/'fig8-correction.csv').write_bytes((base/'fig8-correction.csv').read_bytes())
     target = copy_script(FIG/'evaluation/make_eval_figures.py')
-    # The author drawing gives every X < 2 the same upper endpoint.
-    # Use the actual measured interval for each LiDAR in the reproduction.
-    code = target.read_text()
-    before = """for u,v in data['lidar']:
-        if u<2:c.h(x(u),x(data['range_end']),y(v),.6)"""
-    after = """for (u,v),end in zip(data['lidar'],data['intervals'],strict=True):
-        if end is not None:c.h(x(u),x(end),y(v),.6)"""
-    if before not in code:
-        raise ValueError("Review Figure 7 interval handling for this snapshot")
-    target.write_text(code.replace(before,after))
     (target.parent/'evaluation-artwork.json').write_bytes((base/'artwork.json').read_bytes())
     (target.parent/'drive-paths.json').write_bytes((FIG/'evaluation/drive-paths.json').read_bytes())
     subprocess.run([sys.executable,'-B',str(copy_script(FIG/'data/prepare-summary.py'))],check=True)

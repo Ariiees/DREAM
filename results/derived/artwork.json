@@ -136,15 +136,9 @@
       ],
       [
         1.2,
-        0.147
+        0.147,
+        1.5
       ]
-    ],
-    "intervals": [
-      null,
-      null,
-      null,
-      null,
-      1.5
     ],
     "depth_lower_bounds": [
       1.14,

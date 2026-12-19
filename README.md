@@ -4,24 +4,34 @@ DREAM is a lossless archive for robot recordings. When a sensor stores rendered 
 
 Start with the [paper](paper/source/main.tex), the [paper map](PAPER_MAP.md) or the [reproduction guide](REPRODUCE.md). Each row in the map connects a printed number, table or figure to the raw files, calculation and evaluation command. The [result inventory](results/README.md) distinguishes the primary observations, agreement repeats and excluded attempts.
 
+## Three reproduction levels
+
+| Level | What to run | What you need |
+|---|---|---|
+| 1 · Released results | `make check-paper`, `make displays` and `make paper`. Select a single display with `make fig4` or `make table5`. | A laptop with the [paper dependencies](REPRODUCE.md#level-1--released-results), a few minutes and no recordings |
+| 2 · Raw measurement receipts | `make displays RAW=1` and `make check` rebuild and compare every derived file byte for byte. | A few minutes to an hour, no recordings |
+| 3 · Public recordings | [Fetch and verify the inputs](REPRODUCE.md#complete-public-sweep), then run `make q1`, `make q2`, `make q3`, `make q5` and `make q6` with the documented device settings. `make review-smoke` checks two complete recordings. | Hours to days on a workstation with HDD and NVMe |
+
+The ten-minute vehicle drive has 149,942 messages and occupies 91.2 GB. It is too large to bundle. A download service could reveal reviewer identities during single-blind review, so we will host it on Google Drive and link it here upon acceptance. Until then, `make q4` recomputes the drive rows of Table 7, Figure 8 data and the Q4/Q6 quantities from the [released aggregates and hashes](results/raw/q5/).
+
 ## From paper to code
 
 Use the [paper map](PAPER_MAP.md) to look up a caption, section line or macro. [The audit](paper/CHECK_PAPER.md) lists the disagreements and the quantities the released data cannot establish. The [snapshot](paper/source/main.tex) has nine figures and seven tables. For example, `make fig6` draws replay, `make fig7` draws expansion and `make table6` expands the read stages.
 
 | Paper element | Implementation |
 |---|---|
-| §3.1, Equation (1), restore | [record.rebuild](dream/record.py) reconstructs the message. [restore](dream/restore.py) shows the prefix, XOR and suffix operation. |
-| §3.1, Equation (2), objective | [equations.archive_bytes](dream/equations.py) counts archive files. [verify](dream/verify.py) checks identity, source order and serialized bytes. |
-| §§4.1–4.2, renderer families | [binding](dream/binding.py) locates fields. [fit.candidates](dream/fit.py) and [select.builtin_families](dream/select.py) enumerate [renderers](dream/families/). |
-| Fitting interval P | [parameters](dream/parameters.py) sets the duration and CPU budget. [select.sample](dream/select.py#L208) takes the prefix. |
+| §3.1, Equation (1), restore | [record.rebuild](dream/record.py#L45) reconstructs the message. [restore](dream/restore.py#L2) shows the prefix, XOR and suffix operation. |
+| §3.1, Equation (2), objective | [equations.archive_bytes](dream/equations.py#L2) counts archive files. [verify](dream/verify.py#L13) checks identity, source order and serialized bytes. |
+| §§4.1–4.2, renderer families | [binding](dream/binding.py#L13) locates fields. [fit.candidates](dream/fit.py#L5) and [select.builtin_families](dream/select.py#L57) enumerate [renderers](dream/families/). |
+| Fitting interval P | [parameters](dream/parameters.py#L3) sets the duration and CPU budget. [select.sample](dream/select.py#L208) takes the prefix. |
 | §4.3, Equation (3), selection | [select.certified_price and select.select](dream/select.py#L116) price a shared program and the cheaper verified encoding on each sample. |
-| §4.4, per record | [record.certified](dream/record.py#L69) and [certify.choose](dream/certify.py) compare complete records and verify digests. |
-| §4.4, per group and Equation (4), bound | [layout.materialize](dream/layout.py) compares a topic’s records in each recorder second. [guards.direct_wins](dream/guards.py) includes new headers. |
-| Refit test | [select.discover](dream/select.py#L222) sets the threshold. [layout](dream/layout.py#L140) calls [guards.needs_refit](dream/guards.py) and queues a crossing for the next projection scan. |
-| Algorithm 1 | [build.build](dream/build.py) selects, writes, reopens and verifies the archive. |
-| §5.1, topic files and records | [catalog.Store.record](dream/catalog.py) writes sections and offsets. [layout](dream/layout.py) groups small messages into chunks. |
-| §5.2, two-clock catalog | [catalog.Store](dream/catalog.py) stores recorder time and sensor time. [workloads.resolve](dream/workloads.py) selects W1–W4 and their support. |
-| §§5.3–5.4, Equation (5), read | [reader.Reader](dream/reader.py) uses [read_plan.blocks and Pipeline](dream/read_plan.py) to coalesce reads and overlap decoding. [equations.read_time](dream/equations.py) models sustained replay. |
+| §4.4, per record | [record.certified](dream/record.py#L69) and [certify.choose](dream/certify.py#L10) compare complete records and verify digests. |
+| §4.4, per group and Equation (4), bound | [layout.materialize](dream/layout.py#L41) compares a topic’s records in each recorder second. [guards.direct_wins](dream/guards.py#L5) includes new headers. |
+| Refit test | [select.discover](dream/select.py#L222) sets the threshold. [layout](dream/layout.py#L140) calls [guards.needs_refit](dream/guards.py#L9) and queues a crossing for the next projection scan. |
+| Algorithm 1 | [build.build](dream/build.py#L16) selects, writes, reopens and verifies the archive. |
+| §5.1, topic files and records | [catalog.Store.record](dream/catalog.py#L26) writes sections and offsets. [layout](dream/layout.py) groups small messages into chunks. |
+| §5.2, two-clock catalog | [catalog.Store](dream/catalog.py#L9) stores recorder time and sensor time. [workloads.resolve](dream/workloads.py#L4) selects W1–W4 and their support. |
+| §§5.3–5.4, Equation (5), read | [reader.Reader](dream/reader.py#L56) uses [read_plan.blocks and Pipeline](dream/read_plan.py#L145) to coalesce reads and overlap decoding. [equations.read_time](dream/equations.py#L7) models sustained replay. |
 
 ## Reproduce the paper
 

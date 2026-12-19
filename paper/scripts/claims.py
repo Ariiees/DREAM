@@ -16,7 +16,7 @@ from displays import FIG, SOURCE, write_csv
 A,I,B,E,C = '00-abstract','01-introduction','02-background','06-evaluation','09-conclusion'
 D,Z,Z19,LZ4 = READERS
 WORDS = dict(zip('zero one two three four five six seven eight nine ten'.split(), range(11)))
-WORDS.update(single=1, once=1, twice=2, twofold=2, sixfold=6, half=.5, quarter=.25)
+WORDS.update(single=1, once=1, twice=2, twofold=2, sixfold=6, half=.5, third=1/3, quarter=.25)
 TOKEN = re.compile(r'\d+(?:(?:,|\{,\})\d{3})*(?:\.\d+)*|\b(?:'+'|'.join(WORDS)+r')\b',re.I)
 OMIT = re.compile(r'\\(?:ref|cite|label|eqref|input|multicolumn)\{[^}]*\}|\\cmidrule(?:\([lr]+\))?\{[^}]*\}')
 SKIP = ('%',r'\begin',r'\includegraphics',r'\fontsize',r'\small\setlength')
@@ -27,7 +27,7 @@ TAGS = re.compile(r'W[1-4]|Q[1-6]|(?:MCAP-)?Zstd(?:19|3)|(?:MCAP-)?LZ4|FFV1|H\.2
 def positions(text):
     """Record occurrences, including repeated values, captions and accessibility text."""
     result = {}
-    for sec in (A,I,B,E,C):
+    for sec in sorted(text):
         for n,line in enumerate(text[sec],1):
             if line.lstrip().startswith(SKIP):
                 continue
@@ -124,35 +124,34 @@ def collect():
     against_best=save(cohort['Size'],cohort['Best'])
     controlled=save(cohort['Size'],q3['direct_bytes'])
     new=[pick(axes,recording=case) for case in ('Hesai','Livox')]
-    for sec,n in [(A,2),(A,6),(I,18),(I,44),(I,46),(B,6),(C,2),(E,5),(E,8),(E,193)]:
+    for sec,n in [(A,2),(A,6),(I,18),(I,44),(I,46),(B,6),(C,2),(E,5),(E,8),(E,163)]:
         add(n,'ten',public,'Public recordings',sec=sec)
     for sec,n in [(A,2),(B,13)]:
         add(n,'half',q1['wire_share'],'Rendered wire share',sec=sec,rule='>')
-    for sec,n in [(A,6),(I,46),(C,4),(E,61)]:
+    for sec,n in [(A,6),(I,46),(C,2),(E,61)]:
         group(n,'33 54',[overall,rendered],'DREAM vs MCAP-Zstd3, all (%)|DREAM vs MCAP-Zstd3, de-rendered (%)',sec=sec)
         if sec==A:
             add(n,'36',against_best,'DREAM-Max vs Best-per-topic (%)',sec=sec)
-        elif sec!=I:
+        elif sec==E:
             add(n,'36',controlled,'DREAM-Max vs fitting disabled (%)','control',sec)
     add(45,'36',controlled,'DREAM-Max vs fitting disabled (%)','control',I)
     add(44,'56',100*q1['wire_share'],'Rendered wire share (%)',sec=I)
     add(46,'ten',vehicle['duration']/60,'Drive minutes','q5',I)
     add(46,'two',len(new),'New LiDARs','q3',I)
-    for sec,n in [(C,8)]:
-        add(n,'two',len(new),'New LiDARs','q3',sec)
-        group(n,'one 6,001 ten',[vehicle['programs'],vehicle['scans'],vehicle['duration']/60],
-              'Programs|Drive scans|Drive minutes','q5',sec)
-    add(8,'two',SAMPLE_SECONDS,'Fitting seconds','parameters',C)
-    for sec,n in [(B,13),(B,14),(C,2),(C,4)]+[(E,n) for n in (32,60,61,61,68,70,76,78,90,94,123,153,157,158,213,219)]:
+    add(2,'two',len(new),'New LiDARs','q3',C)
+    add(2,'ten',vehicle['duration']/60,'Drive minutes','q5',C)
+    add(2,'two',SAMPLE_SECONDS,'Fitting seconds','parameters',C)
+    add(2,'half',q1['wire_share'],'Rendered wire share',sec=C,rule='>')
+    add(2,'ten',vehicle['duration']/60,'Drive minutes','q5')
+    for sec,n in [(B,13),(B,14)]+[(E,n) for n in (32,61,61,66,68,74,76,113,133,137,138,179,181)]:
         add(n,'ten',ten,'De-rendered topics',sec=sec)
-    for sec,n in [(B,6),(B,14)]+[(E,n) for n in (5,66,88)]:
-        add(n,'57',len(topics),'Public topics',sec=sec)
-    for n in (68,88):
+    for n in (5,66):
+        add(n,'57',len(topics),'Public topics')
+    for n in (66,84):
         add(n,'47',other,'Complement topics')
-    for n in (32,215):
+    for n in (32,):
         add(n,'six',classes,'Recordings with de-rendered topics')
     add(32,'four',public-classes,'Recordings with no de-rendered topic')
-    add(2,'56',100*q1['wire_share'],'Rendered wire share (%)',sec=C)
     add(38,'three',sum(w in text[I][37] for w in ('First,','Second,','Third,')),'Design problems','article',I)
     add(42,'three',sum(line.startswith(r'\item ') for line in text[I]),'Contribution items','article',I)
     types=rows('q1/findings/stream-types.csv')
@@ -210,10 +209,9 @@ def collect():
     # Setup and Table 3. Duration belongs to a recording, not to each topic.
     secs=build['recorded_s']
     add(5,'25.7',secs/60,'Public minutes')
-    add(5,'160',q1['raw_B']/1e9*3600/secs,'Public GB per hour',rule='nearest ten')
-    group(5,'ten 149,942 91.2 0.55 256',[vehicle['duration']/60,vehicle['messages'],vehicle['raw_B']/1e9,
-          vehicle['raw_B']/1e12*3600/vehicle['duration'],len(drive[-1]['ordered_sha256'])*4],
-          'Drive minutes|Drive messages|Drive GB|Drive TB per hour|Digest bits','q5')
+    group(5,'ten 149,942 91.2 256',[vehicle['duration']/60,vehicle['messages'],vehicle['raw_B']/1e9,
+          len(drive[-1]['ordered_sha256'])*4],
+          'Drive minutes|Drive messages|Drive GB|Digest bits','q5')
     order=['UrbanNav-HK-Tunnel','CMHT','RELLIS','GEODE','NarrowWide','CitrusFarm',
            'Freiburg3-far','Minimal-circles-02','OpenLORIS-office1-1','EuRoC']
     for n,case in enumerate(order+['Total'],12):
@@ -231,7 +229,7 @@ def collect():
     add(22,'10',ten,'Total de-rendered',cell=True)
     add(30,'two',SAMPLE_SECONDS,'Fitting seconds','parameters')
     cmht=pick(axes,recording='CMHT',topic='/PCL')
-    for n in (32,160):
+    for n in (32,):
         add(n,'0.02',save(int(cmht['fitted_B']),int(cmht['direct_B'])),'CMHT reordering saving (%)','q3')
     host=data('q2/host.json')
     blocks=data('q2/timed/complete.json')
@@ -258,7 +256,7 @@ def collect():
     trials={b['label']:b['trials'] for b in blocks['used']}
     add(52,'once',trials['HDD']/len(READERS)/len(units),'Trials per request and reader','units')
     add(52,'10',100*trials['HDD-agreement']/trials['HDD'],'Repeated requests (%)','units')
-    for dev,upper in zip(DEVICES,['13','4']):
+    for dev,upper in zip(DEVICES,['13','5']):
         v=max(float(r['median_abs_log']) for r in derived('agreement') if r['device']==dev and r['pattern'] in ('W3','W4'))
         add(52,upper,100*math.expm1(v),dev+' maximum median multiplicative repeat difference (%)','agreement',rule='<=')
     group(54,'64 22.04 6.8 four four one',[host['ram_GB'],host['os'].split()[1],'.'.join(host['kernel'].split('.')[:2]),
@@ -267,38 +265,37 @@ def collect():
     group(56,'5 512 192',[host['HDD']['usb_Mbps']/1000,host['NVMe']['capacity_GB'],blocks['purge_MiB']],
           'USB Gbit/s|NVMe GB|Purge MiB','host')
     # Q1
-    add(60,'36',controlled,'DREAM-Max vs fitting disabled (%)','control')
+    group(68,'two 6.57 10.34',[2,cohort['Size']/1e9,cohort['Best']/1e9],
+          'Paired builds|DREAM-Max GB|Best-per-topic GB','control')
     group(66,'33 22 48',[save(allbytes['Fast'],allbytes[k]) for k in ('MCAP','ZstdNineteen','LzFour')],
           'DREAM vs MCAP-Zstd3 (%)|DREAM vs MCAP-Zstd19 (%)|DREAM vs MCAP-LZ4 (%)')
-    group(68,'54 7.76 16.83 9.1 11.2',[rendered,cohort['Fast']/1e9,cohort['MCAP']/1e9,q1['saving_B']/1e9,
-          q1['whole_saving_B']/1e9],'DREAM saved (%)|DREAM GB|MCAP-Zstd3 GB|Cohort saved GB|All saved GB')
+    group(66,'54 9.1 11.2',[rendered,q1['saving_B']/1e9,
+          q1['whole_saving_B']/1e9],'DREAM saved (%)|Cohort saved GB|All saved GB')
     comp=totals['Complement']
-    add(68,'1',abs(save(comp['Fast'],comp['ZstdNineteen'])),'Complement vs MCAP-Zstd19 (%)',rule='<=')
-    group(70,'10.34 33',[cohort['Best']/1e9,-save(cohort['Best'],cohort['Fast'])],'Best-per-topic GB|Excess over DREAM (%)')
-    add(70,'0.1',100*abs(q3['fit_off_vs_best']-1),'Direct price vs Best-per-topic (%)','control',rule='<=')
-    add(70,'36',controlled,'Fitting enabled vs disabled (%)','control')
-    group(72,'4 61 29 18 56',[100*(1-v) for v in (ratio(5),ratio(0),q1['without_rellis'][1],ratio(1),ratio(7))],
+    add(66,'1.2',abs(save(comp['Fast'],comp['ZstdNineteen'])),'Complement vs MCAP-Zstd19 (%)',rule='<=')
+    group(68,'10.34 33',[cohort['Best']/1e9,-save(cohort['Best'],cohort['Fast'])],'Best-per-topic GB|Excess over DREAM (%)')
+    add(68,'0.1',100*abs(q3['fit_off_vs_best']-1),'Direct price vs Best-per-topic (%)','control',rule='<=')
+    add(68,'36',controlled,'Fitting enabled vs disabled (%)','control')
+    group(70,'4 61 29 18 56',[100*(1-v) for v in (ratio(5),ratio(0),q1['without_rellis'][1],ratio(1),ratio(7))],
           'Confidence saving (%)|RELLIS saving (%)|Without RELLIS (%)|GEODE saving (%)|Freiburg3 saving (%)')
-    group(72,'sixfold twofold',[bits[1]/bits[0],32/16],'Nominal projection|Nominal depth','widths')
-    group(86,'29 30 56',[100*(1-ratio(i)) for i in (8,9,7)],'ZED left saved (%)|ZED right saved (%)|Depth saved (%)')
-    group(86,'400 459 3 16.6 3.6',[int(row(7,parts)[k]) for k in ('direct_records','messages')]+
-          [100*(ratio(7,'F_B','MCAP_Zstd19_B')-1)]+[(int(row(i)['F_B'])-int(row(i)['Best_B']))/1e6 for i in (8,9)],
-          'Direct frames|All frames|Freiburg3 excess (%)|Left excess MB|Right excess MB')
+    group(70,'sixfold twofold',[bits[1]/bits[0],32/16],'Nominal projection|Nominal depth','widths')
+    group(84,'29 30 56',[100*(1-ratio(i)) for i in (8,9,7)],'ZED left saved (%)|ZED right saved (%)|Depth saved (%)')
+    group(84,'400 459 3',[int(row(7,parts)[k]) for k in ('direct_records','messages')]+
+          [100*(ratio(7,'F_B','MCAP_Zstd19_B')-1)],
+          'Direct frames|All frames|Freiburg3 excess (%)')
     images=[r for r in topics if r['cohort']=='complement' and r['winner'].startswith(('JPEG-XL','H264'))]
-    group(88,'3.3 3.5 17',[(sumint(images,'F_B')-sumint(images,'Best_B'))/1e9,(comp['Fast']-comp['Best'])/1e9,
-          save(allbytes['Size'],allbytes['Best'])],'Image codec gap GB|Complement gap GB|All DREAM-Max savings (%)')
+    group(84,'3.3 3.4',[(sumint(images,'F_B')-sumint(images,'Best_B'))/1e9,(comp['Fast']-comp['Best'])/1e9],'Image codec gap GB|Complement gap GB')
     streams=[data('q1/'+CASES[c]+'-streams.json')[t] for c,t,*_ in TOPICS]
     nw=streams[4]
-    group(90,'2.1 311.3 251.6 1.3 564.2 1,224.2',[sumint(streams,'correction_B')/1e9,nw['correction_B']/1e6,
-          nw['state_B']/1e6,(int(row(4)['F_B'])-nw['correction_B']-nw['state_B'])/1e6,
-          int(row(4)['F_B'])/1e6,int(row(4)['MCAP_Zstd3_B'])/1e6],
-          'Coded XOR GB|NarrowWide XOR MB|State MB|Overhead MB|DREAM MB|MCAP-Zstd3 MB','components')
-    add(90,'half',ratio(4,'F_B','MCAP_Zstd3_B'),'NarrowWide relative size',rule='<')
-    group(92,'20 25',bounds(100*(1-ratio(i,'F_B','MCAP_Zstd3_B')) for i in (5,6)),'Minimum map savings (%)|Maximum map savings (%)')
+    group(86,'2.1 311.3 251.6 1,224.2',[sumint(streams,'correction_B')/1e9,nw['correction_B']/1e6,
+          nw['state_B']/1e6,
+          int(row(4)['MCAP_Zstd3_B'])/1e6],
+          'Coded XOR GB|NarrowWide XOR MB|State MB|MCAP-Zstd3 MB','components')
+    add(86,'half',(nw['correction_B']+nw['state_B'])/int(row(4)['MCAP_Zstd3_B']),'NarrowWide relative size',rule='<')
+    group(86,'20 25',bounds(100*(1-ratio(i,'F_B','MCAP_Zstd3_B')) for i in (5,6)),'Minimum map savings (%)|Maximum map savings (%)')
     fitted_price=int(row(0,axes)['fitted_B'])
-    group(94,'2,061 481,496 992.4 3,841 0.3',[count,fitted_price/count,fitted_price/1e6,psize,
-          (int(row(0)['S_B'])-fitted_price)/1e6],'RELLIS scans|Mean record B|Records MB|Program B|Overhead MB','rellis')
-    add(164,'3,841',psize,'Shared program B','rellis')
+    group(86,'2,061 992.4 3,841 0.3',[count,fitted_price/1e6,psize,
+          (int(row(0)['S_B'])-fitted_price)/1e6],'RELLIS scans|Records MB|Program B|Overhead MB','rellis')
 
     # Q2. Pair within each request before computing percentiles.
     paired,ab,bycase,trace,replay,stage=[derived(k) for k in (
@@ -316,112 +313,100 @@ def collect():
     losses=subset(matched,no_slower='0')
     hdd=subset(losses,device='HDD')
     speeds=[pair(p,d) for p in ('W1','W2','W3','W4') for d in DEVICES]
-    group(97,'1.53 2.60 4.56 202 192 140', [*bounds(speeds),p95([float(r['value']) for r in matched]),
+    group(89,'1.53 2.60 202 192 140', [*bounds(speeds),
           len(losses),len(hdd),sum(r['name']=='urbannav' and r['pattern'] in ('W3','W4') for r in hdd)],
-          'Minimum paired median|Maximum paired median|Pooled paired p95|Slower|HDD slower|UrbanNav W3 and W4 slower','paired')
+          'Minimum paired median|Maximum paired median|Slower|HDD slower|UrbanNav W3 and W4 slower','paired')
     ls=derived('least-squares')
-    group(99,'96 90 11 2 0.30 0.11',[float(pick(ls,device=d)[field])*factor
+    group(91,'96 90 11 2 0.30 0.11',[float(pick(ls,device=d)[field])*factor
           for field,factor in [('R_squared',100),('seconds_per_MB',1000),('seconds_per_extent',1000)] for d in DEVICES],
           'HDD R² (%)|NVMe R² (%)|HDD ms/MB|NVMe ms/MB|HDD ms/extent|NVMe ms/extent','least')
     def stages(n,p,t,metrics,arms):
         names=[(k,a) for k in metrics for a in arms]
         group(n,t,[metric('HDD',a,k,p)*(1e-6 if k=='physical_read_B' else 1000) for k,a in names],
               '|'.join('HDD '+p+' '+a+' '+k+' '+('MB' if k=='physical_read_B' else 'ms') for k,a in names),'stages')
-    stages(101,'W3','6.0 1.5 71 23',['physical_read_B','to_first_s'],[Z,D])
-    group(101,'219 114 22.8 10.0',[latency(d,a)*1000 for d in DEVICES for a in (Z,D)],
-          'W3 HDD MCAP-Zstd3 ms|W3 HDD DREAM ms|W3 NVMe MCAP-Zstd3 ms|W3 NVMe DREAM ms','absolute')
+    add(93,'quarter',metric('HDD',D,'physical_read_B')/metric('HDD',Z,'physical_read_B'),
+        'W3 relative physical bytes','stages',rule='about 10%')
+    add(93,'three',metric('HDD',Z,'to_first_s')/metric('HDD',D,'to_first_s'),
+        'W3 first delivery ratio','stages')
     def urb(dev,key):
         return float(pick(bycase,device=dev,arm=Z,name='urbannav',pattern='W4')[key])
     def urban_median(arm,key):
         return median(int(r[key]) for r in subset(trace,arm=arm,pattern='W4',name='urbannav'))
-    add(112,'half',urban_median(D,'requested_B')/urban_median(Z,'requested_B'),'UrbanNav W4 requested bytes ratio','trace',rule='about half')
-    group(112,'78 26',[urban_median(a,'extents') for a in (D,Z)],'UrbanNav W4 DREAM extents|MCAP-Zstd3 extents','trace')
-    group(112,'20 100 0.83 2.13',[urb('HDD',k) for k in ['no_slower','n','p50']]+[urb('NVMe','p50')],
+    add(104,'half',urban_median(D,'requested_B')/urban_median(Z,'requested_B'),'UrbanNav W4 requested bytes ratio','trace',rule='about half')
+    group(104,'78 26',[urban_median(a,'extents') for a in (D,Z)],'UrbanNav W4 DREAM extents|MCAP-Zstd3 extents','trace')
+    group(104,'20 100 0.83 2.13',[urb('HDD',k) for k in ['no_slower','n','p50']]+[urb('NVMe','p50')],
           'UrbanNav W4 HDD no slower|Count|HDD paired p50|NVMe paired p50','paired')
-    sample=subset(matched,device='HDD',pattern='W3')
-    slow=sorted(sample,key=lambda r:float(r['dream_s']),reverse=True)[:25]
-    group(112,'21 25 500',[len(subset(slow,name='urbannav')),len(slow),len(sample)],
-          'UrbanNav in HDD DREAM tail|Tail length|W3 per device','paired')
-    group(112,'1.31 1.41 418 385',[latency(d,a,stat='p95')*k for d,k in zip(DEVICES,(1,1000)) for a in (Z,D)],
-          'W3 HDD MCAP-Zstd3 p95 s|W3 HDD DREAM p95 s|W3 NVMe MCAP-Zstd3 p95 ms|W3 NVMe DREAM p95 ms','absolute')
-    stages(114,'W1','95 156 401 82',['to_first_s','tail_s'],[Z,D])
-    group(114,'1.81 1.89',[pair('W1',d) for d in DEVICES],'W1 HDD paired p50|W1 NVMe paired p50','paired')
-    stages(114,'W2','1,016 153',['to_first_s'],[D,Z])
-    stages(114,'W2','18,910 11,417',['tail_s'],[Z,D])
-    group(116,'56.8 135',[metric('HDD',D,'physical_read_B','first')/1e6,metric('HDD',D,'extents','first')],
+    stages(106,'W1','95 156 401 82',['to_first_s','tail_s'],[Z,D])
+    group(106,'56.8 135',[metric('HDD',D,'physical_read_B','first')/1e6,metric('HDD',D,'extents','first')],
           'Startup HDD DREAM MB|Startup HDD DREAM extents','stages')
-    group(116,'1,159 97',[latency('HDD',a,'first')*1000 for a in (D,Z)],'Startup DREAM ms|Startup MCAP-Zstd3 ms','absolute')
+    group(106,'1,159 97',[latency('HDD',a,'first')*1000 for a in (D,Z)],'Startup DREAM ms|Startup MCAP-Zstd3 ms','absolute')
     def whole(dev,arm):
         rr=subset(replay,device=dev,arm=arm,pattern='whole')
         return sum(float(r['recorded_s']) for r in rr)/sum(float(r['wall_s']) for r in rr)
-    group(116,'5.7 35.3 3.0 4.0 13.1 18.7',[whole(d,D) for d in DEVICES]+
+    group(106,'5.7 35.3 3.0 4.0 13.1 18.7',[whole(d,D) for d in DEVICES]+
           [v for d in DEVICES for v in bounds(whole(d,a) for a in READERS[1:])],
           'DREAM HDD|DREAM NVMe|MCAP HDD min|MCAP HDD max|MCAP NVMe min|MCAP NVMe max','replay')
     k=host['workers']
-    group(121,'5 54 89 98',[v for d in DEVICES for v in bounds(100*tv(i,'rate',dev=d)*tv(i,'W')/k for i in range(ten))],
+    group(111,'5 54 89 98',[v for d in DEVICES for v in bounds(100*tv(i,'rate',dev=d)*tv(i,'W')/k for i in range(ten))],
           'HDD minimum (%)|HDD maximum (%)|NVMe minimum (%)|NVMe maximum (%)','replay')
-    group(123,'27 3.8 71 1.13',[tv(i,key)/tv(i,key,Z)*scale for i in (0,6) for key,scale in [('read_B',100),('rate',1)]],
+    group(113,'27 3.8 71 1.13',[tv(i,key)/tv(i,key,Z)*scale for i in (0,6) for key,scale in [('read_B',100),('rate',1)]],
           'RELLIS bytes (%)|RELLIS rate ratio|Citrus depth bytes (%)|Citrus depth rate ratio','replay')
-    group(125,'39.3 40.1 10.0 12.7',[tv(0,'rate',D,'NVMe'),k/tv(0,'W'),1/tv(0,'W'),tv(0,'rate',Z,'NVMe')],
+    group(113,'39.3 40.1 10.0 12.7',[tv(0,'rate',D,'NVMe'),k/tv(0,'W'),1/tv(0,'W'),tv(0,'rate',Z,'NVMe')],
           'RELLIS NVMe DREAM|Four-worker ceiling|One-worker ceiling|RELLIS NVMe MCAP-Zstd3','replay')
-    for n,t in [(75,'four'),(120,'four'),(120,'4'),(123,'4'),(125,'4'),(219,'four')]:
+    for n,t in [(73,'four'),(110,'four'),(110,'4'),(113,'4'),(181,'four')]:
         add(n,t,k,'DREAM workers','host')
-    for n in (76,116,123):
+    for n in (74,):
         add(n,'three',len(READERS)-1,'MCAP configurations','host')
     # Q3. The end time is not determined solely by the count of recorder seconds.
     h,l=new
-    for n,r in [(143,h),(144,l)]:
+    for n,r in [(125,h),(126,l)]:
         add(n,r['messages'],int(r['messages']),r['recording']+' scans','q3',cell=True)
     hs=save(int(h['fitted_B']),int(h['direct_B']))
-    group(133,'300 30 30 370.4 246.8 33 157 16 16',
-          [int(h['messages']),int(h['total_groups']),int(h['priced_groups']),int(h['direct_B'])/1e6,
-           int(h['fitted_B'])/1e6,hs,int(l['messages']),int(l['total_groups']),int(l['priced_groups'])],
-          'Hesai scans|Hesai one-second groups (duration proxy)|Priced groups|Direct MB|Fitted MB|Hesai saved (%)|Livox scans|Livox one-second groups (duration proxy)|Priced groups','q3')
-    group(135,'eight five three',[len(drive)-1,len(chunks),len(drive)-1-len(chunks)],
-          'Vehicle predictions|Chunked|Other predictions','q5')
-    for n,t,v,k in [(145,'600',vehicle['duration'],'Duration s'),(146,'6,001',vehicle['scans'],'Hesai scans'),
-                    (147,'two',len(cameras),'Cameras'),(148,'five',len(chunks),'Chunked')]:
+    group(117,'300 30 370.4 246.8 33 157 16',
+          [int(h['messages']),int(h['total_groups']),int(h['direct_B'])/1e6,
+           int(h['fitted_B'])/1e6,hs,int(l['messages']),int(l['total_groups'])],
+          'Hesai scans|Hesai groups|Direct MB|Fitted MB|Hesai saved (%)|Livox scans|Livox groups','q3')
+    add(117,'eight',len(drive)-1,'Vehicle predictions','q5')
+    for n,t,v,k in [(127,'600',vehicle['duration'],'Duration s'),(128,'6,001',vehicle['scans'],'Hesai scans'),
+                    (129,'two',len(cameras),'Cameras'),(130,'five',len(chunks),'Chunked')]:
         add(n,t,v,k,'q5',cell=True)
-    group(153,'82 49 15 21',[100*float(row(i,axes)['production_Y']) for i in (0,1)]+
+    group(133,'82 49 15 21',[100*float(row(i,axes)['production_Y']) for i in (0,1)]+
           list(bounds(100*float(row(i,axes)['production_Y']) for i in range(2,5))),
           'RELLIS Y (%)|GEODE Y (%)|UrbanNav and NarrowWide lower Y (%)|Upper Y (%)','q3')
-    add(153,'40',min(100*(1-ratio(i,'F_B','MCAP_Zstd3_B')) for i in range(2,5)),'Minimum LiDAR savings (%)',rule='>')
+    add(133,'40',min(100*(1-ratio(i,'F_B','MCAP_Zstd3_B')) for i in range(2,5)),'Minimum LiDAR savings (%)',rule='>')
     counts=expansion_counts(axes)
-    add(157,'31',counts['PricedTopics'],'Priced both ways','q3')
-    group(158,'31 14 13 11 seven',counts.values(),'|'.join(counts),'q3')
-    group(160,'33 0.86 1',[hs,float(h['X_lower']),float(h['X_upper'])],'Hesai saved (%)|X lower|X upper','q3')
+    add(137,'31',counts['PricedTopics'],'Priced both ways','q3')
+    group(138,'31 14 13 11 seven',counts.values(),'|'.join(counts),'q3')
+    group(140,'33 0.86 1',[hs,float(h['X_lower']),float(h['X_upper'])],'Hesai saved (%)|X lower|X upper','q3')
     direct=[r for r in axes if r['priced_groups']==r['total_groups'] and r['fitted_B'] and r['direct_B']
             and float(r['X_lower'] or 0)>1 and int(r['direct_B'])<int(r['fitted_B'])]
     ties=[r for r in direct if int(r['fitted_B'])/int(r['direct_B'])<=1.001]
-    add(162,'0.1',max(-save(int(r['fitted_B']),int(r['direct_B'])) for r in ties),'Largest tie (%)','q3',rule='<=')
-    add(162,'2',max(100*(float(r['X_lower'])-1) for r in ties),'Largest lower bound excess (%)','q3',rule='<=')
-    group(162,'four three two 1',[len(ties),len(direct)-len(ties),len(subset(direct,recording='CitrusFarm')),
+    add(140,'0.1',max(-save(int(r['fitted_B']),int(r['direct_B'])) for r in ties),'Largest tie (%)','q3',rule='<=')
+    group(140,'four three two 1',[len(ties),len(direct)-len(ties),len(subset(direct,recording='CitrusFarm')),
           100*float(pick(direct,recording=urban)['production_Y'])],
           'Direct near ties|Remaining direct|CitrusFarm rectified|UrbanNav left Y (%)','q3')
-    add(164,'two',len(new),'New LiDARs','q3')
     # Q4. Form each ratio from sums, before rounding.
     corr=derived('fig8-correction')
     fractions=[100*int(r['correction_B'])/int(r['original_B']) for r in corr]
     prefix=100*sumint(corr[:SAMPLE_SECONDS],'correction_B')/sumint(corr[:SAMPLE_SECONDS],'original_B')
     threshold=max(100*REFIT_FLOOR,REFIT_MULTIPLIER*prefix)
-    add(167,'ten',vehicle['duration']/60,'Vehicle minutes','q5')
-    for n in (171,172,174):
-        group(n,('single' if n==172 else 'one')+' 6,001',[vehicle['programs'],vehicle['scans']],'Programs|Scans','scans')
-    for n in (171,172,176):
+    add(143,'ten',vehicle['duration']/60,'Vehicle minutes','q5')
+    add(143,'one',vehicle['programs'],'Initial projection','q5')
+    for n in (147,148):
+        group(n,('single' if n==148 else 'one')+' 6,001',[vehicle['programs'],vehicle['scans']],'Programs|Scans','scans')
+    for n in (148,150):
         group(n,'4.9 6.5',[max(fractions),threshold],'Correction maximum (%)|Refit threshold (%)','scans')
-    for n in (172,176):
         add(n,'2.2',min(fractions[SAMPLE_SECONDS:]),'Correction minimum (%)','scans')
     med=vehicle['scan_medians']
-    add(172,'half',med['F_record_B']/1e6,'Median record MB','scans',rule='about half')
-    add(174,'two',SAMPLE_SECONDS,'Fitting interval','parameters')
-    group(174,'5,990,600 1,496,783 492,141',[med[k] for k in ('original_B','Zstd3_alone_B','F_record_B')],
-          'Median original B|Median Zstd3 B|Median DREAM B','scans')
+    add(148,'half',med['F_record_B']/1e6,'Median record MB','scans',rule='about half')
+    add(150,'two',SAMPLE_SECONDS,'Fitting interval','parameters')
+    add(150,'6,001',vehicle['scans'],'Scans','scans')
+    add(150,'8',100*med['F_record_B']/med['original_B'],'Median scan vs recorded (%)','scans')
+    add(150,'third',med['F_record_B']/med['Zstd3_alone_B'],'Median scan vs per-scan Zstd3','scans',rule='about 10%')
     zshare=100*med['Zstd3_alone_B']/med['original_B']
-    group(176,'3.2 3.5 3.4 twice 25',[prefix,median(fractions[:60]),median(fractions[-60:]),REFIT_MULTIPLIER,zshare],
+    group(150,'3.2 3.5 3.4 twice 25',[prefix,median(fractions[:60]),median(fractions[-60:]),REFIT_MULTIPLIER,zshare],
           'Correction on P (%)|First minute (%)|Last minute (%)|Multiplier|Per-scan median Zstd3 share (%)','scans')
-    add(176,'quarter',threshold/zshare,'Threshold relative to Zstd3','scans',rule='about 10%')
-    group(178,'34 63 61',[100*vehicle['lidar_ratio'],100*vehicle['ratio'],100*sumint(cameras,'original_B')/vehicle['raw_B']],
-          'LiDAR ratio (%)|Drive ratio (%)|Camera original share (%)','q5')
+    add(150,'quarter',threshold/zshare,'Threshold relative to Zstd3','scans',rule='about 10%')
 
     # Q5. Verified builds use all five cost columns. MCAP times encoding alone.
     costs=rows('q4/topics.csv')
@@ -430,12 +415,12 @@ def collect():
         return sum(float(v) for key,v in row(i,costs).items() if key.endswith('_cpu_s_per_recorded_s'))
     def best(i):
         return sum(float(row(i,costs)['Best_'+k+'_cpu_per_recorded_s']) for k in ('encode','verify'))
-    group(184,'ten nine 0.005',[min(int(row(i,costs)['recorded_s']) for i in range(ten)),
+    group(156,'ten nine 0.005',[min(int(row(i,costs)['recorded_s']) for i in range(ten)),
           sum(full(i)<best(i) for i in range(ten)),float(pooled['fit_cpu_s_per_recorded_s'])],
           'Fixed-choice seconds|DREAM faster builds|Pooled fit CPU-s/s','q4')
-    add(184,'twice',float(pooled['derender_cpu_s_per_recorded_s'])/build['pooled_mcap_cpu'],
+    add(156,'twice',float(pooled['derender_cpu_s_per_recorded_s'])/build['pooled_mcap_cpu'],
         'Extraction vs MCAP-Zstd3 encode','q4',rule='about 10%')
-    group(186,'9.3 9.4 12.4 5.6 0.75 1.03 0.072 0.254',
+    group(156,'9.3 9.4 12.4 5.6 0.75 1.03 0.072 0.254',
           [float(row(7,costs)['coder_cpu_s_per_recorded_s']),full(7),best(7),median([best(8),best(9)]),
            full(9),full(8),best(3),full(3)],'Depth coder|Depth DREAM|Depth Best-per-topic|ZED Best-per-topic mean|Right DREAM|Left DREAM|Main Best-per-topic|Main DREAM','q4')
     price=data('q4/prices.json')
@@ -445,62 +430,55 @@ def collect():
     owned=disk['USD']*disk['replicas']/(disk['raw_TB']*1e12/2**30*disk['lifetime_months'])
     def months(storage=std,share=0):
         return (build['extra_fixed_cpu_s']+share*build['recorded_search_cpu_s'])*cpu/3600/build['saved_GiB']/storage
-    for n in (190,191):
+    for n in (161,):
         group(n,'13.2 2.2',[months(share=1),months(share=1/public)],'Full payback|Shared payback','payback')
-    group(197,'0.085 0.023 1.0 12.2',[cpu,std,months(),months(share=1)-months()],
+    group(167,'0.085 0.023 1.0 12.2',[cpu,std,months(),months(share=1)-months()],
           'USD per hour|USD per GiB-month|Fixed months|Search months','payback')
-    add(197,'one',months(),'Fixed months','payback')
-    add(199,'12.2',months(share=1)-months(),'Search addend','payback')
-    group(201,'1.8 5.8 0.0125 0.004 12.6 three',[months(ia),months(glacier),ia,glacier,months(owned),disk['replicas']],
+    add(167,'one',months(),'Fixed months','payback')
+    group(167,'1.8 5.8 0.0125 0.004 12.6 three',[months(ia),months(glacier),ia,glacier,months(owned),disk['replicas']],
           'IA months|Glacier months|IA price|Glacier price|Disk months|Replicas','payback')
     # Q6. Camera images, LiDAR and the small-message remainder are disjoint.
     cam=sumint(cameras,'MCAP_B')
     total=int(drive[-1]['MCAP_B'])
     camratio=sumint(cameras,'F_B')/cam
     wcam,wlidar=cam/total,int(laser['MCAP_B'])/total
-    group(211,'80 70 34 0.80 0.70 0.20 0.34 0.63',
+    group(177,'80 70 34 0.80 0.70 0.20 0.34 0.63',
           [100*wcam,100*camratio,100*vehicle['lidar_ratio'],wcam,camratio,wlidar,vehicle['lidar_ratio'],vehicle['ratio']],
           'Camera weight (%)|Camera ratio (%)|LiDAR ratio (%)|Camera weight|Camera ratio|LiDAR weight|LiDAR ratio|Full drive incl. small topics','q5')
-    group(213,'56 54 27 33',[100*q1['wire_share'],rendered,100*q1['saving_B']/allbytes['MCAP'],overall],
+    group(179,'56 54 27 33',[100*q1['wire_share'],rendered,100*q1['saving_B']/allbytes['MCAP'],overall],
           'Rendered wire share (%)|DREAM cohort saving (%)|Cohort contribution (pp)|All saving (%)')
-    add(213,'half',q1['mcap_share'],'Cohort MCAP-Zstd3 share',rule='about half')
+    add(179,'half',q1['mcap_share'],'Cohort MCAP-Zstd3 share',rule='about half')
     def excess(case):
         r=pick(recordings,recording=case)
         return -save(int(r['ours_B']),int(r['best_B']))
-    group(215,'6 29 3 0.07 0.10 0.22',[*bounds(100*(1-v) for v in q1['fit_recording_ratios']),
-          -excess(order[7]),excess(order[8]),excess(order[9]),excess(order[1])],
-          'Min saved (%)|Max saved (%)|Minimal-circles saving (%)|OpenLORIS excess (%)|EuRoC excess (%)|CMHT excess (%)')
-    add(217,'7',100*(max(q1['default_over_zstd_nineteen'].values())-1),'Zstd19 maximum excess (%)',rule='<=')
+    group(179,'6 29 3 0.22',[*bounds(100*(1-v) for v in q1['fit_recording_ratios']),
+          -excess(order[7]),excess(order[1])],
+          'Min saved (%)|Max saved (%)|Minimal-circles saving (%)|CMHT excess (%)')
+    add(179,'7',100*(max(q1['default_over_zstd_nineteen'].values())-1),'Zstd19 maximum excess (%)',rule='<=')
     def work(a):
         rr=subset(replay,device='HDD',pattern='topic',arm=a)
         return sum(float(r['W'])*float(r['recorded_s']) for r in rr)/sum(float(r['recorded_s']) for r in rr)
-    group(219,'nine 0.040 0.019 81.3 59.5 3.25',[sum(tv(i,'W')>tv(i,'W',Z) for i in range(ten)),work(D),work(Z),
+    group(181,'nine 0.040 0.019 81.3 59.5 3.25',[sum(tv(i,'W')>tv(i,'W',Z) for i in range(ten)),work(D),work(Z),
           tv(9,'rate',D,'NVMe'),tv(9,'rate',Z,'NVMe'),tv(9,'W')/tv(9,'W',Z)],
           'More CPU topics|Pooled DREAM W|Pooled MCAP-Zstd3 W|ZED right DREAM|ZED right MCAP-Zstd3|ZED right W ratio','replay')
     # Numeric constants and worked examples have definitions rather than trials.
     for n in (13,20,29,36):
         idx=sum(line.startswith(r'\finding') for line in text[B][:n])
         add(n,str(idx),idx,'Finding number','article',B)
-    for n,sec,items in [(46,I,'3'),(30,E,'3 19 3'),(34,E,'3 19'),(86,E,'19'),
-                        (171,E,'3'),(174,E,'3'),(186,E,'19')]:
+    for n,sec,items in [(46,I,'3'),(30,E,'3 19 3'),(34,E,'3 19'),(84,E,'19'),
+                        (147,E,'3'),(150,E,'3'),(156,E,'19')]:
         for token in items.split():
             add(n,token,int(next(a.split('Zstd')[1] for a in READERS if a=='MCAP-Zstd'+token)),
                 'Zstd level','layout',sec)
-    for n in (52,97,112):
+    for n in (52,):
         add(n,'95',95,'Percentile, inclusive interpolation','paired',rule='definition')
-    add(76,'four',len({r['pattern'] for r in matched}),'Selective workloads','paired')
-    add(178,'two',len(cameras),'Camera image topics','q5')
-    add(191,'one',months(),'Known choices (months)','payback')
-    for n,t in [(190,'10'),(191,'ten'),(199,'ten')]:
+    add(74,'four',len({r['pattern'] for r in matched}),'Selective workloads','paired')
+    add(150,'two',len(cameras),'Camera image topics','q5')
+    add(161,'one',months(),'Known choices (months)','payback')
+    for n,t in [(161,'ten'),(167,'ten')]:
         add(n,t,public,'Recordings sharing search','payback')
-    add(160,'one',1,'Example of an exception','q3',rule='definition')
-    add(164,'one',1,'Shared program in example','rellis',rule='definition')
-    add(164,'one',len([drive[-1]]),'Private drive count','q5')
-    add(70,'twice',2,'Paired representation choices','control',rule='definition')
-    # Whole recorder-second groups provide counts, not independent elapsed timestamps.
-    for r in results:
-        if r['quantity'].endswith('(duration proxy)'):
-            r.update(rule='untraceable',status='untraceable',expected='elapsed span unavailable')
+    add(140,'one',1,'Maximum extra program','q3',rule='definition')
+    add(68,'twice',2,'Paired representation choices','control',rule='definition')
     for n,questions in [(43,'1 2 4 6'),(44,'1 6'),(45,'5')]:
         for num in questions.split():
             add(n,num,'Q'+num,'Comparison assignment','article',rule='definition')
@@ -509,12 +487,57 @@ def collect():
            36:'Per-message rendering',38:'Scan example',40:'Stored program'},
         B:{6:'Driver example',10:'Timestamp example',14:'Group in recorder seconds',
            25:'Column origin',34:'Pixel indices in the YUV example',39:'Clipping example'},
-        E:{30:'FFV1 name',32:'Group in recorder seconds',34:'LZ4 name',36:'Comparison codec definitions',
-           48:'Native call per topic',54:'Machine and reader thread counts',75:'Thread count and parity',
-           76:'Parity',97:'Parity',101:'Shared support',116:'Startup',125:'One-worker comparison',
-           151:'Expansion boundary',153:'Bit example',158:'Expansion boundary',160:'Expansion boundary',
-           162:'Expansion boundary',190:'Search model parameter',191:'Search model parameter',
-           195:'Search fraction numerator',199:'Search model parameter',204:'Cost allocation'}}
+        E:{5:'One fit and one-second group',30:'FFV1 name',32:'Group in recorder seconds',34:'LZ4 name',
+           36:'Single representation',54:'Machine and reader thread counts',73:'Thread count and parity',
+           74:'Parity',89:'Parity',91:'Reader comparison',93:'Shared support',104:'Topic file and request',
+           106:'One startup per replay',113:'One-worker comparison',117:'Recorder seconds per group',
+           133:'Expansion boundary or leading bits',138:'Expansion boundary',140:'Expansion boundary',
+           154:'One-time search',160:'Shared search',161:'Share per recording',165:'Search fraction numerator',170:'Cost allocation'}}
+    # §§3–5. Separate executable examples from constants and cited claims.
+    overview, writer, access = '03-overview','04-writer','05-access'
+    group(3,'48 2,061',[ir['layout']['stride'],count],'Point bytes|Scan count','rellis',overview)
+    group(52,'48 2,061 one 3,841 481,496 7.65',
+          [ir['layout']['stride'],count,len([prog]),psize,fitted_price/count,100*fitted_price/int(row(0)['wire_B'])],
+          'Point bytes|Scan count|Shared program|Program bytes|Mean record B|Scan size (%)','rellis',overview)
+    # Both comparisons in the group example include the same envelope.
+    a,b,direct,second=60,130,110,40
+    cap=100
+    guarded=min(a,cap)+min(b,cap)
+    group(83,'two 100 60 130',[2,cap,a,b],'Scans|Independent bytes|First fit|Second fit',
+          'article',writer,rule='definition')
+    group(83,'60 100 160',[min(a,cap),min(b,cap),guarded],
+          'First guarded|Second guarded|Guarded group','guard',writer)
+    group(83,'110 40',[direct,second],'First direct|Second direct','article',writer,rule='definition')
+    group(83,'150 10 100',[direct+second,guarded-direct-second,cap],
+          'Direct group|Bytes saved|Cap per scan','guard',writer)
+    group(18,'150 40',[direct+second,second],'Direct group|Second direct','guard',access)
+    from clock_example import delays
+    group(25,'123 113 9.3 17.6',delays(),'Scan ordinal|Nearest image ordinal|Sensor lead ms|Recorder lead ms',
+          'clocks',access)
+    add(2,'four',len({r['pattern'] for r in matched}),'Selective workloads','paired',access)
+    add(20,'ten',public,'Public recordings','q1',access)
+    for sec,n in [(writer,79),(writer,79),(access,34)]:
+        add(n,'256',len(drive[-1]['ordered_sha256'])*4,'Digest bits','q5',sec)
+    group(97,'5 twice',[100*REFIT_FLOOR,REFIT_MULTIPLIER],'Refit floor (%)|Prefix multiplier','parameters',writer)
+    beam_code=(ROOT/'dream/families/beams.py').read_text()
+    quantile=float(re.search(r'errors = .*?, (0\.\d+)\)\)',beam_code)[1])
+    add(45,'99',quantile*100,'Range residual percentile','beams',writer)
+    add(6,'1,024','ALP vector size from the cited paper','Values per vector','alp','08-related-work','untraceable')
+    add(56,'two',len(DEVICES),'Storage devices','host')
+    add(86,'two',len(['correction_B','state_B']),'State and correction components','components')
+    definitions.update({
+        overview:{9:'Shared rendering',12:'Repeated payload example',45:'Single scan',48:'Topic processing',
+                  54:'Scans in Figure 3c'},
+        writer:{2:'Decision stages',21:'Program storage',41:'Projection and colour examples',
+                43:'Example ordinal',45:'Illustrative grid inputs in metres and mm',
+                47:'Beam firing',54:'Example ordinal and YUV pair',56:'Pixel mapping',
+                58:'RGB clipping limits',60:'Binary shift base',62:'Clipping limits and channel count',
+                65:'Candidate comparison',67:'Candidate costs',72:'Direct description',74:'Candidate choice',
+                81:'Recorder-second group'},
+        access:{2:'Record and layout',9:'Topic window',11:'Scan query',12:'Shared support',
+                16:'Topic window',20:'Single message retrieval',30:'Reader paths',
+                32:'Catalog lookup',37:'Topic file'},
+        '07-lessons':{2:'Temporal conjunction'},'08-related-work':{2:'Prior system classes'}})
     for (sec,n,col),(token,kind) in list(pending.items()):
         if kind=='identifier':
             add(n,token,token,'Workload, product or configuration name','article',sec,'identifier')

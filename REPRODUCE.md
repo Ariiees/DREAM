@@ -4,37 +4,43 @@ Run commands at the repository root on Linux x86-64. The first two levels are of
 
 | Level | Inputs and command | Time and hardware estimates |
 |---|---|---|
-| A · Figures and tables | Released derived results and drawing sources, `make displays` | About 1–3 minutes, two CPU cores, 4 GB RAM, 1 GB scratch. No sensor data. |
-| B · Derived results | Sealed raw measurements, `make check-paper` and `make check` | About 1–5 minutes, two CPU cores, 8 GB RAM, 1 GB scratch. No special devices. |
-| C · Full public rerun | [Public recordings](data/manifest.csv), `make all-public` after setup below | Budget 48–96 hours plus downloads. Four performance cores, one efficiency core for comparable build measurements, 64 GB RAM, 67 GB inputs, ≥200 GB scratch and ≥145 GB free on each dedicated HDD and NVMe device. |
+| 1 · Figures and tables | Released derived results and drawing sources, `make displays` | About 1–3 minutes, two CPU cores, 4 GB RAM, 1 GB scratch. No sensor data. |
+| 2 · Derived results | Sealed raw measurements, `make check-paper` and `make check` | Allow minutes to an hour, two CPU cores, 8 GB RAM, 1 GB scratch. No special devices. |
+| 3 · Full public rerun | [Public recordings](data/manifest.csv), `make all-public` after setup below | Budget 48–96 hours plus downloads. Four performance cores, one efficiency core for comparable build measurements, 64 GB RAM, 67 GB inputs, ≥200 GB scratch and ≥145 GB free on each dedicated HDD and NVMe device. |
 
-**The vehicle recording is private.** Only released aggregates and hashes are available, including scan-level byte counts, program hashes and the source inventory. All readers can regenerate Figure 8. `make q4` verifies the receipts. An independent rebuild of the private drive requires the original shards.
+### The vehicle drive during review
 
-## A · Rebuild figures and tables
+The ten-minute drive contains 149,942 messages (91.2 GB), too much data to bundle with the repository. We do not host it during single-blind review because a download service could reveal reviewer identities. Upon acceptance we will release it on Google Drive and link it from this repository.
+
+Run `make q4` after the Docker setup below. [The reducer](evaluation/q5_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q5/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. Use `make fig8 RAW=1` and `make table7 RAW=1` to render them. Checking the serialized messages independently requires the original drive.
+
+## Level 1 · Released results
 
 Use Python 3.10 or later, NumPy, Pillow, GNU Make, Bash, Poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), latexmk, BibTeX and TeX Live with pdfLaTeX, TikZ, standalone, libertine and newtxmath. The Docker setup below supplies these dependencies. For host tools the default output directory is `.build/review`. Run each command separately.
 
 ~~~sh
+make check-paper
 make displays
-make fig5
-make table6
+for i in 1 2 3 4 5 6 7 8 9; do make "fig$i"; done
+for i in 1 2 3 4 5 6 7; do make "table$i"; done
 make paper
 ~~~
 
-`make fig1` through `make fig9` write standalone PDFs under `figures/`. Figure 1 has two panels. `make table1` through `make table7` write insertable TeX under `tables/`. Levels A and B use the same table layout, conceptual diagrams and measurement adapters. The [map](PAPER_MAP.md) identifies author-defined cells. Figure 7 uses the measured expansion coordinates. The [report](paper/CHECK_PAPER.md) explains where the supplied PDF differs. The article build always uses the pinned figures.
+`make fig1` through `make fig9` write standalone PDFs under `figures/`. Figure 1 has two panels. `make table1` through `make table7` write insertable TeX under `tables/`. Levels 1 and 2 use the same table layout, conceptual diagrams and measurement adapters. The [map](PAPER_MAP.md) identifies author-defined cells. Figures 4 and 7 use the pinned generator and measured coordinates. The [report](paper/CHECK_PAPER.md) lists all drawing and rounding checks. The article build always uses the pinned figures.
 
-`make paper` writes `typeset/main.pdf`, checks references and citations and verifies the 62 LaTeX labels in `main.aux` against [the counters](paper/numbering.json). The source compiled to 14 pages on the reference build. Page breaks can vary by TeX installation.
+`make paper` writes `typeset/main.pdf`, checks references and citations and verifies the 62 LaTeX labels in `main.aux` against [the counters](paper/numbering.json). The source compiled to 13 pages on the reference build. Page breaks can vary by TeX installation.
 
-## B · Recompute from receipts
+The first command reads the sealed receipts and checks every literal and macro. The display targets use released derived tables by default. The two loops demonstrate individual commands, so omit them if `make displays` has already produced everything you need. See [the map](PAPER_MAP.md) for the inputs to each output. The author manifest defines the snapshot. Additional files in the repository outside that list are excluded from the map.
+
+## Level 2 · Raw measurement receipts
 
 ~~~sh
-make check-paper
+make displays RAW=1
 make check
-make fig8 RAW=1
-make table5 RAW=1
+make check-strict  # expected to exit nonzero on the documented paper differences
 ~~~
 
-`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. Only the least-squares coefficients, residuals and their copies in the ledgers allow a 1e−12 relative or absolute tolerance for numerical library differences. The command reports each file using this tolerance. `make check-strict` also fails on disagreements or untraceable claims in the article. This last check is expected to report the documented differences.
+`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. The comparison covers all 27 derived files, including the regression output. If a local BLAS implementation changes the last digits, use the supplied image to compare in a common environment. `make check-strict` also fails on disagreements or untraceable claims in the article. This last check is expected to report the documented differences.
 
 Add `RAW=1` to any display target to regenerate inputs from receipts first. The [result notes](results/README.md) explain which attempts enter the estimates. For one inventory, run `(cd results/raw/q2 && sha256sum -c checksums.sha256)`.
 
@@ -46,7 +52,7 @@ Compile with `make paper`. When the manifest changes, the label check asks for a
 
 ## Docker environment
 
-Levels A and B can also run inside the image. Add `PAPER_DOCKER=1` to their Make commands, for example `make PAPER_DOCKER=1 displays`. Outputs then live under `$DREAM_WORK/reproduction`. Use this environment for the question runners and full public rerun.
+Levels 1 and 2 can also run inside the image. Add `PAPER_DOCKER=1` to their Make commands, for example `make PAPER_DOCKER=1 displays`. Outputs then live under `$DREAM_WORK/reproduction`. Use this environment for the question runners and full public rerun.
 
 
 ```sh
@@ -62,9 +68,34 @@ The build streams the tracked commit into Docker. Rebuild after changing commits
 
 [The wrapper](bin/review) runs the image targets in an offline container with a read-only root, inputs at `/data` and outputs at `/work`. Only the explicit host fetch step below downloads recordings. The tests exercise the dependency boundary, map coverage, round trips, selective access, typed codecs and generated sensor fixtures. For direct CLI help run `make q2 ARGS=--help` or substitute any other question.
 
-## C · Full public rerun
+## Level 3 · Public recordings
 
-### First check one recording
+The reference workstation has an Intel Core i7-13700F, 64 GB RAM, a WD Blue HDD over 5 Gbit/s USB and a WD SN810 NVMe drive. [Hardware and affinity](environment/hardware.md) give the measured settings. Archive sizes, checksums and bit-exact readback should reproduce exactly with the released choices and dependencies. Read times depend on the CPU and storage devices. Compare the patterns across workloads and devices rather than expecting the same milliseconds.
+
+| Question | Entry point after setup | Time to budget | Storage and CPU |
+|---|---|---|---|
+| Q1 · Storage | `make q1`, or `make q1 ARGS="--search --refit"` for discovery | Hours with recorded choices, a day or more with search | 58.62 GB source, 200 GB scratch budget. Builds DREAM, DREAM-Max, fitting disabled, MCAP-Zstd3, MCAP-Zstd19, MCAP-LZ4 and Best-per-topic. Verifies bytes and identities. |
+| Q2 · Reads | `make q2` checks readback. Use the [device commands below](#complete-public-sweep) to measure. | About four hours for the recorded blocks plus hours to build, verify and trace | Four physical cores. 145 GB free per device and separate work space. W1–W4, startup, topic and full replay use DREAM and the three MCAP files. |
+| Q3 · New sensors | `make q3`, or restrict with `RECORDING=hesai` or `RECORDING=livox` | Minutes to hours per input | 6.12 GB of path tests in addition to the shared public inputs. Allow room for one DREAM-Max archive in the 200 GB scratch budget. |
+| Q4 · Drive | `make q4` | Seconds | Released receipts only, one core and less than 100 MB of work space |
+| Q5 · Cost and payback | `DREAM_CPUS=17 make q5` | Minutes to hours for the ten-second prefixes | One quiet core, shared public inputs and at least 12 GB scratch for the small case. Reserve the full scratch budget for the sweep. |
+| Q6 · Limits | `make q6` and the Q4 drive mix | Seconds | Less than 10 MB scratch for Q6. Reuse Q1 charges and Q2 replay rows. |
+
+These estimates exclude downloads and image construction. The scratch budgets overlap when the steps run in sequence.
+
+### Check two complete recordings
+
+~~~sh
+for name in tum-freiburg3-far narrowwide; do
+  python3 data/fetch.py "$name"
+  python3 data/fetch.py "$name" --verify-only
+done
+make review-smoke
+~~~
+
+Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags and 12 GB for work files. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
+
+### Inspect a single recording
 
 The first two commands below use the public TUM recording. The [manifest](data/manifest.csv) gives the publisher, licence, object names, member selection, selected topics, byte lengths and SHA-256 values. The fetcher verifies the selected files, including members extracted from downloads. Existing files are verified in place. When a publisher requires manual access, put the named file in `$DREAM_DATA/<id>/` and use `--verify-only`.
 
@@ -82,9 +113,9 @@ Allow 227 MB of data, 12 GB of scratch and about 10–40 minutes on a multicore 
 
 | Profile | Expected bytes |
 |---|---:|
-| DREAM default | 272,865,842 |
-| DREAM Max | 131,608,653 |
-| Direct-only Max | 141,414,629 |
+| DREAM | 272,865,842 |
+| DREAM-Max | 131,608,653 |
+| DREAM-Max with fitting disabled | 141,414,629 |
 | Best-per-topic | 140,391,981 |
 | MCAP-Zstd3 | 324,118,842 |
 | MCAP-Zstd19 | 259,759,115 |
@@ -111,6 +142,8 @@ make q6
 CPU 17 is the recorded single efficiency core. Substitute a permitted physical core on another host. Q4 verifies the published totals and 6,001 scan records without access to private messages. Q6 uses published Q1 and Q2 rows by default. The [correctness](evaluation/correctness/), [Q1](evaluation/q1_size/) and [findings](evaluation/findings/) guides give the separate writer, anchor, complement and acquisition checks.
 
 ### Complete public sweep
+
+[The manifest](data/manifest.csv) lists each publisher URL, archive member, selected filename, byte count and SHA-256. [The fetcher](data/fetch.py) verifies each selected file, including files already present. The loop below fetches all ten public recordings plus the separate inputs for Q3 and the acquisition evidence. It skips the drive.
 
 Budget 48–96 hours for all builders, discovery, checks, trace and reads on a comparable workstation. This is a capacity estimate. The search charge alone is about 34 CPU-hours. The accepted storage and resident blocks took about four hours on the [measurement host](environment/hardware.md). Reserve 64 GB of RAM, 67 GB of unpacked public inputs including path tests and acquisition evidence, extra space for downloads, 200 GB or more of separate scratch and at least 145 GB free on **each** device. The four reader placements occupy 129,137,417,500 bytes per device. Reuse verified inputs when possible.
 

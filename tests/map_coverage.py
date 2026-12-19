@@ -31,8 +31,16 @@ def check():
         if key in positions or not articles[sec][n-1][c-1:].startswith(row['printed']):
             raise AssertionError((key,row['printed']))
         positions.add(key)
+    if {r["section"] for r in literals} != set(articles):
+        raise AssertionError("A manuscript section is missing from the ledger")
+    unsupported=[r for r in literals if r["quantity"] == "Unassigned literal"]
+    if unsupported:
+        raise AssertionError(("Review newly printed quantities",unsupported))
     labels=json.loads((ROOT/'paper/numbering.json').read_text())['labels']
     guide=(ROOT/'PAPER_MAP.md').read_text()
+    for key,counter in labels.items():
+        if key.startswith(("eq:","alg:")) and f"| {key} | {counter} |" not in guide:
+            raise AssertionError("No implementation row for "+key)
     for prefix,target in [('fig:','fig'),('tab:','table')]:
         for number in {v for name,v in labels.items() if name.startswith(prefix)}:
             if chr(96)+'make '+target+number+chr(96) not in guide:

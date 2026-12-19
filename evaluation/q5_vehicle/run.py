@@ -103,9 +103,23 @@ def reduce_receipts(dest,args):
         sum(int(r["fitted"]) for r in scans)!=int(lidar["F_fitted_scans"]) or
         int(total["exact_messages"])!=int(total["messages"])):
         raise ValueError("Drive trace differs")
-    report=dict(scans=len(scans),refits=int(lidar["F_refits"]),messages=int(total["messages"]),
-                scan_medians_B={k:median(int(r[k]) for r in scans)
-                for k in ("original_B","Zstd3_alone_B","F_record_B","correction_B")})
+    from .aggregates import decisions, summary, timeline
+    from evaluation.common import ROOT
+    seconds = timeline(scans)
+    report = summary(scans, seconds, detail)
+    report.update(scans=len(scans), refits=int(lidar["F_refits"]), messages=int(total["messages"]),
+                  duration_s=float(total["duration_s"]), ordered_sha256=total["ordered_sha256"])
+    for name, records in (("fig8-correction.csv", seconds), ("table7.csv", list(decisions(detail)))):
+        with (ROOT / "results/derived" / name).open(newline="") as f:
+            published = list(csv.DictReader(f))
+        if name == "table7.csv":
+            published = published[2:]  # The first two rows are the independent Hesai and Livox recordings.
+        if published != [{k: str(v) for k, v in r.items()} for r in records]:
+            raise ValueError("Drive rows differ in " + name)
+        with (dest / name).open("x", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(records[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(records)
     prov=read(dest/"provenance.json")
     prov["input_sha256"]={f:sha256((root/f).read_bytes()).hexdigest() for f in ("drive.csv","scans.csv.gz")}
     write(dest/"provenance.json",prov)

@@ -2,14 +2,14 @@
 
 [Snapshot](paper/source/main.tex) · [SHA-256 manifest](paper/author.sha256) · [LaTeX counters](paper/numbering.json) · [Audit and exceptions](paper/CHECK_PAPER.md) · [Reproduction](REPRODUCE.md)
 
-Run `make check-paper` for an offline recomputation from the sealed measurements. `make displays` uses just the released derived files and the paper's drawing sources. Use `RAW=1` with an individual display target to rebuild its inputs from measurements. Neither path runs a benchmark.
+Run `make check-paper` for an offline recomputation from the sealed measurements. `make displays` uses just the released derived files and the paper's drawing sources. Use `RAW=1` with an individual display target to rebuild all derived inputs from measurements and check their bytes before drawing. Neither path runs a benchmark.
 
 | Paper question | Subject | Evaluation module | Receipt directory under results/raw | Entry point |
 |---|---|---|---|---|
 | Q1 | Storage | evaluation/q1_size | q1 | `make q1` |
 | Q2 | Reads | evaluation/q2_reads | q2 | `make q2` |
 | Q3 | Generalisation to new sensors | evaluation/q3_sensors | q3 | `make q3` |
-| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (private recording, aggregate checks) |
+| Q4 | Stability on the real drive | evaluation/q5_vehicle | q5 | `make q4` (released drive aggregates) |
 | Q5 | Build cost and payback | evaluation/q4_cost | q4 | `make q5` |
 | Q6 | Limits | evaluation/q6_boundaries | q1, q2, q5 | `make q6` |
 
@@ -21,7 +21,7 @@ Section files live in [paper/source/sections](paper/source/sections). Lines and 
 
 For W3, divide MCAP-Zstd3 elapsed seconds by DREAM seconds at the **same request key and device**, then take the median. [by-request.csv](results/derived/by-request.csv) holds `value` and [paired.csv](results/derived/paired.csv) holds `p50`. The result is 1.68× on HDD and 2.22× on NVMe. Dividing the two marginal latency medians answers a different question.
 
-The abstract compares DREAM-Max to Best-per-topic. Section 1, Figure 4a, §6.2 and §9 compare to direct prices with fitting disabled. These denominators differ even though both savings round to 36%. The five counts under Figure 7 use whole-topic prices. A strict lower bound above one resolves expansion, an upper bound at most one resolves non-expansion, and a lower bound of one with no upper endpoint leaves the test unresolved.
+The abstract and Figure 4a compare DREAM-Max to Best-per-topic. Section 1 and the last block of Figure 4a compare against direct prices with fitting disabled. Section 6.2 gives both comparisons. These denominators differ even though both savings round to 36%. The five counts under Figure 7 use whole-topic prices. A strict lower bound above one resolves expansion, an upper bound at most one resolves non-expansion, and a lower bound of one with no upper endpoint leaves the test unresolved.
 
 For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The prefix pools bytes over seconds 0 and 1. The plotted reference is max(5%, twice that fraction). The drive example in Equation (6) uses approximate weights and omits the small-message terms from its illustration. The full-drive calculation includes every topic.
 
@@ -29,11 +29,12 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 
 | Paper location | Calculation from the released files | Command |
 |---|---|---|
-| Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L70 and §9 L4 replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
-| §6 L157–162, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
-| §6 L171–176, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the caption. | `make fig8 RAW=1` |
-| §6 L184–201, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
-| §6 L211, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
+| §5.2 L25 | Global source ordinal 123 on RELLIS. [clock_example.delays](paper/scripts/clock_example.py) selects image 113 from the [clock extract](paper/evidence/rellis-clocks.csv) by nearest sensor time. Subtracting stamp and ts gives 9.279128 and 17.628630 ms. Pass the rebuilt RELLIS DREAM catalog path to verify this extract against its placement hash. | `python3 paper/scripts/clock_example.py` |
+| Abstract L6 and §1 L45 | 1 − sum(S_B) / sum(Best_B) in q1/topics.csv for the ten de-rendered topics gives 36.4405%. For §1 L45, §6 L68 (controlled comparison) replace the denominator with the same topics’ direct_B in q3/axes.csv. | `make check-paper` |
+| §6 L137–140, Figure 7 | `make_values.expansion_counts` uses q3/axes.csv, both byte charges and priced_groups = total_groups. Of 31 priced topics, 14 fitted wins include 13 resolved and 11 above one. Seven direct wins also exceed one. | `make fig7 RAW=1` |
+| §6 L147–150, Figure 8 | `displays.vehicle` reduces q5/scans.csv.gz to [600 second rows](results/derived/fig8-correction.csv). The refit threshold is 6.47% before rounding to 6.5% for the text. | `make fig8 RAW=1` |
+| §6 L156–167, Figure 9 | `measurements.costs` uses q4/topics.csv for fitting (0.005), extraction (0.24) and MCAP-Zstd3 encoding (0.11 CPU-s/s). q4/whole-build.csv gives 123,907 CPU-s or 80 per recorded second. The price model gives 1.0, 13.2 and 2.2 months, with 1.8, 5.8 and 12.6 for the other storage choices. | `make fig9 RAW=1` |
+| §6 L177, Equation (6) | `claims.collect` divides camera and LiDAR MCAP_B by TOTAL in q5/drive.csv for weights 0.80 and 0.20. The class F_B / MCAP_B ratios are 0.70 and 0.34. TOTAL gives 0.63. | `make check-paper` |
 
 ## Numbered displays
 
@@ -43,69 +44,69 @@ For Figure 8b, use `sum(correction_B)/sum(original_B)` per recorder second. The 
 | Figure 2 · 02-background L23–27 | Elevation and chroma · fig2-patterns.pdf | series.json patterns + opening/fig2-patterns.tex | q1/findings/elevations.json + q1/findings/rendering.csv | displays.figure → build.check, compile_tex | `make fig2` |
 | Figure 3 · 03-overview L1–6 | RELLIS geometry and layout · fig3-architecture.pdf | fig3.json + opening/fig3-architecture.tex + assets/fig3-rellis.json and PNGs | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | displays.figure → build.check, compile_tex | `make fig3` |
 | Figure 4 · 06-evaluation L58–61 | Storage by comparison, topic, recording · fig4.pdf | fig4-topics.csv + artwork.json components_MB, recording_Max_over_Best, controlled_saving_percent | q1/{topics,recordings,default,components}.csv + q1/*-streams.json + q1/components.csv + q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | displays.populate → evaluation/make_eval_figures.storage | `make fig4` |
-| Figure 5 · 06-evaluation L73–76 | Paired completion and replay · fig5.pdf | fig5-speedups.csv DREAM_speedup + matched-reads.csv median_ms + replay-rates.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.reads | `make fig5` |
-| Figure 6 · 06-evaluation L118–121 | Replay against 4/W · fig6.pdf | replay-rates.csv DREAM_over_estimate, CPU_estimate_4_over_W | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.replay | `make fig6` |
-| Figure 7 · 06-evaluation L155–158 | Expansion and exact matches · fig7.pdf | artwork.json expansion + commands.csv PricedTopics through ExpansionLosses | q3/{axes.csv,other-counts.json} | displays.populate → evaluation/make_eval_figures.expansion | `make fig7` |
-| Figure 8 · 06-evaluation L169–172 | Bytes and correction share · fig8.pdf | vehicle-series.json panel_a_sha256 + fig8-vertices.json + fig8-correction.csv correction_ratio | q5/scans.csv.gz + dream/parameters.py | displays.populate → evaluation/make_eval_figures.drive | `make fig8` |
-| Figure 9 · 06-evaluation L188–191 | Verified build and payback · fig9.pdf | fig9-build.csv *_cpu_s + fig9-model.csv modelled_months | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | displays.populate → evaluation/make_eval_figures.cost_comparison | `make fig9` |
+| Figure 5 · 06-evaluation L71–74 | Paired completion and replay · fig5.pdf | fig5-speedups.csv DREAM_speedup + matched-reads.csv median_ms + replay-rates.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.reads | `make fig5` |
+| Figure 6 · 06-evaluation L108–111 | Replay against 4/W · fig6.pdf | replay-rates.csv DREAM_over_estimate, CPU_estimate_4_over_W | q2/timed/{complete.json,*/trials.jsonl.gz} | displays.populate → evaluation/make_eval_figures.replay | `make fig6` |
+| Figure 7 · 06-evaluation L135–138 | Expansion and exact matches · fig7.pdf | artwork.json expansion + commands.csv PricedTopics through ExpansionLosses | q3/{axes.csv,other-counts.json} | displays.populate → evaluation/make_eval_figures.expansion | `make fig7` |
+| Figure 8 · 06-evaluation L145–148 | Bytes and correction share · fig8.pdf | vehicle-series.json panel_a_sha256 + fig8-vertices.json + fig8-correction.csv correction_ratio | q5/scans.csv.gz + dream/parameters.py | displays.populate → evaluation/make_eval_figures.drive | `make fig8` |
+| Figure 9 · 06-evaluation L158–161 | Verified build and payback · fig9.pdf | fig9-build.csv *_cpu_s + fig9-model.csv modelled_months | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | displays.populate → evaluation/make_eval_figures.cost_comparison | `make fig9` |
 | Table 1 · 01-introduction L16–32 | Acquisition and nominal expansion · table1.tex | literals.csv nominal widths + author categories | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | displays.table_body → claims.collect | `make table1` |
 | Table 2 · 05-access L4–13 | W1–W4 definitions · table2.tex | dream/workloads.py + dream/read_plan.py | Author definition at the cited source line | displays.table_body → claims.collect | `make table2` |
 | Table 3 · 06-evaluation L7–28 | Recordings · table3.tex | literals.csv seconds, messages, GB, counts + data/manifest.csv | q1/{topics,recordings,default,components}.csv + q1/topics.csv + q1/findings/stream-types.csv | displays.table_body → claims.collect | `make table3` |
 | Table 4 · 06-evaluation L38–46 | Comparisons by question · table4.tex | literals.csv comparison assignment + author protocol | Author definition at the cited source line | displays.table_body → claims.collect | `make table4` |
-| Table 5 · 06-evaluation L77–84 | Storage and codecs · table5.tex | commands.csv ArchivePairs + TopicSizesSlim | q1/{topics,recordings,default,components}.csv | displays.table_body → claims.collect | `make table5` |
-| Table 6 · 06-evaluation L103–110 | Stages, physical bytes, extents · table6.tex | commands.csv ReadStages + explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | displays.table_body → claims.collect | `make table6` |
-| Table 7 · 06-evaluation L137–149 | Predictions and decisions · table7.tex | table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q5/drive.csv expected, F_chosen | q3/{axes.csv,other-counts.json} + q5/drive.csv + q5/scans.csv.gz | displays.table_body → claims.collect | `make table7` |
+| Table 5 · 06-evaluation L75–82 | Storage and codecs · table5.tex | commands.csv ArchivePairs + TopicSizesSlim | q1/{topics,recordings,default,components}.csv | displays.table_body → claims.collect | `make table5` |
+| Table 6 · 06-evaluation L95–102 | Stages, physical bytes, extents · table6.tex | commands.csv ReadStages + explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | displays.table_body → claims.collect | `make table6` |
+| Table 7 · 06-evaluation L119–131 | Predictions and decisions · table7.tex | table7.csv selected, prediction + literals.csv counts + q3/axes.csv internal_outcome + q5/drive.csv expected, F_chosen | q3/{axes.csv,other-counts.json} + q5/drive.csv + q5/scans.csv.gz | displays.table_body → claims.collect | `make table7` |
 
 [Display cells and coordinates](results/derived/display-values.csv) record the plot data and drawing checks. [Table 7](results/derived/table7.csv) records the selected modes. The literal and command ledgers carry the other table cells. The audit compares the numbers in both the PDF and the plot files. Tables 1, 2 and 4 use author definitions. Tables 3 and 7 combine author labels with measured values. Tables 5 and 6 expand generated commands.
 
 ## Sections, equations and algorithm
 
-| LaTeX label | Number in main.aux | Source |
-| --- | --- | --- |
-| sec:intro | 1 | 01-introduction L1 |
-| sec:background | 2 | 02-background L1 |
-| sec:overview | 3 | 03-overview L8 |
-| sec:objective | 3.1 | 03-overview L11 |
-| eq:restore | 1 | 03-overview L31 |
-| eq:objective | 2 | 03-overview L45 |
-| sec:parts | 3.2 | 03-overview L49 |
-| sec:method | 4 | 04-writer L1 |
-| sec:library | 4.1 | 04-writer L4 |
-| sec:binding | 4.1 | 04-writer L4 |
-| alg:writer | 1 | 04-writer L14 |
-| sec:fitting | 4.2 | 04-writer L40 |
-| sec:selection | 4.3 | 04-writer L64 |
-| sec:keep | 4.3 | 04-writer L64 |
-| sec:pays | 4.3 | 04-writer L64 |
-| sec:corrections | 4.3 | 04-writer L64 |
-| eq:selection | 3 | 04-writer L70 |
-| sec:bound | 4.4 | 04-writer L76 |
-| sec:cert | 4.4 | 04-writer L76 |
-| eq:bound | 4 | 04-writer L95 |
-| sec:layout | 5 | 05-access L1 |
-| sec:reader | 5 | 05-access L1 |
-| sec:records | 5.1 | 05-access L15 |
-| sec:support | 5.2 | 05-access L22 |
-| sec:requests | 5.2 | 05-access L22 |
-| sec:rerender | 5.3 | 05-access L29 |
-| sec:readrate | 5.4 | 05-access L36 |
-| eq:read | 5 | 05-access L42 |
-| sec:eval | 6 | 06-evaluation L1 |
-| sec:setup | 6.1 | 06-evaluation L4 |
-| sec:coders | 6.1 | 06-evaluation L4 |
-| sec:removed | 6.2 | 06-evaluation L63 |
-| sec:publicreads | 6.2 | 06-evaluation L96 |
-| sec:principle | 6.3 | 06-evaluation L127 |
-| sec:generalization | 6.3 | 06-evaluation L127 |
-| sec:deploy | 6.3 | 06-evaluation L166 |
-| sec:boundaries | 6.4 | 06-evaluation L180 |
-| sec:exactcost | 6.4 | 06-evaluation L180 |
-| sec:whole | 6.4 | 06-evaluation L203 |
-| eq:mix | 6 | 06-evaluation L209 |
-| sec:lessons | 7 | 07-lessons L1 |
-| sec:limits | 7 | 07-lessons L1 |
-| sec:related | 8 | 08-related-work L1 |
-| sec:conclusion | 9 | 09-conclusion L1 |
+| LaTeX label | Number in main.aux | Source | Implementation | Command |
+| --- | --- | --- | --- | --- |
+| sec:intro | 1 | 01-introduction L1 | main.aux → numbering.counters | `make paper` |
+| sec:background | 2 | 02-background L1 | main.aux → numbering.counters | `make paper` |
+| sec:overview | 3 | 03-overview L8 | main.aux → numbering.counters | `make paper` |
+| sec:objective | 3.1 | 03-overview L11 | main.aux → numbering.counters | `make paper` |
+| eq:restore | 1 | 03-overview L31 | dream/record.py rebuild + dream/restore.py | `make test` |
+| eq:objective | 2 | 03-overview L43 | dream/equations.py archive_bytes + dream/verify.py | `make q1` |
+| sec:parts | 3.2 | 03-overview L47 | main.aux → numbering.counters | `make paper` |
+| sec:method | 4 | 04-writer L1 | main.aux → numbering.counters | `make paper` |
+| sec:library | 4.1 | 04-writer L4 | main.aux → numbering.counters | `make paper` |
+| sec:binding | 4.1 | 04-writer L4 | main.aux → numbering.counters | `make paper` |
+| alg:writer | 1 | 04-writer L14 | dream/build.py build | `make review-smoke` |
+| sec:fitting | 4.2 | 04-writer L40 | main.aux → numbering.counters | `make paper` |
+| sec:selection | 4.3 | 04-writer L64 | main.aux → numbering.counters | `make paper` |
+| sec:keep | 4.3 | 04-writer L64 | main.aux → numbering.counters | `make paper` |
+| sec:pays | 4.3 | 04-writer L64 | main.aux → numbering.counters | `make paper` |
+| sec:corrections | 4.3 | 04-writer L64 | main.aux → numbering.counters | `make paper` |
+| eq:selection | 3 | 04-writer L70 | dream/select.py certified_price, select | `make q1 ARGS="--refit"` |
+| sec:bound | 4.4 | 04-writer L76 | main.aux → numbering.counters | `make paper` |
+| sec:cert | 4.4 | 04-writer L76 | main.aux → numbering.counters | `make paper` |
+| eq:bound | 4 | 04-writer L93 | dream/guards.py direct_wins + dream/layout.py materialize | `make test` |
+| sec:layout | 5 | 05-access L1 | main.aux → numbering.counters | `make paper` |
+| sec:reader | 5 | 05-access L1 | main.aux → numbering.counters | `make paper` |
+| sec:records | 5.1 | 05-access L15 | main.aux → numbering.counters | `make paper` |
+| sec:support | 5.2 | 05-access L22 | main.aux → numbering.counters | `make paper` |
+| sec:requests | 5.2 | 05-access L22 | main.aux → numbering.counters | `make paper` |
+| sec:rerender | 5.3 | 05-access L29 | main.aux → numbering.counters | `make paper` |
+| sec:readrate | 5.4 | 05-access L36 | main.aux → numbering.counters | `make paper` |
+| eq:read | 5 | 05-access L42 | dream/equations.py read_time + replay.csv W, rate | `make fig6 RAW=1` |
+| sec:eval | 6 | 06-evaluation L1 | main.aux → numbering.counters | `make paper` |
+| sec:setup | 6.1 | 06-evaluation L4 | main.aux → numbering.counters | `make paper` |
+| sec:coders | 6.1 | 06-evaluation L4 | main.aux → numbering.counters | `make paper` |
+| sec:removed | 6.2 | 06-evaluation L63 | main.aux → numbering.counters | `make paper` |
+| sec:publicreads | 6.2 | 06-evaluation L88 | main.aux → numbering.counters | `make paper` |
+| sec:principle | 6.3 | 06-evaluation L115 | main.aux → numbering.counters | `make paper` |
+| sec:generalization | 6.3 | 06-evaluation L115 | main.aux → numbering.counters | `make paper` |
+| sec:deploy | 6.3 | 06-evaluation L142 | main.aux → numbering.counters | `make paper` |
+| sec:boundaries | 6.4 | 06-evaluation L152 | main.aux → numbering.counters | `make paper` |
+| sec:exactcost | 6.4 | 06-evaluation L152 | main.aux → numbering.counters | `make paper` |
+| sec:whole | 6.4 | 06-evaluation L169 | main.aux → numbering.counters | `make paper` |
+| eq:mix | 6 | 06-evaluation L175 | dream/equations.py mix + claims.collect, q5/drive.csv F_B, MCAP_B | `make check-paper` |
+| sec:lessons | 7 | 07-lessons L1 | main.aux → numbering.counters | `make paper` |
+| sec:limits | 7 | 07-lessons L1 | main.aux → numbering.counters | `make paper` |
+| sec:related | 8 | 08-related-work L1 | main.aux → numbering.counters | `make paper` |
+| sec:conclusion | 9 | 09-conclusion L1 | main.aux → numbering.counters | `make paper` |
 
 ## Printed literals
 
@@ -119,8 +120,8 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 00-abstract L6 C36 · DREAM vs MCAP-Zstd3, all (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 00-abstract L6 C107 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 00-abstract L6 C289 · DREAM-Max vs Best-per-topic (%) | `36` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 01-introduction L2 C347 · Workload, product or configuration name | `Robot Operating System~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 01-introduction L2 C373 · Workload, product or configuration name | `ROS~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 01-introduction L2 C309 · Workload, product or configuration name | `Robot Operating System~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 01-introduction L2 C335 · Workload, product or configuration name | `ROS~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L6 C13 · Diagram roles | `One` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L6 C39 · Diagram roles | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L10 C98 · Pixel pair and luma indices | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -148,6 +149,7 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 01-introduction L36 C157 · Float width | `32` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
 | 01-introduction L36 C594 · Per-message rendering | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L38 C40 · Design problems | `three` | literals.csv / unrounded (match) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 01-introduction L38 C327 · Scan example | `Third` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L38 C384 · Scan example | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L40 C919 · Stored program | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 01-introduction L42 C18 · Contribution items | `three` | literals.csv / unrounded (match) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -162,7 +164,7 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 01-introduction L46 C449 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
 | 01-introduction L46 C478 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
 | 02-background L6 C3 · Driver example | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 02-background L6 C205 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 02-background L6 C205 · Driver example | `57` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 02-background L6 C225 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 02-background L8 C52 · Workload, product or configuration name | `RELLIS-3D` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 02-background L10 C125 · Timestamp example | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -171,12 +173,12 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 02-background L13 C13 · De-rendered topics | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 02-background L13 C67 · Rendered wire share | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 02-background L14 C22 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 02-background L14 C33 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 02-background L14 C196 · Group in recorder seconds | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 02-background L14 C241 · Clouds | `Five` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
-| 02-background L14 C266 · Depth | `two` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
-| 02-background L14 C288 · Confidence | `one` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
-| 02-background L14 C320 · Colour | `two` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
+| 02-background L14 C33 · Group in recorder seconds | `57` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 02-background L14 C94 · Group in recorder seconds | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 02-background L14 C139 · Clouds | `Five` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
+| 02-background L14 C164 · Depth | `two` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
+| 02-background L14 C186 · Confidence | `one` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
+| 02-background L14 C218 · Colour | `two` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
 | 02-background L18 C16 · Fields | `three` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
 | 02-background L18 C51 · XYZ bytes | `12` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
 | 02-background L18 C57 · Stride | `48` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
@@ -220,21 +222,121 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 02-background L39 C115 · Clipping example | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 02-background L39 C158 · Ambiguous pixels (%) | `20.85` | literals.csv / unrounded (match) measurements.json findings.ambiguous_share | q1/findings/ambiguity.csv | claims.collect | `make check-paper` |
 | 02-background L39 C169 · Sampled pixels | `73,728` | literals.csv / unrounded (match) measurements.json findings.ambiguous_share | q1/findings/ambiguity.csv | claims.collect | `make check-paper` |
-| 06-evaluation L2 C44 · Workload, product or configuration name | `Q1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C48 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C107 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C111 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C158 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L2 C162 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 03-overview L3 C53 · Point bytes | `48` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L3 C139 · Scan count | `2,061` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L9 C44 · Shared rendering | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 03-overview L12 C212 · Repeated payload example | `twice` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 03-overview L45 C26 · Single scan | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 03-overview L48 C44 · Topic processing | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 03-overview L52 C46 · Point bytes | `48` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L52 C125 · Scan count | `2,061` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L52 C143 · Shared program | `one` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L52 C147 · Program bytes | `3,841` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L52 C188 · Mean record B | `481,496` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L52 C203 · Scan size (%) | `7.65` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 03-overview L54 C102 · Scans in Figure 3c | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L2 C217 · Decision stages | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L21 C30 · Program storage | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L41 C57 · Projection and colour examples | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L43 C36 · Example ordinal | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L45 C53 · Illustrative grid inputs in metres and mm | `5.002` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L45 C77 · Illustrative grid inputs in metres and mm | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L45 C89 · Illustrative grid inputs in metres and mm | `2` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L45 C224 · Range residual percentile | `99` | literals.csv / unrounded (match) | dream/families/beams.py (quanta and errors) | claims.collect | `make check-paper` |
+| 04-writer L47 C96 · Beam firing | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L54 C36 · Example ordinal and YUV pair | `2` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L54 C95 · Example ordinal and YUV pair | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L54 C136 · Example ordinal and YUV pair | `0` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L54 C141 · Example ordinal and YUV pair | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L54 C192 · Example ordinal and YUV pair | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L56 C29 · Pixel mapping | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L58 C47 · RGB clipping limits | `0,255` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L60 C35 · Binary shift base | `2` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L62 C164 · Clipping limits and channel count | `0` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L62 C170 · Clipping limits and channel count | `255` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L62 C266 · Clipping limits and channel count | `three` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L65 C1 · Candidate comparison | `Two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L65 C208 · Candidate comparison | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L67 C294 · Candidate costs | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L67 C333 · Candidate costs | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L72 C27 · Direct description | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L74 C85 · Candidate choice | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L79 C158 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 04-writer L79 C193 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 04-writer L81 C332 · Recorder-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L81 C345 · Recorder-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C22 · Scans | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C42 · Independent bytes | `100` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C75 · First fit | `60` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C82 · Second fit | `130` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C103 · First guarded | `60` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L83 C106 · Second guarded | `100` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L83 C110 · Guarded group | `160` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L83 C134 · First direct | `110` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C142 · Second direct | `40` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 04-writer L83 C178 · Direct group | `150` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L83 C200 · Bytes saved | `10` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L83 C257 · Cap per scan | `100` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 04-writer L97 C236 · Refit floor (%) | `5` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 04-writer L97 C244 · Prefix multiplier | `twice` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 05-access L2 C104 · Record and layout | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L2 C208 · Selective workloads | `four` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 05-access L2 C389 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L2 C393 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L2 C580 · Record and layout | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L5 C14 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L5 C18 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L9 C24 · Topic window | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L9 C37 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L9 C41 · Topic window | `One` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L9 C74 · Topic window | `One` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L10 C29 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L11 C28 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L11 C32 · Scan query | `One` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L12 C30 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L12 C114 · Shared support | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L16 C17 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L16 C145 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L16 C250 · Topic window | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L18 C65 · Direct group | `150` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 05-access L18 C159 · Second direct | `40` | literals.csv / unrounded (match) | §4.4 example L83 + dream/guards.py direct_wins | claims.collect | `make check-paper` |
+| 05-access L18 C384 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L20 C102 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 05-access L20 C215 · Single message retrieval | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L23 C24 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L23 C42 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L25 C38 · Scan ordinal | `123` | literals.csv / unrounded (match) clock_example.delays, all 2,231 left images | paper/evidence/rellis-clocks.csv (i, sid, stamp, ts) + q2/placement/sn810-placement.json + q1/topics.csv | claims.collect | `make check-paper` |
+| 05-access L25 C51 · Nearest image ordinal | `113` | literals.csv / unrounded (match) clock_example.delays, all 2,231 left images | paper/evidence/rellis-clocks.csv (i, sid, stamp, ts) + q2/placement/sn810-placement.json + q1/topics.csv | claims.collect | `make check-paper` |
+| 05-access L25 C72 · Sensor lead ms | `9.3` | literals.csv / unrounded (match) clock_example.delays, all 2,231 left images | paper/evidence/rellis-clocks.csv (i, sid, stamp, ts) + q2/placement/sn810-placement.json + q1/topics.csv | claims.collect | `make check-paper` |
+| 05-access L25 C108 · Recorder lead ms | `17.6` | literals.csv / unrounded (match) clock_example.delays, all 2,231 left images | paper/evidence/rellis-clocks.csv (i, sid, stamp, ts) + q2/placement/sn810-placement.json + q1/topics.csv | claims.collect | `make check-paper` |
+| 05-access L25 C195 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L27 C5 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L27 C111 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L27 C128 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L30 C79 · Reader paths | `Two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L30 C107 · Reader paths | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L32 C315 · Catalog lookup | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L34 C136 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 05-access L37 C26 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L37 C117 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 05-access L37 C330 · Topic file | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C29 · Workload, product or configuration name | `Q1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C88 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C136 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C153 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C159 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L2 C204 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L2 C221 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L5 C43 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L5 C163 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L5 C233 · Public minutes | `25.7` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L5 C253 · Public GB per hour | `160` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L5 C283 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C330 · Drive messages | `149,942` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C351 · Drive GB | `91.2` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C361 · Drive TB per hour | `0.55` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L5 C450 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C240 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C291 · Drive messages | `149,942` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C312 · Drive GB | `91.2` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C391 · Digest bits | `256` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L5 C536 · Public minutes | `25.7` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L5 C577 · One fit and one-second group | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L5 C591 · One fit and one-second group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L5 C690 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L8 C10 · Public recordings | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L12 C28 · UrbanNav LiDAR | `3` | literals.csv / unrounded (match) | q1/topics.csv + q1/findings/stream-types.csv | claims.collect | `make check-paper` |
 | 06-evaluation L12 C46 · UrbanNav-HK-Tunnel seconds | `398.6` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
@@ -282,26 +384,28 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L30 C73 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
 | 06-evaluation L30 C157 · FFV1 name | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L30 C160 · Workload, product or configuration name | `FFV1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L30 C201 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 06-evaluation L30 C310 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L30 C247 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 06-evaluation L30 C356 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
 | 06-evaluation L32 C168 · Group in recorder seconds | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L32 C187 · De-rendered topics | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L32 C201 · Recordings with de-rendered topics | `six` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L32 C254 · Recordings with no de-rendered topic | `four` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L32 C488 · CMHT reordering saving (%) | `0.02` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L34 C137 · Workload, product or configuration name | `ROS~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L34 C199 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L34 C205 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L34 C224 · Chunk flush target MiB, see message boundary caveat | `4` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L34 C227 · Workload, product or configuration name | `LZ4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L34 C299 · LZ4 name | `4` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L34 C396 · Largest pooled layout delta (%), eight recordings per codec | `0.3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L36 C123 · Comparison codec definitions | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L32 C235 · Recordings with no de-rendered topic | `four` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L32 C464 · CMHT reordering saving (%) | `0.02` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L34 C217 · Workload, product or configuration name | `ROS~2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L34 C283 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L34 C289 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L34 C308 · Chunk flush target MiB, see message boundary caveat | `4` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L34 C311 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L34 C323 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L34 C336 · Workload, product or configuration name | `MCAP-LZ4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L34 C411 · LZ4 name | `4` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L34 C529 · Largest pooled layout delta (%), eight recordings per codec | `0.3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L36 C123 · Single representation | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L36 C325 · Workload, product or configuration name | `FFV1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L36 C364 · Comparison codec definitions | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L36 C453 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L39 C92 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L39 C112 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L36 C366 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L39 C145 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L39 C213 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L39 C221 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L43 C9 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L43 C22 · Workload, product or configuration name | `Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L43 C31 · Workload, product or configuration name | `LZ4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
@@ -312,12 +416,11 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L44 C37 · Comparison assignment | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L44 C40 · Comparison assignment | `6` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L45 C39 · Comparison assignment | `5` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L48 C195 · MCAP version | `1.3.1` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L48 C270 · Catalog MB | `76` | literals.csv / unrounded (match) | q2/placement/sn810-placement.json | claims.collect | `make check-paper` |
-| 06-evaluation L48 C299 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L48 C322 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L48 C326 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L48 C390 · Native call per topic | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L48 C294 · MCAP version | `1.3.1` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L48 C369 · Catalog MB | `76` | literals.csv / unrounded (match) | q2/placement/sn810-placement.json | claims.collect | `make check-paper` |
+| 06-evaluation L48 C398 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L48 C421 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L48 C425 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L50 C63 · Matched recordings | `five` | literals.csv / unrounded (match) | q2/{design/units.json.gz,timed/complete.json} | claims.collect | `make check-paper` |
 | 06-evaluation L50 C142 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L50 C212 · W1 min seconds | `5` | literals.csv / unrounded (match) | q2/{design/units.json.gz,timed/complete.json} | claims.collect | `make check-paper` |
@@ -340,8 +443,8 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L52 C210 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L52 C217 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L52 C237 · HDD maximum median multiplicative repeat difference (%) | `13` | literals.csv / unrounded (match) agreement.csv median_abs_log | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L52 C269 · NVMe maximum median multiplicative repeat difference (%) | `4` | literals.csv / unrounded (mismatch) agreement.csv median_abs_log | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L52 C356 · Percentile, inclusive interpolation | `95` | literals.csv / unrounded (definition) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L52 C269 · NVMe maximum median multiplicative repeat difference (%) | `5` | literals.csv / unrounded (match) agreement.csv median_abs_log | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L52 C376 · Percentile, inclusive interpolation | `95` | literals.csv / unrounded (definition) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
 | 06-evaluation L54 C62 · Build cores | `one` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
 | 06-evaluation L54 C77 · Workload, product or configuration name | `i7-13700F` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L54 C92 · RAM GB | `64` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
@@ -349,15 +452,15 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L54 C133 · Kernel | `6.8` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
 | 06-evaluation L54 C164 · Performance cores | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
 | 06-evaluation L54 C230 · Workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L54 C283 · Machine and reader thread counts | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L54 C480 · Machine and reader thread counts | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L56 C43 · USB Gbit/s | `5` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L56 C99 · NVMe GB | `512` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L56 C110 · Workload, product or configuration name | `SN810` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L56 C295 · Purge MiB | `192` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L60 C49 · DREAM-Max vs fitting disabled (%) | `36` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
-| 06-evaluation L60 C96 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L60 C129 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L54 C272 · Machine and reader thread counts | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L54 C287 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L54 C493 · Machine and reader thread counts | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L56 C1 · Storage devices | `Two` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L56 C72 · USB Gbit/s | `5` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L56 C151 · NVMe GB | `512` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L56 C162 · Workload, product or configuration name | `SN810` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L56 C347 · Purge MiB | `192` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L60 C165 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
 | 06-evaluation L61 C26 · DREAM vs MCAP-Zstd3, all (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L61 C49 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L61 C63 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
@@ -365,378 +468,325 @@ Use `make check-paper` for any row. [literals.csv](results/derived/literals.csv)
 | 06-evaluation L61 C108 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
 | 06-evaluation L61 C156 · DREAM-Max vs fitting disabled (%) | `36` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
 | 06-evaluation L65 C18 · Workload, product or configuration name | `Q1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L66 C8 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L66 C78 · DREAM vs MCAP-Zstd3 (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L66 C84 · DREAM vs MCAP-Zstd19 (%) | `22` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L66 C93 · DREAM vs MCAP-LZ4 (%) | `48` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L66 C103 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L66 C115 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L66 C131 · Workload, product or configuration name | `MCAP-LZ4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L68 C1 · De-rendered topics | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C64 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L68 C85 · DREAM saved (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C91 · DREAM GB | `7.76` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C103 · MCAP-Zstd3 GB | `16.83` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C118 · Cohort saved GB | `9.1` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C125 · All saved GB | `11.2` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C157 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L68 C252 · Complement topics | `47` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C332 · Complement vs MCAP-Zstd19 (%) | `1` | literals.csv / unrounded (mismatch) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L68 C339 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L70 C94 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L70 C133 · Best-per-topic GB | `10.34` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L70 C144 · Excess over DREAM (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L70 C221 · Paired representation choices | `twice` | literals.csv / unrounded (definition) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
-| 06-evaluation L70 C333 · Direct price vs Best-per-topic (%) | `0.1` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
-| 06-evaluation L70 C394 · Fitting enabled vs disabled (%) | `36` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
-| 06-evaluation L72 C97 · Confidence saving (%) | `4` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L72 C129 · RELLIS saving (%) | `61` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L72 C201 · Without RELLIS (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L72 C295 · GEODE saving (%) | `18` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L72 C317 · Nominal projection | `sixfold` | literals.csv / unrounded (match) | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | claims.collect | `make check-paper` |
-| 06-evaluation L72 C339 · Freiburg3 saving (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L72 C347 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L72 C367 · Nominal depth | `twofold` | literals.csv / unrounded (match) | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | claims.collect | `make check-paper` |
-| 06-evaluation L75 C26 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L75 C49 · Thread count and parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L75 C79 · Thread count and parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L75 C122 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L75 C234 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L76 C22 · Selective workloads | `four` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L76 C71 · Parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L76 C87 · MCAP configurations | `three` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L76 C152 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L78 C73 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L81 C29 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L86 C124 · ZED left saved (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C128 · ZED right saved (%) | `30` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C196 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L86 C252 · Depth saved (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C352 · Direct frames | `400` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C359 · All frames | `459` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C421 · Freiburg3 excess (%) | `3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C452 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L86 C491 · Left excess MB | `16.6` | literals.csv / unrounded (mismatch) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L86 C500 · Right excess MB | `3.6` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L88 C40 · Complement topics | `47` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L88 C144 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L88 C169 · Image codec gap GB | `3.3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L88 C180 · Complement gap GB | `3.5` | literals.csv / unrounded (mismatch) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L88 C230 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L88 C293 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L88 C319 · All DREAM-Max savings (%) | `17` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C116 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C197 · Coded XOR GB | `2.1` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C245 · NarrowWide XOR MB | `311.3` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C270 · State MB | `251.6` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C323 · Overhead MB | `1.3` | literals.csv / unrounded (mismatch) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C350 · DREAM MB | `564.2` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C379 · NarrowWide relative size | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L90 C387 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L90 C400 · MCAP-Zstd3 MB | `1,224.2` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
-| 06-evaluation L92 C169 · Minimum map savings (%) | `20` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L92 C173 · Maximum map savings (%) | `25` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L92 C183 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L94 C48 · RELLIS scans | `2,061` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L94 C75 · Mean record B | `481,496` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L94 C138 · Records MB | `992.4` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L94 C153 · Program B | `3,841` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L94 C200 · Overhead MB | `0.3` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L94 C216 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L96 C70 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C8 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C12 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C61 · Minimum paired median | `1.53` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C77 · Maximum paired median | `2.60` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C94 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C116 · Parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C200 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L97 C312 · Percentile, inclusive interpolation | `95` | literals.csv / unrounded (definition) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C329 · Pooled paired p95 | `4.56` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C346 · Slower | `202` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C367 · HDD slower | `192` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L97 C397 · UrbanNav W3 and W4 slower | `140` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L99 C155 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L99 C159 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L99 C210 · HDD R² (%) | `96` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L99 C242 · NVMe R² (%) | `90` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L99 C273 · HDD ms/MB | `11` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L99 C283 · NVMe ms/MB | `2` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L99 C303 · HDD ms/extent | `0.30` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L99 C315 · NVMe ms/extent | `0.11` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L101 C26 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L101 C30 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L101 C115 · Shared support | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L101 C176 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L101 C190 · HDD W3 MCAP-Zstd3 physical_read_B MB | `6.0` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L101 C197 · HDD W3 DREAM physical_read_B MB | `1.5` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L101 C254 · HDD W3 MCAP-Zstd3 to_first_s ms | `71` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L101 C260 · HDD W3 DREAM to_first_s ms | `23` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L101 C319 · W3 HDD MCAP-Zstd3 ms | `219` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L101 C326 · W3 HDD DREAM ms | `114` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L101 C349 · W3 NVMe MCAP-Zstd3 ms | `22.8` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L101 C357 · W3 NVMe DREAM ms | `10.0` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L101 C544 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L107 C69 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L112 C36 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L112 C73 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L112 C169 · UrbanNav W4 requested bytes ratio | `half` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L112 C199 · UrbanNav W4 DREAM extents | `78` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L112 C218 · MCAP-Zstd3 extents | `26` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L112 C266 · UrbanNav W4 HDD no slower | `20` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C272 · Count | `100` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C295 · HDD paired p50 | `0.83` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C337 · NVMe paired p50 | `2.13` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C385 · UrbanNav in HDD DREAM tail | `21` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C399 · Tail length | `25` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C424 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L112 C439 · W3 per device | `500` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C443 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L112 C456 · Percentile, inclusive interpolation | `95` | literals.csv / unrounded (definition) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C491 · W3 HDD MCAP-Zstd3 p95 s | `1.31` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C499 · W3 HDD DREAM p95 s | `1.41` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C533 · W3 NVMe MCAP-Zstd3 p95 ms | `418` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L112 C540 · W3 NVMe DREAM p95 ms | `385` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L114 C29 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L114 C33 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L114 C215 · HDD W1 MCAP-Zstd3 to_first_s ms | `95` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C221 · HDD W1 DREAM to_first_s ms | `156` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C233 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L114 C259 · HDD W1 MCAP-Zstd3 tail_s ms | `401` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C266 · HDD W1 DREAM tail_s ms | `82` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C274 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L114 C284 · W1 HDD paired p50 | `1.81` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L114 C312 · W1 NVMe paired p50 | `1.89` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L114 C333 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L114 C394 · HDD W2 DREAM to_first_s ms | `1,016` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C411 · HDD W2 MCAP-Zstd3 to_first_s ms | `153` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C444 · HDD W2 MCAP-Zstd3 tail_s ms | `18,910` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L114 C454 · HDD W2 DREAM tail_s ms | `11,417` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L116 C49 · Startup HDD DREAM MB | `56.8` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L116 C61 · Startup HDD DREAM extents | `135` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
-| 06-evaluation L116 C158 · Startup DREAM ms | `1,159` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C176 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L116 C189 · Startup MCAP-Zstd3 ms | `97` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C202 · Startup | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L116 C304 · DREAM HDD | `5.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C341 · DREAM NVMe | `35.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C371 · MCAP HDD min | `3.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C378 · MCAP HDD max | `4.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C394 · MCAP NVMe min | `13.1` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C402 · MCAP NVMe max | `18.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L116 C422 · MCAP configurations | `three` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L120 C43 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L120 C68 · DREAM workers | `4` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L121 C40 · HDD minimum (%) | `5` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L121 C45 · HDD maximum (%) | `54` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L121 C91 · NVMe minimum (%) | `89` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L121 C97 · NVMe maximum (%) | `98` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C44 · MCAP configurations | `three` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C68 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L123 C143 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L123 C318 · DREAM workers | `4` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C405 · RELLIS bytes (%) | `27` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C427 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L123 C449 · RELLIS rate ratio | `3.8` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C469 · Citrus depth bytes (%) | `71` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L123 C479 · Citrus depth rate ratio | `1.13` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L125 C45 · DREAM workers | `4` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L125 C120 · RELLIS NVMe DREAM | `39.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L125 C164 · Four-worker ceiling | `40.1` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L125 C230 · One-worker comparison | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L125 C295 · One-worker ceiling | `10.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L125 C318 · One-worker comparison | `single` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L125 C358 · RELLIS NVMe MCAP-Zstd3 | `12.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L130 C18 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L133 C78 · Hesai scans | `300` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C97 · Hesai one-second groups (duration proxy) | `30` | literals.csv / unrounded (untraceable) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C104 · Priced groups | `30` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C120 · Direct MB | `370.4` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C129 · Fitted MB | `246.8` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C147 · Hesai saved (%) | `33` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C197 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C210 · Livox one-second groups (duration proxy) | `16` | literals.csv / unrounded (untraceable) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L133 C217 · Priced groups | `16` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L135 C5 · Vehicle predictions | `eight` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L135 C42 · Chunked | `Five` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L135 C93 · Other predictions | `three` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L143 C7 · Workload, product or configuration name | `Pandar64` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L143 C17 · Hesai scans | `300` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L144 C13 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L145 C41 · Duration s | `600` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L146 C14 · Hesai scans | `6,001` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L147 C1 · Cameras | `Two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L148 C1 · Chunked | `Five` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L151 C336 · Expansion boundary | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L153 C117 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L153 C190 · RELLIS Y (%) | `82` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L153 C222 · GEODE Y (%) | `49` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L153 C332 · Minimum LiDAR savings (%) | `40` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L153 C345 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L153 C378 · UrbanNav and NarrowWide lower Y (%) | `15` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L153 C382 · Upper Y (%) | `21` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L153 C457 · Bit example | `zero` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L157 C76 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L157 C176 · Priced both ways | `31` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C18 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L158 C58 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L158 C66 · PricedTopics | `31` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C109 · FittedWins | `14` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C120 · ResolvedWins | `13` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C158 · ExpansionWins | `11` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C182 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L158 C235 · ExpansionLosses | `Seven` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L158 C269 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L160 C245 · X upper | `1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L160 C249 · Example of an exception | `One` | literals.csv / unrounded (definition) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L160 C281 · CMHT reordering saving (%) | `0.02` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L160 C319 · Hesai saved (%) | `33` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L160 C333 · X lower | `0.86` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L160 C357 · Expansion boundary | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L162 C101 · UrbanNav left Y (%) | `1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C105 · Direct near ties | `Four` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C127 · Largest tie (%) | `0.1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C155 · Largest lower bound excess (%) | `2` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C179 · Remaining direct | `three` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C240 · CitrusFarm rectified | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L162 C320 · Expansion boundary | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L164 C178 · Shared program in example | `one` | literals.csv / unrounded (definition) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L164 C198 · Shared program B | `3,841` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
-| 06-evaluation L164 C319 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 06-evaluation L164 C338 · Private drive count | `one` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L166 C65 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L167 C209 · Vehicle minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L171 C10 · Programs | `One` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L171 C29 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L171 C95 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L171 C144 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L171 C179 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C16 · Programs | `single` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C38 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C75 · Median record MB | `half` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C169 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C177 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L172 C200 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C1 · Programs | `One` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C36 · Fitting interval | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C59 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C161 · Median original B | `5,990,600` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C192 · Median Zstd3 B | `1,496,783` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C227 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L174 C233 · Median DREAM B | `492,141` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C147 · Correction on P (%) | `3.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C182 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C187 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C257 · First minute (%) | `3.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C267 · Last minute (%) | `3.4` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C275 · Multiplier | `Twice` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C319 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C344 · Threshold relative to Zstd3 | `quarter` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L176 C371 · Per-scan median Zstd3 share (%) | `25` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
-| 06-evaluation L178 C27 · LiDAR ratio (%) | `34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L178 C35 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L178 C64 · Drive ratio (%) | `63` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L178 C142 · Camera image topics | `two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L178 C166 · Camera original share (%) | `61` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L178 C221 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L182 C18 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L182 C66 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L182 C73 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L184 C48 · Fixed-choice seconds | `ten` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L184 C251 · DREAM faster builds | `nine` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L184 C405 · Pooled fit CPU-s/s | `0.005` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L184 C460 · Extraction vs MCAP-Zstd3 encode | `twice` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L184 C466 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L186 C38 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L186 C60 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
-| 06-evaluation L186 C86 · Depth coder | `9.3` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C101 · Depth DREAM | `9.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C146 · Depth Best-per-topic | `12.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C208 · ZED Best-per-topic mean | `5.6` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C228 · Right DREAM | `0.75` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C234 · Left DREAM | `1.03` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C316 · Main Best-per-topic | `0.072` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L186 C329 · Main DREAM | `0.254` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
-| 06-evaluation L190 C128 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L190 C172 · Search model parameter | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L190 C245 · Full payback | `13.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L190 C263 · Search model parameter | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L190 C269 · Shared payback | `2.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L190 C279 · Recordings sharing search | `10` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L191 C59 · Full payback | `13.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L191 C75 · Known choices (months) | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L191 C92 · Shared payback | `2.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L191 C108 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L191 C174 · Search model parameter | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L193 C47 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L195 C57 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L195 C132 · Search fraction numerator | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L197 C6 · USD per hour | `0.085` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L197 C41 · USD per GiB-month | `0.023` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L197 C89 · Fixed months | `1.0` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L197 C93 · Search months | `12.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L197 C183 · Fixed months | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L199 C18 · Search addend | `12.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L199 C100 · Search model parameter | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L199 C143 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C56 · IA months | `1.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C64 · Glacier months | `5.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C80 · IA price | `0.0125` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C93 · Glacier price | `0.004` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C132 · Disk months | `12.6` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L201 C164 · Replicas | `three` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L203 C80 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L204 C95 · Cost allocation | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L211 C26 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L211 C43 · Camera weight (%) | `80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C51 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L211 C82 · Camera ratio (%) | `70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C111 · LiDAR ratio (%) | `34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C144 · Camera weight | `0.80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C154 · Camera ratio | `0.70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C159 · LiDAR weight | `0.20` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C169 · LiDAR ratio | `0.34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L211 C181 · Full drive incl. small topics | `0.63` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 06-evaluation L213 C5 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L213 C33 · Rendered wire share (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L213 C70 · Cohort MCAP-Zstd3 share | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L213 C78 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L213 C104 · DREAM cohort saving (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L213 C134 · Cohort contribution (pp) | `27` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L213 C144 · All saving (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C72 · Min saved (%) | `6` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C75 · Max saved (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C107 · Recordings with de-rendered topics | `six` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C166 · Minimal-circles saving (%) | `3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C199 · OpenLORIS excess (%) | `0.07` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C207 · EuRoC excess (%) | `0.10` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L215 C218 · CMHT excess (%) | `0.22` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L217 C53 · Zstd19 maximum excess (%) | `7` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L217 C67 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L217 C93 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L219 C139 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 06-evaluation L219 C153 · More CPU topics | `nine` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C161 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 06-evaluation L219 C173 · Pooled DREAM W | `0.040` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C186 · Pooled MCAP-Zstd3 W | `0.019` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C285 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C305 · ZED right DREAM | `81.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C335 · ZED right MCAP-Zstd3 | `59.5` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 06-evaluation L219 C362 · ZED right W ratio | `3.25` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
-| 09-conclusion L2 C1 · Public recordings | `Ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L2 C47 · Rendered wire share (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L2 C81 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L4 C102 · DREAM vs MCAP-Zstd3, all (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L4 C123 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 09-conclusion L4 C146 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L4 C163 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
-| 09-conclusion L4 C333 · DREAM-Max vs fitting disabled (%) | `36` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
-| 09-conclusion L6 C120 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
-| 09-conclusion L8 C40 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
-| 09-conclusion L8 C169 · Programs | `one` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 09-conclusion L8 C204 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
-| 09-conclusion L8 C227 · Drive scans | `6,001` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
-| 09-conclusion L8 C244 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L66 C12 · Public topics | `57` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C91 · DREAM vs MCAP-Zstd3 (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C97 · DREAM vs MCAP-Zstd19 (%) | `22` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C106 · DREAM vs MCAP-LZ4 (%) | `48` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C121 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L66 C133 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L66 C149 · Workload, product or configuration name | `MCAP-LZ4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L66 C189 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C245 · Cohort saved GB | `9.1` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C256 · All saved GB | `11.2` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C279 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L66 C293 · DREAM saved (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C332 · Complement topics | `47` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C432 · Complement vs MCAP-Zstd19 (%) | `1.2` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L66 C441 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L68 C54 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L68 C93 · Best-per-topic GB | `10.34` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C104 · Excess over DREAM (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L68 C181 · Paired representation choices | `twice` | literals.csv / unrounded (definition) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C337 · Direct price vs Best-per-topic (%) | `0.1` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C400 · Fitting enabled vs disabled (%) | `36` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C416 · Paired builds | `two` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C555 · DREAM-Max GB | `6.57` | literals.csv / unrounded (match) measurements.json q3.direct_bytes + q1.bytes.Fit | q3/axes.csv (direct_B) + q1/topics.csv (S_B, Best_B) | claims.collect | `make check-paper` |
+| 06-evaluation L68 C567 · Best-per-topic GB | `10.34` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C63 · Confidence saving (%) | `4` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C95 · RELLIS saving (%) | `61` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C124 · Without RELLIS (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C249 · GEODE saving (%) | `18` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C262 · Nominal projection | `sixfold` | literals.csv / unrounded (match) | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | claims.collect | `make check-paper` |
+| 06-evaluation L70 C285 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L70 C303 · Freiburg3 saving (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L70 C318 · Nominal depth | `twofold` | literals.csv / unrounded (match) | fig/raw/opening/assets/fig1-widths.csv + §§1–2 field definitions | claims.collect | `make check-paper` |
+| 06-evaluation L70 C445 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L73 C26 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L73 C49 · Thread count and parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L73 C79 · Thread count and parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L73 C120 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L73 C249 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L74 C22 · Selective workloads | `four` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L74 C71 · Parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L74 C87 · MCAP configurations | `three` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L74 C152 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L76 C30 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L79 C29 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L84 C149 · ZED left saved (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C153 · ZED right saved (%) | `30` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C225 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L84 C281 · Depth saved (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C453 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L84 C491 · Direct frames | `400` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C498 · All frames | `459` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C562 · Freiburg3 excess (%) | `3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C589 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L84 C631 · Complement topics | `47` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C734 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L84 C763 · Image codec gap GB | `3.3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C774 · Complement gap GB | `3.4` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L84 C835 · Workload, product or configuration name | `H.264` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L86 C163 · Coded XOR GB | `2.1` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C276 · NarrowWide XOR MB | `311.3` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C290 · State MB | `251.6` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C309 · State and correction components | `two` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C329 · NarrowWide relative size | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C337 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L86 C350 · MCAP-Zstd3 MB | `1,224.2` | literals.csv / unrounded (match) series.json topics | q1/*-streams.json + q1/components.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C540 · RELLIS scans | `2,061` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C580 · Records MB | `992.4` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C599 · Program B | `3,841` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C688 · Overhead MB | `0.3` | literals.csv / unrounded (match) | q1/{programs/rellis-max.json,findings/word-counts.csv,components.csv}, q3/axes.csv, fig/raw/opening/assets/fig1-widths.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C889 · Minimum map savings (%) | `20` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C893 · Maximum map savings (%) | `25` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L86 C903 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L88 C70 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C8 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C12 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C73 · Minimum paired median | `1.53` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L89 C89 · Maximum paired median | `2.60` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L89 C106 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C128 · Parity | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C212 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C329 · Slower | `202` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L89 C367 · HDD slower | `192` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L89 C387 · UrbanNav W3 and W4 slower | `140` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L89 C399 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L89 C405 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L91 C179 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L91 C183 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L91 C248 · HDD R² (%) | `96` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C284 · NVMe R² (%) | `90` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C305 · Reader comparison | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L91 C377 · HDD ms/MB | `11` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C399 · NVMe ms/MB | `2` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C428 · HDD ms/extent | `0.30` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C440 · NVMe ms/extent | `0.11` | literals.csv / unrounded (match) least-squares.csv R_squared, seconds_per_MB, seconds_per_extent | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L91 C558 · Reader comparison | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L93 C22 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L93 C26 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L93 C126 · Shared support | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L93 C232 · Workload, product or configuration name | `W3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L93 C261 · W3 relative physical bytes | `quarter` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L93 C316 · W3 first delivery ratio | `three` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L93 C550 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L96 C36 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L99 C69 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L104 C44 · Topic file and request | `One` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L104 C68 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L104 C241 · Workload, product or configuration name | `W4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L104 C269 · UrbanNav W4 requested bytes ratio | `half` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L104 C306 · UrbanNav W4 DREAM extents | `78` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L104 C328 · MCAP-Zstd3 extents | `26` | literals.csv / unrounded (match) trace.csv requested_B, extents | q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L104 C402 · UrbanNav W4 HDD no slower | `20` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L104 C408 · Count | `100` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L104 C431 · HDD paired p50 | `0.83` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L104 C502 · NVMe paired p50 | `2.13` | literals.csv / unrounded (match) by-request.csv value → paired.csv p50, p95, no_slower + by-recording.csv | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L104 C638 · Topic file and request | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C19 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C23 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C168 · Workload, product or configuration name | `W1` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C195 · HDD W1 MCAP-Zstd3 to_first_s ms | `95` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C201 · HDD W1 DREAM to_first_s ms | `156` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C232 · HDD W1 MCAP-Zstd3 tail_s ms | `401` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C239 · HDD W1 DREAM tail_s ms | `82` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C247 · Workload, product or configuration name | `W2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C335 · Startup HDD DREAM MB | `56.8` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C347 · Startup HDD DREAM extents | `135` | literals.csv / unrounded (match) explanation.csv to_first_s, tail_s, physical_read_B, extents | q2/timed/{complete.json,*/trials.jsonl.gz} + q2/audits/trace/*/*/summary.json | claims.collect | `make check-paper` |
+| 06-evaluation L106 C436 · Startup DREAM ms | `1,159` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C466 · Startup MCAP-Zstd3 ms | `97` | literals.csv / unrounded (match) absolute.csv p50, p95 | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C527 · One startup per replay | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L106 C627 · DREAM HDD | `5.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C664 · DREAM NVMe | `35.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C694 · MCAP HDD min | `3.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C701 · MCAP HDD max | `4.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C717 · MCAP NVMe min | `13.1` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L106 C725 · MCAP NVMe max | `18.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L110 C74 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L110 C97 · DREAM workers | `4` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L111 C40 · HDD minimum (%) | `5` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L111 C45 · HDD maximum (%) | `54` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L111 C91 · NVMe minimum (%) | `89` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L111 C97 · NVMe maximum (%) | `98` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C19 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L113 C130 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L113 C344 · DREAM workers | `4` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C401 · RELLIS bytes (%) | `27` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C409 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L113 C439 · RELLIS rate ratio | `3.8` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C484 · Citrus depth bytes (%) | `71` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C500 · Citrus depth rate ratio | `1.13` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C567 · RELLIS NVMe DREAM | `39.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C598 · Four-worker ceiling | `40.1` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C758 · One-worker comparison | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L113 C775 · One-worker comparison | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L113 C821 · One-worker ceiling | `10.0` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C857 · RELLIS NVMe MCAP-Zstd3 | `12.7` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L113 C870 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L116 C18 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L117 C300 · Hesai scans | `300` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C317 · Hesai groups | `30` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C320 · Recorder seconds per group | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L117 C391 · Direct MB | `370.4` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C400 · Fitted MB | `246.8` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C414 · Hesai saved (%) | `33` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C423 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C440 · Livox groups | `16` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L117 C490 · Vehicle predictions | `eight` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L125 C7 · Workload, product or configuration name | `Pandar64` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L125 C17 · Hesai scans | `300` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L126 C13 · Livox scans | `157` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L127 C41 · Duration s | `600` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L128 C14 · Hesai scans | `6,001` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L129 C1 · Cameras | `Two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L130 C1 · Chunked | `Five` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L133 C327 · Expansion boundary or leading bits | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L133 C498 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L133 C574 · RELLIS Y (%) | `82` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L133 C609 · GEODE Y (%) | `49` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L133 C722 · Minimum LiDAR savings (%) | `40` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L133 C735 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L133 C766 · UrbanNav and NarrowWide lower Y (%) | `15` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L133 C770 · Upper Y (%) | `21` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L133 C856 · Expansion boundary or leading bits | `zero` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L137 C76 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L137 C199 · Priced both ways | `31` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C18 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L138 C58 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L138 C66 · PricedTopics | `31` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C109 · FittedWins | `14` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C120 · ResolvedWins | `13` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C158 · ExpansionWins | `11` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C182 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L138 C235 · ExpansionLosses | `Seven` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L138 C269 · Expansion boundary | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L140 C173 · X upper | `1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C233 · Hesai saved (%) | `33` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C244 · X lower | `0.86` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C268 · UrbanNav left Y (%) | `1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C421 · Direct near ties | `four` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C446 · Largest tie (%) | `0.1` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C456 · Remaining direct | `three` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C490 · CitrusFarm rectified | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L140 C590 · Expansion boundary | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L140 C793 · Maximum extra program | `one` | literals.csv / unrounded (definition) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 06-evaluation L142 C65 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L143 C185 · Initial projection | `one` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L143 C205 · Vehicle minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L147 C10 · Programs | `One` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L147 C29 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L147 C95 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C16 · Programs | `single` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C38 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C75 · Median record MB | `half` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C169 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C177 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L148 C200 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C36 · Fitting interval | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C59 · Scans | `6,001` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C167 · Median scan vs recorded (%) | `8` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C195 · Median scan vs per-scan Zstd3 | `third` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C229 · Zstd level | `3` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C393 · Correction on P (%) | `3.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C428 · Correction minimum (%) | `2.2` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C433 · Correction maximum (%) | `4.9` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C503 · First minute (%) | `3.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C513 · Last minute (%) | `3.4` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C542 · Multiplier | `twice` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C570 · Refit threshold (%) | `6.5` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C585 · Threshold relative to Zstd3 | `quarter` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C612 · Per-scan median Zstd3 share (%) | `25` | literals.csv / unrounded (match) fig8-correction.csv correction_B, original_B + measurements.json q5 | q5/scans.csv.gz + dream/parameters.py | claims.collect | `make check-paper` |
+| 06-evaluation L150 C768 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L150 C793 · Camera image topics | `two` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L150 C857 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L154 C18 · Workload, product or configuration name | `Q5` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L154 C66 · Workload, product or configuration name | `Q3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L154 C73 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L154 C134 · One-time search | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L156 C39 · Fixed-choice seconds | `ten` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C242 · DREAM faster builds | `nine` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C396 · Pooled fit CPU-s/s | `0.005` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C451 · Extraction vs MCAP-Zstd3 encode | `twice` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C457 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L156 C547 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L156 C572 · Zstd level | `19` | literals.csv / unrounded (match) | q1/controls/{layout.csv,*-MCAP-*.json} + baselines/mcap/writer.py | claims.collect | `make check-paper` |
+| 06-evaluation L156 C593 · Depth coder | `9.3` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C608 · Depth DREAM | `9.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C645 · Depth Best-per-topic | `12.4` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C711 · ZED Best-per-topic mean | `5.6` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C731 · Right DREAM | `0.75` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C737 · Left DREAM | `1.03` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C819 · Main Best-per-topic | `0.072` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L156 C832 · Main DREAM | `0.254` | literals.csv / unrounded (match) series.json build + measurements.json q4 | q4/topics.csv | claims.collect | `make check-paper` |
+| 06-evaluation L160 C128 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L160 C220 · Shared search | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L161 C59 · Full payback | `13.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C75 · Known choices (months) | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C92 · Shared payback | `2.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C108 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L161 C174 · Share per recording | `one` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L163 C58 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L165 C48 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L165 C127 · Search fraction numerator | `1` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L167 C6 · USD per hour | `0.085` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C41 · USD per GiB-month | `0.023` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C89 · Fixed months | `1.0` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C93 · Search months | `12.2` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C182 · Fixed months | `one` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C223 · Recordings sharing search | `ten` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C361 · IA months | `1.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C369 · Glacier months | `5.8` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C385 · IA price | `0.0125` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C398 · Glacier price | `0.004` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C426 · Disk months | `12.6` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L167 C458 · Replicas | `three` | literals.csv / unrounded (match) series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L169 C80 · Workload, product or configuration name | `Q6` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L170 C109 · Cost allocation | `once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L177 C26 · Workload, product or configuration name | `Q4` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L177 C57 · Camera weight (%) | `80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C65 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L177 C96 · Camera ratio (%) | `70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C125 · LiDAR ratio (%) | `34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C158 · Camera weight | `0.80` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C168 · Camera ratio | `0.70` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C173 · LiDAR weight | `0.20` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C183 · LiDAR ratio | `0.34` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L177 C195 · Full drive incl. small topics | `0.63` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
+| 06-evaluation L179 C5 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C33 · Rendered wire share (%) | `56` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C70 · Cohort MCAP-Zstd3 share | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C78 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L179 C104 · DREAM cohort saving (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C134 · Cohort contribution (pp) | `27` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C144 · All saving (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C347 · Min saved (%) | `6` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C350 · Max saved (%) | `29` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C421 · Minimal-circles saving (%) | `3` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C436 · CMHT excess (%) | `0.22` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C513 · Zstd19 maximum excess (%) | `7` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L179 C527 · Workload, product or configuration name | `MCAP-Zstd19` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L179 C553 · Workload, product or configuration name | `Freiburg3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L181 C150 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L181 C164 · More CPU topics | `nine` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C172 · De-rendered topics | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 06-evaluation L181 C184 · Pooled DREAM W | `0.040` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C197 · Pooled MCAP-Zstd3 W | `0.019` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C269 · Workload, product or configuration name | `Q2` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 06-evaluation L181 C307 · DREAM workers | `four` | literals.csv / unrounded (match) | q2/{host.json,timed/complete.json} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C327 · ZED right DREAM | `81.3` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C357 · ZED right MCAP-Zstd3 | `59.5` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 06-evaluation L181 C384 · ZED right W ratio | `3.25` | literals.csv / unrounded (match) replay.csv rate, W, read_B, recorded_s + geomeans.csv rate_ratio | q2/timed/{complete.json,*/trials.jsonl.gz} | claims.collect | `make check-paper` |
+| 07-lessons L2 C311 · Temporal conjunction | `Once` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 08-related-work L2 C119 · Prior system classes | `two` | literals.csv / unrounded (definition) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 08-related-work L6 C131 · Values per vector | `1,024` | literals.csv / unrounded (untraceable) | references.bib (alp), external vector length | claims.collect | `make check-paper` |
+| 09-conclusion L2 C82 · Public recordings | `ten` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 09-conclusion L2 C155 · Rendered wire share | `half` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 09-conclusion L2 C510 · DREAM vs MCAP-Zstd3, all (%) | `33` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 09-conclusion L2 C525 · Workload, product or configuration name | `MCAP-Zstd3` | literals.csv / unrounded (identifier) | Author definition at the cited source line | claims.positions | `make check-paper` |
+| 09-conclusion L2 C631 · DREAM vs MCAP-Zstd3, de-rendered (%) | `54` | literals.csv / unrounded (match) measurements.json q1 | q1/{topics,recordings,default,components}.csv | claims.collect | `make check-paper` |
+| 09-conclusion L2 C875 · New LiDARs | `two` | literals.csv / unrounded (match) measurements.json q3 | q3/{axes.csv,other-counts.json} | claims.collect | `make check-paper` |
+| 09-conclusion L2 C918 · Fitting seconds | `two` | literals.csv / unrounded (match) | dream/parameters.py, dream/select.py | claims.collect | `make check-paper` |
+| 09-conclusion L2 C939 · Drive minutes | `ten` | literals.csv / unrounded (match) measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | claims.collect | `make check-paper` |
 
 ## Macro definitions and uses
 
@@ -749,12 +799,12 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/deployment-values.tex L1 `\DeployBestGB` | `29.803` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L2 `\DeployDuration` | `600.1` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L3 `\DeployExact` | `149942` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L4 `\DeployFastGB` 06-evaluation L178 | `28.780` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L4 `\DeployFastGB` 06-evaluation L150 | `28.780` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L5 `\DeployFastMCAP` | `0.6294` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L6 `\DeployHesaiFastMCAP` | `0.3367` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L7 `\DeployHesaiFitShare` | `100.00\%` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L8 `\DeployHesaiZstdNineteenGB` | `8.328` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json | make_values.drive | `make check-paper` |
-| fig/raw/data/deployment-values.tex L9 `\DeployMCAPGB` 06-evaluation L178 | `45.725` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
+| fig/raw/data/deployment-values.tex L9 `\DeployMCAPGB` 06-evaluation L150 | `45.725` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L10 `\DeployMessages` | `149942` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L11 `\DeployOriginalGB` | `91.202` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L12 `\DeployRefits` | `0` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
@@ -762,44 +812,44 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/deployment-values.tex L14 `\DeploySizeBest` | `0.8043` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L15 `\DeploySizeGB` | `23.970` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz | make_values.drive | `make check-paper` |
 | fig/raw/data/deployment-values.tex L16 `\DeployZstdNineteenCandidateSumGB` | `41.110` | value ← measurements.json q5 | q5/drive.csv + q5/scans.csv.gz + q5/drive-zstd19.json | make_values.drive | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L2 `\ScanSpeedDisk` 00-abstract L6, 01-introduction L46, 06-evaluation L101, 09-conclusion L6 | `1.68` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L3 `\HistorySpeedDisk` 06-evaluation L101 | `1.92` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L4 `\TopicMeanDisk` 06-evaluation L123 | `2.51` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L5 `\ScanSpeedFlash` 00-abstract L6, 01-introduction L46, 06-evaluation L101, 09-conclusion L6 | `2.22` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L6 `\HistorySpeedFlash` 06-evaluation L101 | `2.42` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L7 `\TopicMeanFlash` 06-evaluation L123 | `2.43` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L8 `\ReadMedian` 06-evaluation L97 | `2.15` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L9 `\ReadStages` 06-evaluation L110 | `HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\ & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\ & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\ & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\ & Startup & 1,138 & -- & 56.8 & 135 & \textbf{88} & -- & \textbf{2.5} & 4\\ \midrule NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 & 21\\ & W2 & 321 & \textbf{1,531} & \textbf{792} & 2,092 & \textbf{29} & 4,393 & 1,190 & 1,979\\ & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\ & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\ & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\` | value ← explanation.csv to_first_s, tail_s, physical_read_B, extents | timed + q2/audits/trace/*/*/summary.json | read_values.times → displays.derive + prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L21 `\FractionDisk` 06-evaluation L120, 06-evaluation L123 | `5--54\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L22 `\FractionFlash` 06-evaluation L120, 06-evaluation L125 | `89--98\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
-| fig/raw/data/evaluation-summary.tex L23 `\ArchivePairs` 06-evaluation L84 | `\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\ RELLIS & 4,161.0 & 1,168.8 & 2,516.1 & 992.7 & LAZ\\ GEODE & 1,681.3 & 917.1 & 978.4 & 799.0 & LAZ\\ UrbanNav right & 673.8 & 382.3 & 521.3 & 358.1 & LAZ\\ UrbanNav main & 3,637.1 & 1,749.1 & 2,502.8 & 1,612.0 & Regroup\\ NarrowWide & 1,224.2 & 564.2 & 852.4 & 535.2 & LAZ\\ \multicolumn{6}{@{}l}{\emph{Depth and confidence}}\\ Citrus confidence & 938.2 & 749.8 & 696.9 & 670.8 & fpzip\\ Citrus depth & 416.5 & 313.0 & 377.4 & 277.5 & fpzip\\ Freiburg3 & 31.7 & 17.0 & 16.4 & 7.2 & Zstd 19\\ \multicolumn{6}{@{}l}{\emph{Colour images (UrbanNav)}}\\ ZED left & 2,045.8 & 954.3 & 937.7 & 664.8 & JPEG XL\\ ZED right & 2,023.4 & 940.1 & 936.5 & 652.1 & JPEG XL\\ \midrule \textbf{Ten topics} & 16,833.0 & 7,755.8 & 10,335.9 & 6,569.4 & \\` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L2 `\ScanSpeedDisk` 00-abstract L6, 01-introduction L46, 06-evaluation L93, 09-conclusion L2 | `1.68` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L3 `\HistorySpeedDisk` 06-evaluation L93 | `1.92` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L4 `\TopicMeanDisk` 06-evaluation L113 | `2.51` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L5 `\ScanSpeedFlash` 00-abstract L6, 01-introduction L46, 06-evaluation L93, 09-conclusion L2 | `2.22` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L6 `\HistorySpeedFlash` 06-evaluation L93 | `2.42` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L7 `\TopicMeanFlash` 06-evaluation L113 | `2.43` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L8 `\ReadMedian` 06-evaluation L89 | `2.15` | value ← Paired | timed | read_values.selective → q2.add → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L9 `\ReadStages` 06-evaluation L102 | `HDD & W1 & 156 & \textbf{82} & \textbf{18.9} & 71 & \textbf{95} & 401 & 35.8 & 21\\ & W2 & 1,016 & \textbf{11,417} & \textbf{792} & 2,092 & \textbf{153} & 18,910 & 1,190 & 1,979\\ & W3 & \textbf{23} & \textbf{33} & \textbf{1.5} & 25 & 71 & 85 & 6.0 & 17\\ & W4 & \textbf{24} & \textbf{51} & \textbf{3.1} & 26 & 69 & 111 & 7.3 & 22\\ & Startup & 1,138 & -- & 56.8 & 135 & \textbf{88} & -- & \textbf{2.5} & 4\\ \midrule NVMe & W1 & 21.1 & \textbf{29} & \textbf{18.8} & 71 & \textbf{18.1} & 72 & 29.4 & 21\\ & W2 & 321 & \textbf{1,531} & \textbf{792} & 2,092 & \textbf{29} & 4,393 & 1,190 & 1,979\\ & W3 & \textbf{1.1} & \textbf{6.8} & \textbf{1.6} & 25 & 10.7 & 14.0 & 5.0 & 17\\ & W4 & \textbf{1.2} & \textbf{8.1} & \textbf{3.0} & 26 & 10.7 & 22.4 & 6.5 & 22\\ & Startup & 105 & -- & 95.0 & 135 & \textbf{12.5} & -- & \textbf{2.0} & 4\\` | value ← explanation.csv to_first_s, tail_s, physical_read_B, extents | timed + q2/audits/trace/*/*/summary.json | read_values.times → displays.derive + prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L21 `\FractionDisk` 06-evaluation L113 | `5--54\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L22 `\FractionFlash` 06-evaluation L113 | `89--98\%` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays → prepare-summary.py | `make check-paper` |
+| fig/raw/data/evaluation-summary.tex L23 `\ArchivePairs` 06-evaluation L82 | `\multicolumn{6}{@{}l}{\emph{LiDAR points}}\\ RELLIS & 4,161.0 & 1,168.8 & 2,516.1 & 992.7 & LAZ\\ GEODE & 1,681.3 & 917.1 & 978.4 & 799.0 & LAZ\\ UrbanNav right & 673.8 & 382.3 & 521.3 & 358.1 & LAZ\\ UrbanNav main & 3,637.1 & 1,749.1 & 2,502.8 & 1,612.0 & Regroup\\ NarrowWide & 1,224.2 & 564.2 & 852.4 & 535.2 & LAZ\\ \multicolumn{6}{@{}l}{\emph{Depth and confidence}}\\ Citrus confidence & 938.2 & 749.8 & 696.9 & 670.8 & fpzip\\ Citrus depth & 416.5 & 313.0 & 377.4 & 277.5 & fpzip\\ Freiburg3 & 31.7 & 17.0 & 16.4 & 7.2 & Zstd 19\\ \multicolumn{6}{@{}l}{\emph{Colour images (UrbanNav)}}\\ ZED left & 2,045.8 & 954.3 & 937.7 & 664.8 & JPEG XL\\ ZED right & 2,023.4 & 940.1 & 936.5 & 652.1 & JPEG XL\\ \midrule \textbf{Ten topics} & 16,833.0 & 7,755.8 & 10,335.9 & 6,569.4 & \\` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes → prepare-summary.py | `make check-paper` |
 | fig/raw/data/final-values.tex L1 `\AllBest` | `21.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/final-values.tex L2 `\AllFast` 01-introduction L46, 06-evaluation L66, 09-conclusion L4 | `22.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/final-values.tex L2 `\AllFast` 01-introduction L46, 06-evaluation L66, 09-conclusion L2 | `22.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L3 `\AllFastMCAP` | `0.67` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L4 `\AllMCAP` | `33.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L5 `\AllSize` | `18.1` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L6 `\AllSizeBest` | `0.83` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/final-values.tex L7 `\BuildFullPayback` 06-evaluation L199 | `13.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L8 `\BuildMCAPPerSecond` 06-evaluation L184 | `0.11` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L9 `\BuildSearchCPU` 06-evaluation L193 | `123,907` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L10 `\BuildSearchPerSecond` 06-evaluation L193 | `80` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L7 `\BuildFullPayback` 06-evaluation L167 | `13.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L8 `\BuildMCAPPerSecond` 06-evaluation L156 | `0.11` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L9 `\BuildSearchCPU` 06-evaluation L163 | `123,907` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L10 `\BuildSearchPerSecond` 06-evaluation L163 | `80` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/final-values.tex L11 `\BuildSearchRoundedCPU` | `123,900` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/final-values.tex L12 `\BuildSearchUSD` | `2.93` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L13 `\BuildSharedPayback` 06-evaluation L199 | `2.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/final-values.tex L14 `\ComplementBest` 06-evaluation L88 | `11.4` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/final-values.tex L13 `\BuildSharedPayback` 06-evaluation L167 | `2.2` | value ← series.json payback + measurements.json q4 | q4/{topics.csv,whole-build.csv,prices.json,build-verification.json} + q1/{topics,default}.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/final-values.tex L14 `\ComplementBest` 06-evaluation L84 | `11.4` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L15 `\ComplementCount` | `47` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/final-values.tex L16 `\ComplementFast` 06-evaluation L88 | `14.9` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/final-values.tex L16 `\ComplementFast` 06-evaluation L84 | `14.9` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L17 `\ComplementMCAP` | `17.0` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L18 `\ComplementSize` | `11.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L19 `\CueAgreements` | `18` | value ← measurements.json q3 | q3/{axes.csv,other-counts.json} | measurements.sensors | `make check-paper` |
 | fig/raw/data/final-values.tex L20 `\DecidableTopics` | `20` | value ← measurements.json q3 | q3/{axes.csv,other-counts.json} | measurements.sensors | `make check-paper` |
 | fig/raw/data/final-values.tex L21 `\FitFastMCAP` | `0.46` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/final-values.tex L22 `\FitSizeBest` | `0.64` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/final-values.tex L24 `\PricedTopics` 06-evaluation L160 | `31` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
-| fig/raw/data/final-values.tex L25 `\FittedWins` 06-evaluation L160 | `14` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
-| fig/raw/data/final-values.tex L26 `\ResolvedWins` 06-evaluation L160 | `13` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
-| fig/raw/data/final-values.tex L27 `\ExpansionWins` 06-evaluation L160 | `11` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
-| fig/raw/data/final-values.tex L28 `\ExpansionLosses` 06-evaluation L162 | `7` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
+| fig/raw/data/final-values.tex L24 `\PricedTopics` 06-evaluation L140 | `31` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
+| fig/raw/data/final-values.tex L25 `\FittedWins` 06-evaluation L140 | `14` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
+| fig/raw/data/final-values.tex L26 `\ResolvedWins` 06-evaluation L140 | `13` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
+| fig/raw/data/final-values.tex L27 `\ExpansionWins` 06-evaluation L140 | `11` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
+| fig/raw/data/final-values.tex L28 `\ExpansionLosses` 06-evaluation L140 | `7` | value ← priced_groups, total_groups, fitted_B, direct_B, X_lower, X_upper | q3/axes.csv | make_values.expansion_counts | `make check-paper` |
 | fig/raw/data/public-results.tex L1 `\RellisFidelity` | `75.64/73.85/96.27` | value ← bit_exact / count by field | q1/findings/word-counts.csv | measurements.findings | `make check-paper` |
 | fig/raw/data/q2-values.tex L1 `\QtwoAllTopicRows` | `RELLIS & DREAM & 1,168.8 & 0.100 & 39.88 & 16.51 & 39.27\\ & Zstd3 & 4,161.0 & 0.073 & 13.73 & 4.34 & 12.73\\ & Zstd19 & 3,464.5 & 0.086 & 11.69 & 4.96 & 11.04\\ & LZ4 & 5,515.3 & 0.053 & 18.76 & 4.38 & 16.50\\ GEODE & DREAM & 917.1 & 0.055 & 71.66 & 15.57 & 69.48\\ & Zstd3 & 1,681.3 & 0.036 & 28.11 & 7.03 & 26.09\\ & Zstd19 & 1,309.0 & 0.038 & 25.99 & 10.97 & 24.31\\ & LZ4 & 2,307.3 & 0.026 & 39.10 & 8.08 & 34.00\\ UrbanNav right & DREAM & 382.3 & 0.009 & 416.45 & 107.00 & 404.17\\ & Zstd3 & 673.8 & 0.004 & 283.74 & 30.47 & 210.60\\ & Zstd19 & 611.1 & 0.004 & 244.77 & 30.47 & 190.88\\ & LZ4 & 819.3 & 0.002 & 426.51 & 21.48 & 269.39\\ UrbanNav main & DREAM & 1,749.1 & 0.043 & 89.65 & 25.65 & 89.26\\ & Zstd3 & 3,637.1 & 0.019 & 52.56 & 10.92 & 44.38\\ & Zstd19 & 3,236.5 & 0.024 & 41.09 & 11.71 & 36.55\\ & LZ4 & 4,448.4 & 0.013 & 79.24 & 5.85 & 60.91\\ NarrowWide & DREAM & 564.2 & 0.014 & 272.89 & 79.58 & 269.20\\ & Zstd3 & 1,224.2 & 0.006 & 165.23 & 18.56 & 138.86\\ & Zstd19 & 1,092.1 & 0.008 & 132.20 & 26.55 & 113.75\\ & LZ4 & 1,453.8 & 0.004 & 253.33 & 20.01 & 186.01\\ Citrus confid. & DREAM & 749.8 & 0.059 & 66.13 & 3.22 & 61.42\\ & Zstd3 & 938.2 & 0.048 & 21.03 & 2.71 & 18.04\\ & Zstd19 & 935.3 & 0.056 & 17.97 & 2.74 & 15.15\\ & LZ4 & 1,051.9 & 0.030 & 33.32 & 3.16 & 24.23\\ Citrus depth & DREAM & 313.0 & 0.051 & 74.75 & 6.52 & 73.87\\ & Zstd3 & 416.5 & 0.039 & 25.73 & 5.75 & 22.70\\ & Zstd19 & 402.7 & 0.044 & 22.62 & 5.97 & 20.42\\ & LZ4 & 505.7 & 0.030 & 32.85 & 6.18 & 27.31\\ Freiburg3 & DREAM & 17.0 & 0.027 & 138.77 & 64.79 & 138.18\\ & Zstd3 & 31.7 & 0.038 & 26.29 & 18.48 & 25.18\\ & Zstd19 & 16.4 & 0.030 & 33.61 & 23.40 & 32.87\\ & LZ4 & 76.0 & 0.031 & 31.95 & 18.58 & 29.05\\ ZED left & DREAM & 954.3 & 0.047 & 84.45 & 45.06 & 82.72\\ & Zstd3 & 2,045.8 & 0.014 & 69.09 & 17.22 & 59.64\\ & Zstd19 & 1,508.5 & 0.017 & 57.60 & 19.98 & 51.82\\ & LZ4 & 2,691.7 & 0.011 & 89.68 & 9.00 & 72.02\\ ZED right & DREAM & 940.1 & 0.047 & 82.87 & 45.76 & 81.26\\ & Zstd3 & 2,023.4 & 0.014 & 69.06 & 17.20 & 59.54\\ & Zstd19 & 1,493.7 & 0.017 & 58.09 & 20.20 & 51.90\\ & LZ4 & 2,668.4 & 0.011 & 89.42 & 8.76 & 72.59\\` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L42 `\QtwoAnchorsHDDCMHTPairedPfiftySpeedup` | `1.3459` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -917,7 +967,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L154 `\QtwoAnchorsNVMeZstdThreeRellisPairedPfiftySpeedup` | `2.8308` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L155 `\QtwoAnchorsNVMeZstdThreeUrbanNavPairedPfiftySpeedup` | `1.7695` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L156 `\QtwoAnchorsPooledCMHTPairedPfiftySpeedup` | `1.7907` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L157 `\QtwoAnchorsPooledCount` 06-evaluation L97 | `2,070` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L157 `\QtwoAnchorsPooledCount` 06-evaluation L89 | `2,070` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L158 `\QtwoAnchorsPooledGeodePairedPfiftySpeedup` | `2.1792` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L159 `\QtwoAnchorsPooledLzFourCMHTPairedPfiftySpeedup` | `1.7902` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L160 `\QtwoAnchorsPooledLzFourCount` | `2,070` | value ← Reader | timed | read_values.selective → q2.add | `make check-paper` |
@@ -936,7 +986,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L173 `\QtwoAnchorsPooledMaxRecordingMedianSpeedup` | `3.2227` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L174 `\QtwoAnchorsPooledMinRecordingMedianSpeedup` | `1.1059` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L175 `\QtwoAnchorsPooledNarrowWidePairedPfiftySpeedup` | `3.2227` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
-| fig/raw/data/q2-values.tex L176 `\QtwoAnchorsPooledNoSlower` 06-evaluation L97 | `1,868` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
+| fig/raw/data/q2-values.tex L176 `\QtwoAnchorsPooledNoSlower` 06-evaluation L89 | `1,868` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L177 `\QtwoAnchorsPooledNoSlowerParallel` | `\textemdash{}` | value ← inventory.json / unmeasured | No observation | read_values.reads (missing value) | `make check-paper` |
 | fig/raw/data/q2-values.tex L178 `\QtwoAnchorsPooledPairedMaxSpeedup` | `9.3327` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
 | fig/raw/data/q2-values.tex L179 `\QtwoAnchorsPooledPairedPfiftySpeedup` | `2.1508` | value ← Paired | timed | read_values.selective → q2.add | `make check-paper` |
@@ -4515,12 +4565,12 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/q2-values.tex L3798 `\QtwoWholeUrbanNavNVMeStock` | `13.245` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L3799 `\QtwoWholeUrbanNavNVMeZstdNineteen` | `11.666` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
 | fig/raw/data/q2-values.tex L3800 `\QtwoWholeUrbanNavNVMeZstdThree` | `13.245` | value ← Replay | timed | read_analysis.analyze → read_values.add_replays | `make check-paper` |
-| fig/raw/data/round5-values.tex L1 `\RExactMessages` 01-introduction L46, 06-evaluation L5, 09-conclusion L4 | `466,215` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/round5-values.tex L1 `\RExactMessages` 01-introduction L46, 06-evaluation L5, 09-conclusion L2 | `466,215` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L1 `\AllFastLzFour` | `0.52` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L2 `\AllFastZstdNineteen` | `0.78` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L3 `\AllLzFour` | `43.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L4 `\AllZstdNineteen` | `29.1` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/storage-totals.tex L5 `\AllZstdNineteenSavedGB` 06-evaluation L68 | `6.5` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/storage-totals.tex L5 `\AllZstdNineteenSavedGB` | `6.5` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L6 `\ComplementFastLzFour` | `0.67` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L7 `\ComplementFastZstdNineteen` | `0.99` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L8 `\ComplementLzFour` | `22.1` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
@@ -4530,7 +4580,7 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/storage-totals.tex L12 `\FitFastZstdNineteen` | `0.55` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L13 `\FitLzFour` | `21.5` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L14 `\FitZstdNineteen` | `14.1` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/storage-totals.tex L15 `\FitZstdNineteenSavedGB` 06-evaluation L68 | `6.3` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/storage-totals.tex L15 `\FitZstdNineteenSavedGB` | `6.3` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L16 `\PlanesRatioIncludingDirect` | `0.43` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L17 `\StorageBestGB` | `21.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/storage-totals.tex L18 `\StorageMCAPGB` | `33.8` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
@@ -4544,12 +4594,12 @@ For the Q2 rows, **timed** means `q2/timed/complete.json` (used entries) and `q2
 | fig/raw/data/storage-totals.tex L26 `\ZstdNineteenOpenLorisRatio` | `1.068` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-reads-final.tex L1 `\TopicReadsFinal` | `RELLIS & 0.27 & 1.37 & \textbf{16.5} & 4.34 & 4.96 & 4.38 & \textbf{39.3} & 12.7 & 11.0 & 16.5\\ GEODE & 0.51 & 1.56 & \textbf{15.6} & 7.03 & 11.0 & 8.08 & \textbf{69.5} & 26.1 & 24.3 & 34.0\\ UrbanNav right & 0.43 & 2.49 & \textbf{107} & 30.5 & 30.5 & 21.5 & \textbf{404} & 211 & 191 & 269\\ UrbanNav main & 0.45 & 2.26 & \textbf{25.6} & 10.9 & 11.7 & 5.85 & \textbf{89.3} & 44.4 & 36.5 & 60.9\\ NarrowWide & 0.39 & 2.29 & \textbf{79.6} & 18.6 & 26.6 & 20.0 & \textbf{269} & 139 & 114 & 186\\ Citrus conf. & 0.78 & 1.25 & \textbf{3.22} & 2.71 & 2.74 & 3.16 & \textbf{61.4} & 18.0 & 15.2 & 24.2\\ Citrus depth & 0.71 & 1.32 & \textbf{6.52} & 5.75 & 5.97 & 6.18 & \textbf{73.9} & 22.7 & 20.4 & 27.3\\ Freiburg3 & 0.47 & 0.70 & \textbf{64.8} & 18.5 & 23.4 & 18.6 & \textbf{138} & 25.2 & 32.9 & 29.1\\ ZED left & 0.42 & 3.22 & \textbf{45.1} & 17.2 & 20.0 & 9.00 & \textbf{82.7} & 59.6 & 51.8 & 72.0\\ ZED right & 0.41 & 3.25 & \textbf{45.8} & 17.2 & 20.2 & 8.76 & \textbf{81.3} & 59.5 & 51.9 & 72.6\\` | value ← Replay | timed | read_analysis.analyze → read_values.topic_table | `make check-paper` |
 | fig/raw/data/topic-sizes-slim.tex L1 `\TopicSizesSlim` | `RELLIS & 12,967.1 & 1,958.5 & 1,168.8 & \textbf{992.7} & 2,516.1 & 4,161.0 & LAZ\\ GEODE & 5,782.2 & 1,343.8 & 917.1 & \textbf{799.0} & 978.4 & 1,681.3 & LAZ\\ UrbanNav right & 968.9 & 539.5 & 382.3 & \textbf{358.1} & 521.3 & 673.8 & LAZ\\ UrbanNav main & 5,419.0 & 2,972.1 & 1,749.1 & \textbf{1,612.0} & 2,502.8 & 3,637.1 & Regroup\\ NarrowWide & 1,686.8 & 931.4 & 564.2 & \textbf{535.2} & 852.4 & 1,224.2 & LAZ\\ \midrule Citrus confid. & 1,069.1 & 1,069.1 & 749.8 & \textbf{670.8} & 696.9 & 938.2 & fpzip\\ Citrus depth & 1,061.7 & 1,061.7 & 313.0 & \textbf{277.5} & 377.4 & 416.5 & fpzip\\ Freiburg3 & 564.0 & 18.1 & 17.0 & \textbf{7.2} & 16.4 & 31.7 & Zstd19\\ \midrule ZED left & 4,525.7 & 3,016.9 & 954.3 & \textbf{664.8} & 937.7 & 2,045.8 & JPEG XL\\ ZED right & 4,525.7 & 3,016.9 & 940.1 & \textbf{652.1} & 936.5 & 2,023.4 & JPEG XL\\ \midrule Pooled & 38,570.3 & 15,928.0 & 7,755.8 & \textbf{6,569.4} & 10,335.9 & 16,833.0 & \\` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/topic-values.tex L1 `\BuildBestMed` 06-evaluation L184 | `0.79` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/topic-values.tex L2 `\BuildExtractShort` 06-evaluation L184 | `0.24` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
-| fig/raw/data/topic-values.tex L3 `\BuildTotalMed` 06-evaluation L184 | `0.49` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L1 `\BuildBestMed` 06-evaluation L156 | `0.79` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L2 `\BuildExtractShort` 06-evaluation L156 | `0.24` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
+| fig/raw/data/topic-values.tex L3 `\BuildTotalMed` 06-evaluation L156 | `0.49` | value ← series.json build + measurements.json q4 | q4/topics.csv | measurements.costs | `make check-paper` |
 | fig/raw/data/topic-values.tex L4 `\CloudRange` | `0.28--0.57` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L5 `\ColourRange` | `0.46--0.47` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
-| fig/raw/data/topic-values.tex L6 `\DenseGB` 06-evaluation L90 | `32.2` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
+| fig/raw/data/topic-values.tex L6 `\DenseGB` 06-evaluation L86 | `32.2` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L7 `\DepthRange` | `0.53--0.80` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L8 `\FitOriginalGB` 02-background L14 | `38.6` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
 | fig/raw/data/topic-values.tex L9 `\FitWireShare` 02-background L14 | `56.06` | value ← measurements.json q1 + series.json topics | q1/{topics,recordings,default,components}.csv | measurements.sizes | `make check-paper` |
