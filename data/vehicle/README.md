@@ -1,6 +1,6 @@
 # Our drive
 
-Hesai, Basler cameras, GNSS, IMU, steering. Used in §6.6 and Figure 8.
+Hesai, Basler cameras, GNSS, IMU, steering. Used in §6.3, Q4 and Figure 8.
 
 Selected topics
 

@@ -5,7 +5,7 @@ The [machine summary](../results/raw/q2/host.json) and [block inventory](../resu
 | Use | Configuration |
 |---|---|
 | Storage-backed and resident reads | CPUs 0, 2, 4, 6 on four distinct P-cores. SMT siblings 1, 3, 5, 7 idle. Four DREAM workers. |
-| Build CPU (§6.5) | CPU 17, a single efficiency core |
+| Build CPU (§6.4) | CPU 17, a single efficiency core |
 | HDD | WDC WD10SPZX-00Z10T0, firmware 0214, XFS, USB 5 Gbit/s |
 | NVMe | WDC PC SN810, firmware 61912524, 512 GB, ext4 |
 | Reader software | MCAP 1.3.1, chunk CRC validation enabled, identical source selection for each reader |

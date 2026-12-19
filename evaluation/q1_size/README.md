@@ -1,6 +1,6 @@
 # Q1 · How many bytes does each archive use?
 
-Section 6.2, Figure 4 and Table 4 use the complete public recordings. [The harness](run.py) rebuilds default and Max, direct-only Max, Best-per-topic and three native MCAP controls. The [writer](../../baselines/mcap/writer.py) flushes each topic and recorder-second and uses a 4 MiB chunk target. The official writer can close a chunk after crossing the target. Every profile must restore the selected source wires.
+Section 6.2, Figure 4 and Table 5 use the complete public recordings. [The harness](run.py) rebuilds default and Max, direct-only Max, Best-per-topic and three native MCAP controls. The [writer](../../baselines/mcap/writer.py) flushes each topic and recorder-second and uses a 4 MiB chunk target. The official writer can close a chunk after crossing the target. Every profile must restore the selected source wires.
 
 ```sh
 make q1 RECORDING=tum-freiburg3-far ARCHIVES=/work/archives JOBS=6

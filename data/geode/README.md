@@ -1,6 +1,6 @@
 # GEODE
 
-Ouster OS1-64. Used in §2, correctness and Q1–Q4 and Q6.
+Ouster OS1-64. Used in §2, correctness and Q1–Q3, Q5 and Q6.
 
 Selected topics
 

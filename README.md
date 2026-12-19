@@ -4,35 +4,49 @@ DREAM is a lossless archive for robot recordings. When a sensor stores rendered 
 
 Start with the [paper](paper/source/main.tex), the [paper map](PAPER_MAP.md) or the [reproduction guide](REPRODUCE.md). Each row in the map connects a printed number, table or figure to the raw files, calculation and evaluation command. The [result inventory](results/README.md) distinguishes the primary observations, agreement repeats and excluded attempts.
 
-## Choose a reproduction level
+## From paper to code
 
-| Level | Command after building the image | Host and resources | Planning time |
-|---|---|---|---|
-| 1 · Audit the paper | `make check` and `make paper` | Linux x86-64, Docker, 2 cores, 8 GB RAM. No recordings. Allow 25 GB of image and build space and 1 GB of work space. | A few minutes after the image build |
-| 2 · Rebuild one recording | `make q1 RECORDING=tum-freiburg3-far` and `make q2 RECORDING=tum-freiburg3-far` | Four physical cores, 16 GB RAM, 227 MB input, 12 GB scratch for the example | About 10–40 minutes, depending on core count and retained archives |
-| 3 · Reproduce the public evaluation | `make all-public` with dedicated devices | Four performance cores, 64 GB RAM, 67 GB input, at least 200 GB workspace, 145 GB free on each of two dedicated devices | Budget 48–96 hours including search, builds, verification and reads |
+Use the [paper map](PAPER_MAP.md) to look up a caption, section line or macro. [The audit](paper/CHECK_PAPER.md) lists the disagreements and the quantities the released data cannot establish. The [snapshot](paper/source/main.tex) has nine figures and seven tables. For example, `make fig6` draws replay, `make fig7` draws expansion and `make table6` expands the read stages.
 
-These are planning estimates. A first image build can take 10–30 minutes or longer on a slow connection. The recording needed for the vehicle study is private. Level 1 and `make q5` use the released drive and scan receipts.
-
-```sh
-make image
-make test
-make check
-make paper
-```
-
-The image includes the exact Git snapshot, native code and typesetting tools. Each subsequent Make command runs without network access. The [guide](REPRODUCE.md) covers the real-data smoke test and explains the distinction between reproducing the files and checking the claims in the prose.
-
-## System and evaluation
-
-| Paper | Implementation |
+| Paper element | Implementation |
 |---|---|
-| §3 · Representation and exactness | [Programs](dream/program.py), [correction](dream/correction.py), [certification](dream/certify.py) and [verification](dream/verify.py) |
-| §4 · Writer | [Build](dream/build.py), [selection](dream/select.py), [families](dream/families/), [coders](dream/coders.py), [guards](dream/guards.py) |
-| §5 · Storage and reads | [Layout](dream/layout.py), [catalog](dream/catalog.py), [workloads](dream/workloads.py), [read plan](dream/read_plan.py), [reader](dream/reader.py), [native kernels](dream/native/) |
-| §6 · Controls | [MCAP](baselines/mcap/) and [Best-per-topic](baselines/best_per_topic/) |
-| §6 · Questions | [Q1](evaluation/q1_size/), [Q2](evaluation/q2_reads/), [Q3](evaluation/q3_sensors/), [Q4](evaluation/q4_cost/), [Q5](evaluation/q5_vehicle/), [Q6](evaluation/q6_boundaries/) |
-| §2 and §6.1 | [Acquisition evidence](evaluation/findings/) and [correctness](evaluation/correctness/) |
+| §3.1, Equation (1), restore | [record.rebuild](dream/record.py) reconstructs the message. [restore](dream/restore.py) shows the prefix, XOR and suffix operation. |
+| §3.1, Equation (2), objective | [equations.archive_bytes](dream/equations.py) counts archive files. [verify](dream/verify.py) checks identity, source order and serialized bytes. |
+| §§4.1–4.2, renderer families | [binding](dream/binding.py) locates fields. [fit.candidates](dream/fit.py) and [select.builtin_families](dream/select.py) enumerate [renderers](dream/families/). |
+| Fitting interval P | [parameters](dream/parameters.py) sets the duration and CPU budget. [select.sample](dream/select.py#L208) takes the prefix. |
+| §4.3, Equation (3), selection | [select.certified_price and select.select](dream/select.py#L116) price a shared program and the cheaper verified encoding on each sample. |
+| §4.4, per record | [record.certified](dream/record.py#L69) and [certify.choose](dream/certify.py) compare complete records and verify digests. |
+| §4.4, per group and Equation (4), bound | [layout.materialize](dream/layout.py) compares a topic’s records in each recorder second. [guards.direct_wins](dream/guards.py) includes new headers. |
+| Refit test | [select.discover](dream/select.py#L222) sets the threshold. [layout](dream/layout.py#L140) calls [guards.needs_refit](dream/guards.py) and queues a crossing for the next projection scan. |
+| Algorithm 1 | [build.build](dream/build.py) selects, writes, reopens and verifies the archive. |
+| §5.1, topic files and records | [catalog.Store.record](dream/catalog.py) writes sections and offsets. [layout](dream/layout.py) groups small messages into chunks. |
+| §5.2, two-clock catalog | [catalog.Store](dream/catalog.py) stores recorder time and sensor time. [workloads.resolve](dream/workloads.py) selects W1–W4 and their support. |
+| §§5.3–5.4, Equation (5), read | [reader.Reader](dream/reader.py) uses [read_plan.blocks and Pipeline](dream/read_plan.py) to coalesce reads and overlap decoding. [equations.read_time](dream/equations.py) models sustained replay. |
+
+## Reproduce the paper
+
+From a clean clone, follow [REPRODUCE.md](REPRODUCE.md) for the host dependencies or the Docker image. These commands need no recording.
+
+~~~sh
+make displays       # released derived inputs → figures and TeX tables
+make check-paper    # sealed receipts → calculations and a discrepancy report
+make check          # also compare the calculations and map with the release
+make paper          # typeset the snapshot and verify its cross-references
+~~~
+
+Host outputs go to `.build/review/`. For the image, run `make image`, `make test` and `make PAPER_DOCKER=1 check-paper`. See [reproduction levels and resources](REPRODUCE.md) for the complete public run. The private vehicle recording is excluded. `make q4` checks its released aggregates and hashes.
+
+| Paper question | Runner | Receipts |
+|---|---|---|
+| Q1 · Storage | [make q1](evaluation/q1_size/) | [q1](results/raw/q1/) |
+| Q2 · Reads | [make q2](evaluation/q2_reads/) | [q2](results/raw/q2/) |
+| Q3 · Generalisation to new sensors | [make q3](evaluation/q3_sensors/) | [q3](results/raw/q3/) |
+| Q4 · Stability on the real drive | [make q4](evaluation/q5_vehicle/) | [q5](results/raw/q5/) |
+| Q5 · Build cost and payback | [make q5](evaluation/q4_cost/) | [q4](results/raw/q4/) |
+| Q6 · Limits | [make q6](evaluation/q6_boundaries/) | [storage](results/raw/q1/), [reads](results/raw/q2/), [drive mix](results/raw/q5/) |
+
+See [MCAP](baselines/mcap/), [Best-per-topic](baselines/best_per_topic/), [acquisition evidence](evaluation/findings/) and [correctness](evaluation/correctness/).
+
 
 ## Search spaces and budget
 

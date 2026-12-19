@@ -1,6 +1,6 @@
 # CMHT
 
-LiDAR, RGB, thermal, GNSS, IMU, radar. Used in §2, correctness and Q1–Q4 and Q6.
+LiDAR, RGB, thermal, GNSS, IMU, radar. Used in §2, correctness and Q1–Q3, Q5 and Q6.
 
 Selected topics
 

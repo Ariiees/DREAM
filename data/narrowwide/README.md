@@ -1,6 +1,6 @@
 # NarrowWide
 
-Velodyne VLP-16. Used in §2, correctness and Q1–Q4 and Q6.
+Velodyne VLP-16. Used in §2, correctness and Q1–Q3, Q5 and Q6.
 
 Selected topics
 

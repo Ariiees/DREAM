@@ -1,6 +1,6 @@
 # Q2 · Read cost and latency
 
-Section 6.3, Figure 5 and Tables 5 and 6 use four readers. DREAM reads its default archive with four decode workers. Each official MCAP 1.3.1 reader opens one of the Zstd3, Zstd19 and LZ4 files with `validate_crcs=True`. MCAP borrows DREAM's catalog only for W2 synchronization and W3/W4 support resolution. First message, W1, single-topic replay and whole replay use native access. Each MCAP comparison stands on its own.
+Section 6.2, Figures 5–6 and Table 6 use four readers. DREAM reads its default archive with four decode workers. Each official MCAP 1.3.1 reader opens one of the Zstd3, Zstd19 and LZ4 files with `validate_crcs=True`. MCAP borrows DREAM's catalog only for W2 synchronization and W3/W4 support resolution. First message, W1, single-topic replay and whole replay use native access. Each MCAP comparison stands on its own.
 
 ## Verify a recording
 

@@ -1,6 +1,6 @@
 # UrbanNav-HK-Tunnel
 
-Spinning LiDARs, stereo colour, navigation. Used in §2, correctness and Q1–Q4 and Q6.
+Spinning LiDARs, stereo colour, navigation. Used in §2, correctness and Q1–Q3, Q5 and Q6.
 
 Selected topics
 

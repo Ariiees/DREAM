@@ -1,6 +1,6 @@
 # EuRoC
 
-VI-Sensor. Used in §2, correctness and Q1–Q4 and Q6.
+VI-Sensor. Used in §2, correctness and Q1–Q3, Q5 and Q6.
 
 Selected topics
 

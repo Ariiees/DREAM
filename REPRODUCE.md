@@ -1,6 +1,53 @@
 # Reproduce the DREAM evaluation
 
-Use Linux x86-64, Docker Engine, Git, Make, Bash and Python 3.10 or later. Run the commands from the root of a clean clone. Keep input and output directories outside that clone. The commands below use a cache directory under the current account.
+Run commands at the repository root on Linux x86-64. The first two levels are offline. They do not fetch recordings or start timed trials.
+
+| Level | Inputs and command | Time and hardware estimates |
+|---|---|---|
+| A · Figures and tables | Released derived results and drawing sources, `make displays` | About 1–3 minutes, two CPU cores, 4 GB RAM, 1 GB scratch. No sensor data. |
+| B · Derived results | Sealed raw measurements, `make check-paper` and `make check` | About 1–5 minutes, two CPU cores, 8 GB RAM, 1 GB scratch. No special devices. |
+| C · Full public rerun | [Public recordings](data/manifest.csv), `make all-public` after setup below | Budget 48–96 hours plus downloads. Four performance cores, one efficiency core for comparable build measurements, 64 GB RAM, 67 GB inputs, ≥200 GB scratch and ≥145 GB free on each dedicated HDD and NVMe device. |
+
+**The vehicle recording is private.** Only released aggregates and hashes are available, including scan-level byte counts, program hashes and the source inventory. All readers can regenerate Figure 8. `make q4` verifies the receipts. An independent rebuild of the private drive requires the original shards.
+
+## A · Rebuild figures and tables
+
+Use Python 3.10 or later, NumPy, Pillow, GNU Make, Bash, Poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), latexmk, BibTeX and TeX Live with pdfLaTeX, TikZ, standalone, libertine and newtxmath. The Docker setup below supplies these dependencies. For host tools the default output directory is `.build/review`. Run each command separately.
+
+~~~sh
+make displays
+make fig5
+make table6
+make paper
+~~~
+
+`make fig1` through `make fig9` write standalone PDFs under `figures/`. Figure 1 has two panels. `make table1` through `make table7` write insertable TeX under `tables/`. Levels A and B use the same table layout, conceptual diagrams and measurement adapters. The [map](PAPER_MAP.md) identifies author-defined cells. Figure 7 uses the measured expansion coordinates. The [report](paper/CHECK_PAPER.md) explains where the supplied PDF differs. The article build always uses the pinned figures.
+
+`make paper` writes `typeset/main.pdf`, checks references and citations and verifies the 62 LaTeX labels in `main.aux` against [the counters](paper/numbering.json). The source compiled to 14 pages on the reference build. Page breaks can vary by TeX installation.
+
+## B · Recompute from receipts
+
+~~~sh
+make check-paper
+make check
+make fig8 RAW=1
+make table5 RAW=1
+~~~
+
+`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. Only the least-squares coefficients, residuals and their copies in the ledgers allow a 1e−12 relative or absolute tolerance for numerical library differences. The command reports each file using this tolerance. `make check-strict` also fails on disagreements or untraceable claims in the article. This last check is expected to report the documented differences.
+
+Add `RAW=1` to any display target to regenerate inputs from receipts first. The [result notes](results/README.md) explain which attempts enter the estimates. For one inventory, run `(cd results/raw/q2 && sha256sum -c checksums.sha256)`.
+
+### Updating the snapshot in a separate review branch
+
+For maintainers only, `python3 -B paper/scripts/snapshot.py "$PAPER_ROOT"` takes an input-only path to the author project. It preserves unlisted files, refreshes the [manifest](paper/author.sha256) and marks imported copies read-only. Git does not preserve a read-only permission bit. The hash check protects a fresh checkout. Only paths on the manifest participate in this snapshot. Use `paper/source/fig/raw/data/` for the measurement inputs.
+
+Compile with `make paper`. When the manifest changes, the label check asks for a refresh after compilation. Inspect the resulting counters and run `python3 -B paper/scripts/numbering.py .build/review/typeset/main.aux --write`. Review the literal locations in `paper/scripts/claims.py` and display adapters in `paper/scripts/displays.py` if a section or figure changed. Run `make paper check-paper` again. Compare the outputs before copying the regenerated map, report and ledgers to their release locations. No reviewer target updates tracked files.
+
+## Docker environment
+
+Levels A and B can also run inside the image. Add `PAPER_DOCKER=1` to their Make commands, for example `make PAPER_DOCKER=1 displays`. Outputs then live under `$DREAM_WORK/reproduction`. Use this environment for the question runners and full public rerun.
+
 
 ```sh
 export DREAM_DATA="$HOME/.cache/dream/data"
@@ -13,26 +60,11 @@ make test
 
 The build streams the tracked commit into Docker. Rebuild after changing commits. The image records the commit and includes the native modules, ROS 2, MCAP, plotting dependencies and TeX Live. Allow 25 GB or more for Docker and 10–30 minutes for the first build. The ROS and TeX bases are selected by digest. [Python versions](environment/requirements.txt) and the [system package lock](environment/system.lock) document the environment. The build checks every installed system package against the lock. If the package mirror has moved, inspect the printed diff before interpreting a result.
 
-[The wrapper](bin/review) runs each target in an offline container with a read-only root, inputs at `/data` and outputs at `/work`. Only the explicit host fetch step below downloads recordings. The tests exercise the dependency boundary, map coverage, round trips, selective access, typed codecs and generated sensor fixtures. For direct CLI help run `make q2 ARGS=--help` or substitute any other question.
+[The wrapper](bin/review) runs the image targets in an offline container with a read-only root, inputs at `/data` and outputs at `/work`. Only the explicit host fetch step below downloads recordings. The tests exercise the dependency boundary, map coverage, round trips, selective access, typed codecs and generated sensor fixtures. For direct CLI help run `make q2 ARGS=--help` or substitute any other question.
 
-## Level 1 · Check the published results
+## C · Full public rerun
 
-Allow a few minutes, two cores, 8 GB of RAM and 1 GB of work space. No recording or measurement device is required.
-
-```sh
-make paper-values
-make check
-make paper
-```
-
-1. `paper-values` rebuilds the read statistics, plot series, tables, literal audit, map, ten TeX files and six figures under `$DREAM_WORK/reproduction`. The article source remains read-only. [The map](PAPER_MAP.md) gives the individual input, script, function and command for each element.
-2. `check` includes `paper-values`. It checks the 13 integrated source hashes, each question's inventory, trial coverage, callback and order consistency, all derived CSV and JSON files and the TeX bytes. It compares plot coordinates and both 144 dpi PNG renders of each figure. Expect zero reproduction differences. PDF metadata can vary.
-3. The checker also prints each disagreement between the paper and the calculations. The [literal audit](results/derived/literals.csv) contains unrounded values and rounding rules. The integrated copy has five discrepancies. The NVMe agreement bound of 4% rounds correctly but the maximum exceeds the bound. The HDD whole-recording LZ4 rate rounds to 3.0 instead of the printed 2.9. Three Table 6 Zstd19 cells use two rounding steps. The byte comparison reproduces that typesetting, while the literal audit rounds the original rates directly. `make check-strict` also fails on these text discrepancies. Any change to the audit itself fails `make check`.
-4. `paper` typesets the pinned source into `$DREAM_WORK/reproduction/typeset/main.pdf`. Expect 13 pages and zero unresolved references or citations. See `main.log` and `build.log` alongside it.
-
-For an individual integrity check, run `(cd results/raw/q2 && sha256sum -c checksums.sha256)`. The [result notes](results/README.md) explain which attempts enter the estimates.
-
-## Level 2 · Rebuild a recording
+### First check one recording
 
 The first two commands below use the public TUM recording. The [manifest](data/manifest.csv) gives the publisher, licence, object names, member selection, selected topics, byte lengths and SHA-256 values. The fetcher verifies the selected files, including members extracted from downloads. Existing files are verified in place. When a publisher requires manual access, put the named file in `$DREAM_DATA/<id>/` and use `--verify-only`.
 
@@ -64,21 +96,21 @@ Q2 verifies the 12 reader files against the placement hashes. Each reader must d
 
 ### Other questions and diagnostics
 
-Fetch each additional recording once. The two build-cost commands in this guide, `make q4` and `make all-public`, include timed work. Run them only when reproducing those measurements on an appropriate host.
+Fetch each additional recording once. The two build-cost commands in this guide, `make q5` and `make all-public`, include timed work. Run them only when reproducing those measurements on an appropriate host.
 
 ```sh
 make correctness RECORDING=tum-freiburg3-far
 python3 data/fetch.py hesai
 make q3 RECORDING=hesai
-DREAM_CPUS=17 make q4 RECORDING=tum-freiburg3-far
-make q5
+DREAM_CPUS=17 make q5 RECORDING=tum-freiburg3-far
+make q4
 make q6 RECORDING=tum-freiburg3-far
 make q6
 ```
 
-CPU 17 is the recorded single efficiency core. Substitute a permitted physical core on another host. Q5 verifies the published totals and 6,001 scan records without access to private messages. Q6 uses published Q1 and Q2 rows by default. The [correctness](evaluation/correctness/), [Q1](evaluation/q1_size/) and [findings](evaluation/findings/) guides give the separate writer, anchor, complement and acquisition checks.
+CPU 17 is the recorded single efficiency core. Substitute a permitted physical core on another host. Q4 verifies the published totals and 6,001 scan records without access to private messages. Q6 uses published Q1 and Q2 rows by default. The [correctness](evaluation/correctness/), [Q1](evaluation/q1_size/) and [findings](evaluation/findings/) guides give the separate writer, anchor, complement and acquisition checks.
 
-## Level 3 · Complete public sweep
+### Complete public sweep
 
 Budget 48–96 hours for all builders, discovery, checks, trace and reads on a comparable workstation. This is a capacity estimate. The search charge alone is about 34 CPU-hours. The accepted storage and resident blocks took about four hours on the [measurement host](environment/hardware.md). Reserve 64 GB of RAM, 67 GB of unpacked public inputs including path tests and acquisition evidence, extra space for downloads, 200 GB or more of separate scratch and at least 145 GB free on **each** device. The four reader placements occupy 129,137,417,500 bytes per device. Reuse verified inputs when possible.
 
@@ -108,7 +140,7 @@ dd if=/dev/urandom of="$DREAM_HDD/purge.bin" bs=1M count=384 oflag=excl conv=fsy
 
 The file is separate from all archive extents. Each HDD trial reads the first 192 MiB using aligned `O_DIRECT`. The [cache routine](environment/residency.py) requests per-file eviction with `POSIX_FADV_DONTNEED`. The [block runner](evaluation/q2_reads/block.py) checks zero resident pages with `mincore` before purging. NVMe uses eviction alone. The resident pass checks every page and requires zero physical reads. No global cache flush is needed.
 
-For the complete sweep, run the following command once. The wrapper binds the two selected directories at `/hdd` and `/nvme`. The [public driver](environment/public.sh) uses the supplied affinity, so its single-core build runs on the first allowed core. For a CPU 17 comparison, run the separate Q4 command above. The driver runs the public questions and the auxiliary checks, stages both devices, executes the registered orders, verifies SHA-256 and traces syscalls, joins the two devices and audits, and computes Q6 from the local Q1 and replay outputs. Private Q5 remains a receipt check.
+For the complete sweep, run the following command once. The wrapper binds the two selected directories at `/hdd` and `/nvme`. The [public driver](environment/public.sh) uses the supplied affinity, so its single-core build runs on the first allowed core. For a CPU 17 comparison, run the separate Q5 command above. The driver runs the public questions and the auxiliary checks, stages both devices, executes the registered orders, verifies SHA-256 and traces syscalls, joins the two devices and audits, and computes Q6 from the local Q1 and replay outputs. Private Q4 remains a receipt check.
 
 ```sh
 DREAM_DEDICATED=yes make all-public
