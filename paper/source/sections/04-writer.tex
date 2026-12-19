@@ -4,11 +4,11 @@ In the archive of Section~\ref{sec:overview}, a more detailed state can shrink t
 \subsection{From Recorded Values to Candidate~Programs}\label{sec:library}\label{sec:binding}
 The acquisition paths in Table~\ref{tab:boundary} suggest computations the writer can try. We group computations sharing a state format and an operation into a \emph{renderer family}. Each family specifies the inputs, how to derive the state and which parameters to fit. The library covers depth lookup, projection, colour conversion, demosaicing, reprojection and reuse of fields across messages.
 
-In depth lookup, for example, a depth conversion can leave few distinct floating-point patterns, so a dictionary needs only an index per sample. If low bits vary widely, the writer keeps them separately and uses a smaller dictionary for high bits, as in the split encoding of Afroozeh et al.~\cite{alp}.
+In depth lookup, for example, a depth conversion can leave few distinct floating-point patterns, so a dictionary needs only an index per sample. If low bits vary widely, the writer keeps them separately and uses a smaller dictionary for high bits, following the split encoding of Afroozeh et al.~\cite{alp}.
 
 To apply a family, the writer assigns recorded values to its inputs. We call this a \emph{binding}. For projection in RELLIS, it tests whether a possible range field scales with distances computed from coordinates. In NarrowWide it infers range codes from the coordinates themselves. Both bindings support the same family.
 
-A binding can also supply a declared input $d_i$ from another message, such as a recorded mosaic for demosaicing. The writer then tests possible ways to combine and round the inputs. Each choice of parameters and arithmetic defines a candidate program $\theta$. For messages using it, $\theta_i=\theta$ in Equation~\eqref{eq:restore}.
+A binding can also supply a declared input $d_i$ from another message, such as a recorded mosaic for demosaicing. The writer then tests possible ways to combine and round the inputs. Each choice of parameters and arithmetic defines a candidate program $\theta$.
 
 \begin{algorithm}[t]
 \caption{Building and verifying a DREAM archive}\label{alg:writer}
@@ -62,7 +62,7 @@ Let $\boldsymbol v$ contain one pixel's luma and chroma after subtracting candid
 Clipping hides how far a value fell outside the interval. The writer therefore fits each row of $\boldsymbol K$ only on samples with that channel strictly between 0 and 255. For each shift and rounding rule, a least-squares fit guides a joint search over the row's three integer coefficients. The writer tests programs on additional tiles before comparing complete frames.
 
 \subsection{Choosing a Shared Program}\label{sec:selection}\label{sec:keep}\label{sec:pays}\label{sec:corrections}
-For each family, the writer places predictions at the original offsets and computes the XOR correction (Section~\ref{sec:objective}). Two programs can miss the same words yet differ in whether they change only low bits or bits throughout each word. The writer therefore scores encoded sizes over all of $P$, even for programs suggested by a single scan or a few tiles.
+Two programs can miss the same words yet differ in whether they change only low bits or bits throughout each word. The writer therefore scores encoded sizes over all of $P$, even for programs suggested by a single scan or a few tiles.
 
 Let $\operatorname{dir}(x)$ be the size in bytes of $x$ encoded independently by a lossless reference codec, fixed across candidates on a topic, and let $\operatorname{fit}_\theta(i)$ count the encoded state, side fields and correction for $a_i$, or~$\infty$ if an input is missing. Following two-part coding~\cite{mdlc}, we charge once for the program and take the lower cost per array,
 \begin{equation}
@@ -76,15 +76,13 @@ Among candidates fully evaluated and verified within budget, the writer chooses 
 \subsection{Selecting Records and Bounding Storage}\label{sec:bound}\label{sec:cert}
 Equation~\eqref{eq:selection} compares arrays. A direct codec can compress the array and envelope together, so a fit that saves space on $a_i$ may cost more on the complete message $b_i$.
 
-\smallskip\noindent\textbf{Individual records.}\enspace A fitted record must cost at most $\operatorname{dir}(b_i)$ and restore $b_i$ exactly. The writer compares the 256-bit Secure Hash Algorithm (SHA-256) digests of the original and reconstructed bytes, including envelope and padding. A missing, oversized or unverified fit falls back to the reference encoding. If that copy fails verification, the build stops.
+\noindent\textbf{Individual records.}\enspace A fitted record must cost at most $\operatorname{dir}(b_i)$ and restore $b_i$ exactly. The writer compares the 256-bit Secure Hash Algorithm (SHA-256) digests of the original and reconstructed bytes, including envelope and padding. A missing, oversized or unverified fit falls back to the reference encoding. If that copy fails verification, the build stops.
 
-\smallskip\noindent\textbf{Groups of records.}\enspace The writer also tests direct codecs suited to each topic's data. Among those that preserve an entry point per scan or frame, it selects the smallest verified encoding of the whole topic. Since records can share a codec header, it compares costs for each group $g$ of scans or frames on one topic in one recorder second.
-
-Let $F_g$ be the total cost of the fitted and direct records after individual comparisons. Let $D_g$ be the selected direct codec's cost for $g$ including new headers, or~$\infty$ if unavailable. The writer switches the group to that codec if $D_g<F_g$.
+\noindent\textbf{Groups of records.}\enspace The writer also tests direct codecs suited to each topic's data. Among those that preserve an entry point per scan or frame, it selects the smallest verified encoding of the whole topic. Since records can share a codec header, it compares costs for each group $g$ of scans or frames on one topic in one recorder second. Let $F_g$ be the total cost of the fitted and direct records after individual comparisons. Let $D_g$ be the selected direct codec's cost for $g$ including new headers, or~$\infty$ if unavailable. The writer switches the group to that codec if $D_g<F_g$.
 
 For example, suppose two scans each cost 100 bytes independently. Fits of 60 and 130 bytes yield $F_g=60+100=160$. Direct records of 110 and 40 bytes with no new headers win at 150 bytes. This saves 10 bytes even though the first scan exceeds its original 100-byte limit.
 
-\smallskip\noindent\textbf{Storage bound.}\enspace Each contribution to $F_g$ is at most $\operatorname{dir}(b_i)$. The writer switches only when this lowers the total, and a winning direct codec's records cost at most $D_g$, which already includes new headers.
+\noindent\textbf{Storage bound.}\enspace Each contribution to $F_g$ is at most $\operatorname{dir}(b_i)$. The writer switches only when this lowers the total, and a winning direct codec's records cost at most $D_g$, which already includes new headers.
 
 \begin{samepage}Let $H$ count all bytes outside scan and frame records, including small-message chunks, programs, catalog and framing. Summing over disjoint groups gives
 \begin{equation}
@@ -96,6 +94,6 @@ For example, suppose two scans each cost 100 bytes independently. Fits of 60 and
 \end{equation}\end{samepage}
 This bound holds for any lossless reference codec that encodes messages independently. The programs and layout affect $H$.
 
-\smallskip\noindent\textbf{Refitting and verification.}\enspace For projection, the writer monitors the ratio of compressed correction bytes to original message bytes, measured by angular sector. If the ratio in a recorder second rises above the larger of 5\% and twice the ratio on $P$, the writer refits on the next scan. Earlier records retain their program references.
+\noindent\textbf{Refitting and verification.}\enspace For projection, the writer sums compressed correction bytes over angular sectors and divides by original message bytes. If this ratio in a recorder second rises above the larger of 5\% and twice the ratio on $P$, the writer refits on the next scan. Earlier records retain their program references.
 
 Finally, the writer reopens the archive and checks each $(b_i,\mathrm{id}_i)$ against the source in order, distinguishing occurrences even when their digests agree.

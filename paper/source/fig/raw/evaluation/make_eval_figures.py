@@ -146,23 +146,24 @@ def storage():
     pair(34,'MCAP-Zstd3',n('AllMCAP'),'DREAM',n('AllFast'),1)
     c.h(1,152,51,.28,45)
     pair(58,'Best-per-topic',n('AllBest'),'DREAM-Max',n('AllSize'),1)
-    c.h(1,152,76)
-    row(84,'10 de-rendered topics','GB','Saved',True)
-    pair(96,'MCAP-Zstd3',sizes[-1][3]/1000,'DREAM',sizes[-1][0]/1000,2)
-    row(118,'Best-per-topic',f'{sizes[-1][2]/1000:.2f}')
-    c.rect(1,126,151,44,7,0)
-    c.h(1,152,126,.65)
-    row(134,'Same 10, DREAM-Max','Ratio','Saved',True)
-    row(147,'Fitting disabled','1.00×')
+    c.h(1,152,75)
+    row(82,'10 de-rendered topics','GB','Saved',True)
+    pair(93,'MCAP-Zstd3',sizes[-1][3]/1000,'DREAM',sizes[-1][0]/1000,2)
+    c.h(1,152,110,.28,45)
+    pair(115,'Best-per-topic',sizes[-1][2]/1000,'DREAM-Max',sizes[-1][1]/1000,2)
+    c.rect(1,132,151,40,7,0)
+    c.h(1,152,132,.65)
+    row(140,'Same 10, DREAM-Max','Ratio','Saved',True)
+    row(152,'Fitting disabled','1.00×')
     saved=measurements['controlled_saving_percent']
-    row(160,'Fitting enabled',f'{1-saved/100:.2f}×',f'{saved}%')
-    c.h(1,152,170,.65)
-    for x,k,ink in [(163,'State',61),(191,'XOR',0),(217,'Direct',18)]:
+    row(163,'Fitting enabled',f'{1-saved/100:.2f}×',f'{saved}%')
+    c.h(1,152,172,.65)
+    for x,k,ink in [(163,'State',61),(194,'XOR',0),(222,'Direct',18)]:
         c.rect(x,18,9,6,ink)
         if k=='XOR':c.hatch(x+.25,18.25,8.5,5.5)
-        c.text(x+12,21,k,7.7)
-    for x,shape,label in [(259,'open','Best-per-topic'),(312,'max','DREAM-Max')]:
-        c.mark(x,21,shape,2.1);c.text(x+4.6,21,label,7.6)
+        c.text(x+11,21,k,7.1)
+    for x,shape,label in [(259,'open','Best-per-topic'),(310,'max','DREAM-Max')]:
+        c.mark(x,21,shape,2.1);c.text(x+4.6,21,label,7.1)
     x0=233;w=111
     for v in [0,.25,.5,.75,1]:
         a=x0+w*v;c.v(a,31,134,.63 if v in (0,1) else .32,100 if v in (0,1) else 20,v==1)
@@ -240,8 +241,9 @@ def expansion():
         c.v(x(u),87,90);c.text(x(u),96,'%g'%u,7.9,'c')
     c.text(129,108,'Effective expansion Xeff (log scale)',8.1,'c')
     c.text(54,50,'No net',7.65,'c');c.text(54,59,'expansion',7.65,'c')
-    for u,v in data['lidar']:
-        if u<2:c.h(x(u),x(data['range_end']),y(v),.6)
+    for row in data['lidar']:
+        u,v=row[:2]
+        if len(row)>2:c.h(x(u),x(row[2]),y(v),.6)
         c.mark(x(u),y(v),'square',1.95)
     for u in data['depth_lower_bounds']:
         a=x(u);b=y(1)
@@ -254,7 +256,7 @@ def expansion():
     c.text(130,40,'ZED L/R',7.55)
     c.text(x(5.65)-5,y(.82),'RELLIS',7.5,'r')
     c.text(x(5.91)-5,y(.49),'GEODE',7.5,'r')
-    c.h(x(1.5),115,y(.15),.43,65)
+    c.h(x(1.5)+4,115,y(.15),.43,65)
     c.text(117,y(.15),'UrbanNav (2), NarrowWide',7.5)
     c.h(1,241,117,.54)
     priced,wins,resolved,expwins,explosses=(int(n(k)) for k in ('PricedTopics','FittedWins','ResolvedWins','ExpansionWins','ExpansionLosses'))

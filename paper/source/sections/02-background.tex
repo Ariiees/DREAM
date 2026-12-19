@@ -11,7 +11,7 @@ Table~\ref{tab:boundary} reports the nominal expansion of each operation before 
 
 \subsection{Opportunities and Limits of De-Rendering}
 \finding{1}{Ten topics with rendered arrays account for more than half the recorded bytes}
-De-rendering pays on ten of the 57 topics. On these topics, the fitted program does more than reorder bytes, and the fitted representation costs less than direct encoding in a strict majority of one-second groups (Section~\ref{sec:setup}). Five carry point clouds, two carry depth maps, one carries confidence maps and two carry colour images. Their messages total \FitOriginalGB{} of \RawTopicsGB{}\,GB (\FitWireShare{}\%).
+De-rendering pays on ten of the 57 topics, where fitted records beat direct encoding in most one-second groups (Section~\ref{sec:setup}). Five carry point clouds, two carry depth maps, one carries confidence maps and two carry colour images. Their messages total \FitOriginalGB{} of \RawTopicsGB{}\,GB (\FitWireShare{}\%).
 
 These totals include every byte that replay needs, such as an image's dimensions, timestamp, frame identifier and row padding.
 

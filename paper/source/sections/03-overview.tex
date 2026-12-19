@@ -1,6 +1,6 @@
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/fig3-architecture.pdf}
-\caption{From a RELLIS scan to an exact read. (a) Grey gaps mark padding in a 48-byte point drawn to scale. (b) The writer compares fitted and direct records. Sizes are means over 2,061 scans with the wider codec set of Section~\ref{sec:coders}. (c) Two records share a projection program but have separate offsets. (d) The reader verifies the original bytes on both paths and returns messages in source order.}
+\caption{From a RELLIS scan to an exact read. (a) A 48-byte point drawn to scale; grey gaps mark padding. (b) Record sizes are means over 2,061 scans with the wider codec set of Section~\ref{sec:coders}.}
 \label{fig:architecture}
 \Description{The writer compares fitted records with direct encodings. The archive stores records by topic and links each fitted record to its program. The reader locates records through the catalog, reconstructs and verifies the requested messages, and returns them in source order.}
 \end{figure*}
@@ -32,9 +32,7 @@ b_i=p_i\Vert
 \end{equation}
 Even an inaccurate prediction cancels under XOR if writer and reader compute it identically. Greater accuracy can reduce the encoded size of $c_i$ without affecting exactness.
 
-Sharing a program lowers its cost per message, but individual access then requires each scan or frame to have an entry point that locates its record and identifies any shared program and additional inputs needed for reconstruction.
-
-Let $\mathcal A$ be the set of archives satisfying this requirement. If $S(A)$ counts all bytes in archive $A$, including records, shared programs, indexes and framing, our objective is
+Sharing a program lowers its cost per message, but individual access then requires each scan or frame to have an entry point that locates its record and identifies any shared program and additional inputs needed for reconstruction. Let $\mathcal A$ be the set of archives satisfying this requirement. If $S(A)$ counts all bytes in archive $A$, including records, shared programs, indexes and framing, our objective is
 \begin{equation}
 \begin{aligned}
 &\min_{A\in\mathcal A} S(A)\\
@@ -47,12 +45,12 @@ Let $\mathcal A$ be the set of archives satisfying this requirement. If $S(A)$ c
 A program too costly for one scan may pay for itself over thousands. Section~\ref{sec:method} describes how DREAM pursues this objective within a fixed search budget and bounds the resulting storage cost.
 
 \subsection{System Architecture}\label{sec:parts}
-\noindent\textbf{The writer} processes an existing recording one topic at a time. From the first messages of each topic, it identifies candidate computations and fits their parameters, for example a projection from range codes to coordinates, a colour conversion or a mapping from depth codes to floating-point values.
+The writer processes an existing recording one topic at a time. From the first messages of each topic, it identifies candidate computations and fits their parameters, for example a projection from range codes to coordinates, a colour conversion or a mapping from depth codes to floating-point values.
 
 For each scan or frame it derives the state, evaluates the program and computes the correction. It compares sizes against direct encoding first per record and then per group, verifying reconstruction before committing records. Thus a program can serve some scans while others use direct encoding.
 
-In RELLIS, the writer uses the range in each 48-byte point to predict the coordinates and stores the remaining fields alongside the state (Figure~\ref{fig:architecture}a). All 2,061 scans share one 3,841-byte program. Each record averages 481,496 bytes, or 7.65\% of the original serialized scan: 395,672 bytes of encoded state and side fields, 85,609 of correction and 215 of envelope (Figure~\ref{fig:architecture}b).
+In RELLIS, the writer uses the range in each 48-byte point to predict the coordinates (Figure~\ref{fig:architecture}a). All 2,061 scans share one 3,841-byte program. Each record averages 481,496 bytes, 7.65\% of the original serialized scan (Figure~\ref{fig:architecture}b).
 
-\smallskip\noindent\textbf{The archive} groups records by topic. Its catalog maps each message to its stored representation. The two scans in Figure~\ref{fig:architecture}c share projection program $\theta$ but have distinct offsets. The writer can therefore compare costs by group without making a group the unit of access.
+The archive groups records by topic. Its catalog maps each message to its stored representation. The two scans in Figure~\ref{fig:architecture}c share projection program $\theta$ but have distinct offsets. The writer can therefore compare costs by group without making a group the unit of access.
 
-\smallskip\noindent\textbf{The reader} locates requested messages and their decoding dependencies in the catalog (Figure~\ref{fig:architecture}d). It decodes direct records or applies Equation~\eqref{eq:restore} to fitted records, verifies the messages and returns them in source order. To read the second scan in Figure~\ref{fig:architecture}c, it needs $\theta$ and the second record alone. Section~\ref{sec:method} describes how the writer finds these representations, and Section~\ref{sec:layout} how the archive lays them out for selective reads and replay.
+The reader locates requested messages and their decoding dependencies in the catalog (Figure~\ref{fig:architecture}d). It decodes direct records or applies Equation~\eqref{eq:restore} to fitted records, verifies the messages and returns them in source order. To read the second scan in Figure~\ref{fig:architecture}c, it needs $\theta$ and the second record alone. Section~\ref{sec:method} describes how the writer finds these representations, and Section~\ref{sec:layout} how the archive lays them out for selective reads and replay.
