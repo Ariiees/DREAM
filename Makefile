@@ -23,7 +23,7 @@ PYTHON := python3 -B
 native:
 	sh environment/build_native.sh
 test: native
-	@set -e; for name in layers receipt_inventory map_coverage roundtrip selective typed_codecs sensor_fixture; do $(PYTHON) -m tests.$$name; done
+	@set -e; for name in layers receipt_inventory review_release roundtrip selective typed_codecs sensor_fixture; do $(PYTHON) -m tests.$$name; done
 review-smoke: native
 	$(PYTHON) -m tests.review_smoke --data "$(DREAM_DATA)" --work "$(DREAM_WORK)"
 smoke: native
@@ -40,27 +40,22 @@ q1_args = --jobs $(or $(JOBS),1) $(if $(ARCHIVES),--archive-root "$(ARCHIVES)")
 q2_args = $(if $(DEVICE),--device "$(DEVICE)") $(if $(ARCHIVES),--archives "$(ARCHIVES)")
 q6_args = $(if $(DEVICE),--device "$(DEVICE)")
 q4_args = $(if $(strip $(RECORDING)),,--from-receipts)
-q4_display = $(if $(strip $(RECORDING) $(ARGS)),,bash environment/review-paper.sh fig8 --raw)
 q1 q2 q3 q4 q5 q6 findings correctness: native
 	$(PYTHON) -m evaluation.$($@_dir).run --data "$(DREAM_DATA)" --work "$(DREAM_WORK)" $(if $(RECORDING),--recording "$(RECORDING)") $(if $(OUT),--out "$(OUT)") $($@_args) $(ARGS)
-	$($@_display)
 all-public:
 	sh environment/public.sh
 endif
 
-# These targets need no recordings, no network access and no native compilation.
-FIGURES := $(addprefix fig,1 2 3 4 5 6 7 8 9)
-TABLES := $(addprefix table,1 2 3 4 5 6 7)
-PAPER_TARGETS := check-paper check check-strict paper-values displays $(FIGURES) $(TABLES)
-.PHONY: $(PAPER_TARGETS) paper
+# Numerical summaries and full offline receipt verification.
+.PHONY: summary check check-paper
 ifneq ($(DREAM_DOCKER),1)
 DREAM_OUTPUT ?= $(CURDIR)/.build/review
 endif
 export DREAM_OUTPUT
 ifeq ($(PAPER_DOCKER):$(DREAM_DOCKER),1:)
-$(PAPER_TARGETS) paper:
+summary check check-paper:
 	@bin/review $@
 else
-$(PAPER_TARGETS) paper:
-	@bash environment/review-paper.sh $@ $(if $(filter 1,$(RAW)),--raw)
+summary check check-paper:
+	@PYTHONPATH="$(CURDIR)" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B results/analysis/check.py $(if $(filter summary,$@),--summary)
 endif

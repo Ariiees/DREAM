@@ -1,7 +1,0 @@
-\begin{abstract}
-Robots and autonomous vehicles record the sensor messages their software consumes. Many of these messages are not raw measurements but renderings: sensor drivers compute point clouds, depth maps and images from more compact measurements, and the recorder keeps the expanded result. In ten public recordings, such rendered message streams (topics) account for more than half of the bytes. Can an archive store the measurements instead and still reproduce every message bit for bit?
-
-We present DREAM, a storage system that de-renders sensor recordings. From the recorded messages alone, DREAM recovers a program shared by the messages on a topic and a compact state for each message, and it stores an exact correction for whatever the program misses. It keeps this representation only where it is smaller than a direct encoding, and every message remains individually readable.
-
-On ten public recordings, DREAM is 33\% smaller than the Message Capture (MCAP) format with Zstandard and 54\% smaller on the de-rendered topics. Even against the smallest exact encoding among many specialised codecs, chosen per topic after the fact, the de-rendered representation saves 36\% on these topics. Every message is reproduced bit for bit, and a scan with its supporting messages is retrieved $\ScanSpeedDisk{}$--$\ScanSpeedFlash{}\times$ faster than with MCAP in the median. DREAM's choices carry over to unseen sensors and to a full drive of a real autonomous vehicle.
-\end{abstract}

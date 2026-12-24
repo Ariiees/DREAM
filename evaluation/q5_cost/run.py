@@ -150,7 +150,7 @@ def measure(src,name,folder,args,dest):
     return dict(cpus=cpus,topics=data)
 
 def summary(outputs):
-    from paper.scripts.measurements import costs
+    from results.analysis.measurements import costs
 
     series,facts={},{}
     costs({},series,facts)

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite the DREAM paper when using this artifact."
-title: "DREAM: De-Rendering Exact Archives for Autonomous Mobility Sensor Recordings"
+message: "Please cite this software when using the DREAM artifact."
+title: "DREAM reproducibility artifact"
 type: software
 authors:
   - given-names: Yuxin
@@ -9,12 +9,3 @@ authors:
     family-names: Shi
 repository-code: https://github.com/Ariiees/DREAM
 license: Apache-2.0
-preferred-citation:
-  type: unpublished
-  title: "DREAM: De-Rendering Exact Archives for Autonomous Mobility Sensor Recordings"
-  authors:
-    - given-names: Yuxin
-      family-names: Wang
-    - given-names: Weisong
-      family-names: Shi
-  notes: "VLDB 2027 submission."

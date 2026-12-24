@@ -1,65 +1,33 @@
-# Reproduce the DREAM evaluation
+# Reproduce the DREAM experiments
 
-Run commands at the repository root on Linux x86-64. The first two levels are offline. Read [the paper](paper/DREAM.pdf), [the map](PAPER_MAP.md) or the [verification log](paper/VERIFICATION.md) without installing anything. They do not fetch recordings or start timed trials.
+Run the commands at the root of a clean Linux checkout. The release includes [measurements](results/README.md), [numerical reductions](results/analysis/) and [the experimental protocol](evaluation/q2_reads/registration.md). The submitted manuscript is omitted during review.
 
-| Level | Inputs and command | Time and hardware estimates |
-|---|---|---|
-| 1 · Figures and tables | Released derived results and drawing sources, `make displays` | About 1–3 minutes, two CPU cores, 4 GB RAM, 1 GB scratch. No sensor data. |
-| 2 · Derived results | Sealed raw measurements, `make check-paper` and `make check` | Allow minutes to an hour, two CPU cores, 8 GB RAM, 1 GB scratch. No special devices. |
-| 3 · Full public rerun | [Public recordings](data/manifest.csv), `make all-public` after setup below | Budget 48–96 hours plus downloads. Four performance cores, one efficiency core for comparable build measurements, 64 GB RAM, 67 GB inputs, ≥200 GB scratch and ≥145 GB free on each dedicated HDD and NVMe device. |
+## Level 1 · Released results
+
+With Python 3.10 or later and NumPy, run `make summary`. This takes seconds on a laptop. The [summary](results/derived/measurements.json) and [series](results/derived/series.json) contain the machine-readable values.
+
+## Level 2 · Raw measurement receipts
+
+Run the following offline on a laptop with two cores, 4 GB RAM and 1 GB of scratch space. Allow a few minutes. No recording, Docker runtime or TeX installation is needed.
+
+```sh
+sha256sum --quiet -c results/receipts.sha256
+make check
+```
+
+The [checker](results/analysis/check.py) verifies all 575 inputs, including the six directory manifests. It recomputes the 22 [derived files](results/derived/) and seven [CSV exports](results/plot-data/) in `.build/review/results/` and compares them byte for byte. A mismatch exits with a nonzero status. Choose an empty output directory under `.build/` or outside the checkout with `DREAM_OUTPUT` to separate runs.
+
+The numerical checks use the recorded experiment design. The compatibility command `make check-paper` runs the same data checks. It does not compare any manuscript. Start with [Q2 paired speedups](results/derived/paired.csv) for the distribution of per-request ratios or [absolute latency](results/derived/absolute.csv) for per-reader latency distributions.
 
 ### The vehicle drive during review
 
 The ten-minute drive contains 149,942 messages (91.2 GB), too much data to bundle with the repository. We do not host it during single-blind review because a download service could reveal reviewer identities. Upon acceptance we will release it on Google Drive and link it from this repository.
 
-Run `make q4` after the Docker setup below. [The reducer](evaluation/q4_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q4/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. The default `make q4` also renders Figure 8 from the receipts. Use `make table7 RAW=1` for the full table, including the separate Hesai and Livox tests. Checking the serialized messages independently requires the original drive.
-
-## Level 1 · Released results
-
-Use Python 3.10 or later, NumPy, Pillow, GNU Make, Bash, Poppler (`pdftotext`, `pdftoppm`, `pdfinfo`), latexmk, BibTeX and TeX Live with pdfLaTeX, TikZ, standalone, libertine and newtxmath. The Docker setup below supplies these dependencies. For host tools the default output directory is `.build/review`. Run each command separately.
-
-~~~sh
-make check-paper
-make displays
-for i in 1 2 3 4 5 6 7 8 9; do make "fig$i"; done
-for i in 1 2 3 4 5 6 7; do make "table$i"; done
-make paper
-~~~
-
-`make fig1` through `make fig9` write standalone PDFs under `figures/`. Figure 1 has two panels. `make table1` through `make table7` write insertable TeX under `tables/`. Levels 1 and 2 use the same table layout, conceptual diagrams and measurement adapters. The [map](PAPER_MAP.md) identifies author-defined cells. Figures 4 and 7 use the pinned generator and measured coordinates. The [report](paper/CHECK_PAPER.md) lists all drawing and rounding checks. The article build always uses the pinned figures.
-
-`make paper` writes `typeset/main.pdf`, checks references and citations and verifies the 62 LaTeX labels in `main.aux` against [the counters](paper/numbering.json). The source compiled to 13 pages on the reference build. Page breaks can vary by TeX installation.
-
-A passing run prints `PASS typeset measurements, figures and tables`. The first command reads the sealed receipts and checks every literal and macro. The display targets use released derived tables by default. The two loops demonstrate individual commands, so omit them if `make displays` has already produced everything you need. See [the map](PAPER_MAP.md) for the inputs to each output. The author manifest defines the snapshot. Additional files in the repository outside that list are excluded from the map.
-
-## Level 2 · Raw measurement receipts
-
-~~~sh
-make displays RAW=1
-make check
-make check-strict  # expected to exit nonzero on the documented paper differences
-~~~
-
-`make check-paper` verifies the [snapshot hashes](paper/author.sha256), sealed receipt inventories, measured targets and published design. It then recomputes the ledgers and every display, writes `CHECK_PAPER.md`, `PAPER_MAP.md` and `results/derived/` under the output directory, and reports all discrepancies. `make paper-values` has the same inputs. The tracked [report](paper/CHECK_PAPER.md) and [numerical ledgers](results/derived/) are a reference run. `make check` additionally compares the map and derived files byte for byte. The comparison covers all 27 derived files, including the regression output. If a local BLAS implementation changes the last digits, use the supplied image to compare in a common environment. `make check-strict` also fails on disagreements or untraceable claims in the article. The measured values in the typeset paper match. The strict audit exits with status 2 because it also checks unused inputs and citation-only quantities. See [the three unused macro bodies and external references](paper/CHECK_PAPER.md).
-
-Add `RAW=1` to any display target to regenerate inputs from receipts first. The [result notes](results/README.md) explain which attempts enter the estimates. For one inventory, run `(cd results/raw/q2 && sha256sum -c checksums.sha256)`.
-
-The receipt directories follow the paper. [Q4](results/raw/q4/) holds the drive data and [Q5](results/raw/q5/) holds the build costs. The [command index](results/provenance.csv) maps the sealed measurement records to the current runners. Their embedded command strings identify how the authors first recorded them. Run `sha256sum -c results/receipts.sha256` from the root to verify every path, including the six per-directory manifests.
-
-### Updating the snapshot in a separate review branch
-
-For maintainers only, `python3 -B paper/scripts/snapshot.py "$PAPER_ROOT"` takes an input-only path to the author project. It preserves unlisted files, refreshes the [manifest](paper/author.sha256) and marks imported copies read-only. Git does not preserve a read-only permission bit. The hash check protects a fresh checkout. Only paths on the manifest participate in this snapshot. Use `paper/source/fig/raw/data/` for the measurement inputs.
-
-Compile with `make paper`. When the manifest changes, the label check asks for a refresh after compilation. Inspect the resulting counters and run `python3 -B paper/scripts/numbering.py .build/review/typeset/main.aux --write`. Review the literal locations in `paper/scripts/claims.py` and display adapters in `paper/scripts/displays.py` if a section or figure changed. Run `make paper check-paper` again. Compare the outputs before copying the regenerated map, report and ledgers to their release locations. No reviewer target updates tracked files. After reviewing a changed manuscript, refresh the [paper PDF](paper/DREAM.pdf) and Figure 3 preview from the verified build.
-
-~~~sh
-cp .build/review/typeset/main.pdf paper/DREAM.pdf
-pdftoppm -r 288 -singlefile -png paper/source/figures/fig3-architecture.pdf docs/img/architecture
-~~~
+Run `make q4` after the Docker setup below. [The reducer](evaluation/q4_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q4/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. Use `make check` to include the separate Hesai and Livox tests. Checking the serialized messages independently requires the original drive.
 
 ## Docker environment
 
-Levels 1 and 2 can also run inside the image. Add `PAPER_DOCKER=1` to their Make commands, for example `make PAPER_DOCKER=1 displays`. Outputs then live under `$DREAM_WORK/reproduction`. Use this environment for the question runners and full public rerun.
+Levels 1 and 2 can also run inside the image. Add `PAPER_DOCKER=1` to their Make commands, for example `make PAPER_DOCKER=1 check`. Outputs then live under `$DREAM_WORK/reproduction`. Use this environment for the question runners and full public rerun.
 
 
 ```sh
@@ -73,7 +41,7 @@ make test
 
 The build streams the tracked commit into Docker. Rebuild after changing commits. The image records the commit and includes the native modules, ROS 2, MCAP, plotting dependencies and TeX Live. Allow 25 GB or more for Docker and 10–30 minutes for the first build. The ROS and TeX bases are selected by digest. [Python versions](environment/requirements.txt) and the [system package lock](environment/system.lock) document the environment. The build checks every installed system package against the lock. If the package mirror has moved, inspect the printed diff before interpreting a result.
 
-[The wrapper](bin/review) runs the image targets in an offline container with a read-only root, inputs at `/data` and outputs at `/work`. Only the explicit host fetch step below downloads recordings. The tests exercise the dependency boundary, map coverage, round trips, selective access, typed codecs and generated sensor fixtures. For direct CLI help run `make q2 ARGS=--help` or substitute any other question.
+[The wrapper](bin/review) runs the image targets in an offline container with a read-only root, inputs at `/data` and outputs at `/work`. Only the explicit host fetch step below downloads recordings. The tests exercise the dependency boundary, release contents, round trips, selective access, typed codecs and generated sensor fixtures. For direct CLI help run `make q2 ARGS=--help` or substitute any other question.
 
 ## Level 3 · Public recordings
 
@@ -100,7 +68,7 @@ done
 make review-smoke
 ~~~
 
-See the [completed checks](paper/VERIFICATION.md) for expected bytes and ordered digests. Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags, 12 GB for work files and roughly 15–30 minutes after building the image. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
+See the [completed checks](results/VERIFICATION.md) for expected bytes and ordered digests. Place `DREAM_WORK` on NVMe. Allow 2.4 GB for the two bags, 12 GB for work files and roughly 15–30 minutes after building the image. The [verification](tests/review_smoke.py) builds DREAM, DREAM-Max and MCAP-Zstd3 one at a time, compares every file and topic charge and reopens the archives for complete, ordered SHA-256 verification. Only NarrowWide has registered W1 and W3 anchors in this pair. The verification takes the first three of each in design order for each archive. Wall times include hashing and have no cold-cache controls. Output inventories remain in `DREAM_WORK`, while the temporary archives are removed automatically.
 
 ### Inspect a single recording
 
@@ -197,7 +165,7 @@ make q2 ARCHIVES=/nvme ARGS=--verify OUT=/work/reads/sha
 make q2 ARCHIVES=/nvme ARGS=--trace OUT=/work/reads/trace
 docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
   -e TMPDIR=/work -v "$DREAM_WORK:/work" "dream-review:$(git rev-parse --short HEAD)" \
-  python3 paper/scripts/public_reads.py /work/reads
+  python3 results/analysis/public_reads.py /work/reads
 make q6 ARGS="--replays /work/reads/derived/replay.csv"
 ```
 

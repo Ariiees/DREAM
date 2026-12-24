@@ -3,7 +3,6 @@ import argparse
 import ast
 from collections import Counter
 import gzip
-from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
@@ -20,15 +19,12 @@ PATTERNS={
 }
 LABEL=re.compile(r"(?i)(?<![a-z0-9])(?:old|new|optimized|v2|final)(?![a-z0-9])")
 EXCLUDED={".aws",".codex",".agents",".claude",".build",".venv","local","__pycache__",".ssh",".git",".cache",".idea",".vscode"}
-EXCEPTIONS={"paper/source/data/"+p for p in ("final-values.tex","topic-reads-final.tex")}
 KEYWORDS=re.compile(r"(?i)\b(?:passw" + r"ord|tok" + r"en)\b|\.env\b")
 LINKS=re.compile(r"!?\[[^\]\n]*\]\((?:<([^>]+)>|([^)\s]+))(?:\s+[^)]*)?\)")
 def main(owner):
     raw=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT)
     paths=[Path(s.decode()) for s in raw.split(b"\0") if s]
     all_paths=set(paths)|{p for path in paths for p in path.parents}
-    known={p.as_posix():h for h,p in ((h,Path("paper/source")/name)
-           for h,name in (x.split("  ") for x in (ROOT/"paper/author.sha256").read_text().splitlines()))}
     issues=[]
     info=Counter()
     if owner:
@@ -39,7 +35,7 @@ def main(owner):
         name=rel.as_posix()
         p=ROOT/rel
         if p.is_symlink() or EXCLUDED.intersection(rel.parts) or rel.suffix.lower() in {
-              ".bag",".mcap",".db3",".so",".o",".tar",".zip",".xz",".zst",".pyc",".pem",".key"}:
+              ".bag",".mcap",".db3",".so",".o",".tar",".zip",".xz",".zst",".pyc",".pem",".key",".tex",".bib",".pdf",".drawio"}:
             issues.append(("excluded file",name))
             continue
         blob=p.read_bytes()
@@ -48,10 +44,7 @@ def main(owner):
         if len(blob)>95_000_000:issues.append(("over 95 MB",name))
         if any(s.startswith(".env") for s in rel.parts):issues.append(("environment file",name))
         if LABEL.search(name):
-            if name in EXCEPTIONS and sha256(blob).hexdigest()==known[name]:
-                print("Author filename required by the integrated source",name)
-                info["required author filenames"]+=1
-            else:issues.append(("label",name))
+            issues.append(("label",name))
         if rel.suffix==".gz":
             blob=gzip.decompress(blob)
             info["gzip contents"]+=1
@@ -62,9 +55,9 @@ def main(owner):
                 issues.append((category,name))
         for hit in KEYWORDS.finditer(text):
             line=text.count("\n",0,hit.start())+1
-            if name=="paper/source/ACM-Reference-Format.bst" and "% discard top token if empty" in text.splitlines()[line-1]:
-                info["BibTeX stack comments"]+=1
-            elif name=="tools/scan.py":
+            if name in (".gitignore", ".dockerignore") and text.splitlines()[line-1].strip() == ".env":
+                continue
+            if name=="tools/scan.py":
                 info["scanner pattern words"]+=1
             else:issues.append(("credential keyword",name,line))
         if rel.suffix==".py":

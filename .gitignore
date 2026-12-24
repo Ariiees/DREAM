@@ -13,3 +13,11 @@ results/raw/rerun/
 .claude/
 .ssh/
 .env
+
+# Keep private manuscript sources and exports out of the review package.
+/paper/
+/PAPER_MAP.md
+*.tex
+*.bib
+*.pdf
+*.drawio
