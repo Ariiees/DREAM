@@ -1,5 +1,26 @@
 # Q4 · Does the fitted program remain stable?
 
-Section 6.3 and Figure 8 report one 600-second drive. The [vehicle recording](../../data/vehicle/README.md) is private. Run `make q4` in seconds with no recording. The [receipt check](run.py) verifies the sealed inputs, per-topic totals, order of the scan series, number of refits and medians. The reducer writes the correction series, the drive decisions for Table 7, Q4 and Q6 summaries and provenance under the work root. Expect 149,942 messages, 6,001 Hesai scans and zero refits. [Scan records](../../results/raw/q4/scans.csv.gz) feed both panels of Figure 8.
+## Recompute the drive statistics during review
 
-Only a holder of the original 22 shards can run `make q4 RECORDING=vehicle`. That path requires 91.21 GB of source data, about 100 GB scratch and several hours. It compares each reopened scan with the wire and verifies the program and record sizes. The released material supports the plotted series and arithmetic. Independent source-to-wire verification of the private drive requires access to the recording. See [the guide](../../REPRODUCE.md).
+After [Docker setup](../../REPRODUCE.md#docker-environment), run `make q4`. This takes seconds and works offline without the raw recording or a request to the authors. We have deferred distribution of the [vehicle recording](../../data/vehicle/README.md) until acceptance to protect reviewer anonymity.
+
+The [runner](run.py) checks the [measurement files](../../results/raw/q4/) against their SHA-256 inventory and checks per-topic totals and scan order. The [reducer](aggregates.py) uses the recorded byte counts, program hashes and refit flags to compute the drive statistics.
+
+| Output | What to check |
+|---|---|
+| `summary.json` | 149,942 messages, 6,001 Hesai scans, one program, zero program changes and zero refits. Includes scan medians, the refit threshold and Q6 topic weights and ratios. |
+| `fig8-correction.csv` | Correction bytes divided by original bytes for each of 600 recorder seconds. |
+| `table7.csv` | The three drive decisions. Use `make check` for the two additional public sensor results. |
+
+## Verify the original recording
+
+Independent byte-for-byte verification requires the 22 MCAP files and `metadata.yaml`. Upon acceptance, we will release them on Google Drive and post the direct download link and verification instructions in the [repository README](../../README.md#data-availability).
+
+If you have the complete recording, place the files under `$DREAM_DATA/vehicle/` as listed in the [manifest](../../data/manifest.csv). Run these commands from the repository root after Docker setup.
+
+```sh
+python3 data/fetch.py vehicle --verify-only
+make q4 RECORDING=vehicle
+```
+
+The first command verifies file sizes and SHA-256 digests locally. The second rebuilds the archives, compares each restored LiDAR scan with its original serialized bytes and checks program hashes and record sizes. Allow 91.2 GB for the recording, about 100 GB of scratch space and several hours.

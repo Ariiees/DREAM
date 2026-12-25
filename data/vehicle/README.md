@@ -1,8 +1,12 @@
-# Our drive
+# Our vehicle recording
 
-Hesai, Basler cameras, GNSS, IMU, steering. Used in §6.3, Q4 and Figure 8.
+We recorded 149,942 messages across eight topics during a ten-minute drive in our autonomous vehicle. The topics cover a Hesai LiDAR, two Basler cameras, GNSS fixes, IMU data and steering reports.
 
-Selected topics
+The 91.2 GB recording requires separate hosting. We are deferring distribution until acceptance to avoid access requests that could identify reviewers to us. The [released measurements](../../results/raw/q4/) support [offline verification](../../REPRODUCE.md#the-vehicle-drive-during-review) of the drive statistics with `make q4`. Independent byte comparisons require the original messages.
+
+Upon acceptance, we will publish all 22 MCAP files and `metadata.yaml` on Google Drive and add a direct download link and SHA-256 verification instructions to the [repository README](../../README.md#data-availability). The [manifest](../manifest.csv) already lists the size and digest of each file. The [fetcher](../fetch.py) only verifies local files for this recording during review.
+
+## Selected topics
 
 - /camera101/pylon_ros2_camera_node/camera_info
 - /camera101/pylon_ros2_camera_node/image_raw
@@ -12,5 +16,3 @@ Selected topics
 - /lidar_points
 - /vehicle/steering_report
 - /novatel/oem7/imu/data
-
-The [review policy](../../REPRODUCE.md#the-vehicle-drive-during-review) explains why we provide aggregates now and plan to publish the recording on Google Drive upon acceptance. The [measured drive and scan receipts](../../results/raw/q4/) suffice to regenerate Figure 8 and the published sizes. The manifest lists SHA-256 for 22 shards and the metadata file. A local replay requires authorized access to all of them. The fetcher makes no network requests for this recording.

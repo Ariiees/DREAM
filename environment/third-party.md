@@ -14,4 +14,6 @@ The artifact source uses the licence at the repository root. The Docker build ob
 | RVL, MED, transposition and byte correction | The implementations are included in this artifact. [RVL](../dream/native/rvl.cpp) · [MED](../dream/native/camera_med.cpp) · [Artifact licence](../LICENSE) |
 | Image geometry and ROS adapters | The warp build uses OpenCV 2.4.13.7 under its three-clause BSD licence. The rosbags Python adapter uses Apache-2.0. The Ouster ROS driver uses BSD-3-Clause and includes upstream component notices. [OpenCV source release](https://github.com/opencv/opencv/tree/2.4.13.7) · [rosbags](https://gitlab.com/ternaris/rosbags) · [Ouster driver](https://github.com/ouster-lidar/ouster-ros) |
 
-The data remain at their publishers. Each row of the dataset manifest (see its [row schema](../data/manifest.schema.json)) gives its release location, terms source and SHA-256s. The authors' vehicle data are available locally to the authors. A public release URL and licence are pending.
+The publishers host the public recordings. The [dataset manifest](../data/manifest.csv) lists their download locations, terms and SHA-256 digests. See the [row schema](../data/manifest.schema.json).
+
+We collected the [vehicle recording](../data/vehicle/README.md) ourselves. To protect reviewer anonymity, we provide [measurements and hashes](../results/raw/q4/) during review and will publish the complete recording on Google Drive upon acceptance. The download URL and data licence are pending. See the [release plan](../REPRODUCE.md#the-vehicle-drive-during-review).

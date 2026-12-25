@@ -21,9 +21,13 @@ The numerical checks use the recorded experiment design. The compatibility comma
 
 ### The vehicle drive during review
 
-The ten-minute drive contains 149,942 messages (91.2 GB), too much data to bundle with the repository. We do not host it during single-blind review because a download service could reveal reviewer identities. Upon acceptance we will release it on Google Drive and link it from this repository.
+We collected 149,942 messages across [eight topics](data/vehicle/README.md) during a ten-minute drive in our autonomous vehicle. Distributing the 91.2 GB recording requires a separate hosting service. To protect reviewer anonymity, we are deferring public distribution of the raw files until acceptance. Reviewers can check the reported statistics locally without contacting us, providing an email address or requesting access to a shared folder.
 
-Run `make q4` after the Docker setup below. [The reducer](evaluation/q4_vehicle/aggregates.py) uses [per-scan aggregates and hashes](results/raw/q4/) to regenerate 600 recorder seconds, the scan medians, the refit test, the drive rows of Table 7 and the Q6 weights and ratios. It checks the [correction series](results/derived/fig8-correction.csv) and [table decisions](results/derived/table7.csv) and writes both under the run directory alongside `summary.json`. Use `make check` to include the separate Hesai and Livox tests. Checking the serialized messages independently requires the original drive.
+**What you can verify now.** After [Docker setup](#docker-environment), run `make q4`. The [runner](evaluation/q4_vehicle/run.py) checks the SHA-256 digests of the released measurements, the [per-topic byte and message counts](results/raw/q4/drive.csv) and the order of all [6,001 Hesai scan records](results/raw/q4/scans.csv.gz). Each scan record includes the correction size, program hashes, a refit flag and the original message digest.
+
+The [reducer](evaluation/q4_vehicle/aggregates.py) recomputes the scan medians, refit threshold, [600-second correction series](results/derived/fig8-correction.csv), [drive decisions](results/derived/table7.csv) and Q6 topic weights and storage ratios. It checks the series and drive decisions against the released CSVs. Look under `$DREAM_WORK/q4/` for the run directory and `summary.json`. The separate `make check` command also covers the independent Hesai and Livox results.
+
+**What requires the recording.** Rebuilding the archives and independently comparing recovered messages with the original bytes requires all 22 MCAP files and `metadata.yaml`. The [manifest](data/manifest.csv) lists their sizes and SHA-256 digests. Upon acceptance, we will publish the complete recording on Google Drive and add a direct download link and verification instructions to the [repository README](README.md#data-availability). See the [Q4 guide](evaluation/q4_vehicle/README.md) for both modes.
 
 ## Docker environment
 
@@ -148,7 +152,7 @@ dd if=/dev/urandom of="$DREAM_HDD/purge.bin" bs=1M count=384 oflag=excl conv=fsy
 
 The file is separate from all archive extents. Each HDD trial reads the first 192 MiB using aligned `O_DIRECT`. The [cache routine](environment/residency.py) requests per-file eviction with `POSIX_FADV_DONTNEED`. The [block runner](evaluation/q2_reads/block.py) checks zero resident pages with `mincore` before purging. NVMe uses eviction alone. The resident pass checks every page and requires zero physical reads. No global cache flush is needed.
 
-For the complete sweep, run the following command once. The wrapper binds the two selected directories at `/hdd` and `/nvme`. The [public driver](environment/public.sh) uses the supplied affinity, so its single-core build runs on the first allowed core. For a CPU 17 comparison, run the separate Q5 command above. The driver runs the public questions and the auxiliary checks, stages both devices, executes the registered orders, verifies SHA-256 and traces syscalls, joins the two devices and audits, and computes Q6 from the local Q1 and replay outputs. Private Q4 remains a receipt check.
+For the complete sweep, run the following command once. The wrapper binds the two selected directories at `/hdd` and `/nvme`. The [public driver](environment/public.sh) uses the supplied affinity, so its single-core build runs on the first allowed core. For a CPU 17 comparison, run the separate Q5 command above. The driver runs the public questions and the auxiliary checks, stages both devices, executes the registered orders, verifies SHA-256 and traces syscalls, joins the two devices and audits, and computes Q6 from the local Q1 and replay outputs. For the vehicle results, run `make q4` separately using the [released measurements](#the-vehicle-drive-during-review).
 
 ```sh
 DREAM_DEDICATED=yes make all-public

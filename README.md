@@ -140,7 +140,11 @@ tests/        Unit tests and complete-recording verification
 > [data/fetch.py](data/fetch.py) downloads the ten public recordings and checks the file sizes and SHA-256 hashes in [data/manifest.csv](data/manifest.csv).
 
 > [!NOTE]
-> The ten-minute vehicle drive contains 149,942 messages and occupies 91.2 GB. It is too large to bundle. A download service could reveal reviewer identities during single-blind review, so we do not host the drive during review. Upon acceptance we will release it on Google Drive and link it here. Meanwhile, `make q4` recomputes the correction series, per-topic decisions and Q4/Q6 statistics from the [released aggregates and hashes](results/raw/q4/).
+> **Our vehicle recording** contains 149,942 messages across eight topics from a ten-minute drive in our autonomous vehicle. The raw files total 91.2 GB and require separate hosting. We are deferring their release until acceptance to avoid asking reviewers to identify themselves or request file access from us.
+>
+> We provide [per-topic totals and measurements for all 6,001 LiDAR scans](results/raw/q4/), including correction sizes, program hashes and refit flags. Run `make q4` to recompute the drive statistics offline. Checking the recovered messages byte for byte against the originals requires the raw recording. See [what reviewers can verify](REPRODUCE.md#the-vehicle-drive-during-review).
+>
+> Upon acceptance, we will publish the complete recording on Google Drive and add a direct download link and SHA-256 verification instructions here.
 
 ## Troubleshooting
 
