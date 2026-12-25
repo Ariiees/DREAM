@@ -1,17 +1,31 @@
 # Measured results
 
-Each question under [raw](raw/) includes a provenance record and SHA-256 inventory. Q1 includes §2 observations under [findings](raw/q1/findings/), the complete source selections, fixed recipes and grouped controls. [Q2](raw/q2/) includes the design, placements, pilot, accepted and flagged trials, and per-request SHA-256 and syscall summaries. [Q3](raw/q3/) holds cue and writer decisions, [Q5](raw/q5/) holds cost intervals and prices, [Q4](raw/q4/) contains per-topic totals, per-scan measurements and hashes for our vehicle recording, and [correctness](raw/correctness/) contains the gates. Q6 combines Q1 and Q2 with the Q4 drive mix. Use the [provenance index](provenance.csv) for commands in this release. The cost and drive provenance records preserve the commands used when the measurements were made. The [release inventory](receipts.sha256) binds all 575 paths to their original SHA-256 digests, including both provenance records and the six directory inventories. Run `sha256sum -c results/receipts.sha256` at repository root. [Derived tables](derived/) use the recorded values at full precision.
+Run `make check` from the repository root after [setup](../REPRODUCE.md#host-setup). It checks [575 file hashes](receipts.sha256), recomputes the [derived tables](derived/) at full precision and rebuilds the [plot data](plot-data/).
 
-The local research history retains the first road selections and preceding read campaigns at `e7ff160`, `a5e3780` and `1d08a18`. Only [the matching DREAM replay rows from 1d08a18](raw/q2/reference-1d08a18/) are needed to compare the eight unchanged recordings. The full public measurements come from `a1545109`, including the [recorded registration](../evaluation/q2_reads/registration.md) at `1f82645`. Research commit identifiers describe input provenance. The publication clone has its own history.
+## Find a measurement
 
-Use the `used` entries in [the block index](raw/q2/timed/complete.json). The pilot sets the purge length. Agreement repeats do not enter the primary estimates. The two flagged NVMe passes and the incomplete resident pass are present for inspection. Their replacements cover the complete corresponding orders. Host identifiers and location prefixes are neutralized. Where available, the inventory includes the preceding digest. Unknown acquisition times remain null. The per-message data and the full kernel trace logs are external to this release. The per-request traces retain the access counts and byte totals needed for all plots and regressions.
+| Question | Inputs and outputs |
+|---|---|
+| [Q1 · Storage](raw/q1/) | [§2 observations](raw/q1/findings/), source selections, encoding choices, topic sizes and controls |
+| [Q2 · Reads](raw/q2/) | [Paired speedups](derived/paired.csv), [absolute latencies](derived/absolute.csv) and [replay rates](derived/replay.csv) |
+| [Q3 · New sensors](raw/q3/) | [Expansion and writer decisions](raw/q3/axes.csv) and [Table 7 predictions](../evaluation/q3_sensors/README.md#table-7-predictions) |
+| [Q4 · Vehicle drive](raw/q4/) | [Scan records](raw/q4/scans.csv.gz), [correction series](derived/fig8-correction.csv) and topic weights |
+| [Q5 · Build cost](raw/q5/) | [Timed intervals](raw/q5/topics.csv), [whole builds](raw/q5/whole-build.csv) and [prices](raw/q5/prices.json) |
+| [Q6 · Limits](../evaluation/q6_boundaries/) | Q1 sizes, Q2 replay rates and the Q4 vehicle mix |
+| [Correctness](raw/correctness/) | Archive hashes and readback checks. [Smoke test timings](VERIFICATION.md) are for planning only. |
 
-## Offline verification
+Use `make q4` to check the drive statistics offline. To protect reviewer anonymity, we will [release the original recording upon acceptance](../README.md#data-availability). Independent byte comparisons require that recording.
 
-Run `make check` at the repository root. [Receipt checks](analysis/receipt_checks.py) verify the design, trial selection, hashes and read statistics. [Read analysis](analysis/read_analysis.py) reduces matched requests and replays. [Measurements](analysis/measurements.py) combines the six questions. [CSV exports](analysis/exports.py) generate the [plot data](plot-data/) directly from those measurements. For Q3, use [axes.csv](raw/q3/axes.csv). For the Q4 time series, use [the scan records](raw/q4/scans.csv.gz) and [the correction series](derived/fig8-correction.csv).
+## Which Q2 trials count?
 
-Each Q2 request has its own speedup ratio. [paired.csv](derived/paired.csv) summarises these ratios. [absolute.csv](derived/absolute.csv) summarises reader latencies. The timing of the last two-recording [functional check](VERIFICATION.md) is separate from the benchmark.
+Use the `used` entries in the [block index](raw/q2/timed/complete.json). The pilot sets the purge length. Repeats measure agreement only. The release keeps the two flagged NVMe passes and the interrupted resident pass alongside their full replacements.
 
-## Vehicle measurements during review
+The [read analysis](analysis/read_analysis.py) divides MCAP time by DREAM time for each matched request. The per-request summaries include access counts and byte totals. The release omits full kernel logs and message payloads.
 
-To protect reviewer anonymity, we are deferring distribution of the raw vehicle recording until acceptance. The [Q4 measurements](raw/q4/) let you recompute the drive statistics offline with `make q4` without requesting access. Independent byte-for-byte comparisons require the original messages. See the [verification and release plan](../REPRODUCE.md#the-vehicle-drive-during-review) for the scope of each check and the planned Google Drive release.
+## Provenance
+
+The [provenance index](provenance.csv) lists current commands. Q4 and Q5 retain their original commands in their provenance files. Host names and paths are anonymised. Unknown times remain null. Where available, the inventory includes the original digest.
+
+The research repository recorded the [protocol](../evaluation/q2_reads/registration.md) at `1f82645` and the public measurements at `a1545109`. Earlier selections and runs are at `e7ff160`, `a5e3780` and `1d08a18`. Only the [reference replays](raw/q2/reference-1d08a18/) for the eight unchanged recordings are needed here. The public repository has separate history.
+
+[Receipt checks](analysis/receipt_checks.py) verify the design, selected trials and read statistics. The [analysis script](analysis/measurements.py) combines the six questions. [CSV exports](analysis/exports.py) generate the plot data.

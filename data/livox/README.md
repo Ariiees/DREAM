@@ -1,9 +1,11 @@
 # Livox
 
-Avia. Used in §2 and Q3.
+The [Q3 test](../../evaluation/q3_sensors/README.md#table-7-predictions) in §6.3 uses 157 Livox Avia scans in 16 one-second groups.
 
-Selected topics
+Run `python3 data/fetch.py livox` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://zenodo.org/records/7780490) · CC BY 4.0
+
+## Selected topics
 
 - /livox/points
-
-See the [publisher](https://zenodo.org/records/7780490) for the terms recorded as “CC BY 4.0”. The [livox entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py livox` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

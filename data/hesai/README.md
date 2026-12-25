@@ -1,9 +1,11 @@
 # Hesai
 
-Pandar64. Used in §2 and Q3.
+The [Q3 test](../../evaluation/q3_sensors/README.md#table-7-predictions) in §6.3 uses 300 public Pandar64 scans in 30 one-second groups. The [vehicle drive](../vehicle/README.md) is a separate recording.
 
-Selected topics
+Run `python3 data/fetch.py hesai` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://data.uni-hannover.de/dataset/long-term-indoor-localization-in-dynamic-environment) · CC BY 4.0
+
+## Selected topics
 
 - /hesai/pandar
-
-See the [publisher](https://data.uni-hannover.de/dataset/long-term-indoor-localization-in-dynamic-environment) for the terms recorded as “CC BY 4.0”. The [hesai entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py hesai` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

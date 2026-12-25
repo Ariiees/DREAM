@@ -1,12 +1,14 @@
 # Recording verification
 
-The offline Docker smoke test built and reopened two complete recordings with DREAM, DREAM-Max and MCAP-Zstd3. All six runs matched their reference file hashes, per-topic charges and original message order. The times below are observations from 18 December 2026 for planning a rerun.
+All six builds matched the reference files, topic sizes and original message order. The times below are from 18 December 2026 and serve only to plan a rerun.
 
 ## Complete recordings on NVMe
 
-Run `make review-smoke` after fetching [the two recordings](../REPRODUCE.md#check-two-complete-recordings). The build used the recorded choices and native code in offline Docker. Each archive was reopened for a separate ordered replay. All 4,104 Freiburg3-far and 108,745 NarrowWide messages per configuration matched their source identities and SHA-256 hashes. No position changed order.
+[Fetch both recordings](../REPRODUCE.md#check-two-complete-recordings) and run `make review-smoke`. The offline Docker test builds each archive with the recorded choices, then reopens it. All three configurations matched the source identities and SHA-256 hashes for all 4,104 Freiburg3-far and 108,745 NarrowWide messages.
 
-Topic sizes use decimal MB. Difference below is relative to that displayed one-decimal number. The exact topic and recording differences from [Q1 topic charges](../results/raw/q1/topics.csv) and [Q1 totals](../results/raw/q1/default.csv) are zero bytes throughout. Each time covers `build_all`, including the source digest pass, encoding and verification. It excludes the initial inventory, additional full replay and selective checks. These times are for planning only.
+**Difference** compares the rebuilt size with the displayed size rounded to one decimal MB. The exact [topic sizes](raw/q1/topics.csv) and [recording totals](raw/q1/default.csv) matched to the byte.
+
+**Wall s** covers the source digest, encoding and verification in `build_all`. It excludes the initial inventory, the separate full replay and selective checks.
 
 | Recording | Topic | Configuration | Rounded MB | Rebuilt MB | Difference | Recording bytes | Bit-exact | Wall s |
 |---|---|---|---:|---:|---:|---:|---|---:|
@@ -26,7 +28,7 @@ The largest difference from a rounded topic size was 0.3437%, below 0.5%. The LA
 
 ## Functional requests
 
-The [registered design](../results/raw/q2/design/units.json.gz) contains W1 and W3 for NarrowWide. Freiburg3-far has first-message, depth and whole-recording requests only. The first three registered W1 anchors returned 150, 900 and 49 messages. The first three W3 anchors returned seven each. All 18 checks matched the recorded membership and SHA-256. Times below include hashing, without cache controls or device isolation, and do not enter the benchmark results.
+The [registered design](raw/q2/design/units.json.gz) contains W1 and W3 for NarrowWide. Freiburg3-far has first-message, depth and whole-recording requests only. The first three registered W1 anchors returned 150, 900 and 49 messages. The first three W3 anchors returned seven each. All 18 checks matched the recorded membership and SHA-256. Times below include hashing, without cache controls or device isolation, and do not enter the benchmark results.
 
 | Configuration | W1/0 ms | W1/1 ms | W1/2 ms | W3/7 ms | W3/8 ms | W3/9 ms |
 |---|---:|---:|---:|---:|---:|---:|

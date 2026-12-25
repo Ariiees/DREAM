@@ -1,8 +1,12 @@
 # RELLIS
 
-Ouster OS1-64. Used in §2, correctness and Q1–Q3, Q5 and Q6.
+Ouster OS1-64. Used in §2, correctness, Q1–Q3 and Q6. [Q5](../../evaluation/q5_cost/README.md) uses it for both build time and payback.
 
-Selected topics
+Run `python3 data/fetch.py rellis` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://github.com/unmannedlab/RELLIS-3D) · CC BY-NC-SA 3.0
+
+## Selected topics (whole recording, source order)
 
 - /os1_cloud_node/points
 - /img_node/intensity_image
@@ -21,7 +25,3 @@ Selected topics
 - /vectornav/IMU
 - /vectornav/Odom
 - /warthog_velocity_controller/odom
-
-Select the whole recording in source order.
-
-See the [publisher](https://github.com/unmannedlab/RELLIS-3D) for the terms recorded as “CC BY-NC-SA 3.0”. The [rellis entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py rellis` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

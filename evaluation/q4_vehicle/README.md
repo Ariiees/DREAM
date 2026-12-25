@@ -2,21 +2,19 @@
 
 ## Recompute the drive statistics during review
 
-After [Docker setup](../../REPRODUCE.md#docker-environment), run `make q4`. This takes seconds and works offline without the raw recording or a request to the authors. We have deferred distribution of the [vehicle recording](../../data/vehicle/README.md) until acceptance to protect reviewer anonymity.
-
-The [runner](run.py) checks the [measurement files](../../results/raw/q4/) against their SHA-256 inventory and checks per-topic totals and scan order. The [reducer](aggregates.py) uses the recorded byte counts, program hashes and refit flags to compute the drive statistics.
+After [Docker setup](../../REPRODUCE.md#docker-environment), run `make q4` offline. It takes seconds and requires no access request. The [runner](run.py) verifies [file hashes](../../results/raw/q4/), topic totals and scan order. It then [computes the statistics](aggregates.py) from recorded byte counts, program hashes and refit flags.
 
 | Output | What to check |
 |---|---|
 | `summary.json` | 149,942 messages, 6,001 Hesai scans, one program, zero program changes and zero refits. Includes scan medians, the refit threshold and Q6 topic weights and ratios. |
 | `fig8-correction.csv` | Correction bytes divided by original bytes for each of 600 recorder seconds. |
-| `table7.csv` | The three drive decisions. Use `make check` for the two additional public sensor results. |
+| `table7.csv` | The three drive decisions. See [Q3](../q3_sensors/README.md#table-7-predictions) for the two public sensor predictions and decisions. |
 
 ## Verify the original recording
 
-Independent byte-for-byte verification requires the 22 MCAP files and `metadata.yaml`. Upon acceptance, we will release them on Google Drive and post the direct download link and verification instructions in the [repository README](../../README.md#data-availability).
+To protect reviewer anonymity, we will [release the recording upon acceptance](../../README.md#data-availability). Byte comparisons require all 22 MCAP files and `metadata.yaml`.
 
-If you have the complete recording, place the files under `$DREAM_DATA/vehicle/` as listed in the [manifest](../../data/manifest.csv). Run these commands from the repository root after Docker setup.
+Place the [listed files](../../data/manifest.csv) under `$DREAM_DATA/vehicle/`. From the repository root, run
 
 ```sh
 python3 data/fetch.py vehicle --verify-only

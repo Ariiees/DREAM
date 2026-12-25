@@ -1,8 +1,12 @@
 # Correctness · Source identities and stored files
 
-Section 6.1 checks the complete selected wires, clocks, source order and archive hashes. Run `make correctness RECORDING=tum-freiburg3-far` on the verified input. The 227 MB example takes a few minutes and requires several GB of scratch. Omitting the recording runs the ten public cases. Both profiles must reproduce all 4,104 messages in the example. The JSON outputs identify differing files. Compare the [gate receipts](../../results/raw/correctness/gates/) and [writer reference hashes](../../results/raw/correctness/writer-references.json).
+After [setup and download](../../REPRODUCE.md#inspect-a-single-recording), run `make correctness RECORDING=tum-freiburg3-far`. Allow a few minutes and several GB of free space. Omit `RECORDING` to check all ten public recordings.
 
-For independent W/R file checks and E anchor verification, use the same offline image after [preparing the inputs](../../REPRODUCE.md). The anchor command uses a complete RELLIS archive retained by Q1.
+In the Freiburg3-far example, DREAM and DREAM-Max must each restore all 4,104 messages with identical bytes, timestamps and order (§6.1). Compare the JSON output with the [recorded checks](../../results/raw/correctness/gates/) and [archive hashes](../../results/raw/correctness/writer-references.json).
+
+## Independent checks
+
+The first command checks writer output (W/R). The next two build a RELLIS archive and verify its query anchors (E). Fetch [RELLIS](../../data/rellis/README.md) first.
 
 ```sh
 image="dream-review:$(git rev-parse --short HEAD)"

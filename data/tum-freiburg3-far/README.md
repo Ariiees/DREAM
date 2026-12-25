@@ -1,15 +1,15 @@
 # TUM Freiburg3-far
 
-ASUS Xtion. Used in §2, correctness and Q1–Q3, Q5 and Q6.
+ASUS Xtion. Used in §2, correctness, Q1–Q3 and Q6. [Q5](../../evaluation/q5_cost/README.md) uses it for both build time and payback.
 
-Selected topics
+Run `python3 data/fetch.py tum-freiburg3-far` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) · CC BY 4.0
+
+## Selected topics (whole recording, source order)
 
 - /camera/depth/camera_info
 - /camera/depth/image
 - /camera/rgb/camera_info
 - /camera/rgb/image_color
 - /tf
-
-Select the whole recording in source order.
-
-See the [publisher](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) for the terms recorded as “CC BY 4.0”. The [tum-freiburg3-far entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py tum-freiburg3-far` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

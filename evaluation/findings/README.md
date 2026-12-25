@@ -1,5 +1,12 @@
-# Acquisition evidence · What structure does the recording retain?
+# What structure survives in a recording?
 
-The [§2 checks](run.py) count NarrowWide elevation bins and Pramuka adjacent chroma codes, enumerate ambiguity in OpenLORIS pixels and replay the RELLIS packet stream through the sensor driver. [Fetch the inputs](../../REPRODUCE.md) and run `make findings RECORDING=narrowwide` or `make findings RECORDING=rellis`. The example inputs use 2.14 and 19.22 GB respectively. Allow minutes for the bin counts, up to several hours and tens of GB of scratch for packet replay.
+The [§2 checks](run.py) count elevation bins in NarrowWide, compare adjacent chroma codes in Pramuka, measure ambiguity in OpenLORIS pixels and replay RELLIS packets through the sensor driver.
 
-The output JSON contains bin or pair counts, selection details and payload comparisons for the corresponding recording. Compare with the [recorded evidence](../../results/raw/q1/findings/) and the [measured series](../../results/derived/series.json) under `patterns`.
+After [Docker setup](../../REPRODUCE.md#docker-environment), choose an example.
+
+| Input | Command | Time |
+|---|---|---|
+| [NarrowWide](../../data/narrowwide/README.md) · 2.14 GB | `make findings RECORDING=narrowwide` | Minutes |
+| [RELLIS](../../data/rellis/README.md) · 19.22 GB | `make findings RECORDING=rellis` | Up to several hours and tens of GB of scratch space |
+
+Compare the JSON counts and payload checks with the [recorded evidence](../../results/raw/q1/findings/) and the `patterns` section of [series.json](../../results/derived/series.json).

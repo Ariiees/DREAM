@@ -1,11 +1,11 @@
 # Minimal-circles
 
-RealSense D435i. Used in §2, correctness and Q1–Q3, Q5 and Q6.
+RealSense D435i. Used in §2, correctness, Q1–Q3 and Q6. [Q5](../../evaluation/q5_cost/README.md) uses its [whole-recording costs](../../results/raw/q5/whole-build.csv) for payback only.
 
-Selected topics
+Run `python3 data/fetch.py minimal-circles` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://huggingface.co/datasets/vslamlab/minimal) · CC BY 4.0 (distribution)
+
+## Selected topics (whole recording, source order)
 
 - /camera/color/image_raw
-
-Select the whole recording in source order.
-
-See the [publisher](https://huggingface.co/datasets/vslamlab/minimal) for the terms recorded as “CC BY 4.0 (distribution)”. The [minimal-circles entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py minimal-circles` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

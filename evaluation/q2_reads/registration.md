@@ -1,10 +1,21 @@
 # Four-reader protocol
 
-## Scope and fallbacks
+The measured devices were a WD Blue HDD and a **512 GB WDC PC SN810 NVMe**. See the [run instructions](../../REPRODUCE.md#complete-public-sweep) for a new measurement or the [results](../../results/README.md) for offline checks.
 
-This registration binds all unit identities, reader calls, inclusion rules, seeds and estimands before the HDD pilot. All public inputs must be available and manifest-verified. UrbanNav and CMHT cover the entire selection. Phase 2 requires the full builds, W/R/E, official control verification, both placements with margin, warm comparison, and the host checks. Failure calls for repair and re-execution. If a rule prevents completion, record the problem and stop. There is no time-based truncation, outcome-based change, anchor reselection or removal of a unit or trial. Keep failed attempts and retries, including the pilot and every repeat. A failed reader qualification alone permits the e7ff160 read plan. An identity failure for level 3 requires the verified sealed file for that input. A different source length always requires its full-length control.
+## Device amendment
 
-The measurement device was the WDC PC SN810. Its placement and RAM logging amendment is recorded below.
+On 16 December 2026 at 09:52:31 UTC−05:00, before any NVMe trial, the authors selected the SN810 for all four readers. The SN580 service stopped at the host check. Its files remained unused. Sections C4, C6 and D4 below reflect the change. The HDD results, readers, timing, eviction, order, targets, cores and statistics remain as registered at `1f826457372ebb648216a4489325c769a04aae52`.
+
+Check block-device and cgroup counters before each block. Keep logs in RAM and transfer them to staging only after the block ends. During timing, avoid all access to the Extreme SSD and all writes to the SN810.
+
+## A. Scope and fallbacks
+
+The request IDs, reader calls, inclusion rules, seeds and statistics were fixed before the HDD pilot.
+
+- Verify all public inputs against the [manifest](../../data/manifest.csv). Use the full UrbanNav and CMHT selections.
+- Before timing, complete all builds, [W/R/E checks](../correctness/README.md#independent-checks), official control verification, both device placements with spare space, the warm comparison and host checks.
+- Fix failures and rerun. If a rule prevents completion, record the problem and stop. Never shorten a run, change the design based on results, reselect anchors or drop trials. Keep every attempt, including the pilot, repeats and retries.
+- Use the `e7ff160` read plan only if reader qualification fails. If the level 3 identity check fails, use the verified sealed file for that input. A different source length requires a matching full-length control.
 
 ## B. Readers and counters
 
@@ -28,9 +39,9 @@ Launch each block as a separate background user service and Docker process, rest
 1. Use all 30 W1, five W2, 500 W3, and 500 W4 anchors. Draw 50 of each 100 in each recording/history stratum for W4. Include first and whole on every recording and every de-rendered topic determined by complete pricing. Apply the identical unit list to all readers and both devices.
 2. Before each cold trial evict every potentially used archive file and shared catalog with DONTNEED and verify zero resident pages with mincore. On HDD, then read P MiB using O_DIRECT from a separately allocated purge file on the same disk. NVMe has eviction alone.
 3. Pilot with four W3 and two W1 per matched recording, each twice for DREAM and Zstd3. Use two seeded shuffles of the 60 reader-unit pairs. Start with P = 192 MiB. Each reader must have median paired run-2/run-1 wall time in [0.85,1.15]. On failure try 256 then 384 MiB with the same units. Stop and report if all fail. Fix the first passing P. No other timing-dependent decisions.
-4. Run a single random permutation of all unit-reader pairs on HDD, then a fresh agreement order for the preselected 10%. Repeat this protocol on the SN580. Allocate repeats across pattern and reader by largest remainder with seeded tie-breaking. The W2 strata have fractional quotas. Print n=0 and no estimate for strata without a repeat. Only the first trial enters primary estimates. Repeats estimate agreement alone.
+4. Run a single random permutation of all unit-reader pairs on HDD, then a fresh agreement order for the preselected 10%. Repeat this protocol on the SN810. Allocate repeats across pattern and reader by largest remainder with seeded tie-breaking. The W2 strata have fractional quotas. Print n=0 and no estimate for strata without a repeat. Only the first trial enters primary estimates. Repeats estimate agreement alone.
 5. Execute one separately shuffled, fully resident replay per reader and de-rendered topic. Confirm all pages by mincore and zero physical reads. Keep the core placement fixed.
-6. After timing, check full SHA-256, source membership, delivery order and W2 callbacks for every W1–W4 and first unit with every reader on the SN580. Separately run strace -f -e trace=openat,read,pread64,lseek with path decoding on those units. Include successful archive and catalog opens, distinct files, read/pread calls, requested bytes, actual bytes, non-contiguous extents and total absolute offset jumps. A first positive-length read starts a file's first extent. Compare each later read to the previous returned end in the same file, in syscall issue order. A discontinuity starts another extent. Record each open and read. Count directory opens separately from files. Exclude runtime imports and trace markers from archive metrics.
+6. After timing, check full SHA-256, source membership, delivery order and W2 callbacks for every W1–W4 and first unit with every reader on the SN810. Separately run strace -f -e trace=openat,read,pread64,lseek with path decoding on those units. Include successful archive and catalog opens, distinct files, read/pread calls, requested bytes, actual bytes, non-contiguous extents and total absolute offset jumps. A first positive-length read starts a file's first extent. Compare each later read to the previous returned end in the same file, in syscall issue order. A discontinuity starts another extent. Record each open and read. Count directory opens separately from files. Exclude runtime imports and trace markers from archive metrics.
 
 ## D. Analysis
 
@@ -39,10 +50,10 @@ Use full precision until display. Median means the midpoint of the central pair 
 - D1. For each pattern, device and MCAP file, divide each primary MCAP wall time by DREAM's time for the same request. Report median, p95, per-recording medians and their range, counts with DREAM no slower (ratio ≥ 1), and absolute times per reader. Use maximum for W2 and first, with the absolute p95 also retained. No pooled-median division.
 - D2. Report medians of the disjoint spans open, resolve minus open, first minus resolve and last minus first, CPU seconds, physical bytes, distinct files, read calls, extents, requested bytes, offset jump and peak RSS. Join the untimed NVMe trace by unit and reader on both devices. Keep cumulative times in the raw log.
 - D3. Per device, ordinary least squares with intercept on all primary W1–W4 reader trials, time in seconds against extent count, physical bytes in decimal MB and CPU seconds. No reader term. Report coefficients, R², and median absolute residuals by reader and pattern.
-- D4. For each replay report recorded seconds divided by wall seconds, wire MB/s, stored and physical bytes, DREAM/MCAP rate and byte ratios, and unweighted geometric means by device and replay family. For topics report in-memory rate and W = CPU seconds divided by recorded seconds, and each cold rate divided by its corresponding memory rate. Recompute DREAM HDD rates against the 1d08a18 medians on all eight unchanged recordings and their applicable topics.
+- D4. For each replay report recorded seconds divided by wall seconds, wire MB/s, stored and physical bytes, DREAM/MCAP rate and byte ratios, and unweighted geometric means by device and replay family. For topics report in-memory rate and W = CPU seconds divided by recorded seconds, and each cold rate divided by its corresponding memory rate. Compare DREAM replay rates on both devices with the [reference medians](../../results/raw/q2/reference-1d08a18/) on all eight unchanged recordings and their applicable topics.
 - D5. Per pattern, device and reader report the median and p95 of the absolute natural logarithm of trial 2 divided by trial 1. Use only the designated subset here. Tabulate flagged and replacement blocks separately.
 
-The selection rule uses Python Random(20261129) for each matched recording. The other seeds use Python Random as implemented by the pinned interpreter. The second pilot shuffle adds one to pilot_order. The compressed files in results/verification/final-run/design reproduce the exact uncompressed SHA-256 values below. Each key is recording/pattern/registered request number or topic id. The unit file includes query parameters, source ordinals, hashes and W2 callbacks.
+The selection rule uses Python Random(20261129) for each matched recording. The other seeds use Python Random as implemented by the pinned interpreter. The second pilot shuffle adds one to pilot_order. Decompress the [three design files](../../results/raw/q2/design/) before comparing their SHA-256 digests below. Each key is recording/pattern/registered request number or topic id. The unit file includes query parameters, source ordinals, hashes and W2 callbacks.
 
 Reader commit 450a0269f0717c485cfc3bc206c03521106cbb87.
 
@@ -76,6 +87,9 @@ Reader commit 450a0269f0717c485cfc3bc206c03521106cbb87.
 - memory 40
 
 ## Complete unit list
+
+<details>
+<summary>Show all 1,065 request and replay IDs in design order</summary>
 
 - urbannav/W1/0
 - urbannav/W1/1
@@ -1143,8 +1157,4 @@ Reader commit 450a0269f0717c485cfc3bc206c03521106cbb87.
 - narrowwide/topic/0
 - tum-freiburg3-far/topic/1
 
-## Owner's device amendment at 2026-12-16T09:52:31-05:00, before any NVMe trial
-
-This amendment supersedes the device and log placement clauses in the scope, C3, C6 and D4. The SN580 service stopped at the clearance check without starting a trial. Its files remain in place and unused. The WDC PC SN810 512 GB now holds all four readers for the primary NVMe order, agreement order, resident replays and correctness and trace passes. The 1d08a18 comparison covers both HDD and NVMe on the eight unchanged recordings. The registered HDD results stand. The reader, timed function, eviction, orders, target lists, core assignment and estimands remain as committed at 1f826457372ebb648216a4489325c769a04aae52.
-
-Check block-device and cgroup counters before each block. Keep service receipts in RAM during measurement. Transfer them to the staging area only after timing ends. There is no access to the Extreme SSD or log output to the SN810 during a timed block. Record the host state before and after, and at three-minute intervals. Retain every attempt.
+</details>

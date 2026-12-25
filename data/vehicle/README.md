@@ -2,9 +2,9 @@
 
 We recorded 149,942 messages across eight topics during a ten-minute drive in our autonomous vehicle. The topics cover a Hesai LiDAR, two Basler cameras, GNSS fixes, IMU data and steering reports.
 
-The 91.2 GB recording requires separate hosting. We are deferring distribution until acceptance to avoid access requests that could identify reviewers to us. The [released measurements](../../results/raw/q4/) support [offline verification](../../REPRODUCE.md#the-vehicle-drive-during-review) of the drive statistics with `make q4`. Independent byte comparisons require the original messages.
+To protect reviewer anonymity, we are deferring distribution of the 91.2 GB recording until acceptance. Run [`make q4`](../../evaluation/q4_vehicle/README.md) offline to verify the released statistics. Independent byte comparisons require the original recording.
 
-Upon acceptance, we will publish all 22 MCAP files and `metadata.yaml` on Google Drive and add a direct download link and SHA-256 verification instructions to the [repository README](../../README.md#data-availability). The [manifest](../manifest.csv) already lists the size and digest of each file. The [fetcher](../fetch.py) only verifies local files for this recording during review.
+The [manifest](../manifest.csv) lists all 22 MCAP files and `metadata.yaml` with sizes and SHA-256 digests. The [fetcher](../fetch.py) can verify local copies. See the [README](../../README.md#data-availability) for the Google Drive release plan.
 
 ## Selected topics
 

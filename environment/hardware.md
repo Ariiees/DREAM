@@ -12,4 +12,4 @@ The [machine summary](../results/raw/q2/host.json) and [block inventory](../resu
 
 Use dedicated filesystems and keep Docker, workspace, logs and other writes off the measured devices. Choose one logical CPU per physical core and keep the sibling idle. Confirm the host remains quiet throughout, including between primaries and agreement repeats. The runner records host state and checks NVMe write counters. Review the [registration and device amendment](../evaluation/q2_reads/registration.md) and [preparation steps](../REPRODUCE.md) before timing.
 
-CPU identifiers refer to the measured machine. The correctness and paper checks run without those devices or processor IDs. The system package lock describes the reviewer image. The hardware and kernel above describe the measurements.
+The CPU numbers are specific to this machine. Offline checks need no special devices or CPU assignments. See [system.lock](system.lock) for packages in the Docker image.

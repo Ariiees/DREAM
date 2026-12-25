@@ -2,7 +2,11 @@
 
 GoPro HERO10. Used in §2, Figure 2b.
 
-Selected topics
+Run `python3 data/fetch.py pramuka` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://doi.org/10.6084/m9.figshare.22769912) · GPL 3.0+ (published deposit)
+
+## Selected topics (whole recording, source order)
 
 - /rectified/left/image/compressedDepth/parameter_descriptions
 - /rectified/left/image/compressedDepth/parameter_updates
@@ -22,7 +26,3 @@ Selected topics
 - /tf
 - /ar_pose_marker
 - /visualization_marker
-
-Select the whole recording in source order.
-
-See the [publisher](https://doi.org/10.6084/m9.figshare.22769912) for the terms recorded as “GPL 3.0+ (published deposit)”. The [pramuka entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py pramuka` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

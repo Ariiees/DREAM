@@ -1,8 +1,12 @@
 # UrbanNav-HK-Tunnel
 
-Spinning LiDARs, stereo colour, navigation. Used in §2, correctness and Q1–Q3, Q5 and Q6.
+Spinning LiDARs, stereo colour, navigation. Used in §2, correctness, Q1–Q3 and Q6. [Q5](../../evaluation/q5_cost/README.md) uses it for both build time and payback.
 
-Selected topics
+Run `python3 data/fetch.py urbannav` from the repository root. [Files and checksums](../manifest.csv)
+
+[Publisher](https://github.com/IPNL-POLYU/UrbanNavDataset#license) · MIT (dataset and repository)
+
+## Selected topics (whole recording, source order)
 
 - /imu/data
 - /left/lslidar_point_cloud
@@ -14,7 +18,3 @@ Selected topics
 - /zed2/camera/left/image_raw
 - /zed2/camera/right/camera_info
 - /zed2/camera/right/image_raw
-
-Select the whole recording in source order.
-
-See the [publisher](https://github.com/IPNL-POLYU/UrbanNavDataset#license) for the terms recorded as “MIT (dataset and repository)”. The [urbannav entry](../manifest.csv) lists every download and SHA-256. Run `python3 data/fetch.py urbannav` with `DREAM_DATA` set to an external directory. Add `--verify-only` to check a local copy.

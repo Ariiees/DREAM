@@ -1,19 +1,23 @@
 # Q1 · How many bytes does each archive use?
 
-Section 6.2, Figure 4 and Table 5 use the complete public recordings. [The harness](run.py) rebuilds default and Max, direct-only Max, Best-per-topic and three native MCAP controls. The [writer](../../baselines/mcap/writer.py) flushes each topic and recorder-second and uses a 4 MiB chunk target. The official writer can close a chunk after crossing the target. Every profile must restore the selected source wires.
+For Figure 4 and Table 5 (§6.2), [the runner](run.py) rebuilds DREAM, DREAM-Max, DREAM-Max without fitting, Best-per-topic, MCAP-Zstd3, MCAP-Zstd19 and MCAP-LZ4. Each must restore every selected message byte for byte.
+
+The [MCAP writer](../../baselines/mcap/writer.py) starts a new chunk at each topic or recorder-second boundary. The 4 MiB target can be exceeded by the last message in a chunk.
+
+After [setup and download](../../REPRODUCE.md#inspect-a-single-recording), try one recording.
 
 ```sh
 make q1 RECORDING=tum-freiburg3-far ARCHIVES=/work/archives JOBS=6
 ```
 
-Allow 12 GB scratch and about 10–30 minutes for the 227 MB example. The ten full inputs use 58.62 GB. Allow a day or more for a complete search. The default path re-encodes and verifies the recorded choices. `ARGS="--search --refit"` also prices all candidates and rediscovers programs. The outputs include physical bytes, per-topic charges and ordered identities in JSON and CSV. Compare with [topics](../../results/raw/q1/topics.csv), [component charges](../../results/raw/q1/components.csv) and [controls](../../results/raw/q1/controls/).
+This example uses the recorded choices and takes about 10–30 minutes with 12 GB of scratch space. Compare the JSON and CSV outputs with the [topic sizes](../../results/raw/q1/topics.csv), [component sizes](../../results/raw/q1/components.csv) and [controls](../../results/raw/q1/controls/).
 
-For the complement decomposition, use the retained default archive. The [additional calculation](../../results/analysis/complement.py) separates framing, catalog and coder charges.
+Omit `RECORDING` to process all ten recordings (58.62 GB). Add `ARGS="--search --refit"` to fit programs and compare all candidates. A full search can take a day or more.
+
+To [separate framing, catalog and coding costs](../../results/analysis/complement.py) for the remaining topics, reuse the DREAM archive from the example.
 
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" -v "$DREAM_WORK:/work" \
   "dream-review:$(git rev-parse --short HEAD)" python3 -m results.analysis.complement \
   --archive /work/archives/tum-freiburg3-far/DREAM --case Freiburg3-far --output /work/complement.json
 ```
-
-See [input setup](../../REPRODUCE.md).
